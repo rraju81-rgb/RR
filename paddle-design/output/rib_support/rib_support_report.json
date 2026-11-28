@@ -3,20 +3,20 @@
  "designs": {
   "elongated": {
    "file": "elongated_rib_support.stl",
-   "triangles": 2372,
+   "triangles": 3176,
    "watertight": true,
    "bodies": 1,
-   "volume_cm3": 222.87,
-   "cad_volume_cm3": 222.88,
+   "volume_cm3": 222.74,
+   "cad_volume_cm3": 222.75,
    "size_mm": [
     200.0,
     385.0,
     10.0
    ],
    "mass_g": {
-    "PA-CF": 263.0,
-    "PETG": 283.0,
-    "PLA": 276.4
+    "PA-CF": 262.8,
+    "PETG": 282.9,
+    "PLA": 276.2
    },
    "fits_bed": [
     "400 x 400",
@@ -25,20 +25,20 @@
   },
   "hybrid": {
    "file": "hybrid_rib_support.stl",
-   "triangles": 2536,
+   "triangles": 3548,
    "watertight": true,
    "bodies": 1,
-   "volume_cm3": 212.0,
-   "cad_volume_cm3": 212.02,
+   "volume_cm3": 211.87,
+   "cad_volume_cm3": 211.89,
    "size_mm": [
     190.0,
     385.0,
     10.0
    ],
    "mass_g": {
-    "PA-CF": 250.2,
-    "PETG": 269.2,
-    "PLA": 262.9
+    "PA-CF": 250.0,
+    "PETG": 269.1,
+    "PLA": 262.7
    },
    "fits_bed": [
     "400 x 400",

@@ -11,8 +11,8 @@ import math
 from dataclasses import dataclass
 
 import numpy as np
-from build123d import (Align, Box, Compound, Cylinder, Edge, Face, Kind, Location, Part, Plane, Pos, Rot,
-                       Vector, Wire, export_step, export_stl, extrude, fillet, offset)
+from build123d import (Align, Axis, Box, Compound, Cylinder, Edge, Face, Kind, Location, Part, Plane, Pos, Rot,
+                       Vector, Wire, chamfer, export_step, export_stl, extrude, fillet, offset)
 
 from . import wave
 from .geometry import CONSTRUCTION as C
@@ -111,11 +111,20 @@ def flute_voids(o: Outline) -> dict[int, Part]:
     return voids
 
 
+def core_slab(o: Outline, height: float | None = None):
+    """The core's outline extruded from its bottom face (z = -core_t / 2), the bottom perimeter edge
+    chamfered by edge_chamfer (the mould cavity's floor-to-wall corner)."""
+    slab = extrude(outline_face(o, -C.core_t / 2), amount=C.core_t if height is None else height)
+    if C.edge_chamfer > 0:
+        slab = chamfer(slab.edges().group_by(Axis.Z)[0], C.edge_chamfer)
+    return slab
+
+
 def rib_core(o: Outline, with_hole: bool = True):
     """Closed perimeter frame + solid handle/throat zone + the wave rib (square or sine profile), one part."""
     sp = o.spec
     voids = flute_voids(o)
-    core = extrude(outline_face(o, -C.core_t / 2), amount=C.core_t) - voids[+1] - voids[-1]
+    core = core_slab(o) - voids[+1] - voids[-1]
     if with_hole:
         core = core - _axial_cylinder(C.insert_d, sp.cap_length, C.insert_depth) \
                     - _axial_cylinder(C.screw_relief_d, sp.cap_length, C.screw_relief_depth)

@@ -1,4 +1,4 @@
-# Pickleball paddle designs – Elongated & Hybrid (REV L)
+# Pickleball paddle designs – Elongated & Hybrid (REV M)
 
 Two 39 cm paddles traced from your hand-made templates and sketches. Each is a carbon-fibre /
 wave-rib sandwich: two 0.3 mm carbon skins bonded to a 10 mm rib support, with a 10 mm frame and
@@ -6,8 +6,8 @@ a square-wave rib, 8 waves across the blade. The rib support is moulded in carbo
 piece. One stack mould makes both paddles' rib supports at once: a 30 mm main plate with the
 Elongated cavity in its top face and the Hybrid cavity in its bottom face, between two 10 mm clamp
 plates (18.4 mm with their teeth); closed, the stack is 50 mm. The plates carry the wave as rows
-of square teeth that interlock. Your rev-8 printed grip goes on the handle and is locked by a
-screw in the butt. The repo holds:
+of square teeth that interlock, with chamfered edges so the plates slide together. Your rev-8
+printed grip goes on the handle and is locked by a screw in the butt. The repo holds:
 
 - the engineering drawings, full-size templates and DXF cut profiles;
 - the rib-support mould (STL + STEP) and a trial-print rib support;
@@ -22,7 +22,7 @@ screw in the butt. The repo holds:
 > - **Weight.** The moulded carbon rib support weighs 334 g (Elongated), so the paddle comes to
 >   442 g with the grip. Most paddles weigh 210–240 g. See [Weight](#weight) for where the mass is
 >   and what reduces it.
-> - **Strength.** The square-wave rib supports the 0.3 mm skins every 9.3 mm, so the blade now
+> - **Strength.** The square-wave rib supports the 0.3 mm skins every 10.2 mm, so the blade now
 >   passes the 500 N design hit. The solid handle zone still fails a tip hit (reserve factor 0.90
 >   on the skin, 0.78 on the core); at a realistic 340 N hit everything passes. 0.6 mm skins pass
 >   every check at 500 N. See [Strength](#strength).
@@ -65,11 +65,13 @@ towards the USA Pickleball limits, so keep it within the margins above.
 - **Rib support (the core), 10 mm, carbon fibre / epoxy moulded in one piece** in the stack mould
   (sheet 3 of each drawing; mould PB-MO-003):
   - A closed 10 mm perimeter frame covers the whole side, as marked on your sketch.
-  - Inside it is a square-wave rib, 8 waves across the blade at a 21.2 mm pitch: flat 11.9 mm
+  - Inside it is a square-wave rib, 8 waves across the blade at a 21.2 mm pitch: flat 11.0 mm
     bond lands lying against each skin, joined by 1.6 mm webs square to the faces. The webs lean
     1.5° so that every flute (and every mould tooth) is slightly wider at its open face and
-    releases. The flutes are 9.3 mm wide cells running along the paddle, open alternately to the
-    top and the bottom face, and the crests sit symmetric about the centre line, 4 on each side.
+    releases. Every bend is chamfered 0.5 × 45° inside and out (the mould teeth's chamfers), so it
+    keeps its wall thickness. The flutes are 9.3 mm wide cells, 10.2 mm across the chamfers at the
+    face, running along the paddle, open alternately to the top and the bottom face. The crests sit
+    symmetric about the centre line, 4 on each side.
     It replaces the sine-wave rib of REV B–J, whose sloping walls read as triangles in section.
   - The core is solid from its butt to y = 150 mm (handle and throat). Each flute starts with a
     45° ramp, 10 mm long. The ramp is longest at the flute's open face, so the mould teeth pull
@@ -116,9 +118,17 @@ that align the closed stack; they also locate the plates on the CNC fixture (nex
     rib support is 1 cm thick.
   - The Hybrid outline fits inside the Elongated one, so both cavities share one 244 × 429 mm
     plate and one ring of bolts.
-  - The plates are located by the 18 through-bolts, and the wave teeth centre each clamp plate as
-    it closes. There is no plug any more: with the pockets exactly 10 mm deep, the clamp plates
-    close flat.
+  - The 2 dowel pins locate the plates and the 18 through-bolts clamp them. There is no plug any
+    more: with the pockets exactly 10 mm deep, the clamp plates close flat.
+- **Smooth closing.** Both long edges of every tooth are chamfered 0.5 × 45°, at the tip and at the
+  root, on all four toothed faces (both faces of the main plate and both clamp plates):
+  - the tip chamfers are lead-ins: each tooth finds its gap as the stack closes, instead of square
+    edges catching on each other;
+  - across each bend of the rib, one plate's tip chamfer sits opposite the other plate's root
+    chamfer and parallel to it, so the rib's wall keeps its thickness round the bend and the part
+    has no sharp edges to tear out;
+  - the cavity floor is also chamfered 0.5 × 45° where it meets the pocket wall, all round, which
+    breaks the rib support's bottom edge.
 - **Release.** The webs lean 1.5°, so every flute, and so every tooth, is 0.44 mm wider at its open
   face than at its floor, and the teeth pull straight out. The 45° ramps at the flute starts lean
   the same way. The CAD check finds zero overlap between the plates and the parts, and each closed
@@ -146,9 +156,11 @@ that align the closed stack; they also locate the plates on the CNC fixture (nex
 - **Features:**
   - around each pocket: a 2 mm land, then a 2 × 1.5 mm resin overflow groove, with 6 vents;
   - 18 × M6 bolts through all three plates (60 mm long);
+  - 2 × Ø6 H7 dowel holes through all three plates;
+  - 0.5 × 45° chamfers on every tooth's tip and root edges, and round each cavity floor;
   - 2 pry notches at each parting face.
 
-  There are no dowel holes and no ejector holes.
+  There are no ejector holes.
 - **Moulding steps** (full list on PB-MO-003):
   1. Dry fit. Print both trial rib supports (below) in PLA and close the stack on them: both
      clamp plates must seat fully.
@@ -198,19 +210,28 @@ ALCA 5 / MIC-6) instead of printed. It is stiffer, keeps its size and takes a wa
 
   | Program | Set-up | VMC | Router |
   |---|---|---|---|
-  | O0100 | OP 00 fixture plate: tapped bolt pattern with drill reliefs, dowel holes, clamp studs, relief groove under the profile | 8 min | 0.5 h |
+  | O0100 | OP 00 fixture plate: tapped bolt pattern with drill reliefs, dowel holes, clamp studs, relief groove under the profile | 7 min | 0.5 h |
   | O0110 | OP 10 main plate blank (30 mm): spot, 18 bolt holes, 2 dowel holes reamed H7 | 4 min | 0.3 h |
   | O0210 | OP 10 clamp plate blanks (20 mm), run twice | 3 min | 0.3 h |
   | – | press the 2 dowel pins into the fixture | | |
-  | O0120 | OP 20 main plate face A on the pins, 18 bolts: Elongated cavity, teeth, ramps, groove, vents, notches | 79 min | 3.0 h |
-  | O0130 | OP 30 main plate turned over about X: Hybrid cavity, then the outer profile | 94 min | 4.0 h |
-  | O0220 / O0320 | OP 20 top / bottom clamp plate, teeth up, toe clamps on the waste: seat face, teeth, ramps, notches; M0 to fit the bolts, then the profile | 93 / 94 min | 4.5 / 4.6 h |
+  | O0120 | OP 20 main plate face A on the pins, 18 bolts: Elongated cavity, teeth and their chamfers, ramps, groove, vents, notches | 87 min | 3.2 h |
+  | O0130 | OP 30 main plate turned over about X: Hybrid cavity (the same operations), then the outer profile | 102 min | 4.2 h |
+  | O0220 / O0320 | OP 20 top / bottom clamp plate, teeth up, toe clamps on the waste: seat face, teeth and their chamfers, ramps, notches; M0 to fit the bolts, then the profile | 102 / 102 min | 4.8 / 4.8 h |
 
-  That is about 6.3 h on a VMC and 17 h on a router.
+  That is about 6.8 h on a VMC and 18 h on a router.
 - **How the teeth are cut.** The cavity floor (and the clamp plates' seat face) sits at Z−10 and
-  the teeth stand 8.4 mm tall on it. Their sides lean 1.5° (the web draft), so a 1.5°/side tapered
-  end mill finishes each side in one pass at the floor. The 45° ramps at the handle ends are
-  finished with a Ø6 ball nose whose path comes from a drop cutter on the exact tooth surface.
+  the teeth stand 8.4 mm tall on it. The floor finish (T3) runs right up to the teeth and also
+  trims the tooth ends and the sides cut off by the frame line, which stay vertical as in the CAD.
+  Then:
+  1. A Ø6 end mill with a 0.5 × 45° corner chamfer (T14) runs along the foot of every tooth side
+     and leaves the root chamfer. On the main plate it also finishes the pocket wall, leaving the
+     floor chamfer all round.
+  2. The tooth sides lean 1.5° (the web draft), so a 1.5°/side tapered end mill (T4) finishes each
+     side in one pass, just above the root chamfer.
+  3. A 90° chamfer mill (T13) breaks both tip edges of every tooth.
+  4. The 45° ramps at the handle ends are finished with a Ø6 ball nose. Its path comes from a drop
+     cutter on the exact tooth surface, chamfers included.
+
   Everything else is 2.5-D: zig-zag roughing with ramped entries, then climb-milled finishing
   passes.
 - **Programs** in [`output/cnc/`](output/cnc):
@@ -221,7 +242,7 @@ ALCA 5 / MIC-6) instead of printed. It is stiffer, keeps its size and takes a wa
 
   G54 is X0 at the paddle butt reference (X runs along the plate, with the handle towards −X), Y0
   on the centre line and Z0 on the top of the stock. Probe the two dowel pins: X0 Y0 lies 332.17 mm
-  in −X from their mid-point. The tool list (12 tools, T1–T12 = H1–H12) is on PB-MO-005. All
+  in −X from their mid-point. The tool list (14 tools, T1–T14 = H1–H14) is on PB-MO-005. All
   feeds and speeds are starting values, so prove them on scrap first.
 - **Checked by simulation.** `python tools/verify_cnc.py` runs every program on a 0.25 mm stock
   model. It sweeps each real tool shape and checks for rapids into stock, cutting beyond the
@@ -229,12 +250,10 @@ ALCA 5 / MIC-6) instead of printed. It is stiffer, keeps its size and takes a wa
   the mould STLs (`verify_report.json`, `verify_*.png`).
   - All programs pass these checks. The only exception is the fixture's relief bores, which plunge
     by design.
-  - The finished faces match the CAD within ±0.03 mm, except where the design cannot be met
-    exactly by a rotating tool:
+  - The finished faces, tooth chamfers included, match the CAD within ±0.03 mm, except where the
+    design cannot be met exactly by a rotating tool:
     - R3 tool radius in the two cavity corners at the butt and in the notch corners;
-    - the 0.4 × 45° chamfers on the bolt holes;
-    - the 1.5° that the tapered tool also puts on tooth sides cut off by the frame line (at most
-      0.22 mm, which makes the part's frame slightly thicker and helps release).
+    - the 0.4 × 45° chamfers on the bolt holes.
 
 ## Trial rib support STL
 
@@ -269,7 +288,8 @@ layers and no supports. The checks (closed mesh, bodies, volume, bed fit) are in
 | **Paddle** | **442 g** (Hybrid 423 g) |
 
 The square wave weighs 48 g more than the sine wave of REV G: its webs run the full height and its
-lands are 11.9 mm wide instead of 5.0 mm.
+lands are 11.0 mm wide instead of 5.0 mm. The chamfers on its bends add as much at the inside
+corners as they take off the outside ones, so they leave the mass unchanged.
 
 Most paddles weigh 210–240 g. The moulded core is heavy because its webs, lands, frame and handle
 are solid carbon. Here is what each change does (Elongated, same hand check; strength in the next
@@ -278,7 +298,7 @@ section):
 | Change | Rib support | Paddle | Strength |
 |---|---|---|---|
 | As built: 0.3 skins, webs 1.6 | 334 g | 442 g | blade passes; the handle fails a 500 N tip hit |
-| 0.3 skins, webs 1.0 | 278 g | 386 g | blade passes; the handle fails a 500 N tip hit |
+| 0.3 skins, webs 1.0 | 278 g | 386 g | blade passes, buckling only just (RF 1.00); the handle fails a 500 N tip hit |
 | 0.6 mm skins, webs 1.6 | 334 g | 488 g | passes |
 | 0.6 mm skins, webs 1.0 | 278 g | 432 g | passes |
 
@@ -328,41 +348,44 @@ The moulded core is taken as chopped carbon/epoxy with E = 25 GPa and a 120 MPa 
 allowable. That is conservative for a hand-packed part with some voids; pressed SMC-grade parts
 reach 35–40 GPa and about 250 MPa.
 
-| 500 N ball impact | REV C 4 / 8 / 4 (FEA) | REV G–J: sine wave λ22 | **REV K: square wave λ21.2** | Allowable |
+| 500 N ball impact | REV C 4 / 8 / 4 (FEA) | REV G–J: sine wave λ22 | **REV M: square wave λ21.2, chamfered** | Allowable |
 |---|---|---|---|---|
 | Skin stress in the handle just above the grip, tip hit | 141 MPa (RF 3.6) | 556 MPa (RF 0.90) | **556 MPa (RF 0.90)** | 500 MPa (compression) |
 | Same, sweet-spot hit | – | 359 MPa (RF 1.39) | **359 MPa (RF 1.39)** | 500 MPa |
 | Core bending stress there, tip hit | 17.5 MPa (local peak) | 154 MPa (RF 0.78) | **154 MPa (RF 0.78)** | 120 MPa moulded |
 | Same, sweet-spot hit | – | 99 MPa (RF 1.21) | **99 MPa (RF 1.21)** | 120 MPa |
-| Unsupported skin between two lands | 13.8 mm | 17.0 mm | **9.3 mm** | – |
-| Skin between two lands, under the ball | ≈ 4 MPa | 674 MPa (RF 0.74) | **317 MPa (RF 1.58)** | 500 MPa |
-| Skin buckling between lands (blade), tip hit | not critical | 163 MPa vs 62 MPa critical (RF 0.38) | **135 MPa vs 208 MPa (RF 1.54)** | – |
-| Same, sweet-spot hit | – | 93 MPa (RF 0.66) | **77 MPa (RF 2.70)** | – |
+| Unsupported skin between two lands | 13.8 mm | 17.0 mm | **10.2 mm** | – |
+| Skin between two lands, under the ball | ≈ 4 MPa | 674 MPa (RF 0.74) | **378 MPa (RF 1.32)** | 500 MPa |
+| Skin buckling between lands (blade), tip hit | not critical | 163 MPa vs 62 MPa critical (RF 0.38) | **136 MPa vs 170 MPa (RF 1.25)** | – |
+| Same, sweet-spot hit | – | 93 MPa (RF 0.66) | **77 MPa (RF 2.20)** | – |
 | Tip deflection, tip hit | 3.85 mm | ≈ 28 mm | **≈ 26 mm** | – |
 
-REV D (printed PA-CF core), REV E (11 waves) and REV F are in `analysis/hand_check.json` for
+The current design is the `REV_K` entry of `analysis/hand_check.json` (the square wave of REV K,
+with the REV M chamfers). REV D (printed PA-CF core), REV E (11 waves) and REV F are there too, for
 reference. All are 0.3 / 10 / 0.3 with the moulded core except REV C and D.
 
 What this means:
 
-1. **The blade.** The square wave's lands are 21.2 mm apart and 11.9 mm wide, so only 9.3 mm of
-   0.3 mm skin is unsupported (17 mm with the sine wave). The skin now passes under the ball
-   (RF 1.58) and against buckling (RF 1.54 on a tip hit), and the paddle is a little stiffer.
+1. **The blade.** The square wave's lands are 21.2 mm apart and 11.0 mm wide, so 10.2 mm of
+   0.3 mm skin is unsupported (17 mm with the sine wave). The skin passes under the ball (RF 1.32)
+   and against buckling (RF 1.25 on a tip hit), and the paddle is a little stiffer. The REV M
+   chamfers take 0.5 mm off each edge of every land, which costs some margin (it was RF 1.58 and
+   1.54 with square bends) but the blade still passes.
 2. **Handle and core.** The handle zone is solid, so the rib doesn't change it. A sweet-spot hit
    passes; a 500 N tip hit fails (handle skin RF 0.90, core RF 0.78).
 3. **At a realistic 340 N peak hit** (500 N includes a 1.5 safety factor) everything passes:
-   handle skin RF 1.32, core 1.14, skin between the lands 2.30, buckling 2.26.
+   handle skin RF 1.32, core 1.14, skin between the lands 1.90, buckling 1.84.
 
 Lay-up options at 500 N (Elongated, moulded core, square wave, the same method; the bold rows pass
 every check):
 
 | Lay-up, web | Skins + rib support | Handle skin RF (tip / sweet spot) | Core RF (tip) | Buckling RF (tip) | Skin-between-lands RF | Tip deflection | Paddle |
 |---|---|---|---|---|---|---|---|
-| 0.3 / 10 / 0.3, web 1.6 (as built) | 46 + 334 g | 0.90 / 1.39 | 0.78 | 1.54 | 1.58 | 26 mm | 442 g |
-| 0.3 / 10 / 0.3, web 1.0 | 46 + 278 g | 0.90 / 1.39 | 0.78 | 1.22 | 1.41 | 27 mm | 386 g |
-| 0.45 / 10 / 0.45, web 1.6 | 68 + 334 g | 1.02 / 1.59 | 0.91 | 4.20 | 3.52 | 22 mm | 465 g |
-| **0.6 / 10 / 0.6, web 1.6** | 91 + 334 g | 1.15 / 1.78 | 1.05 | 8.81 | 6.29 | 18 mm | 488 g |
-| **0.6 / 10 / 0.6, web 1.0** | 91 + 278 g | 1.15 / 1.78 | 1.05 | 7.24 | 5.54 | 19 mm | 432 g |
+| 0.3 / 10 / 0.3, web 1.6 (as built) | 46 + 334 g | 0.90 / 1.39 | 0.78 | 1.25 | 1.32 | 26 mm | 442 g |
+| 0.3 / 10 / 0.3, web 1.0 | 46 + 278 g | 0.90 / 1.39 | 0.78 | 1.00 | 1.21 | 27 mm | 386 g |
+| 0.45 / 10 / 0.45, web 1.6 | 68 + 334 g | 1.02 / 1.59 | 0.91 | 3.43 | 2.87 | 22 mm | 465 g |
+| **0.6 / 10 / 0.6, web 1.6** | 91 + 334 g | 1.15 / 1.78 | 1.05 | 7.19 | 5.14 | 18 mm | 488 g |
+| **0.6 / 10 / 0.6, web 1.0** | 91 + 278 g | 1.15 / 1.78 | 1.05 | 5.99 | 4.58 | 19 mm | 432 g |
 
 - **With the square wave the blade passes on 0.3 mm skins.** Only the solid handle zone needs more.
 - **0.6 mm skins (2 plies per side) pass every check at 500 N.** A local doubler on the handle and
@@ -395,7 +418,7 @@ To run the FEA on thin skins, the model's skins need shell or single-layer wedge
 | `output/cad/<design>_rib_core.step` / `.stl`, `output/cad/<design>_<part>.stl` | The rib support and every other part, in mm |
 | `output/render/paddles_3d_*.png` | Photoreal renders: hero, cutaway, exploded with the grip and screw (each design), handle close-up, the opened mould with the moulded rib support |
 | `output/render/paddles_2d_render.(png/svg)` | 2-D presentation render (face and 3/4 views) |
-| `analysis/hand_check.json`, `analysis/mass_properties.json` | Strength hand check (REV C calibration, REV D, E, F and G) and masses |
+| `analysis/hand_check.json`, `analysis/mass_properties.json` | Strength hand check (REV C calibration, REV D, E, F, G, and K = the current square wave) and masses |
 | `output/fea/paddle_stress_report.pdf`, `output/fea/fea_*.png`, `analysis/fea/*.json` | REV C FEA report, figures and raw results (4 / 8 / 4 lay-up) |
 | `reference/grips/*.stl` | Copies of the CARBON MATRIX and VORTEX GRIP STLs and the fit-test coupon from the grip branch |
 | [`reference/cad_outline_vs_your_templates.jpg`](reference/cad_outline_vs_your_templates.jpg) | The CAD outline overlaid on your template photos |
@@ -500,3 +523,10 @@ and exactly the specified size, and the specified thickness matches the lay-up.
   diagram PB-MO-005, and G-code for a VMC (ISO) and for a router (generic), all checked by a
   stock-removal simulation against the mould. The mould gains 2 dowel holes for the fixture and the
   stack alignment.
+- **M.** 0.5 × 45° chamfers along both long edges of every mould tooth, at the tip (a lead-in, so
+  the plates slide together) and at the root. They are on both faces of the main plate and on both
+  clamp plates, and there is a 0.5 × 45° chamfer round each cavity floor. The rib support's bends
+  are chamfered inside and out to match, so they keep their wall thickness. Its lands are 11.0 mm
+  wide, and the unsupported skin is 10.2 mm; the blade still passes. The CNC programs gain a 90°
+  chamfer mill (T13) for the tip chamfers and a corner-chamfer end mill (T14) for the root chamfers
+  and the cavity wall. The mass is unchanged (442 / 423 g).

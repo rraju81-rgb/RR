@@ -26,7 +26,7 @@ from dataclasses import dataclass, field
 
 from build123d import Align, Box, Cylinder, Kind, Plane, Pos, Rot, extrude, mirror, offset
 
-from .cad import flute_voids, outline_face
+from .cad import core_slab, flute_voids, outline_face
 from .geometry import CONSTRUCTION as C
 from .geometry import Outline
 
@@ -198,7 +198,7 @@ def mould_stack(top: Outline, bottom: Outline, m: MouldSpec = MOULD):
     bottom_plate = extrude(plate.moved(Pos(0, 0, -f - c)), amount=c)
     for o, up in ((top, True), (bottom, False)):
         voids = flute_voids(o)
-        pocket = extrude(outline_face(o, -h), amount=2 * h + 1.0)
+        pocket = core_slab(o, 2 * h + 1.0)                      # floor-to-wall corner chamfered like the part
         groove = extrude(offset(outline_face(o, h - m.groove_d), m.land + m.groove_w, kind=Kind.ARC) -
                          offset(outline_face(o, h - m.groove_d), m.land, kind=Kind.ARC), amount=m.groove_d + 1.0)
         main = main - place(pocket, up, m) + place(voids[-1], up, m) - place(groove, up, m)   # pocket + teeth

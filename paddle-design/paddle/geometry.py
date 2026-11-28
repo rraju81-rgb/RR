@@ -147,6 +147,11 @@ class Construction:
     rib_t: float = 1.6           # wave-rib wall (sheet) thickness
     rib_draft: float = 1.5       # square profile: the webs lean this many degrees, so every flute (and the
                                  # mould tooth that forms it) is wider at its open face and releases
+    rib_chamfer: float = 0.5     # square profile: 45 deg chamfer along every mould tooth, at its tip (lead-in, so
+                                 # the plates close smoothly; fills the rib's inner land/web corner) and at its
+                                 # root (breaks the rib's outer land/web edge): the bends keep their thickness
+    edge_chamfer: float = 0.5    # 45 deg chamfer where each mould cavity's floor meets its wall: the rib support's
+                                 # perimeter edge on its bottom face
     rib_amp: float = 5.2         # sine profile: centre-line amplitude; crests are cut flat at the faces = lands
     solid_to: float = 150.0      # core is solid from the butt up to this height (handle + throat)
     runout_len: float = 10.0     # flute run-out: 45 deg ramp, longest at the flute's open face so the mould

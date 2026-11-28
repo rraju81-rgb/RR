@@ -98,13 +98,82 @@ def centre_line_points(x0: float, x1: float) -> list[tuple[float, float]]:
     return list(LineString(pts).intersection(box(x0, -zt - 1.0, x1, zt + 1.0)).coords)
 
 
-def _sheet(x0: float, x1: float):
-    """Shapely cross-section of the square rib sheet between x0 and x1, cut at the face sheets."""
+def _raw_sheet(x0: float, x1: float):
+    """Shapely cross-section of the square rib sheet between x0 and x1, cut at the face sheets (sharp bends)."""
     from shapely.geometry import LineString, box
     h, lam = C.core_t / 2, C.rib_pitch
     band = LineString(centre_line_points(x0 - lam, x1 + lam)).buffer(C.rib_t / 2, cap_style="flat",
                                                                        join_style="mitre", mitre_limit=10.0)
     return band.intersection(box(x0, -h, x1, h))
+
+
+def _chamfer_flute(p, s: int, c: float):
+    """A flute opening to side s with the mould tooth's 45 deg chamfers: each floor corner is cut back c
+    along both edges (the tooth tip; the rib's inner corner gets the material) and each opening corner is
+    flared out c along the face and c down the wall (the tooth root; the rib's outer edge loses it).
+    Done on the vertex list, so the new edges stay exactly on the old ones."""
+    from shapely.geometry import Polygon
+    h = C.core_t / 2
+    zf, zo = -s * (h - C.rib_t), s * h
+    pts = list(p.exterior.coords)[:-1]
+    n = len(pts)
+
+    def unit(a, b):
+        dx, dy = b[0] - a[0], b[1] - a[1]
+        L = math.hypot(dx, dy)
+        return dx / L, dy / L
+    out = []
+    for i, q in enumerate(pts):
+        a, b = pts[i - 1], pts[(i + 1) % n]
+        kind = None
+        for z_line, k in ((zf, "floor"), (zo, "open")):
+            if abs(q[1] - z_line) < 1e-6 and (abs(a[1] - z_line) < 1e-6) != (abs(b[1] - z_line) < 1e-6):
+                kind = k
+        if kind is None:
+            out.append(q)
+            continue
+        ua, ub = unit(q, a), unit(q, b)
+        if kind == "floor":
+            out += [(q[0] + c * ua[0], q[1] + c * ua[1]), (q[0] + c * ub[0], q[1] + c * ub[1])]
+        elif abs(a[1] - zo) < 1e-6:                    # a along the face, b down the wall
+            out += [(q[0] - c * ua[0], q[1] - c * ua[1]), (q[0] + c * ub[0], q[1] + c * ub[1])]
+        else:                                          # a down the wall, b along the face
+            out += [(q[0] + c * ua[0], q[1] + c * ua[1]), (q[0] - c * ub[0], q[1] - c * ub[1])]
+    return Polygon(out).buffer(0)
+
+
+def _flutes(x0: float, x1: float, chamfer: bool = True) -> list:
+    """[(polygon, side)] of the square profile's flutes between x0 and x1: side +1 opens to the top face,
+    -1 to the bottom, 0 neither (cut by the window).  With chamfer, the mould tooth chamfers (rib_chamfer)."""
+    from shapely.geometry import box
+    h, lam = C.core_t / 2, C.rib_pitch
+    X0, X1 = x0 - lam, x1 + lam                        # whole flutes near the window edges
+    voids = box(X0, -h, X1, h).difference(_raw_sheet(X0, X1))
+    win = box(x0, -h - 2.0, x1, h + 2.0)
+    out = []
+    for p in getattr(voids, "geoms", [voids]):
+        if p.area < 1e-6:
+            continue
+        up, down = _open_face(p, +1) is not None, _open_face(p, -1) is not None
+        s = +1 if up and not down else (-1 if down and not up else 0)
+        if chamfer and s and C.rib_chamfer > 0:
+            p = _chamfer_flute(p, s, C.rib_chamfer)
+        q = p.intersection(win)
+        for g in getattr(q, "geoms", [q]):
+            if g.geom_type == "Polygon" and g.area > 1e-6:
+                out.append((g, s))
+    return out
+
+
+def _sheet(x0: float, x1: float, chamfer: bool = True):
+    """Shapely cross-section of the square rib sheet between x0 and x1, cut at the face sheets, with the
+    chamfered bends of the mould teeth (see _flutes)."""
+    from shapely.geometry import box
+    from shapely.ops import unary_union
+    h = C.core_t / 2
+    if not chamfer or C.rib_chamfer <= 0:
+        return _raw_sheet(x0, x1)
+    return box(x0, -h, x1, h).difference(unary_union([p for p, _ in _flutes(x0, x1)]))
 
 
 def _open_face(p, s: int) -> tuple[float, float] | None:
@@ -115,18 +184,18 @@ def _open_face(p, s: int) -> tuple[float, float] | None:
     return None if seg.is_empty or seg.length < 1e-6 else (seg.bounds[0], seg.bounds[2])
 
 
-def channel_polygons(x_half: float, s: int, ext: float = 0.0) -> list:
+def channel_polygons(x_half: float, s: int, ext: float = 0.0, chamfer: bool = True) -> list:
     """Open flutes on side s (+1 top, -1 bottom) within |x| <= x_half as shapely (x, z) polygons, each run
-    `ext` past its open face, so that subtracting them from the core slab leaves the rib (square profile)."""
+    `ext` past its open face, so that subtracting them from the core slab leaves the rib (square profile).
+    chamfer=False gives the flutes without the mould tooth chamfers (for the tooth body dimensions)."""
     from shapely.geometry import box
     h = C.core_t / 2
-    voids = box(-x_half, -h, x_half, h).difference(_sheet(-x_half, x_half))
     out = []
-    for p in getattr(voids, "geoms", [voids]):
-        if p.area < 1e-6:
+    for p, side in _flutes(-x_half, x_half, chamfer):
+        if side != s:
             continue
         span = _open_face(p, s)
-        if span is None or _open_face(p, -s) is not None:
+        if span is None:
             continue
         if ext > 0:
             p = p.union(box(span[0], min(s * h, s * (h + ext)), span[1], max(s * h, s * (h + ext))))

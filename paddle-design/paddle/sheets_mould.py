@@ -69,11 +69,15 @@ def section_geometry(outlines: dict, y: float) -> dict:
     top = box(-x_plate, f, x_plate, f + c)
     bottom = box(-x_plate, -f - c, x_plate, -f)
     parts, info = {}, {}
+    e = C.edge_chamfer
     for key, up in ((TOP, True), (BOTTOM, False)):
         aw, xi, tf, bf, part = _flutes(outlines[key], y)
         g0, g1 = aw + M.land, aw + M.land + M.groove_w
+        corners = unary_union([Polygon([(sx * aw, -h), (sx * (aw - e), -h), (sx * aw, -h + e)]) for sx in (1, -1)]) \
+            if e > 0 else Polygon()                                        # cavity floor-to-wall chamfer
         cut = unary_union([box(-aw, -h, aw, h + 1)] +
-                          [box(lo, h - M.groove_d, hi, h + 1) for lo, hi in ((g0, g1), (-g1, -g0))])
+                          [box(lo, h - M.groove_d, hi, h + 1) for lo, hi in ((g0, g1), (-g1, -g0))]).difference(corners)
+        part = part.difference(corners)
         main = main.difference(_placed(cut, up)).union(_placed(bf, up))
         if up:
             top = top.union(_placed(tf, up))
@@ -115,7 +119,8 @@ def mould_notes(outlines: dict, rep: dict | None) -> list[str]:
         f"CLAMP PLATE ({fmt(M.clamp)} + {M.teeth:.1f} TEETH)\nTHE TOP-FLUTE TEETH. THE CLAMP PLATES SEAT FLAT ON THE "
         f"MAIN PLATE: CLOSED STACK {fmt(M.height)}, CORE HEIGHT {fmt(C.core_t)}, "
         f"{'WEBS' if wave.is_square() else 'WALLS'} {fmt(C.rib_t)}, FRAME "
-        f"{fmt(C.frame_w)}.",
+        f"{fmt(C.frame_w)}." + (f" ALL TEETH {fmt(C.rib_chamfer)} × 45° AT\nTIP (LEAD-IN) AND ROOT; CAVITY FLOOR-TO-WALL "
+                                 f"{fmt(C.edge_chamfer)} × 45°." if C.rib_chamfer > 0 else ""),
         f"PRINT THE CLAMP PLATES BACK DOWN, TEETH UP, AND THE MAIN PLATE AS TWO {fmt(M.face)} HALVES SPLIT THROUGH THE "
         f"WEB\n(mould_main_upper_half / _lower_half.stl), EACH CAVITY UP; THE STACK BOLTS CLAMP THEM. ≥ 5 WALLS, ≥ 40 % "
         f"INFILL.{mass}",

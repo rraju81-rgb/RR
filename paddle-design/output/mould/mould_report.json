@@ -14,20 +14,20 @@
  "plates": {
   "main_plate": {
    "file": "mould_main_plate.stl",
-   "triangles": 16494,
+   "triangles": 17670,
    "watertight": true,
    "bodies": 1,
-   "volume_cm3": 1483.44,
-   "cad_volume_cm3": 1483.5,
+   "volume_cm3": 1483.7,
+   "cad_volume_cm3": 1483.77,
    "size_mm": [
     244.0,
     429.0,
     30.0
    ],
    "mass_g": {
-    "PLA": 1839.5,
-    "PETG": 1884.0,
-    "PA-CF": 1750.5
+    "PLA": 1839.8,
+    "PETG": 1884.3,
+    "PA-CF": 1750.8
    },
    "fits_bed": [
     "500 x 500"
@@ -35,20 +35,20 @@
   },
   "main_upper_half": {
    "file": "mould_main_upper_half.stl",
-   "triangles": 13640,
+   "triangles": 14160,
    "watertight": true,
    "bodies": 1,
-   "volume_cm3": 728.02,
-   "cad_volume_cm3": 728.07,
+   "volume_cm3": 728.16,
+   "cad_volume_cm3": 728.2,
    "size_mm": [
     244.0,
     429.0,
     15.0
    ],
    "mass_g": {
-    "PLA": 902.7,
-    "PETG": 924.6,
-    "PA-CF": 859.1
+    "PLA": 902.9,
+    "PETG": 924.8,
+    "PA-CF": 859.2
    },
    "fits_bed": [
     "500 x 500"
@@ -56,20 +56,20 @@
   },
   "main_lower_half": {
    "file": "mould_main_lower_half.stl",
-   "triangles": 13722,
+   "triangles": 14378,
    "watertight": true,
    "bodies": 1,
-   "volume_cm3": 755.41,
-   "cad_volume_cm3": 755.43,
+   "volume_cm3": 755.55,
+   "cad_volume_cm3": 755.57,
    "size_mm": [
     244.0,
     429.0,
     15.0
    ],
    "mass_g": {
-    "PLA": 936.7,
-    "PETG": 959.4,
-    "PA-CF": 891.4
+    "PLA": 936.9,
+    "PETG": 959.5,
+    "PA-CF": 891.5
    },
    "fits_bed": [
     "500 x 500"
@@ -77,10 +77,10 @@
   },
   "top_plate": {
    "file": "mould_top_plate.stl",
-   "triangles": 11380,
+   "triangles": 11664,
    "watertight": true,
    "bodies": 1,
-   "volume_cm3": 869.16,
+   "volume_cm3": 869.17,
    "cad_volume_cm3": 869.21,
    "size_mm": [
     244.0,
@@ -98,11 +98,11 @@
   },
   "bottom_plate": {
    "file": "mould_bottom_plate.stl",
-   "triangles": 11452,
+   "triangles": 11808,
    "watertight": true,
    "bodies": 1,
-   "volume_cm3": 852.72,
-   "cad_volume_cm3": 852.78,
+   "volume_cm3": 852.73,
+   "cad_volume_cm3": 852.79,
    "size_mm": [
     244.0,
     429.0,
@@ -121,10 +121,10 @@
  "cavities": {
   "elongated": {
    "face": "top",
-   "part_volume_cm3": 223.0,
-   "part_mass_g": 334.6,
+   "part_volume_cm3": 222.9,
+   "part_mass_g": 334.3,
    "charge_g": 368,
-   "open_volume_cm3": 362.9,
+   "open_volume_cm3": 362.7,
    "open_over_part": 1.63,
    "cavity_vs_part_mm3": 0,
    "clash_mm3": {
@@ -134,10 +134,10 @@
   },
   "hybrid": {
    "face": "bottom",
-   "part_volume_cm3": 212.2,
-   "part_mass_g": 318.3,
+   "part_volume_cm3": 212.0,
+   "part_mass_g": 318.1,
    "charge_g": 350,
-   "open_volume_cm3": 335.6,
+   "open_volume_cm3": 335.4,
    "open_over_part": 1.58,
    "cavity_vs_part_mm3": 0,
    "clash_mm3": {

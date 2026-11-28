@@ -397,34 +397,34 @@
   "core": "moulded carbon",
   "core_E": 25000.0,
   "core_allow": 120.0,
-  "span_between_lands": 9.26,
+  "span_between_lands": 10.24,
   "designs": {
    "elongated": {
     "LC1": {
      "skin_max": 252.86,
      "skin_at_y": 120.039,
      "core_max": 99.395,
-     "tip_deflection": 8.82,
-     "skin_blade_max": 76.913,
+     "tip_deflection": 8.826,
+     "skin_blade_max": 77.119,
      "skin_blade_at_y": 160.108,
      "skin_expected": 358.586,
      "rf_core": 1.207,
-     "deflection_expected": 14.608,
+     "deflection_expected": 14.619,
      "rf_skin": 1.394,
-     "rf_dimpling": 2.7
+     "rf_dimpling": 2.202
     },
     "LC2": {
      "skin_max": 392.192,
      "skin_at_y": 120.162,
      "core_max": 154.164,
-     "tip_deflection": 15.645,
-     "skin_blade_max": 135.166,
+     "tip_deflection": 15.661,
+     "skin_blade_max": 135.53,
      "skin_blade_at_y": 160.193,
      "skin_expected": 556.177,
      "rf_core": 0.778,
-     "deflection_expected": 25.914,
+     "deflection_expected": 25.94,
      "rf_skin": 0.899,
-     "rf_dimpling": 1.536
+     "rf_dimpling": 1.253
     }
    },
    "hybrid": {
@@ -432,40 +432,40 @@
      "skin_max": 252.86,
      "skin_at_y": 120.039,
      "core_max": 99.395,
-     "tip_deflection": 8.855,
-     "skin_blade_max": 76.913,
+     "tip_deflection": 8.862,
+     "skin_blade_max": 77.119,
      "skin_blade_at_y": 160.108,
      "skin_expected": 358.586,
      "rf_core": 1.207,
-     "deflection_expected": 14.667,
+     "deflection_expected": 14.678,
      "rf_skin": 1.394,
-     "rf_dimpling": 2.7
+     "rf_dimpling": 2.202
     },
     "LC2": {
      "skin_max": 392.192,
      "skin_at_y": 120.162,
      "core_max": 154.164,
-     "tip_deflection": 15.766,
-     "skin_blade_max": 135.166,
+     "tip_deflection": 15.782,
+     "skin_blade_max": 135.53,
      "skin_blade_at_y": 160.193,
      "skin_expected": 556.177,
      "rf_core": 0.778,
-     "deflection_expected": 26.114,
+     "deflection_expected": 26.14,
      "rf_skin": 0.899,
-     "rf_dimpling": 1.536
+     "rf_dimpling": 1.253
     }
    }
   },
   "skin_between_lands": {
    "pressure": 0.707,
-   "stress": 317.062,
-   "membrane": 14.942,
-   "deflection": 0.093,
-   "linear_stress": 337.024,
-   "rf": 1.577
+   "stress": 377.892,
+   "membrane": 24.118,
+   "deflection": 0.131,
+   "linear_stress": 412.127,
+   "rf": 1.323
   },
-  "dimpling_stress": 207.7,
-  "land_width": 11.94
+  "dimpling_stress": 169.8,
+  "land_width": 10.96
  },
  "calibration_fea_over_beam": {
   "skin": 1.418,

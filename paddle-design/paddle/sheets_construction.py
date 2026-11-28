@@ -69,7 +69,9 @@ def core_notes(o: Outline, mass: dict | None) -> list[str]:
         f"{wave.rib_name()} λ{fmt(C.rib_pitch)}, {len(wave.crests(C.frame_w - sp.width / 2, sp.width / 2 - C.frame_w))} "
         f"WAVES SYMMETRIC ABOUT THE CENTRE LINE, " +
         (f"WEBS {fmt(C.rib_t)} ({C.rib_draft:g}° DRAFT)" if wave.is_square() else
-         f"WALL {fmt(C.rib_t)}, AMPLITUDE {fmt(C.rib_amp)}") + f"; LANDS {wave.land_width():.2f} BOTH FACES.",
+         f"WALL {fmt(C.rib_t)}, AMPLITUDE {fmt(C.rib_amp)}") + f"; LANDS {wave.land_width():.2f} BOTH FACES" +
+        (f";\nBENDS CHAMFERED {fmt(C.rib_chamfer)} × 45° INSIDE AND OUT (THE MOULD TEETH'S TIP / ROOT CHAMFERS); "
+         f"BOTTOM PERIMETER EDGE {fmt(C.edge_chamfer)} × 45°." if wave.is_square() and C.rib_chamfer > 0 else "."),
         f"FRAME {fmt(C.frame_w)}, CLOSED. SOLID TO y = {fmt(C.solid_to)}; EACH FLUTE ENDS IN A 45° RAMP, "
         f"{fmt(C.runout_len)} LONG, LONGEST AT\nITS OPEN FACE (D–D), SO THE MOULD TEETH PULL STRAIGHT OUT.",
         f"AFTER MOULDING DRILL Ø{fmt(C.insert_d)} × {fmt(C.insert_depth)} + Ø{fmt(C.screw_relief_d)} × "

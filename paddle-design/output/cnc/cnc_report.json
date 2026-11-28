@@ -22,7 +22,7 @@
    "d": 6.0,
    "flute": 16.0,
    "taper": 0.0,
-   "desc": "D6 3FL CARBIDE END MILL, LOC 16, ALU - FLOORS, WALLS, NOTCHES",
+   "desc": "D6 3FL CARBIDE END MILL, LOC 16, ALU - FLOORS, TOOTH ENDS, NOTCHES",
    "stickout": 24.0
   },
   "4": {
@@ -96,6 +96,22 @@
    "taper": 0.0,
    "desc": "D8.5 DRILL (M10 TAP DRILL) - FIXTURE",
    "stickout": 35.0
+  },
+  "13": {
+   "kind": "chamfer",
+   "d": 6.0,
+   "flute": 3.0,
+   "taper": 0.0,
+   "desc": "D6 90 DEG CHAMFER MILL, POINTED, CARBIDE - TOOTH TIP CHAMFERS",
+   "stickout": 20.0
+  },
+  "14": {
+   "kind": "cflat",
+   "d": 6.0,
+   "flute": 16.0,
+   "taper": 0.0,
+   "desc": "D6 3FL END MILL, 0.5 X 45 DEG CORNER CHAMFER - ROOT CHAMFERS, CAVITY WALL",
+   "stickout": 24.0
   }
  },
  "cuts": {
@@ -270,6 +286,24 @@
     "ae": 0.0,
     "peck": 3.0,
     "ramp_deg": 3.0
+   },
+   "chamfer": {
+    "rpm": 10000,
+    "feed": 800,
+    "plunge": 300,
+    "ap": 0.0,
+    "ae": 0.0,
+    "peck": 0.0,
+    "ramp_deg": 3.0
+   },
+   "cflat": {
+    "rpm": 10000,
+    "feed": 900,
+    "plunge": 300,
+    "ap": 0.0,
+    "ae": 0.0,
+    "peck": 0.0,
+    "ramp_deg": 3.0
    }
   },
   "router": {
@@ -442,6 +476,24 @@
     "ap": 0.0,
     "ae": 0.0,
     "peck": 2.0,
+    "ramp_deg": 3.0
+   },
+   "chamfer": {
+    "rpm": 18000,
+    "feed": 700,
+    "plunge": 200,
+    "ap": 0.0,
+    "ae": 0.0,
+    "peck": 0.0,
+    "ramp_deg": 3.0
+   },
+   "cflat": {
+    "rpm": 18000,
+    "feed": 800,
+    "plunge": 250,
+    "ap": 0.0,
+    "ae": 0.0,
+    "peck": 0.0,
     "ramp_deg": 3.0
    }
   }
@@ -770,7 +822,9 @@
      "tools": [
       2,
       3,
+      14,
       4,
+      13,
       5,
       6
      ],
@@ -783,35 +837,22 @@
        "plunge": 450,
        "ap": 2.05,
        "ae": 3.2,
-       "minutes": 44.67,
-       "cut_m": 59.96,
-       "rapid_m": 6.35,
+       "minutes": 44.68,
+       "cut_m": 59.95,
+       "rapid_m": 6.47,
        "stop": ""
       },
       {
-       "name": "FINISH CAVITY FLOOR Z-10",
+       "name": "FINISH CAVITY FLOOR Z-10 UP TO THE TOOTH ROOTS",
        "tool": 3,
        "rpm": 10000,
        "feed": 1000,
        "plunge": 350,
        "ap": 0.2,
        "ae": 3.6,
-       "minutes": 10.29,
-       "cut_m": 10.02,
-       "rapid_m": 1.63,
-       "stop": ""
-      },
-      {
-       "name": "FINISH CAVITY WALL (FULL DEPTH, CLIMB)",
-       "tool": 3,
-       "rpm": 10000,
-       "feed": 900,
-       "plunge": 350,
-       "ap": 0.0,
-       "ae": 0.0,
-       "minutes": 1.16,
-       "cut_m": 1.03,
-       "rapid_m": 0.08,
+       "minutes": 10.32,
+       "cut_m": 10.05,
+       "rapid_m": 1.7,
        "stop": ""
       },
       {
@@ -828,7 +869,33 @@
        "stop": ""
       },
       {
-       "name": "FINISH TOOTH SIDES 1.5 DEG (TAPERED TOOL, CLIMB)",
+       "name": "FINISH CAVITY WALL + 0.5 X 45 DEG FLOOR CHAMFER (CLIMB)",
+       "tool": 14,
+       "rpm": 10000,
+       "feed": 900,
+       "plunge": 300,
+       "ap": 0.0,
+       "ae": 0.0,
+       "minutes": 1.16,
+       "cut_m": 1.03,
+       "rapid_m": 0.08,
+       "stop": ""
+      },
+      {
+       "name": "ROOT CHAMFERS 0.5 X 45 DEG ALONG THE TEETH (CORNER-CHAMFER END MILL)",
+       "tool": 14,
+       "rpm": 10000,
+       "feed": 900,
+       "plunge": 300,
+       "ap": 0.0,
+       "ae": 0.0,
+       "minutes": 4.05,
+       "cut_m": 3.54,
+       "rapid_m": 0.62,
+       "stop": ""
+      },
+      {
+       "name": "FINISH TOOTH SIDES 1.5 DEG ABOVE THE ROOT CHAMFERS (TAPERED TOOL AT Z-9.5, CLIMB)",
        "tool": 4,
        "rpm": 10000,
        "feed": 600,
@@ -836,8 +903,21 @@
        "ap": 0.0,
        "ae": 0.0,
        "minutes": 6.2,
-       "cut_m": 3.68,
-       "rapid_m": 0.38,
+       "cut_m": 3.67,
+       "rapid_m": 0.37,
+       "stop": ""
+      },
+      {
+       "name": "TIP CHAMFERS 0.5 X 45 DEG ALONG THE TEETH (CHAMFER MILL)",
+       "tool": 13,
+       "rpm": 10000,
+       "feed": 800,
+       "plunge": 300,
+       "ap": 0.0,
+       "ae": 0.0,
+       "minutes": 4.32,
+       "cut_m": 3.38,
+       "rapid_m": 0.37,
        "stop": ""
       },
       {
@@ -848,8 +928,8 @@
        "plunge": 400,
        "ap": 0.0,
        "ae": 1.0,
-       "minutes": 0.33,
-       "cut_m": 0.54,
+       "minutes": 0.37,
+       "cut_m": 0.61,
        "rapid_m": 0.18,
        "stop": ""
       },
@@ -861,8 +941,8 @@
        "plunge": 400,
        "ap": 0.0,
        "ae": 0.25,
-       "minutes": 1.2,
-       "cut_m": 1.76,
+       "minutes": 1.35,
+       "cut_m": 1.98,
        "rapid_m": 0.19,
        "stop": ""
       },
@@ -893,7 +973,7 @@
        "stop": ""
       }
      ],
-     "minutes": 78.6,
+     "minutes": 87.4,
      "files": [
       "output/cnc/iso/O0120_OP20_main_plate_face_A_elongated.nc"
      ]
@@ -908,7 +988,9 @@
      "tools": [
       2,
       3,
+      14,
       4,
+      13,
       5,
       6,
       1
@@ -922,35 +1004,22 @@
        "plunge": 450,
        "ap": 2.05,
        "ae": 3.2,
-       "minutes": 43.37,
-       "cut_m": 58.24,
-       "rapid_m": 5.2,
+       "minutes": 42.88,
+       "cut_m": 57.52,
+       "rapid_m": 5.31,
        "stop": ""
       },
       {
-       "name": "FINISH CAVITY FLOOR Z-10",
+       "name": "FINISH CAVITY FLOOR Z-10 UP TO THE TOOTH ROOTS",
        "tool": 3,
        "rpm": 10000,
        "feed": 1000,
        "plunge": 350,
        "ap": 0.2,
        "ae": 3.6,
-       "minutes": 10.2,
-       "cut_m": 9.96,
-       "rapid_m": 1.49,
-       "stop": ""
-      },
-      {
-       "name": "FINISH CAVITY WALL (FULL DEPTH, CLIMB)",
-       "tool": 3,
-       "rpm": 10000,
-       "feed": 900,
-       "plunge": 350,
-       "ap": 0.0,
-       "ae": 0.0,
-       "minutes": 1.12,
-       "cut_m": 1.0,
-       "rapid_m": 0.08,
+       "minutes": 9.9,
+       "cut_m": 9.6,
+       "rapid_m": 2.13,
        "stop": ""
       },
       {
@@ -967,16 +1036,55 @@
        "stop": ""
       },
       {
-       "name": "FINISH TOOTH SIDES 1.5 DEG (TAPERED TOOL, CLIMB)",
+       "name": "FINISH CAVITY WALL + 0.5 X 45 DEG FLOOR CHAMFER (CLIMB)",
+       "tool": 14,
+       "rpm": 10000,
+       "feed": 900,
+       "plunge": 300,
+       "ap": 0.0,
+       "ae": 0.0,
+       "minutes": 1.12,
+       "cut_m": 1.0,
+       "rapid_m": 0.08,
+       "stop": ""
+      },
+      {
+       "name": "ROOT CHAMFERS 0.5 X 45 DEG ALONG THE TEETH (CORNER-CHAMFER END MILL)",
+       "tool": 14,
+       "rpm": 10000,
+       "feed": 900,
+       "plunge": 300,
+       "ap": 0.0,
+       "ae": 0.0,
+       "minutes": 3.92,
+       "cut_m": 3.43,
+       "rapid_m": 0.62,
+       "stop": ""
+      },
+      {
+       "name": "FINISH TOOTH SIDES 1.5 DEG ABOVE THE ROOT CHAMFERS (TAPERED TOOL AT Z-9.5, CLIMB)",
        "tool": 4,
        "rpm": 10000,
        "feed": 600,
        "plunge": 200,
        "ap": 0.0,
        "ae": 0.0,
-       "minutes": 6.02,
+       "minutes": 6.01,
        "cut_m": 3.56,
-       "rapid_m": 0.38,
+       "rapid_m": 0.37,
+       "stop": ""
+      },
+      {
+       "name": "TIP CHAMFERS 0.5 X 45 DEG ALONG THE TEETH (CHAMFER MILL)",
+       "tool": 13,
+       "rpm": 10000,
+       "feed": 800,
+       "plunge": 300,
+       "ap": 0.0,
+       "ae": 0.0,
+       "minutes": 4.17,
+       "cut_m": 3.27,
+       "rapid_m": 0.37,
        "stop": ""
       },
       {
@@ -987,8 +1095,8 @@
        "plunge": 400,
        "ap": 0.0,
        "ae": 1.0,
-       "minutes": 0.33,
-       "cut_m": 0.54,
+       "minutes": 0.37,
+       "cut_m": 0.61,
        "rapid_m": 0.18,
        "stop": ""
       },
@@ -1000,8 +1108,8 @@
        "plunge": 400,
        "ap": 0.0,
        "ae": 0.25,
-       "minutes": 1.2,
-       "cut_m": 1.76,
+       "minutes": 1.35,
+       "cut_m": 1.98,
        "rapid_m": 0.19,
        "stop": ""
       },
@@ -1045,7 +1153,7 @@
        "stop": ""
       }
      ],
-     "minutes": 94.2,
+     "minutes": 102.0,
      "files": [
       "output/cnc/iso/O0130_OP30_main_plate_face_B_hybrid.nc"
      ]
@@ -1060,7 +1168,9 @@
      "tools": [
       1,
       3,
+      14,
       4,
+      13,
       5,
       1
      ],
@@ -1073,22 +1183,22 @@
        "plunge": 400,
        "ap": 2.05,
        "ae": 5.0,
-       "minutes": 50.28,
+       "minutes": 50.32,
        "cut_m": 72.29,
-       "rapid_m": 6.38,
+       "rapid_m": 6.92,
        "stop": ""
       },
       {
-       "name": "FINISH SEAT FACE Z-10",
+       "name": "FINISH SEAT FACE Z-10 UP TO THE TOOTH ROOTS",
        "tool": 3,
        "rpm": 10000,
        "feed": 1000,
        "plunge": 350,
        "ap": 0.2,
        "ae": 3.6,
-       "minutes": 18.34,
-       "cut_m": 18.03,
-       "rapid_m": 1.65,
+       "minutes": 18.0,
+       "cut_m": 17.68,
+       "rapid_m": 1.71,
        "stop": ""
       },
       {
@@ -1105,15 +1215,41 @@
        "stop": ""
       },
       {
-       "name": "FINISH TOOTH SIDES 1.5 DEG (TAPERED TOOL, CLIMB)",
+       "name": "ROOT CHAMFERS 0.5 X 45 DEG ALONG THE TEETH (CORNER-CHAMFER END MILL)",
+       "tool": 14,
+       "rpm": 10000,
+       "feed": 900,
+       "plunge": 300,
+       "ap": 0.0,
+       "ae": 0.0,
+       "minutes": 4.42,
+       "cut_m": 3.86,
+       "rapid_m": 0.71,
+       "stop": ""
+      },
+      {
+       "name": "FINISH TOOTH SIDES 1.5 DEG ABOVE THE ROOT CHAMFERS (TAPERED TOOL AT Z-9.5, CLIMB)",
        "tool": 4,
        "rpm": 10000,
        "feed": 600,
        "plunge": 200,
        "ap": 0.0,
        "ae": 0.0,
-       "minutes": 6.82,
+       "minutes": 6.81,
        "cut_m": 4.04,
+       "rapid_m": 0.42,
+       "stop": ""
+      },
+      {
+       "name": "TIP CHAMFERS 0.5 X 45 DEG ALONG THE TEETH (CHAMFER MILL)",
+       "tool": 13,
+       "rpm": 10000,
+       "feed": 800,
+       "plunge": 300,
+       "ap": 0.0,
+       "ae": 0.0,
+       "minutes": 4.71,
+       "cut_m": 3.68,
        "rapid_m": 0.43,
        "stop": ""
       },
@@ -1125,9 +1261,9 @@
        "plunge": 400,
        "ap": 0.0,
        "ae": 1.0,
-       "minutes": 0.37,
-       "cut_m": 0.62,
-       "rapid_m": 0.14,
+       "minutes": 0.4,
+       "cut_m": 0.68,
+       "rapid_m": 0.15,
        "stop": ""
       },
       {
@@ -1138,8 +1274,8 @@
        "plunge": 400,
        "ap": 0.0,
        "ae": 0.25,
-       "minutes": 1.39,
-       "cut_m": 2.06,
+       "minutes": 1.54,
+       "cut_m": 2.27,
        "rapid_m": 0.15,
        "stop": ""
       },
@@ -1157,7 +1293,7 @@
        "stop": "FIT THE 18 BOLTS M6 X 25 THROUGH THE FLANGE INTO THE FIXTURE (HEADS ON THE SEAT FACE), KEEP THE TOE CLAMPS ON THE WASTE, CYCLE START"
       }
      ],
-     "minutes": 92.5,
+     "minutes": 101.7,
      "files": [
       "output/cnc/iso/O0220_OP20_top_clamp_plate.nc"
      ]
@@ -1172,7 +1308,9 @@
      "tools": [
       1,
       3,
+      14,
       4,
+      13,
       5,
       1
      ],
@@ -1185,22 +1323,22 @@
        "plunge": 400,
        "ap": 2.05,
        "ae": 5.0,
-       "minutes": 51.88,
-       "cut_m": 74.45,
-       "rapid_m": 7.57,
+       "minutes": 51.89,
+       "cut_m": 74.44,
+       "rapid_m": 7.76,
        "stop": ""
       },
       {
-       "name": "FINISH SEAT FACE Z-10",
+       "name": "FINISH SEAT FACE Z-10 UP TO THE TOOTH ROOTS",
        "tool": 3,
        "rpm": 10000,
        "feed": 1000,
        "plunge": 350,
        "ap": 0.2,
        "ae": 3.6,
-       "minutes": 18.94,
-       "cut_m": 18.58,
-       "rapid_m": 2.03,
+       "minutes": 18.52,
+       "cut_m": 18.18,
+       "rapid_m": 1.86,
        "stop": ""
       },
       {
@@ -1217,7 +1355,20 @@
        "stop": ""
       },
       {
-       "name": "FINISH TOOTH SIDES 1.5 DEG (TAPERED TOOL, CLIMB)",
+       "name": "ROOT CHAMFERS 0.5 X 45 DEG ALONG THE TEETH (CORNER-CHAMFER END MILL)",
+       "tool": 14,
+       "rpm": 10000,
+       "feed": 900,
+       "plunge": 300,
+       "ap": 0.0,
+       "ae": 0.0,
+       "minutes": 3.91,
+       "cut_m": 3.42,
+       "rapid_m": 0.61,
+       "stop": ""
+      },
+      {
+       "name": "FINISH TOOTH SIDES 1.5 DEG ABOVE THE ROOT CHAMFERS (TAPERED TOOL AT Z-9.5, CLIMB)",
        "tool": 4,
        "rpm": 10000,
        "feed": 600,
@@ -1226,7 +1377,20 @@
        "ae": 0.0,
        "minutes": 6.57,
        "cut_m": 3.89,
-       "rapid_m": 0.42,
+       "rapid_m": 0.41,
+       "stop": ""
+      },
+      {
+       "name": "TIP CHAMFERS 0.5 X 45 DEG ALONG THE TEETH (CHAMFER MILL)",
+       "tool": 13,
+       "rpm": 10000,
+       "feed": 800,
+       "plunge": 300,
+       "ap": 0.0,
+       "ae": 0.0,
+       "minutes": 4.17,
+       "cut_m": 3.26,
+       "rapid_m": 0.37,
        "stop": ""
       },
       {
@@ -1237,9 +1401,9 @@
        "plunge": 400,
        "ap": 0.0,
        "ae": 1.0,
-       "minutes": 0.37,
-       "cut_m": 0.62,
-       "rapid_m": 0.14,
+       "minutes": 0.4,
+       "cut_m": 0.68,
+       "rapid_m": 0.15,
        "stop": ""
       },
       {
@@ -1250,8 +1414,8 @@
        "plunge": 400,
        "ap": 0.0,
        "ae": 0.25,
-       "minutes": 1.39,
-       "cut_m": 2.06,
+       "minutes": 1.54,
+       "cut_m": 2.27,
        "rapid_m": 0.15,
        "stop": ""
       },
@@ -1269,13 +1433,13 @@
        "stop": "FIT THE 18 BOLTS M6 X 25 THROUGH THE FLANGE INTO THE FIXTURE (HEADS ON THE SEAT FACE), KEEP THE TOE CLAMPS ON THE WASTE, CYCLE START"
       }
      ],
-     "minutes": 94.4,
+     "minutes": 102.5,
      "files": [
       "output/cnc/iso/O0320_OP20_bottom_clamp_plate.nc"
      ]
     }
    ],
-   "total_hours": 6.2
+   "total_hours": 6.8
   },
   "router": {
    "post": "generic",
@@ -1612,7 +1776,9 @@
      "tools": [
       2,
       3,
+      14,
       4,
+      13,
       5,
       6
      ],
@@ -1625,35 +1791,22 @@
        "plunge": 300,
        "ap": 1.0,
        "ae": 3.0,
-       "minutes": 120.63,
+       "minutes": 120.68,
        "cut_m": 127.65,
-       "rapid_m": 12.47,
+       "rapid_m": 12.82,
        "stop": ""
       },
       {
-       "name": "FINISH CAVITY FLOOR Z-10",
+       "name": "FINISH CAVITY FLOOR Z-10 UP TO THE TOOTH ROOTS",
        "tool": 3,
        "rpm": 18000,
        "feed": 900,
        "plunge": 250,
        "ap": 0.2,
        "ae": 3.0,
-       "minutes": 13.55,
-       "cut_m": 11.79,
-       "rapid_m": 1.36,
-       "stop": ""
-      },
-      {
-       "name": "FINISH CAVITY WALL (FULL DEPTH, CLIMB)",
-       "tool": 3,
-       "rpm": 18000,
-       "feed": 800,
-       "plunge": 250,
-       "ap": 0.0,
-       "ae": 0.0,
-       "minutes": 1.31,
-       "cut_m": 1.03,
-       "rapid_m": 0.08,
+       "minutes": 13.08,
+       "cut_m": 11.39,
+       "rapid_m": 1.27,
        "stop": ""
       },
       {
@@ -1670,7 +1823,33 @@
        "stop": ""
       },
       {
-       "name": "FINISH TOOTH SIDES 1.5 DEG (TAPERED TOOL, CLIMB)",
+       "name": "FINISH CAVITY WALL + 0.5 X 45 DEG FLOOR CHAMFER (CLIMB)",
+       "tool": 14,
+       "rpm": 18000,
+       "feed": 800,
+       "plunge": 250,
+       "ap": 0.0,
+       "ae": 0.0,
+       "minutes": 1.31,
+       "cut_m": 1.03,
+       "rapid_m": 0.08,
+       "stop": ""
+      },
+      {
+       "name": "ROOT CHAMFERS 0.5 X 45 DEG ALONG THE TEETH (CORNER-CHAMFER END MILL)",
+       "tool": 14,
+       "rpm": 18000,
+       "feed": 800,
+       "plunge": 250,
+       "ap": 0.0,
+       "ae": 0.0,
+       "minutes": 4.62,
+       "cut_m": 3.54,
+       "rapid_m": 0.62,
+       "stop": ""
+      },
+      {
+       "name": "FINISH TOOTH SIDES 1.5 DEG ABOVE THE ROOT CHAMFERS (TAPERED TOOL AT Z-9.5, CLIMB)",
        "tool": 4,
        "rpm": 18000,
        "feed": 450,
@@ -1678,8 +1857,21 @@
        "ap": 0.0,
        "ae": 0.0,
        "minutes": 8.3,
-       "cut_m": 3.68,
-       "rapid_m": 0.38,
+       "cut_m": 3.67,
+       "rapid_m": 0.37,
+       "stop": ""
+      },
+      {
+       "name": "TIP CHAMFERS 0.5 X 45 DEG ALONG THE TEETH (CHAMFER MILL)",
+       "tool": 13,
+       "rpm": 18000,
+       "feed": 700,
+       "plunge": 200,
+       "ap": 0.0,
+       "ae": 0.0,
+       "minutes": 5.0,
+       "cut_m": 3.38,
+       "rapid_m": 0.37,
        "stop": ""
       },
       {
@@ -1690,8 +1882,8 @@
        "plunge": 300,
        "ap": 0.0,
        "ae": 1.0,
-       "minutes": 0.5,
-       "cut_m": 0.54,
+       "minutes": 0.56,
+       "cut_m": 0.61,
        "rapid_m": 0.18,
        "stop": ""
       },
@@ -1703,8 +1895,8 @@
        "plunge": 300,
        "ap": 0.0,
        "ae": 0.25,
-       "minutes": 1.81,
-       "cut_m": 1.76,
+       "minutes": 2.03,
+       "cut_m": 1.98,
        "rapid_m": 0.19,
        "stop": ""
       },
@@ -1735,13 +1927,15 @@
        "stop": ""
       }
      ],
-     "minutes": 178.3,
+     "minutes": 192.7,
      "files": [
       "output/cnc/generic/0120_OP20_main_plate_face_A_elongated/01_T2_flat_D8.nc",
       "output/cnc/generic/0120_OP20_main_plate_face_A_elongated/02_T3_flat_D6.nc",
-      "output/cnc/generic/0120_OP20_main_plate_face_A_elongated/03_T4_taper_D3.nc",
-      "output/cnc/generic/0120_OP20_main_plate_face_A_elongated/04_T5_ball_D6.nc",
-      "output/cnc/generic/0120_OP20_main_plate_face_A_elongated/05_T6_flat_D2.nc"
+      "output/cnc/generic/0120_OP20_main_plate_face_A_elongated/03_T14_cflat_D6.nc",
+      "output/cnc/generic/0120_OP20_main_plate_face_A_elongated/04_T4_taper_D3.nc",
+      "output/cnc/generic/0120_OP20_main_plate_face_A_elongated/05_T13_chamfer_D6.nc",
+      "output/cnc/generic/0120_OP20_main_plate_face_A_elongated/06_T5_ball_D6.nc",
+      "output/cnc/generic/0120_OP20_main_plate_face_A_elongated/07_T6_flat_D2.nc"
      ]
     },
     {
@@ -1754,7 +1948,9 @@
      "tools": [
       2,
       3,
+      14,
       4,
+      13,
       5,
       6,
       1
@@ -1768,35 +1964,22 @@
        "plunge": 300,
        "ap": 1.0,
        "ae": 3.0,
-       "minutes": 112.67,
-       "cut_m": 119.43,
-       "rapid_m": 10.65,
+       "minutes": 112.75,
+       "cut_m": 119.46,
+       "rapid_m": 10.91,
        "stop": ""
       },
       {
-       "name": "FINISH CAVITY FLOOR Z-10",
+       "name": "FINISH CAVITY FLOOR Z-10 UP TO THE TOOTH ROOTS",
        "tool": 3,
        "rpm": 18000,
        "feed": 900,
        "plunge": 250,
        "ap": 0.2,
        "ae": 3.0,
-       "minutes": 12.31,
-       "cut_m": 10.69,
-       "rapid_m": 1.45,
-       "stop": ""
-      },
-      {
-       "name": "FINISH CAVITY WALL (FULL DEPTH, CLIMB)",
-       "tool": 3,
-       "rpm": 18000,
-       "feed": 800,
-       "plunge": 250,
-       "ap": 0.0,
-       "ae": 0.0,
-       "minutes": 1.27,
-       "cut_m": 1.0,
-       "rapid_m": 0.08,
+       "minutes": 12.4,
+       "cut_m": 10.74,
+       "rapid_m": 1.54,
        "stop": ""
       },
       {
@@ -1813,16 +1996,55 @@
        "stop": ""
       },
       {
-       "name": "FINISH TOOTH SIDES 1.5 DEG (TAPERED TOOL, CLIMB)",
+       "name": "FINISH CAVITY WALL + 0.5 X 45 DEG FLOOR CHAMFER (CLIMB)",
+       "tool": 14,
+       "rpm": 18000,
+       "feed": 800,
+       "plunge": 250,
+       "ap": 0.0,
+       "ae": 0.0,
+       "minutes": 1.27,
+       "cut_m": 1.0,
+       "rapid_m": 0.08,
+       "stop": ""
+      },
+      {
+       "name": "ROOT CHAMFERS 0.5 X 45 DEG ALONG THE TEETH (CORNER-CHAMFER END MILL)",
+       "tool": 14,
+       "rpm": 18000,
+       "feed": 800,
+       "plunge": 250,
+       "ap": 0.0,
+       "ae": 0.0,
+       "minutes": 4.48,
+       "cut_m": 3.43,
+       "rapid_m": 0.62,
+       "stop": ""
+      },
+      {
+       "name": "FINISH TOOTH SIDES 1.5 DEG ABOVE THE ROOT CHAMFERS (TAPERED TOOL AT Z-9.5, CLIMB)",
        "tool": 4,
        "rpm": 18000,
        "feed": 450,
        "plunge": 150,
        "ap": 0.0,
        "ae": 0.0,
-       "minutes": 8.05,
+       "minutes": 8.04,
        "cut_m": 3.56,
-       "rapid_m": 0.38,
+       "rapid_m": 0.37,
+       "stop": ""
+      },
+      {
+       "name": "TIP CHAMFERS 0.5 X 45 DEG ALONG THE TEETH (CHAMFER MILL)",
+       "tool": 13,
+       "rpm": 18000,
+       "feed": 700,
+       "plunge": 200,
+       "ap": 0.0,
+       "ae": 0.0,
+       "minutes": 4.84,
+       "cut_m": 3.27,
+       "rapid_m": 0.37,
        "stop": ""
       },
       {
@@ -1833,8 +2055,8 @@
        "plunge": 300,
        "ap": 0.0,
        "ae": 1.0,
-       "minutes": 0.5,
-       "cut_m": 0.54,
+       "minutes": 0.56,
+       "cut_m": 0.61,
        "rapid_m": 0.18,
        "stop": ""
       },
@@ -1846,8 +2068,8 @@
        "plunge": 300,
        "ap": 0.0,
        "ae": 0.25,
-       "minutes": 1.81,
-       "cut_m": 1.76,
+       "minutes": 2.03,
+       "cut_m": 1.98,
        "rapid_m": 0.19,
        "stop": ""
       },
@@ -1891,14 +2113,16 @@
        "stop": ""
       }
      ],
-     "minutes": 237.9,
+     "minutes": 252.6,
      "files": [
       "output/cnc/generic/0130_OP30_main_plate_face_B_hybrid/01_T2_flat_D8.nc",
       "output/cnc/generic/0130_OP30_main_plate_face_B_hybrid/02_T3_flat_D6.nc",
-      "output/cnc/generic/0130_OP30_main_plate_face_B_hybrid/03_T4_taper_D3.nc",
-      "output/cnc/generic/0130_OP30_main_plate_face_B_hybrid/04_T5_ball_D6.nc",
-      "output/cnc/generic/0130_OP30_main_plate_face_B_hybrid/05_T6_flat_D2.nc",
-      "output/cnc/generic/0130_OP30_main_plate_face_B_hybrid/06_T1_flat_D10.nc"
+      "output/cnc/generic/0130_OP30_main_plate_face_B_hybrid/03_T14_cflat_D6.nc",
+      "output/cnc/generic/0130_OP30_main_plate_face_B_hybrid/04_T4_taper_D3.nc",
+      "output/cnc/generic/0130_OP30_main_plate_face_B_hybrid/05_T13_chamfer_D6.nc",
+      "output/cnc/generic/0130_OP30_main_plate_face_B_hybrid/06_T5_ball_D6.nc",
+      "output/cnc/generic/0130_OP30_main_plate_face_B_hybrid/07_T6_flat_D2.nc",
+      "output/cnc/generic/0130_OP30_main_plate_face_B_hybrid/08_T1_flat_D10.nc"
      ]
     },
     {
@@ -1911,7 +2135,9 @@
      "tools": [
       1,
       3,
+      14,
       4,
+      13,
       5,
       1
      ],
@@ -1924,22 +2150,22 @@
        "plunge": 300,
        "ap": 1.0,
        "ae": 4.0,
-       "minutes": 175.47,
-       "cut_m": 169.48,
-       "rapid_m": 14.57,
+       "minutes": 174.7,
+       "cut_m": 168.84,
+       "rapid_m": 14.1,
        "stop": ""
       },
       {
-       "name": "FINISH SEAT FACE Z-10",
+       "name": "FINISH SEAT FACE Z-10 UP TO THE TOOTH ROOTS",
        "tool": 3,
        "rpm": 18000,
        "feed": 900,
        "plunge": 250,
        "ap": 0.2,
        "ae": 3.0,
-       "minutes": 23.23,
-       "cut_m": 20.33,
-       "rapid_m": 2.05,
+       "minutes": 23.29,
+       "cut_m": 20.36,
+       "rapid_m": 2.22,
        "stop": ""
       },
       {
@@ -1956,7 +2182,20 @@
        "stop": ""
       },
       {
-       "name": "FINISH TOOTH SIDES 1.5 DEG (TAPERED TOOL, CLIMB)",
+       "name": "ROOT CHAMFERS 0.5 X 45 DEG ALONG THE TEETH (CORNER-CHAMFER END MILL)",
+       "tool": 14,
+       "rpm": 18000,
+       "feed": 800,
+       "plunge": 250,
+       "ap": 0.0,
+       "ae": 0.0,
+       "minutes": 5.04,
+       "cut_m": 3.86,
+       "rapid_m": 0.71,
+       "stop": ""
+      },
+      {
+       "name": "FINISH TOOTH SIDES 1.5 DEG ABOVE THE ROOT CHAMFERS (TAPERED TOOL AT Z-9.5, CLIMB)",
        "tool": 4,
        "rpm": 18000,
        "feed": 450,
@@ -1965,6 +2204,19 @@
        "ae": 0.0,
        "minutes": 9.12,
        "cut_m": 4.04,
+       "rapid_m": 0.42,
+       "stop": ""
+      },
+      {
+       "name": "TIP CHAMFERS 0.5 X 45 DEG ALONG THE TEETH (CHAMFER MILL)",
+       "tool": 13,
+       "rpm": 18000,
+       "feed": 700,
+       "plunge": 200,
+       "ap": 0.0,
+       "ae": 0.0,
+       "minutes": 5.46,
+       "cut_m": 3.68,
        "rapid_m": 0.43,
        "stop": ""
       },
@@ -1976,9 +2228,9 @@
        "plunge": 300,
        "ap": 0.0,
        "ae": 1.0,
-       "minutes": 0.56,
-       "cut_m": 0.62,
-       "rapid_m": 0.14,
+       "minutes": 0.6,
+       "cut_m": 0.68,
+       "rapid_m": 0.15,
        "stop": ""
       },
       {
@@ -1989,8 +2241,8 @@
        "plunge": 300,
        "ap": 0.0,
        "ae": 0.25,
-       "minutes": 2.1,
-       "cut_m": 2.06,
+       "minutes": 2.31,
+       "cut_m": 2.27,
        "rapid_m": 0.15,
        "stop": ""
       },
@@ -2008,13 +2260,15 @@
        "stop": "FIT THE 18 BOLTS M6 X 25 THROUGH THE FLANGE INTO THE FIXTURE (HEADS ON THE SEAT FACE), KEEP THE TOE CLAMPS ON THE WASTE, CYCLE START"
       }
      ],
-     "minutes": 270.6,
+     "minutes": 285.7,
      "files": [
       "output/cnc/generic/0220_OP20_top_clamp_plate/01_T1_flat_D10.nc",
       "output/cnc/generic/0220_OP20_top_clamp_plate/02_T3_flat_D6.nc",
-      "output/cnc/generic/0220_OP20_top_clamp_plate/03_T4_taper_D3.nc",
-      "output/cnc/generic/0220_OP20_top_clamp_plate/04_T5_ball_D6.nc",
-      "output/cnc/generic/0220_OP20_top_clamp_plate/05_T1_flat_D10.nc"
+      "output/cnc/generic/0220_OP20_top_clamp_plate/03_T14_cflat_D6.nc",
+      "output/cnc/generic/0220_OP20_top_clamp_plate/04_T4_taper_D3.nc",
+      "output/cnc/generic/0220_OP20_top_clamp_plate/05_T13_chamfer_D6.nc",
+      "output/cnc/generic/0220_OP20_top_clamp_plate/06_T5_ball_D6.nc",
+      "output/cnc/generic/0220_OP20_top_clamp_plate/07_T1_flat_D10.nc"
      ]
     },
     {
@@ -2027,7 +2281,9 @@
      "tools": [
       1,
       3,
+      14,
       4,
+      13,
       5,
       1
      ],
@@ -2040,22 +2296,22 @@
        "plunge": 300,
        "ap": 1.0,
        "ae": 4.0,
-       "minutes": 180.0,
-       "cut_m": 173.98,
-       "rapid_m": 14.59,
+       "minutes": 179.18,
+       "cut_m": 173.32,
+       "rapid_m": 14.0,
        "stop": ""
       },
       {
-       "name": "FINISH SEAT FACE Z-10",
+       "name": "FINISH SEAT FACE Z-10 UP TO THE TOOTH ROOTS",
        "tool": 3,
        "rpm": 18000,
        "feed": 900,
        "plunge": 250,
        "ap": 0.2,
        "ae": 3.0,
-       "minutes": 23.85,
+       "minutes": 23.8,
        "cut_m": 20.85,
-       "rapid_m": 2.29,
+       "rapid_m": 2.12,
        "stop": ""
       },
       {
@@ -2072,7 +2328,20 @@
        "stop": ""
       },
       {
-       "name": "FINISH TOOTH SIDES 1.5 DEG (TAPERED TOOL, CLIMB)",
+       "name": "ROOT CHAMFERS 0.5 X 45 DEG ALONG THE TEETH (CORNER-CHAMFER END MILL)",
+       "tool": 14,
+       "rpm": 18000,
+       "feed": 800,
+       "plunge": 250,
+       "ap": 0.0,
+       "ae": 0.0,
+       "minutes": 4.47,
+       "cut_m": 3.42,
+       "rapid_m": 0.61,
+       "stop": ""
+      },
+      {
+       "name": "FINISH TOOTH SIDES 1.5 DEG ABOVE THE ROOT CHAMFERS (TAPERED TOOL AT Z-9.5, CLIMB)",
        "tool": 4,
        "rpm": 18000,
        "feed": 450,
@@ -2081,7 +2350,20 @@
        "ae": 0.0,
        "minutes": 8.79,
        "cut_m": 3.89,
-       "rapid_m": 0.42,
+       "rapid_m": 0.41,
+       "stop": ""
+      },
+      {
+       "name": "TIP CHAMFERS 0.5 X 45 DEG ALONG THE TEETH (CHAMFER MILL)",
+       "tool": 13,
+       "rpm": 18000,
+       "feed": 700,
+       "plunge": 200,
+       "ap": 0.0,
+       "ae": 0.0,
+       "minutes": 4.83,
+       "cut_m": 3.26,
+       "rapid_m": 0.37,
        "stop": ""
       },
       {
@@ -2092,9 +2374,9 @@
        "plunge": 300,
        "ap": 0.0,
        "ae": 1.0,
-       "minutes": 0.56,
-       "cut_m": 0.62,
-       "rapid_m": 0.14,
+       "minutes": 0.6,
+       "cut_m": 0.68,
+       "rapid_m": 0.15,
        "stop": ""
       },
       {
@@ -2105,8 +2387,8 @@
        "plunge": 300,
        "ap": 0.0,
        "ae": 0.25,
-       "minutes": 2.1,
-       "cut_m": 2.06,
+       "minutes": 2.31,
+       "cut_m": 2.27,
        "rapid_m": 0.15,
        "stop": ""
       },
@@ -2124,17 +2406,19 @@
        "stop": "FIT THE 18 BOLTS M6 X 25 THROUGH THE FLANGE INTO THE FIXTURE (HEADS ON THE SEAT FACE), KEEP THE TOE CLAMPS ON THE WASTE, CYCLE START"
       }
      ],
-     "minutes": 275.5,
+     "minutes": 289.1,
      "files": [
       "output/cnc/generic/0320_OP20_bottom_clamp_plate/01_T1_flat_D10.nc",
       "output/cnc/generic/0320_OP20_bottom_clamp_plate/02_T3_flat_D6.nc",
-      "output/cnc/generic/0320_OP20_bottom_clamp_plate/03_T4_taper_D3.nc",
-      "output/cnc/generic/0320_OP20_bottom_clamp_plate/04_T5_ball_D6.nc",
-      "output/cnc/generic/0320_OP20_bottom_clamp_plate/05_T1_flat_D10.nc"
+      "output/cnc/generic/0320_OP20_bottom_clamp_plate/03_T14_cflat_D6.nc",
+      "output/cnc/generic/0320_OP20_bottom_clamp_plate/04_T4_taper_D3.nc",
+      "output/cnc/generic/0320_OP20_bottom_clamp_plate/05_T13_chamfer_D6.nc",
+      "output/cnc/generic/0320_OP20_bottom_clamp_plate/06_T5_ball_D6.nc",
+      "output/cnc/generic/0320_OP20_bottom_clamp_plate/07_T1_flat_D10.nc"
      ]
     }
    ],
-   "total_hours": 17.1
+   "total_hours": 18.1
   }
  }
 }

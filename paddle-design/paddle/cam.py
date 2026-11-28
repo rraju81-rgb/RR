@@ -27,6 +27,7 @@ from dataclasses import dataclass, field
 import numpy as np
 from shapely.geometry import LineString, Point, Polygon
 from shapely.geometry.polygon import orient
+from shapely.prepared import prep
 
 RAPID = {"vmc": 15000.0, "router": 6000.0}       # mm/min, for the cycle-time estimate
 TOOL_CHANGE_S = {"vmc": 8.0, "router": 150.0}    # s, automatic changer / manual change + touch-off
@@ -36,7 +37,7 @@ TOOL_CHANGE_S = {"vmc": 8.0, "router": 150.0}    # s, automatic changer / manual
 @dataclass(frozen=True)
 class Tool:
     n: int
-    kind: str                 # flat | ball | taper | spot | drill | ream
+    kind: str                 # flat | ball | taper | spot | chamfer | cflat | drill | ream
     d: float                  # cutting diameter (taper: tip diameter)
     flute: float              # length of cut
     desc: str
@@ -44,6 +45,7 @@ class Tool:
     taper: float = 0.0        # taper: degrees per side
     shank: float = 0.0        # shank diameter (0: same as d)
     stickout: float = 0.0     # minimum stick-out from the holder
+    corner: float = 0.0       # cflat: 45 deg corner chamfer leg
     holder_d: float = 42.0    # holder / collet nut diameter (collision check)
 
     @property
@@ -69,10 +71,15 @@ class Tool:
             out[dist <= self.r] = 0.0
             m = (dist > self.r) & (dist <= self.reach)
             out[m] = (dist[m] - self.r) / t
-        elif self.kind in ("drill", "spot"):
-            half = 59.0 if self.kind == "drill" else 45.0          # 118 deg drill point, 90 deg spot drill
+        elif self.kind in ("drill", "spot", "chamfer"):
+            half = 59.0 if self.kind == "drill" else 45.0          # 118 deg drill point, 90 deg spot / chamfer
             m = dist <= self.r
             out[m] = dist[m] / math.tan(math.radians(half))
+        elif self.kind == "cflat":                                  # flat end mill with a 45 deg corner chamfer
+            k = self.corner
+            out[dist <= self.r - k] = 0.0
+            m = (dist > self.r - k) & (dist <= self.r)
+            out[m] = dist[m] - (self.r - k)
         else:                                                       # flat end mill, reamer
             out[dist <= self.r] = 0.0
         return out
@@ -346,13 +353,48 @@ def _boundary_walk(rings, a, b, limit: float):
     return None
 
 
-def raster_pocket(p: Path, levels: list, link_max: float | None = None, finish_rings: bool = True) -> None:
+def _start_key(cur, q):
+    return math.dist(cur, q) if cur is not None else (q[1], q[0])
+
+
+def _safe_ring(ring: list, S, cur) -> list | None:
+    """ring (closed, no repeated end point) restarted at its point in S nearest to cur, or None."""
+    from shapely.ops import nearest_points
+    line = LineString(list(ring) + [ring[0]])
+    inter = line.intersection(S)
+    if inter.is_empty:
+        return None
+    q = nearest_points(inter, Point(cur))[0] if cur is not None else Point(min(
+        (c for g in parts(inter) for c in g.coords), key=lambda c: (c[1], c[0])))
+    d = line.project(q)
+    acc = 0.0
+    for i in range(len(ring)):
+        a, b = ring[i], ring[(i + 1) % len(ring)]
+        L = math.dist(a, b)
+        if acc + L >= d - 1e-9 or i == len(ring) - 1:
+            qq = (q.x, q.y)
+            if math.dist(qq, b) < 1e-6:
+                return ring_from(ring, (i + 1) % len(ring))
+            if math.dist(qq, a) < 1e-6:
+                return ring_from(ring, i)
+            return [qq] + list(ring[i + 1:]) + list(ring[:i + 1])
+        acc += L
+    return None
+
+
+def raster_pocket(p: Path, levels: list, link_max: float | None = None, finish_rings: bool = True,
+                  safe=None) -> None:
     """levels: [(z, R, z_above)]: tool-centre region R at depth z, material over R already gone down to
     z_above.  Zig-zag rows along X; the end of a row links at depth to the next row by a straight move
     inside R (up to 3 x step-over, slower beyond 1.2 x) or along R's boundary (up to 4 x); otherwise
-    a new chain starts with a ramp.  Then the boundary loops of R (climb)."""
+    a new chain starts with a ramp.  Then the boundary loops of R (climb).
+    safe: tool-centre region where the tool may come down to z_above (nothing higher under its
+    footprint: stock left on walls and teeth, corners the roughing tool could not reach).  Every chain
+    and every loop then starts in it: at a row end, else inside a row (out to its end and back), and a
+    loop at its point in it nearest the tool."""
     ae = p.c.ae
     link_max = 3.0 * ae if link_max is None else link_max
+    S = None if safe is None or safe.is_empty else safe.buffer(1e-3)
     for z, R, z_above in levels:
         if R is None or R.is_empty:
             continue
@@ -365,17 +407,29 @@ def raster_pocket(p: Path, levels: list, link_max: float | None = None, finish_r
         by_row: dict[int, list[int]] = {}
         for k, (ri, _) in enumerate(segs):
             by_row.setdefault(ri, []).append(k)
+        Sp = None if S is None else prep(S)
+        ok = [(True, True) if Sp is None else (Sp.covers(Point(s[0])), Sp.covers(Point(s[1]))) for _, s in segs]
         cur = (p.x, p.y) if p.x is not None else None
         chains = []                                             # [(x, y, feed factor)]
         while left:
-            if cur is None:
-                k = min(left, key=lambda k: (segs[k][1][0][1], segs[k][1][0][0]))
-            else:
-                k = min(left, key=lambda k: min(math.dist(cur, segs[k][1][0]), math.dist(cur, segs[k][1][1])))
-            a, b = segs[k][1]
-            if cur is not None and math.dist(cur, b) < math.dist(cur, a):
-                a, b = b, a
-            chain = [(*a, 1.0), (*b, 1.0)]
+            cand = [(_start_key(cur, segs[k][1][e]), k, e) for k in left for e in (0, 1) if ok[k][e]]
+            if cand:
+                _, k, e = min(cand)
+                a, b = segs[k][1][e], segs[k][1][1 - e]
+                chain = [(*a, 1.0), (*b, 1.0)]
+            else:                                               # start inside a row: out to one end, back
+                inner = []
+                for k in left:
+                    g = LineString(segs[k][1]).intersection(S)
+                    for c in (c for gg in parts(g) for c in gg.coords):
+                        inner.append((_start_key(cur, c), k, c))
+                if not inner:
+                    raise RuntimeError("raster_pocket: no safe start left for a row")
+                _, k, q = min(inner)
+                a, b = segs[k][1]
+                if math.dist(q, a) > math.dist(q, b):
+                    a, b = b, a                                 # out to the nearer end a, then across to b
+                chain = [(*q, 1.0), (*a, 1.0), (*b, 1.0)]
             left.discard(k)
             ri = segs[k][0]
             while True:
@@ -410,8 +464,14 @@ def raster_pocket(p: Path, levels: list, link_max: float | None = None, finish_r
                 p.g1(x, y, z, p.c.feed * fk)
         if finish_rings:
             for ring in climb_rings(R):
-                k = min(range(len(ring)), key=lambda i: math.dist((p.x, p.y), ring[i])) if p.x is not None else 0
-                ring = ring_from(ring, k)
+                cur = (p.x, p.y) if p.x is not None else None
+                if S is not None:
+                    ring = _safe_ring(ring, S, cur)
+                    if ring is None:
+                        raise RuntimeError("raster_pocket: a boundary loop has no safe start")
+                else:
+                    k = min(range(len(ring)), key=lambda i: math.dist(cur, ring[i])) if cur is not None else 0
+                    ring = ring_from(ring, k)
                 p.ramp_in(ring, z_above + 0.2, z, closed=True)
                 p.chain(ring[1:] + [ring[0]], z)
         p.retract()
