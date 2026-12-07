@@ -16,6 +16,7 @@ import '../../screens/rto_docs/rto_docs_screen.dart';
 import '../../screens/night_mode/night_mode_screen.dart';
 import '../../screens/settings/settings_screen.dart';
 import '../../screens/about/about_screen.dart';
+import '../../screens/fan_gate/fan_gate_screen.dart';
 
 class AppRoutes {
   AppRoutes._();
@@ -35,6 +36,7 @@ class AppRoutes {
   static const String nightMode = '/night-mode';
   static const String settings = '/settings';
   static const String about = '/about';
+  static const String fanGate = '/fan-gate';
 }
 
 class AppRouter {
@@ -106,6 +108,10 @@ class AppRouter {
       GoRoute(
         path: AppRoutes.about,
         builder: (context, state) => const AboutScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.fanGate,
+        builder: (context, state) => const FanGateScreen(),
       ),
     ],
   );
