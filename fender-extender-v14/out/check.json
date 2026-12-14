@@ -1,0 +1,206 @@
+{
+ "plate_A": {
+  "size_mm": [
+   150.0,
+   148.0,
+   32.0
+  ],
+  "volume_cm3": 206.7,
+  "valid": true,
+  "solids": 1
+ },
+ "plate_B": {
+  "size_mm": [
+   123.4,
+   122.0,
+   23.2
+  ],
+  "volume_cm3": 107.4,
+  "valid": true,
+  "solids": 1
+ },
+ "plate_C": {
+  "size_mm": [
+   102.4,
+   118.0,
+   14.4
+  ],
+  "volume_cm3": 69.9,
+  "valid": true,
+  "solids": 1
+ },
+ "closed": {
+  "overall_length_mm": 148.0,
+  "plate_overlap_mm3": {
+   "A-B": 0,
+   "A-C": 0,
+   "B-C": 0
+  },
+  "screws": [
+   {
+    "screw": "A>B",
+    "side": -1,
+    "y": 54.0,
+    "hits_plastic_mm3": 0,
+    "tube_meets": {
+     "A": 58.9,
+     "B": 36.0
+    },
+    "into_insert_mm": 5.7,
+    "spare_hole_depth_mm": 1.8
+   },
+   {
+    "screw": "B>C",
+    "side": -1,
+    "y": 38.0,
+    "hits_plastic_mm3": 0,
+    "tube_meets": {
+     "B": 58.9,
+     "C": 36.0
+    },
+    "into_insert_mm": 5.7,
+    "spare_hole_depth_mm": 1.8
+   },
+   {
+    "screw": "A>B",
+    "side": 1,
+    "y": 54.0,
+    "hits_plastic_mm3": 0,
+    "tube_meets": {
+     "A": 58.9,
+     "B": 36.0
+    },
+    "into_insert_mm": 5.7,
+    "spare_hole_depth_mm": 1.8
+   },
+   {
+    "screw": "B>C",
+    "side": 1,
+    "y": 38.0,
+    "hits_plastic_mm3": 0,
+    "tube_meets": {
+     "B": 58.9,
+     "C": 36.0
+    },
+    "into_insert_mm": 5.7,
+    "spare_hole_depth_mm": 1.8
+   }
+  ]
+ },
+ "b_out": {
+  "overall_length_mm": 230.0,
+  "plate_overlap_mm3": {
+   "A-B": 0,
+   "A-C": 0,
+   "B-C": 0
+  },
+  "screws": [
+   {
+    "screw": "A>B",
+    "side": -1,
+    "y": 136.0,
+    "hits_plastic_mm3": 0,
+    "tube_meets": {
+     "A": 58.9,
+     "B": 36.0
+    },
+    "into_insert_mm": 5.7,
+    "spare_hole_depth_mm": 1.8
+   },
+   {
+    "screw": "B>C",
+    "side": -1,
+    "y": 120.0,
+    "hits_plastic_mm3": 0,
+    "tube_meets": {
+     "B": 58.9,
+     "C": 36.0
+    },
+    "into_insert_mm": 5.7,
+    "spare_hole_depth_mm": 1.8
+   },
+   {
+    "screw": "A>B",
+    "side": 1,
+    "y": 136.0,
+    "hits_plastic_mm3": 0,
+    "tube_meets": {
+     "A": 58.9,
+     "B": 36.0
+    },
+    "into_insert_mm": 5.7,
+    "spare_hole_depth_mm": 1.8
+   },
+   {
+    "screw": "B>C",
+    "side": 1,
+    "y": 120.0,
+    "hits_plastic_mm3": 0,
+    "tube_meets": {
+     "B": 58.9,
+     "C": 36.0
+    },
+    "into_insert_mm": 5.7,
+    "spare_hole_depth_mm": 1.8
+   }
+  ]
+ },
+ "full": {
+  "overall_length_mm": 311.0,
+  "plate_overlap_mm3": {
+   "A-B": 0,
+   "A-C": 0,
+   "B-C": 0
+  },
+  "screws": [
+   {
+    "screw": "A>B",
+    "side": -1,
+    "y": 136.0,
+    "hits_plastic_mm3": 0,
+    "tube_meets": {
+     "A": 58.9,
+     "B": 36.0
+    },
+    "into_insert_mm": 5.7,
+    "spare_hole_depth_mm": 1.8
+   },
+   {
+    "screw": "B>C",
+    "side": -1,
+    "y": 201.0,
+    "hits_plastic_mm3": 0,
+    "tube_meets": {
+     "B": 58.9,
+     "C": 36.0
+    },
+    "into_insert_mm": 5.7,
+    "spare_hole_depth_mm": 1.8
+   },
+   {
+    "screw": "A>B",
+    "side": 1,
+    "y": 136.0,
+    "hits_plastic_mm3": 0,
+    "tube_meets": {
+     "A": 58.9,
+     "B": 36.0
+    },
+    "into_insert_mm": 5.7,
+    "spare_hole_depth_mm": 1.8
+   },
+   {
+    "screw": "B>C",
+    "side": 1,
+    "y": 201.0,
+    "hits_plastic_mm3": 0,
+    "tube_meets": {
+     "B": 58.9,
+     "C": 36.0
+    },
+    "into_insert_mm": 5.7,
+    "spare_hole_depth_mm": 1.8
+   }
+  ]
+ }
+}
