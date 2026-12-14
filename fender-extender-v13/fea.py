@@ -87,7 +87,7 @@ clamp = np.zeros(X.shape[1], bool)
 for s in (-1, 1):
     r = np.hypot(x - s * g.MOUNT_X, y - g.MOUNT_Y)
     clamp |= (r < g.MOUNT_D / 2 + 0.3)
-    clamp |= (r < 8.0) & ((z < 0.3) | (z > g.A_D - 0.3))
+    clamp |= (r < g.BOSS_D / 2 - 1.0) & ((z < 0.3) | (z > g.A_D - 0.3))
 if SUP == "topband":
     clamp |= (z < 0.3) & (y < g.STOP_Y1)
 D = np.where(clamp)[0]
@@ -108,9 +108,9 @@ I = ib.complement_dofs(D)
 Kc, Mc = K[I][:, I].tocsc(), M2[I][:, I].tocsc()
 lu = splu(Kc)
 op = LinearOperator(Kc.shape, matvec=lu.solve, dtype=float)
-w, V = eigsh(Mc, k=6, M=Kc, which="LM")           # 1/omega^2 largest
-order = np.argsort(-w); w, V = w[order], V[:, order]
-freqs = 1 / np.sqrt(w) / (2 * np.pi)
+w, V = eigsh(Kc, k=6, M=Mc, sigma=0, OPinv=op, which="LM")
+order = np.argsort(w); w, V = w[order], V[:, order]
+freqs = np.sqrt(w) / (2 * np.pi)
 u1 = np.zeros(ndofs); u1[I] = V[:, 0]
 um = np.sqrt(sum(u1[ib.nodal_dofs[k]] ** 2 for k in range(3)))
 pn = mesh.p
