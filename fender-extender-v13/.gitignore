@@ -1,0 +1,4 @@
+out/_*
+out/screws_*.stl
+__pycache__/
+*.zip
