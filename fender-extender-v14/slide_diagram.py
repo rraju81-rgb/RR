@@ -82,11 +82,11 @@ for i, (st, y, t) in enumerate(secs):
     for k in "ABC":
         draw(ax, f"{O}_{st}_{k}.stl", COL[k], [0, y, 0], [0, 1, 0], [0, 2])
     draw(ax, f"{O}screws_{st}.stl", COL["S"], [0, y, 0], [0, 1, 0], [0, 2], z=5)
-    ax.set_xlim(-5, 85); ax.set_ylim(-5, 31); ax.set_aspect("equal"); ax.axis("off")
+    ax.set_xlim(-5, 85); ax.set_ylim(-5, 40); ax.set_aspect("equal"); ax.axis("off")
     ax.set_title(t, fontsize=10.5)
     ax.text(-4, -3.5, "← centre line", fontsize=8.5, color="#555")
     ax.text(84, -3.5, "outside →", fontsize=8.5, ha="right", color="#555")
-    ax.text(-4, 28.5, "↑ front (seen)", fontsize=8.5, color="#555")
+    ax.text(-4, 37.5, "↑ front (seen)", fontsize=8.5, color="#555")
     ax.text(30, -3.5, "↓ bike side", fontsize=8.5, color="#555")
 handles = [Polygon([[0, 0]], fc=COL[k], ec="k", label=l) for k, l in
            (("A", "A – fixed to bike"), ("B", "B – middle slide"), ("C", "C – end slide"), ("S", "M5x10 screw"))]

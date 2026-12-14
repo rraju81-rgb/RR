@@ -51,7 +51,7 @@ def render(meshes, R, scale, size, center):
     img[e] = (15, 15, 15)
     return Image.fromarray(img.astype(np.uint8))
 
-def panel(st, R, title, scale=1.6, size=(560, 640), center=(0, -160, 16), screws=True, parts="ABC"):
+def panel(st, R, title, scale=1.6, size=(560, 640), center=(0, -160, 19), screws=True, parts="ABC"):
     ms = [(f"{O}_{st}_{k}.stl", COL[k]) for k in parts]
     if screws: ms.append((f"{O}screws_{st}.stl", COL["S"]))
     body = render(ms, R, scale, size, np.array(center))
@@ -75,8 +75,8 @@ out.save(O + "v14_overview.png")
 
 # close-ups of the right-hand side
 side = rot(-82, 8)
-a = panel("closed", side, "CLOSED, right side: both M5x10; the B-to-C screw\ngoes in through the 12 mm hole in A", 4.0, (760, 520), (65, -95, 16))
-b = panel("full", side, "FULL, right side: M5x10 locks A to B,\nM5x10 locks B to C", 2.6, (760, 520), (60, -175, 16))
+a = panel("closed", side, "CLOSED, right side: both M5x10; the B-to-C screw\ngoes in through the 12 mm hole in A", 4.0, (760, 520), (65, -95, 19))
+b = panel("full", side, "FULL, right side: M5x10 locks A to B,\nM5x10 locks B to C", 2.6, (760, 520), (60, -175, 19))
 out = Image.new("RGB", (1520, 580), "white"); out.paste(a, (0, 0)); out.paste(b, (760, 0)); out.save(O + "v14_side_lock_detail.png")
 
 # top of plate A, front, showing the round M6 holes
