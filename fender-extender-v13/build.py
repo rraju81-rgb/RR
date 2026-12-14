@@ -117,7 +117,6 @@ def plate_b():
         b = b.cut(xcyl(INSERT_D, s * (B_HALF - INSERT_DEPTH), s * (B_HALF + 1), B_INS, SCREW_Z))
         for y in B_CHOLES:
             b = screw_hole(b, s, y, b_half(y), B_IN)
-        b = b.cut(keyhole(s * 28, 100, B_Z1 - B_FACE - 1, B_Z1 + 1))
     return b
 
 
@@ -131,7 +130,6 @@ def plate_c():
     c = c.union(box(-2, 2, 0, C_L - 1, C_Z0, C_Z1).intersect(prism(out, C_Z0, C_Z1)))   # centre rib
     for s in (-1, 1):
         c = c.cut(xcyl(INSERT_D, s * (C_HALF - INSERT_DEPTH), s * (C_HALF + 1), C_INS, SCREW_Z))
-        c = c.cut(keyhole(s * 18, 96, C_Z1 - C_FACE - 1, C_Z1 + 1))
     return c
 
 
