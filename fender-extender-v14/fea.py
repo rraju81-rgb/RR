@@ -52,6 +52,7 @@ if case == "contact":
                               max(s * (g.B_IN - g.LIP_IN), s * (g.C_HALF - 0.05)), y0, y1, *zBC_b))
     for p in pads:
         solid = solid.union(p)
+PADBOX = [p.val().BoundingBox() for p in pads] if case == "contact" else []
 nsol = len(solid.solids().vals())
 assert nsol == 1, f"{nsol} separate solids"
 cq.exporters.export(solid, f"out/_fea_{TAG}.step")
@@ -137,6 +138,10 @@ res = {"case": case, "mesh_nodes": int(mesh.p.shape[1]), "tets": int(mesh.t.shap
        "mass_kg_incl_plate": round(float(total_mass_kg), 3), "modes_hz": [round(float(f), 1) for f in freqs], "mode1": mode1, "support": SUP}
 cent = mesh.p[:, mesh.t].mean(axis=1)
 far = np.ones(mesh.t.shape[1], bool)
+nearpad = np.zeros(mesh.t.shape[1], bool)
+for bb in PADBOX:
+    nearpad |= ((cent[0] > bb.xmin - 3) & (cent[0] < bb.xmax + 3) & (cent[1] > bb.ymin - 3) & (cent[1] < bb.ymax + 3)
+                & (cent[2] > bb.zmin - 3) & (cent[2] < bb.zmax + 3))
 for s in (-1, 1):
     far &= np.hypot(cent[0] - s * g.MOUNT_X, cent[1] - g.MOUNT_Y) > 12   # leave out the bolt clamp itself
 for name, comp, gs in (("10g_up_down", 2, 10.0), ("5g_sideways", 0, 5.0), ("5g_fore_aft", 1, 5.0)):
@@ -149,11 +154,18 @@ for name, comp, gs in (("10g_up_down", 2, 10.0), ("5g_sideways", 0, 5.0), ("5g_f
     vmax_el = vm.max(axis=1)
     i = np.argmax(np.where(far, vmax_el, 0))
     defl = np.abs(u[ib.nodal_dofs[comp]]).max()
-    res[name] = {"max_von_mises_MPa": round(float(vmax_el[far].max()), 2),
-                 "at_xyz_mm": [round(float(c), 1) for c in cent[:, i]],
+    ok = far & ~nearpad
+    j = np.argmax(np.where(ok, vmax_el, 0))
+    res[name] = {"max_von_mises_MPa": round(float(vmax_el[ok].max()), 2),
+                 "at_xyz_mm": [round(float(c), 1) for c in cent[:, j]],
+                 "peak_at_contact_pad_edges_MPa": round(float(vmax_el[nearpad].max()), 2) if nearpad.any() else None,
                  "max_at_bolt_clamp_MPa": round(float(vmax_el[~far].max()), 2),
                  "max_deflection_mm": round(float(defl), 3),
-                 "SF_vs_25MPa_across_layers": round(25 / float(vmax_el[far].max()), 1),
-                 "SF_vs_40MPa_along_layers": round(40 / float(vmax_el[far].max()), 1)}
+                 "SF_vs_25MPa_across_layers": round(25 / float(vmax_el[ok].max()), 1),
+                 "SF_vs_40MPa_along_layers": round(40 / float(vmax_el[ok].max()), 1)}
+    if name == "10g_up_down":
+        u10, vm10 = u.copy(), vmax_el.copy()
     print(f"[{TAG}] {name}: {res[name]}", flush=True)
 json.dump(res, open(f"out/fea_{TAG}.json", "w"), indent=1)
+np.savez_compressed(f"out/_fea_{TAG}.npz", p=mesh.p, t=mesh.t, mode1=np.stack([u1[ib.nodal_dofs[k]] for k in range(3)]),
+                    u10=np.stack([u10[ib.nodal_dofs[k]] for k in range(3)]), vm10=vm10, freqs=freqs, nearpad=nearpad)
