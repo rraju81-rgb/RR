@@ -1,0 +1,4 @@
+out/_*.stl
+out/assembly_*.stl
+out/screws_*.stl
+__pycache__/

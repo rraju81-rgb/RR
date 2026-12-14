@@ -1,0 +1,71 @@
+{
+ "plate_A": {
+  "size_mm": [
+   150.0,
+   148.0,
+   26.0
+  ],
+  "volume_cm3": 125.9,
+  "valid": true
+ },
+ "plate_B": {
+  "size_mm": [
+   141.4,
+   116.5,
+   19.7
+  ],
+  "volume_cm3": 91.9,
+  "valid": true
+ },
+ "plate_C": {
+  "size_mm": [
+   122.8,
+   112.5,
+   13.4
+  ],
+  "volume_cm3": 62.9,
+  "valid": true
+ },
+ "closed": {
+  "overall_length_mm": 148.0,
+  "plate_overlap_mm3": {
+   "A-B": 0,
+   "A-C": 0,
+   "B-C": 0
+  },
+  "screw_vs_plate_mm3": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "b_out": {
+  "overall_length_mm": 230.0,
+  "plate_overlap_mm3": {
+   "A-B": 0,
+   "A-C": 0,
+   "B-C": 0
+  },
+  "screw_vs_plate_mm3": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "full": {
+  "overall_length_mm": 311.0,
+  "plate_overlap_mm3": {
+   "A-B": 0,
+   "A-C": 0,
+   "B-C": 0
+  },
+  "screw_vs_plate_mm3": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ }
+}
