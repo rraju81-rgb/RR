@@ -1,6 +1,6 @@
 """Telescoping fender / number-plate extender v14 (v13 stiffened).
 
-v14 vs v13: 32 mm deep (was 26), 4 mm faces and 4 mm x 5 mm lips (were 3 / 2.5 x 4),
+v14 vs v13: 36 mm deep (was 26), 4 mm faces and 5 mm x 5 mm lips (were 3 / 2.5 x 4), 8 mm walls at A's bottom end (were 4),
 longer straight guided overlaps (40 / 37 mm at full, were 34.5 / 34), M6 bosses 22 mm
 for 20 mm washers, no keyholes.
 
@@ -23,23 +23,23 @@ import json, os
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "out")
 os.makedirs(OUT, exist_ok=True)
 C = 0.3                       # sliding clearance per side
-SCREW_Z = 16.0
+SCREW_Z = 19.0
 CLR_D, CB_D, ACCESS_D, INSERT_D, INSERT_DEPTH = 5.5, 10.0, 12.0, 6.4, 7.5
 SEAT = 4.0                    # wall left under every screw head
 
 # ---- plate A: bolted to the bike ----
-A_L, A_D, A_FACE, A_LIP_T, LIP_IN = 148.0, 32.0, 4.0, 4.0, 5.0
-A_TOP_HALF, A_BOT_HALF, A_STRAIGHT = 75.0, 66.0, 55.0
+A_L, A_D, A_FACE, A_LIP_T, LIP_IN = 148.0, 36.0, 4.0, 5.0, 5.0
+A_TOP_HALF, A_BOT_HALF, A_STRAIGHT = 75.0, 70.0, 55.0
 A_IN = 62.0                                    # half width of A's straight channel
 MOUNT_X, MOUNT_Y, MOUNT_D, BOSS_D = 55.0, 13.0, 6.6, 22.0
 STOP_Y0, STOP_Y1 = 21.5, 24.5
 
 # ---- plate B ----
 B_HALF = A_IN - C                               # 61.7 (straight part)
-B_BOT_HALF, B_STRAIGHT = 56.0, 46.0
+B_BOT_HALF, B_STRAIGHT = 58.0, 46.0
 B_IN = 51.5                                     # half width of B's straight channel
 B_Z0, B_Z1 = A_LIP_T + 0.4, A_D - A_FACE - 0.4
-B_FACE, B_LIP_T, B_L, B_TOPWALL = 4.0, 4.0, 122.0, 3.5
+B_FACE, B_LIP_T, B_L, B_TOPWALL = 4.0, 5.0, 122.0, 3.5
 B_CLOSED_Y, B_TRAVEL = 26.0, 82.0
 
 # ---- plate C ----

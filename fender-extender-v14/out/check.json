@@ -3,9 +3,9 @@
   "size_mm": [
    150.0,
    148.0,
-   32.0
+   36.0
   ],
-  "volume_cm3": 206.7,
+  "volume_cm3": 237.7,
   "valid": true,
   "solids": 1
  },
@@ -13,9 +13,9 @@
   "size_mm": [
    123.4,
    122.0,
-   23.2
+   26.2
   ],
-  "volume_cm3": 107.4,
+  "volume_cm3": 119.6,
   "valid": true,
   "solids": 1
  },
@@ -23,9 +23,9 @@
   "size_mm": [
    102.4,
    118.0,
-   14.4
+   16.4
   ],
-  "volume_cm3": 69.9,
+  "volume_cm3": 75.3,
   "valid": true,
   "solids": 1
  },
