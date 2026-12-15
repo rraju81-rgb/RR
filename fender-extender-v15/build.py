@@ -97,7 +97,90 @@ def screw_hole(part, side, y, x_out, x_in):
     return part
 
 
-def plate_a():
+# ---- anti-rattle bumps (spring tongues) ----
+# A bump on a spring tongue stands BUMP_H proud. Printed closed, each bump sits in a pocket in the
+# opposite part with the full 0.45 mm print gap all round. Slide a plate out and its bumps ride up
+# out of the pockets onto the opposite wall: with the inner part seated against the bike-side wall
+# (front gap 2 x 0.45) the tongue is bent by PRELOAD and pushes the inner part back = no rattle.
+PRELOAD = 0.25
+BUMP_H = 2 * GAP + PRELOAD          # 1.15
+BUMP_TOP = 1.5                      # flat top length along Y, 45 deg ramps both ends
+SLOT_W = 1.0                        # slot around a tongue
+WALL_A = (A_Z1 - T, A_Z1)           # front (seen) walls, z ranges
+WALL_B = (B_Z1 - T, B_Z1)
+WALL_C = (C_Z1 - T, C_Z1)
+# A-to-B joint: cantilever tongues running across (X), root outboard, bump near the tip
+AB_X = (28.0, 44.0)                 # tip, root (|x|)
+AB_BX = (29.0, 33.0)                # bump |x|
+B_TOP_TONGUE = (4.0, 18.0)          # B-local y
+B_TOP_BUMP = 11.0
+A_BOT_TONGUE = (128.0, 142.0)       # A y
+A_BOT_BUMP = 135.0
+# B-to-C joint: bridges (fixed both ends) across the middle, one bump in the centre
+BC_X = 22.0                         # bridge from -22 to +22
+BC_BX = 2.5                         # bump from -2.5 to +2.5
+C_TOP_TONGUE = (4.0, 18.0)          # C-local y
+C_TOP_BUMP = 11.0
+B_BOT_TONGUE = (102.0, 116.0)       # B-local y
+B_BOT_BUMP = 109.0
+
+
+def yz_prism(pts_yz, x0, x1):
+    """prism from a (y, z) outline, extruded along X from x0 to x1"""
+    w = cq.Workplane("YZ").workplane(offset=min(x0, x1)).polyline(pts_yz).close().extrude(abs(x1 - x0))
+    return w
+
+
+def bump(x0, x1, yc, z_face, d):
+    """trapezoid bump standing d*BUMP_H off the face at z_face; ramps along Y (the sliding direction)"""
+    h, t = BUMP_H, BUMP_TOP / 2
+    zb = z_face - d * 0.3                                    # root buried in the wall
+    pts = [(yc - t - h - 0.3, zb), (yc + t + h + 0.3, zb), (yc + t + h, z_face), (yc + t, z_face + d * h),
+           (yc - t, z_face + d * h), (yc - t - h, z_face)]
+    return yz_prism(pts, x0, x1)
+
+
+def pocket(x0, x1, yc, z_surf, d):
+    """clearance pocket for a bump in the print position; d points INTO the wall"""
+    h, t = BUMP_H, BUMP_TOP / 2 + 0.25
+    za = z_surf - d * 0.3
+    pts = [(yc - t - h - 0.3, za), (yc + t + h + 0.3, za), (yc + t, z_surf + d * h), (yc - t, z_surf + d * h)]
+    return yz_prism(pts, min(x0, x1) - GAP, max(x0, x1) + GAP)
+
+
+def slant_slot(x0, x1, y0, wall):
+    """slot through a wall along X; faces at 45 deg so it prints without bridging"""
+    zl, zh = wall[0] - 0.3, wall[1] + 0.3
+    sh = zh - zl
+    pts = [(y0, zh), (y0 + SLOT_W, zh), (y0 + SLOT_W + sh, zl), (y0 + sh, zl)]
+    return yz_prism(pts, x0, x1)
+
+
+def cantilever_cuts(s, ya, yb, wall):
+    tip, root = AB_X
+    c = box(s * (tip - SLOT_W), s * tip, ya - SLOT_W, yb + SLOT_W + 3.5, wall[0] - 0.3, wall[1] + 0.3)
+    c = c.union(slant_slot(s * (tip - SLOT_W), s * root, ya - SLOT_W, wall))
+    c = c.union(slant_slot(s * (tip - SLOT_W), s * root, yb, wall))
+    return c
+
+
+def bridge_cuts(ya, yb, wall):
+    return slant_slot(-BC_X, BC_X, ya - SLOT_W, wall).union(slant_slot(-BC_X, BC_X, yb, wall))
+
+
+def bump_solids(state):
+    """the 8 bumps in assembly coordinates for a state (used by the checks and the FE model)"""
+    by, cy = offsets(state)
+    out = []
+    for s in (-1, 1):
+        out.append(("B top -> A", bump(s * AB_BX[0], s * AB_BX[1], by + B_TOP_BUMP, WALL_B[1], +1)))
+        out.append(("A bottom -> B", bump(s * AB_BX[0], s * AB_BX[1], A_BOT_BUMP, WALL_A[0], -1)))
+    out.append(("C top -> B", bump(-BC_BX, BC_BX, cy + C_TOP_BUMP, WALL_C[1], +1)))
+    out.append(("B bottom -> C", bump(-BC_BX, BC_BX, by + B_BOT_BUMP, WALL_B[0], -1)))
+    return out
+
+
+def plate_a(bumps=True):
     outer = prism(sym([(A_TOP_HALF, 0), (A_TOP_HALF, A_STRAIGHT), (A_BOT_HALF, A_L)]), A_Z0, A_Z1)
     a = outer.cut(box(-A_IN, A_IN, -1, A_L + 1, A_Z0 + T, A_Z1 - T))                 # tube bore
     for s in (-1, 1):
@@ -113,10 +196,14 @@ def plate_a():
         g0 = B_CLOSED_Y + TAB_Y0 - OVER
         g1 = B_CLOSED_Y + B_TRAVEL + TAB_Y1 + OVER
         a = a.cut(box(s * (A_IN - 0.5), s * (A_IN + GROOVE_DEPTH), g0, g1, SCREW_Z - GROOVE_H / 2, SCREW_Z + GROOVE_H / 2))
+        if bumps:
+            a = a.cut(cantilever_cuts(s, *A_BOT_TONGUE, WALL_A))
+            a = a.union(bump(s * AB_BX[0], s * AB_BX[1], A_BOT_BUMP, WALL_A[0], -1))
+            a = a.cut(pocket(s * AB_BX[0], s * AB_BX[1], B_CLOSED_Y + B_TOP_BUMP, WALL_A[0], +1))
     return a
 
 
-def plate_b():
+def plate_b(bumps=True):
     outer = prism(sym([(B_HALF, 0), (B_HALF, B_STRAIGHT), (B_BOT_HALF, B_L)]), B_Z0, B_Z1)
     b = outer.cut(box(-B_IN, B_IN, -1, B_L + 1, B_Z0 + T, B_Z1 - T))
     for s in (-1, 1):
@@ -127,16 +214,24 @@ def plate_b():
         g0 = C_IN_B + TAB_Y0 - OVER
         g1 = C_IN_B + C_TRAVEL + TAB_Y1 + OVER
         b = b.cut(box(s * (B_IN - 0.5), s * (B_IN + GROOVE_DEPTH), g0, g1, SCREW_Z - GROOVE_H / 2, SCREW_Z + GROOVE_H / 2))
+        if bumps:
+            b = b.cut(cantilever_cuts(s, *B_TOP_TONGUE, WALL_B))
+            b = b.union(bump(s * AB_BX[0], s * AB_BX[1], B_TOP_BUMP, WALL_B[1], +1))
+            b = b.cut(pocket(s * AB_BX[0], s * AB_BX[1], A_BOT_BUMP - B_CLOSED_Y, WALL_B[1], -1))
+    if bumps:
+        b = b.cut(bridge_cuts(*B_BOT_TONGUE, WALL_B))
+        b = b.union(bump(-BC_BX, BC_BX, B_BOT_BUMP, WALL_B[0], -1))
+        b = b.cut(pocket(-BC_BX, BC_BX, C_IN_B + C_TOP_BUMP, WALL_B[0], +1))
     return b
 
 
-def plate_c():
+def plate_c(bumps=True):
     yc = C_L - C_CHAMF
     out = sym([(C_HALF, 0), (C_HALF, C_STRAIGHT), (C_BOT_HALF, yc), (C_BOT_HALF - C_CHAMF, C_L)])
     c = prism(out, C_Z0, C_Z1)
     r = C_RAIL
-    pocket = sym([(C_HALF - r, -1), (C_HALF - r, C_STRAIGHT), (C_BOT_HALF - r, C_L - C_END)])
-    c = c.cut(prism(pocket, C_Z0 - 1, C_Z1 - T))
+    hollow = sym([(C_HALF - r, -1), (C_HALF - r, C_STRAIGHT), (C_BOT_HALF - r, C_L - C_END)])
+    c = c.cut(prism(hollow, C_Z0 - 1, C_Z1 - T))
     c = c.union(box(-1.25, 1.25, 0, C_L - 1, C_Z0, C_Z1).intersect(prism(out, C_Z0, C_Z1)))   # centre rib
     for s in (-1, 1):
         c = c.union(tab(s, C_HALF, TAB_Y0, TAB_Y1, SCREW_Z))
@@ -146,6 +241,11 @@ def plate_c():
         slot = zcyl(PLATE_D, x0, PLATE_Y, C_Z0 - 1, C_Z1 + 1).union(zcyl(PLATE_D, x1, PLATE_Y, C_Z0 - 1, C_Z1 + 1)) \
             .union(box(x0, x1, PLATE_Y - PLATE_D / 2, PLATE_Y + PLATE_D / 2, C_Z0 - 1, C_Z1 + 1))
         c = c.cut(slot)
+    if bumps:
+        c = c.cut(box(-2, 2, C_TOP_TONGUE[0] - 2, C_TOP_TONGUE[1] + 2, C_Z0 - 1, C_Z1 - T))   # free the bridge from the rib
+        c = c.cut(bridge_cuts(*C_TOP_TONGUE, WALL_C))
+        c = c.union(bump(-BC_BX, BC_BX, C_TOP_BUMP, WALL_C[1], +1))
+        c = c.cut(pocket(-BC_BX, BC_BX, B_BOT_BUMP - C_IN_B, WALL_C[1], -1))
     return c
 
 
@@ -182,15 +282,16 @@ def assembly(state, A, B, Cc):
     return parts, screws, max(A_L, by + B_L, cy + C_L)
 
 
-def contact_pads(state):
-    """where the plates bear on each other at the ends of each overlap (front and back), for the FE model"""
+def contact_pads(state, front=True):
+    """where the plates bear on each other at the ends of each overlap, for the FE model.
+    front=False: bike-side (back) contacts only = inner plate seated back by the bumps"""
     by, cy = offsets(state)
     pads = []
     for (y0, y1) in ((by, by + 6), (min(A_L, by + B_L) - 6, min(A_L, by + B_L))):
-        pads.append(box(-B_HALF + 1, B_HALF - 1, y0, y1, B_Z1, A_Z1 - T))
+        if front: pads.append(box(-B_HALF + 1, B_HALF - 1, y0, y1, B_Z1, A_Z1 - T))
         pads.append(box(-B_HALF + 1, B_HALF - 1, y0, y1, A_Z0 + T, B_Z0))
     for (y0, y1) in ((cy, cy + 6), (by + B_L - 6, by + B_L)):
-        pads.append(box(-C_HALF + 1, C_HALF - 1, y0, y1, C_Z1, B_Z1 - T))
+        if front: pads.append(box(-C_HALF + 1, C_HALF - 1, y0, y1, C_Z1, B_Z1 - T))
         for s in (-1, 1):
             pads.append(box(s * (C_HALF - C_RAIL + 0.5), s * (C_HALF - 0.5), y0, y1, B_Z0 + T, C_Z0))
     return pads
@@ -207,6 +308,7 @@ def print_orient(w):
 
 if __name__ == "__main__":
     A, B, Cc = plate_a(), plate_b(), plate_c()
+    A0, B0, C0 = plate_a(False), plate_b(False), plate_c(False)
     report = {}
     for name, p in (("A", A), ("B", B), ("C", Cc)):
         bb = p.val().BoundingBox()
@@ -217,8 +319,16 @@ if __name__ == "__main__":
         parts, screws, length = assembly(st, A, B, Cc)
         r = {"overall_length_mm": round(length, 1)}
         n = list(parts)
-        r["plate_overlap_mm3"] = {f"{n[i]}-{n[j]}": round(vol(parts[n[i]].intersect(parts[n[j]])), 3)
-                                  for i in range(3) for j in range(i + 1, 3)}
+        bare, _, _ = assembly(st, A0, B0, C0)
+        r["plate_overlap_mm3_without_bumps"] = {f"{n[i]}-{n[j]}": round(vol(bare[n[i]].intersect(bare[n[j]])), 3)
+                                                for i in range(3) for j in range(i + 1, 3)}
+        # a bump is "engaged" when it digs into the opposite part (spring bent), "in pocket" when it doesn't
+        other = {"B top -> A": "A", "A bottom -> B": "B", "C top -> B": "B", "B bottom -> C": "C"}
+        eng = {}
+        for nm, bs in bump_solids(st):
+            v = vol(bs.intersect(parts[other[nm]]))
+            eng[nm] = eng.get(nm, []) + ["engaged" if v > 0.5 else "in pocket"]
+        r["bumps"] = eng
         rows = []
         for (nm, s, y, xs), (_, sc) in zip(lock_screws(st), screws):
             hit = sum(vol(sc.intersect(p)) for p in parts.values())

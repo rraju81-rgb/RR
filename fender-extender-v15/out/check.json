@@ -5,7 +5,7 @@
    148.0,
    19.8
   ],
-  "volume_cm3": 170.9,
+  "volume_cm3": 170.6,
   "valid": true,
   "solids": 1
  },
@@ -13,9 +13,9 @@
   "size_mm": [
    111.0,
    122.0,
-   13.9
+   15.1
   ],
-  "volume_cm3": 82.8,
+  "volume_cm3": 82.3,
   "valid": true,
   "solids": 1
  },
@@ -23,18 +23,34 @@
   "size_mm": [
    90.1,
    118.0,
-   8.0
+   9.2
   ],
-  "volume_cm3": 37.5,
+  "volume_cm3": 37.0,
   "valid": true,
   "solids": 1
  },
  "closed": {
   "overall_length_mm": 148.0,
-  "plate_overlap_mm3": {
+  "plate_overlap_mm3_without_bumps": {
    "A-B": 0,
    "A-C": 0,
    "B-C": 0
+  },
+  "bumps": {
+   "B top -> A": [
+    "in pocket",
+    "in pocket"
+   ],
+   "A bottom -> B": [
+    "in pocket",
+    "in pocket"
+   ],
+   "C top -> B": [
+    "in pocket"
+   ],
+   "B bottom -> C": [
+    "in pocket"
+   ]
   },
   "screws": [
    {
@@ -85,10 +101,26 @@
  },
  "b_out": {
   "overall_length_mm": 230.0,
-  "plate_overlap_mm3": {
+  "plate_overlap_mm3_without_bumps": {
    "A-B": 0,
    "A-C": 0,
    "B-C": 0
+  },
+  "bumps": {
+   "B top -> A": [
+    "engaged",
+    "engaged"
+   ],
+   "A bottom -> B": [
+    "engaged",
+    "engaged"
+   ],
+   "C top -> B": [
+    "in pocket"
+   ],
+   "B bottom -> C": [
+    "in pocket"
+   ]
   },
   "screws": [
    {
@@ -139,10 +171,26 @@
  },
  "full": {
   "overall_length_mm": 311.0,
-  "plate_overlap_mm3": {
+  "plate_overlap_mm3_without_bumps": {
    "A-B": 0,
    "A-C": 0,
    "B-C": 0
+  },
+  "bumps": {
+   "B top -> A": [
+    "engaged",
+    "engaged"
+   ],
+   "A bottom -> B": [
+    "engaged",
+    "engaged"
+   ],
+   "C top -> B": [
+    "engaged"
+   ],
+   "B bottom -> C": [
+    "engaged"
+   ]
   },
   "screws": [
    {

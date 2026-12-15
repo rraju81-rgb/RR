@@ -4,7 +4,12 @@ Model: the three plates in the FULL position joined into one solid by
   * the 4 lock screws (each modelled as a 7 mm plastic plug across the joint), and
   * case "contact": pads filling the 0.45 mm gap where the tubes bear on each other at both
     ends of each overlap, front and back (screws pulled tight) -> no play
-  * case "screws_only": nothing but the screws carries load across the joints (all play)
+  * case "seated": the anti-rattle bumps hold each inner plate against the bike-side wall:
+    back-side pads at both ends of each overlap + the bumps (bonded, = their spring tongues)
+  * case "springs": joints lifted off the back wall (above the bumps' preload): only the 4 screws
+    and the bump spring tongues connect the plates
+  The plates carry their bumps, which in the FULL position dig into the opposite wall, so the
+  bumps are always part of the model.
 Supports: both M6 bosses clamped (bore + 16 mm washer area front and back).
 Plate + light: 0.30 kg spread over the lower 32 mm of plate C's face.
 Material (printed ASA upright, 4 walls / 40 % infill, knocked down): E = 1600 MPa, nu = 0.35,
@@ -33,11 +38,11 @@ solid = parts["A"].union(parts["B"]).union(parts["C"])
 # screws as plugs across the joint
 for n, s, y, xs in g.lock_screws("full"):
     solid = solid.union(g.xcyl(7.0, s * (xs + 0.1), s * (xs - g.SCREW_L), y, g.SCREW_Z))
-pads = g.contact_pads("full") if case == "contact" else []
+pads = {"contact": g.contact_pads("full"), "seated": g.contact_pads("full", front=False)}.get(case, [])
 if pads:
     for p in pads:
         solid = solid.union(p)
-PADBOX = [p.val().BoundingBox() for p in pads] if case == "contact" else []
+PADBOX = [p.val().BoundingBox() for p in pads]
 nsol = len(solid.solids().vals())
 assert nsol == 1, f"{nsol} separate solids"
 cq.exporters.export(solid, f"out/_fea_{TAG}.step")

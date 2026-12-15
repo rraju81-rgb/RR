@@ -39,38 +39,37 @@ ax = fig.add_subplot(gs[0]);
 Pd = p + s * m
 draw(ax, p, np.full(F.shape[0], 1.0), (2, 1, 0, 1), "Greys", 0, 4, " ", bar=False, alpha=0.5)
 draw(ax, Pd, amp[F].mean(1) / amp.max(), (2, 1, 0, 1), "viridis", 0, 1, "relative movement")
-ax.set_title(f"1st resonance {res['modes_hz'][0]:.0f} Hz – seen from the side\n(grey = at rest, colour = bending, exaggerated)\nwhole part bends up/down about the 2 bolts", fontsize=11)
+ax.set_title(f"1st bending mode – seen from the side\n(grey = at rest, colour = bending, exaggerated)\nwhole part bends up/down about the 2 bolts", fontsize=11)
 
 vm = d["vm10"][own]
 vmax = float(np.ceil(res["10g_up_down"]["max_von_mises_MPa"] * 1.3))
 ax = fig.add_subplot(gs[1]); draw(ax, p, vm, (0, 1, 2, 1), "inferno", 0, vmax, "von Mises stress, MPa")
-ax.set_title(f"10 g bump (up/down), front view\nstress, MPa (colour capped at {vmax:.0f})", fontsize=11)
+ax.set_title(f"10 g hard bump, play taken up, front view\nstress, MPa (colour capped at {vmax:.0f})", fontsize=11)
 ax = fig.add_subplot(gs[2]); draw(ax, p, vm, (0, 1, 2, -1), "inferno", 0, vmax, "von Mises stress, MPa")
-ax.set_title("same, bike side\n(highest around the M6 bolt bosses)", fontsize=11)
+ax.set_title("same, bike side\n(peaks: tongue-slot ends in B, M6 bosses)", fontsize=11)
 
 ax = fig.add_subplot(gs[3]); ax.axis("off")
-import os
-v14 = json.load(open("../fender-extender-v14/out/fea_contact_bolts.json"))
-so = json.load(open("out/fea_screws_only_bolts.json")) if os.path.exists("out/fea_screws_only_bolts.json") else None
-def col(r, f): return f(r) if r else "–"
-rows = [("", "v14 (3 parts)", "v15 one-piece", "v15 loose*")]
-rows.append(("Depth", "36 mm", "19.8 mm", "19.8 mm"))
-rows.append(("1st resonance", *[col(r, lambda r: f"{r['modes_hz'][0]:.0f} Hz") for r in (v14, res, so)]))
-rows.append(("2nd resonance", *[col(r, lambda r: f"{r['modes_hz'][1]:.0f} Hz") for r in (v14, res, so)]))
-rows.append(("Tip deflection, 10 g", *[col(r, lambda r: f"{r['10g_up_down']['max_deflection_mm']:.1f} mm") for r in (v14, res, so)]))
-rows.append(("Peak stress, 10 g", *[col(r, lambda r: f"{r['10g_up_down']['max_von_mises_MPa']:.1f} MPa") for r in (v14, res, so)]))
-rows.append(("Safety factor vs 25 MPa", *[col(r, lambda r: f"{r['10g_up_down']['SF_vs_25MPa_across_layers']}") for r in (v14, res, so)]))
-rows.append(("At the M6 bosses, 10 g", *[col(r, lambda r: f"{r['10g_up_down']['max_at_bolt_clamp_MPa']:.1f} MPa") for r in (v14, res, so)]))
-rows.append(("Mass incl. 0.3 kg plate", *[col(r, lambda r: f"{r['mass_kg_incl_plate']:.2f} kg") for r in (v14, res, so)]))
-tb = ax.table(cellText=rows, loc="upper center", cellLoc="center", colWidths=[0.36, 0.22, 0.24, 0.2])
-tb.auto_set_font_size(False); tb.set_fontsize(10.5); tb.scale(1, 2.0)
-for j in range(4): tb[0, j].set_facecolor("#ddd")
+L = lambda f: json.load(open(f"out/{f}"))
+nb_loose, seated, springs = L("fea_screws_only_bolts.json"), L("fea_seated_bolts.json"), L("fea_springs_bolts.json")
+hz = lambda r, i=0: f"{r['modes_hz'][i]:.0f} Hz"
 r10 = res["10g_up_down"]
-ax.text(0.0, 0.40, "Fully open (311 mm), bolted at the 2 M6 holes only,\n0.3 kg plate + light on C. Printed upright in ASA, so\n"
-        "the bending runs ACROSS the layers: E 1600 MPa and\nthe 25 MPa layer strength are used.\n"
-        "v15 one-piece: screws pulled tight, tubes bearing at\nthe ends of each overlap.\n"
-        "* screws only: worst case, the 0.45 mm print gap\n  left loose, only the 4 screws carry the joints.\n"
-        f"Peak at the modelled contact-pad corners (artefact): {r10['peak_at_contact_pad_edges_MPa']} MPa.\n"
-        "Stresses are away from the bolt clamp; the bosses\nare listed separately.", fontsize=10, va="top")
+rows = [("", "no bumps,\njoints loose", "bumps,\nsmall vibration", "bumps,\njoint lifted", "hard bump,\nwalls bearing")]
+rows.append(("1st resonance", hz(nb_loose), hz(seated), hz(springs), hz(res)))
+rows.append(("2nd resonance", hz(nb_loose, 1), hz(seated, 1), hz(springs, 1), hz(res, 1)))
+rows.append(("Rattle", "yes", "none", "cushioned", "–"))
+rows.append(("10 g: tip bend", "23 mm", "–", "–", f"{r10['max_deflection_mm']:.1f} mm\n+ 4-6 mm play"))
+rows.append(("10 g: stress / SF", "fails", "–", "–", f"{r10['max_von_mises_MPa']:.1f} MPa / {r10['SF_vs_25MPa_across_layers']}"))
+tb = ax.table(cellText=rows, loc="upper center", cellLoc="center", colWidths=[0.26, 0.19, 0.19, 0.18, 0.2])
+tb.auto_set_font_size(False); tb.set_fontsize(9.5); tb.scale(1, 2.6)
+for j in range(5): tb[0, j].set_facecolor("#ddd")
+ax.text(0.0, 0.47, "Fully open (311 mm), bolted at the 2 M6 holes, 0.3 kg plate\n+ light on C. Printed upright in ASA: bending runs ACROSS\n"
+        "the layers, so E 1600 MPa and 25 MPa strength are used.\n\n"
+        "How the bumped joint behaves:\n"
+        "• small vibration: the bumps hold each inner plate against\n  the bike-side wall -> no rattle, 19 Hz.\n"
+        "• above roughly 0.5 g at the A-B joint (1.5 g at B-C, hand\n  estimate from the spring preload) the joint lifts onto the\n  spring tongues: soft (13 Hz) but cushioned, no hard knock.\n"
+        "• a hard bump closes the 0.9 mm play and the plates bear on\n  the walls at both ends. Peak 11.4 MPa now sits at the end of\n  a tongue slot in B (6.8 MPa without slots): SF 2.2.\n"
+        "  The spring tongues then bend fully: ~27 MPa along the\n  layers (SF ~1.5 vs 40 MPa).\n\n"
+        f"Peak at modelled contact-pad corners (artefact): {r10['peak_at_contact_pad_edges_MPa']} MPa.\n"
+        f"At the M6 bosses, 10 g: {r10['max_at_bolt_clamp_MPa']} MPa.", fontsize=9.8, va="top")
 plt.tight_layout(); plt.savefig("out/v15_vibration_strength.png", dpi=105)
 print("ok")

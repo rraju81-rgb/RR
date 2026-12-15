@@ -16,6 +16,7 @@ orientation. There is a STEP copy for CAD: `out/v15_fender_print_in_place.step`.
 | Captive | lips | printed tab on B and C running in a groove in A and B, so the plates can't come apart |
 | Bike mount | 2 x M6 round holes in A | same |
 | Number plate | none | **2 x M6 slots in C** (hole spacing 20 to 40 mm) |
+| Anti-rattle | – | **6 printed spring bumps** (see below) |
 
 The lengths are the same as before: 148 mm closed, 230 mm with B out, 311 mm fully open.
 
@@ -37,6 +38,29 @@ The lengths are the same as before: 148 mm closed, 230 mm with B out, 311 mm ful
   15 mm bridge). All of these print without supports.
 * **After printing:** hold A and work B and C back and forth a few times to break
   them free. B slides 82 mm, then C slides 81 mm.
+
+## Anti-rattle bumps
+
+`out/v15_anti_rattle.png` shows them cut open.
+
+* There are six bumps, each on a spring tongue cut free from the wall by
+  1 mm slots angled at 45° (so they print without bridging):
+  * A↔B joint: 2 on B's top end, pressing on A, and 2 on A's bottom end,
+    pressing on B. These are cantilevers 16 mm long.
+  * B↔C joint: 1 on C's top end, pressing on B, and 1 on B's bottom end,
+    pressing on C. These are 44 mm bridges, fixed at both ends.
+* Each bump stands 1.15 mm proud with 45° ramps. In the closed (as-printed)
+  position, every bump sits in a pocket with the full 0.45 mm gap, so nothing
+  fuses.
+* Slide a plate out and its bumps ride up out of the pockets onto the
+  opposite wall. Each tongue then bends 0.25 mm and pushes the inner plate
+  against the bike-side wall, with about 5 N per A↔B tongue and about 16 N per
+  B↔C bridge. The bumps are engaged in "B out" (A↔B only) and "full" (all).
+  When closed, they drop back into their pockets, which gives a click at the
+  closed position, but no preload there.
+* Tongue stress is about 6 MPa at the working 0.25 mm. It reaches about
+  27-28 MPa if a hard bump bends a tongue all the way (1.15 mm). That stress
+  runs along the layers, against about 40 MPa strength.
 
 ## Hardware
 
@@ -62,36 +86,45 @@ The lengths are the same as before: 148 mm closed, 230 mm with B out, 311 mm ful
 
 * All three plates are single valid solids. The print STL has 3 watertight
   shells, with a minimum gap of 0.45 mm between A and B and between B and C.
-* There is zero plate overlap in all 3 positions, and the overall lengths are
-  148 / 230 / 311 mm.
+* There is zero plate overlap in all 3 positions, not counting the bumps. The
+  overall lengths are 148 / 230 / 311 mm. In the closed position all 6 bumps
+  sit in their pockets; with B out, the 4 A↔B bumps are engaged; at full, all
+  6 are.
 * The screws pass only through their own holes and pilots, with 7.55 mm of
   thread in every position.
 * Vibration and strength, fully open (311 mm), bolted at the 2 M6 holes, with a
   0.3 kg plate on C. Printed upright, so the bending runs **across the layer
   lines** (the weaker direction); the model therefore uses E = 1600 MPa and
-  judges against 25 MPa.
+  judges against 25 MPa. v14 (3 parts, 36 mm deep) for comparison: 43 Hz,
+  1.7 mm, safety factor 5.2.
 
-  | | v14 (3 parts, 36 mm) | **v15 (19.8 mm)** | v15, joints loose |
-  |---|---|---|---|
-  | 1st resonance | 43 Hz | **22 Hz** | 12 Hz |
-  | Tip deflection, 10 g | 1.7 mm | **6.5 mm** | 22.9 mm |
-  | Peak stress, 10 g / safety factor | 4.8 MPa / 5.2 | **6.8 MPa / 3.7** | fails at the screws |
-  | M6 bosses, 10 g | 7.4 MPa | 8.0 MPa | 8.0 MPa |
-  | Mass incl. plate | 0.73 kg | **0.59 kg** | |
+  | | no bumps, joints loose | with bumps, small vibration | with bumps, joint lifted | hard bump, walls bearing |
+  |---|---|---|---|---|
+  | 1st resonance | 12 Hz | **19 Hz** | 13 Hz | 22 Hz |
+  | Rattle | yes | **none** | cushioned | – |
+  | 10 g tip bend | 23 mm | – | – | 6.8 mm + 4-6 mm play |
+  | 10 g peak stress / safety factor | fails at the screws | – | – | 11.4 MPa / 2.2 |
 
-  **Read this before riding:** v15 is strong enough when the joints are tight,
-  but it is about half as stiff as v14. Its first resonance, 22 Hz, falls
-  inside the engine's vibration range (a single-cylinder engine at about
-  2600 rpm gives 22 Hz). The 0.45 mm print gap also leaves some up/down play in
-  each joint. The "joints loose" column shows that if that play isn't taken up,
-  the screws alone can't carry a hard bump. Check for rattle after the first
-  ride.
+  **What the bumps do and don't do:** below roughly 0.5 g at the A-B joint
+  (1.5 g at B-C; a hand estimate from the spring preload), the bumps hold each
+  plate against the bike-side wall, so there's no rattle. Above that, the joint
+  lifts onto the spring tongues, which cushion it instead of letting it knock.
+  A hard bump still closes the 0.9 mm play before the walls take the load. The
+  springs are too light to make the joint rigid: that would need about 200 N of
+  clamping across the thickness. The 19-22 Hz first resonance is still within
+  engine vibration (a single-cylinder engine at about 2600 rpm). The slots
+  around the tongues cut the hard-bump safety factor from 3.7 to 2.2; the peak
+  is at the end of a slot in B.
 
-  Details are in `out/v15_vibration_strength.png`, `out/fea_contact_bolts.json`
-  and `out/fea_screws_only_bolts.json`.
+  Details are in `out/v15_vibration_strength.png` and `out/fea_*.json`:
+  * `contact`: walls bearing
+  * `seated`: small vibration
+  * `springs`: joint lifted
+  * `screws_only`: no bumps (geometry before the bumps)
+  * `nobumps_contact`: walls bearing, without bumps
 
 ## Files
 
 * `build.py`: parametric CadQuery model, fit checks, and the print STL/STEP
 * `fea.py`: static (10 g / 5 g / 5 g) and modal finite-element check, fully open
-* `render.py`, `slide_diagram.py`, `plot_fea.py`: pictures in `out/`
+* `render.py`, `slide_diagram.py`, `anti_rattle.py`, `plot_fea.py`: pictures in `out/`

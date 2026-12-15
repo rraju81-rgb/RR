@@ -1,60 +1,60 @@
 {
  "case": "contact",
- "mesh_nodes": 18629,
- "tets": 61408,
- "mass_kg_incl_plate": 0.594,
+ "mesh_nodes": 21222,
+ "tets": 69041,
+ "mass_kg_incl_plate": 0.593,
  "modes_hz": [
-  22.1,
-  82.6,
-  135.0,
-  143.1,
-  235.4,
-  299.5
+  21.6,
+  80.7,
+  132.8,
+  141.7,
+  234.0,
+  296.3
  ],
  "mode1": {
   "dominant_direction": "Z",
-  "rel_amp_at_A_bottom": 0.14,
-  "rel_amp_at_B_bottom": 0.395,
+  "rel_amp_at_A_bottom": 0.134,
+  "rel_amp_at_B_bottom": 0.388,
   "rel_amp_at_C_bottom": 1.0
  },
  "support": "bolts",
  "10g_up_down": {
-  "max_von_mises_MPa": 6.84,
+  "max_von_mises_MPa": 11.42,
   "at_xyz_mm": [
-   36.4,
-   233.7,
-   6.3
+   22.3,
+   210.4,
+   15.6
   ],
-  "peak_at_contact_pad_edges_MPa": 17.08,
-  "max_at_bolt_clamp_MPa": 8.03,
-  "max_deflection_mm": 6.463,
-  "SF_vs_25MPa_across_layers": 3.7,
-  "SF_vs_40MPa_along_layers": 5.8
+  "peak_at_contact_pad_edges_MPa": 17.8,
+  "max_at_bolt_clamp_MPa": 8.92,
+  "max_deflection_mm": 6.765,
+  "SF_vs_25MPa_across_layers": 2.2,
+  "SF_vs_40MPa_along_layers": 3.5
  },
  "5g_sideways": {
-  "max_von_mises_MPa": 0.6,
+  "max_von_mises_MPa": 0.92,
   "at_xyz_mm": [
-   -54.7,
-   138.2,
-   11.5
+   -0.6,
+   213.7,
+   11.3
   ],
-  "peak_at_contact_pad_edges_MPa": 1.03,
-  "max_at_bolt_clamp_MPa": 0.77,
-  "max_deflection_mm": 0.074,
-  "SF_vs_25MPa_across_layers": 41.8,
-  "SF_vs_40MPa_along_layers": 66.8
+  "peak_at_contact_pad_edges_MPa": 1.05,
+  "max_at_bolt_clamp_MPa": 0.81,
+  "max_deflection_mm": 0.075,
+  "SF_vs_25MPa_across_layers": 27.1,
+  "SF_vs_40MPa_along_layers": 43.4
  },
  "5g_fore_aft": {
-  "max_von_mises_MPa": 0.25,
+  "max_von_mises_MPa": 0.73,
   "at_xyz_mm": [
-   -6.6,
-   292.1,
-   13.6
+   -0.6,
+   213.7,
+   11.3
   ],
-  "peak_at_contact_pad_edges_MPa": 0.39,
-  "max_at_bolt_clamp_MPa": 0.18,
-  "max_deflection_mm": 0.011,
-  "SF_vs_25MPa_across_layers": 99.4,
-  "SF_vs_40MPa_along_layers": 159.0
+  "peak_at_contact_pad_edges_MPa": 0.44,
+  "max_at_bolt_clamp_MPa": 0.19,
+  "max_deflection_mm": 0.012,
+  "SF_vs_25MPa_across_layers": 34.1,
+  "SF_vs_40MPa_along_layers": 54.6
  }
 }
