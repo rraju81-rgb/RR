@@ -58,15 +58,15 @@ txt = (
 "  so nothing can come apart (see sections below).\n\n"
 "• Insides stay straight so the plates can slide;\n"
 "  only the outsides taper.\n\n"
-"• Locking: 4 x M5x12, 2 per side.\n"
+"• Locking: M5x12 side screws, 2 per side at full.\n"
 "  - A→B: through A's side wall, cuts its own thread\n"
 "    in the 4.2 mm pilot in B.\n"
 "    A has 2 holes per side: closed / B out + full.\n"
 "  - B→C: through B's wall into the pilot in C.\n"
-"    B has 2 holes per side: closed + B out / full.\n"
-"    When that hole is still inside A, you reach it\n"
-"    through a 12 mm access hole in A's wall.\n\n"
-"• To change length: take out the 4 screws, slide,\n"
+"    Used at full length only (B has 1 hole per side);\n"
+"    closed / B out, C is held by the captive tabs\n"
+"    and the bumps (A has no access holes).\n\n"
+"• To change length: take out the screws, slide,\n"
 "  line the holes up, refit. No thread-locker (it\n"
 "  cracks ASA/ABS); use nylon-insert washers if needed.\n"
 "  With the screws out B and C slide freely.\n\n"
@@ -76,7 +76,7 @@ ax.text(0, 0.93, txt, fontsize=10.5, va="top", family="DejaVu Sans")
 
 # ---- row 2: cross-sections through each screw (closed position) ----
 secs = [("closed", g.A_BHOLES[0], "CLOSED, section at A→B screw\n(y = 54 mm)"),
-        ("closed", g.A_ACCESS[0], "CLOSED, section at B→C screw\nreached through A's 12 mm access hole"),
+        ("b_out", g.A_BHOLES[1], "B OUT, section at A→B screw\n(y = 136 mm)"),
         ("full", g.A_BHOLES[1], "FULL, section at A→B screw\n(y = 136 mm, A over B)"),
         ("full", g.B_CLOSED_Y + g.B_TRAVEL + g.B_CHOLES[1], "FULL, section at B→C screw\n(y = 201 mm, B over C)")]
 for i, (st, y, t) in enumerate(secs):

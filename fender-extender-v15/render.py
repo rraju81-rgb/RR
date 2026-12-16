@@ -64,9 +64,9 @@ def panel(st, R, title, scale=1.6, size=(560, 640), center=(0, -160, 10), screws
     return im
 
 front = rot(-25, 20); back = rot(180 + 25, 20)
-row = [panel("closed", front, "CLOSED  148 mm (as printed)\n4 x M5x12 side screws"),
-       panel("b_out", front, "B OUT  230 mm\n4 side screws + 4 M4 face clamps"),
-       panel("full", front, "FULL  311 mm\n4 side screws + 8 M4 face clamps"),
+row = [panel("closed", front, "CLOSED  148 mm (as printed)\n2 x M5x12 side screws (A→B)"),
+       panel("b_out", front, "B OUT  230 mm\n2 side screws (A→B)"),
+       panel("full", front, "FULL  311 mm\n4 side screws + 4 M4 face clamps (B→C)"),
        panel("full", back, "FULL, bike side: M6 holes top,\norange = M4 face clamps (heads flush)")]
 W = sum(p.width for p in row); out = Image.new("RGB", (W, row[0].height), "white")
 x = 0
@@ -75,7 +75,7 @@ out.save(O + "v15_overview.png")
 
 # close-ups of the right-hand side
 side = rot(-82, 8)
-a = panel("closed", side, "CLOSED, right side: both M5x12; the B-to-C screw\ngoes in through the 12 mm hole in A", 4.0, (760, 520), (65, -95, 10))
+a = panel("closed", side, "CLOSED, right side: the M5x12 A-to-B lock screw\n(no access holes in A any more)", 4.0, (760, 520), (65, -95, 10))
 b = panel("full", side, "FULL, right side: M5x12 locks A to B,\nM5x12 locks B to C", 2.6, (760, 520), (60, -175, 10))
 out = Image.new("RGB", (1520, 580), "white"); out.paste(a, (0, 0)); out.paste(b, (760, 0)); out.save(O + "v15_side_lock_detail.png")
 

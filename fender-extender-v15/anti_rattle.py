@@ -18,11 +18,10 @@ by_f = g.B_CLOSED_Y + g.B_TRAVEL; cy_f = by_f + g.C_IN_B + g.C_TRAVEL; cy_c = g.
 xab = sum(g.AB_BX) / 2
 views = [  # title, x, y-centre closed, y-centre full, z window
     ("B's top bump → A\n(A↔B joint, 2 off)", xab, g.B_CLOSED_Y + g.B_TOP_BUMP, by_f + g.B_TOP_BUMP, (12.5, 20.5)),
-    ("A's bottom bump → B\n(A↔B joint, 2 off)", xab, g.A_BOT_BUMP, g.A_BOT_BUMP, (12.5, 20.5)),
     ("C's top bump → B\n(B↔C joint, centre)", 0.0, cy_c + g.C_TOP_BUMP, cy_f + g.C_TOP_BUMP, (9.5, 17.5)),
     ("B's bottom bump → C\n(B↔C joint, centre)", 0.0, g.B_CLOSED_Y + g.B_BOT_BUMP, by_f + g.B_BOT_BUMP, (9.5, 17.5)),
 ]
-fig, axs = plt.subplots(2, 4, figsize=(18, 10.5))
+fig, axs = plt.subplots(2, 3, figsize=(14, 10.5))
 for j, (t, x, yc, yf, zw) in enumerate(views):
     for i, (st, y) in enumerate((("closed", yc), ("full", yf))):
         ax = axs[i, j]; cut(ax, st, x, y - 11, y + 11, *zw)

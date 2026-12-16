@@ -18,7 +18,7 @@ OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "out")
 os.makedirs(OUT, exist_ok=True)
 GAP = 0.45                       # print-in-place gap, all round
 T = 2.5                          # front / back walls
-CLR_D, CB_D, ACCESS_D, PILOT_D = 5.5, 10.0, 12.0, 4.2
+CLR_D, CB_D, PILOT_D = 5.5, 10.0, 4.2
 SEAT = 4.0
 SCREW_L = 12.0
 
@@ -47,7 +47,9 @@ MOUNT_X, MOUNT_Y, MOUNT_D, BOSS_D = 55.0, 13.0, 6.6, 22.0
 B_PILOT, C_PILOT = 28.0, 8.0
 A_BHOLES = [B_CLOSED_Y + B_PILOT, B_CLOSED_Y + B_TRAVEL + B_PILOT]                 # 54 / 136
 B_CHOLES = [C_IN_B + C_PILOT, C_IN_B + C_TRAVEL + C_PILOT]                         # 12 / 93
-A_ACCESS = [B_CLOSED_Y + B_CHOLES[0], B_CLOSED_Y + B_TRAVEL + B_CHOLES[0]]         # 38 / 120
+# No access holes in A (removed on request): the B->C screw for closed / B out (B y 12) could only
+# be reached through them, so that hole is dropped too. C is screw-locked only at full length.
+B_CHOLES_USED = [B_CHOLES[1]]
 
 # ---- captive tab / groove ----
 TAB_Y0, TAB_Y1, TAB_OUT, TAB_H = 0.5, 5.5, 1.05, 3.0     # on the inner part, its local Y
@@ -114,8 +116,6 @@ AB_X = (28.0, 44.0)                 # tip, root (|x|)
 AB_BX = (29.0, 33.0)                # bump |x|
 B_TOP_TONGUE = (4.0, 18.0)          # B-local y
 B_TOP_BUMP = 11.0
-A_BOT_TONGUE = (128.0, 142.0)       # A y
-A_BOT_BUMP = 135.0
 # B-to-C joint: bridges (fixed both ends) across the middle, one bump in the centre
 BC_X = 22.0                         # bridge from -22 to +22
 BC_BX = 2.5                         # bump from -2.5 to +2.5
@@ -190,13 +190,10 @@ def bridge_cuts(ya, yb, wall):
 # The side screws hold one end of each overlap; the face clamp holds the other end, so each
 # joint is held at two points along its length.
 FC_CS_D, FC_CLR_D, FC_PILOT_D = 8.4, 4.5, 3.3      # M4 countersunk (ISO 10642), self-tapping pilot
-# two clamp rows per joint, one at each end of the overlap, so each end is held both ways
+# two clamp rows on the B-C joint (A-B face clamps removed on request), one at each end of the overlap
 # (screw pulls back, back wall pushes forward)
-AB_FC_X, AB_FC_B = 49.5, (5.0, 33.0)               # |x|; B-local y (A-y 113 and 141 when B is out)
-AB_FC_L = 12.0
 BC_FC_X, BC_FC_B = 39.5, (99.0, 114.0)             # |x|; B-local y (C-local 14 and 29 at full)
 BC_FC_L = 10.0
-AB_FC_A = [B_CLOSED_Y + B_TRAVEL + y for y in AB_FC_B]      # holes in A's back wall
 BC_FC_C = [y - C_IN_B - C_TRAVEL for y in BC_FC_B]          # pilots in C's back rails
 
 
@@ -211,10 +208,6 @@ def face_screws(state):
     by, cy = offsets(state)
     out = []
     for s in (-1, 1):
-        for yb in (AB_FC_B if state in ("b_out", "full") else ()):
-            x, y = s * AB_FC_X, by + yb
-            head = cq.Workplane("XY").add(cq.Solid.makeCone(4.0, 0, 4.0, cq.Vector(x, y, A_Z0 + 0.2), cq.Vector(0, 0, 1)))
-            out.append(("A>B face", head.union(zcyl(4.0, x, y, A_Z0 + 0.2, A_Z0 + 0.2 + AB_FC_L))))
         for yb in (BC_FC_B if state == "full" else ()):
             x, y = s * BC_FC_X, by + yb
             head = cq.Workplane("XY").add(cq.Solid.makeCone(4.0, 0, 4.0, cq.Vector(x, y, B_Z0 + 0.2), cq.Vector(0, 0, 1)))
@@ -228,7 +221,6 @@ def bump_solids(state):
     out = []
     for s in (-1, 1):
         out.append(("B top -> A", bump(s * AB_BX[0], s * AB_BX[1], by + B_TOP_BUMP, WALL_B[1], +1)))
-        out.append(("A bottom -> B", bump(s * AB_BX[0], s * AB_BX[1], A_BOT_BUMP, WALL_A[0], -1)))
     out.append(("C top -> B", bump(-BC_BX, BC_BX, cy + C_TOP_BUMP, WALL_C[1], +1)))
     out.append(("B bottom -> C", bump(-BC_BX, BC_BX, by + B_BOT_BUMP, WALL_B[0], -1)))
     return out
@@ -245,16 +237,10 @@ def plate_a(bumps=True):
         a = a.cut(zcyl(MOUNT_D + 1.2, s * MOUNT_X, MOUNT_Y, D - 0.6, D + 1))
         for y in A_BHOLES:
             a = screw_hole(a, s, y, a_half(y), A_IN)
-        for y in A_ACCESS:
-            a = a.cut(xcyl(ACCESS_D, s * (A_IN - 1), s * (A_TOP_HALF + 1), y, SCREW_Z))
         g0 = B_CLOSED_Y + TAB_Y0 - OVER
         g1 = B_CLOSED_Y + B_TRAVEL + TAB_Y1 + OVER
         a = a.cut(box(s * (A_IN - 0.5), s * (A_IN + GROOVE_DEPTH), g0, g1, SCREW_Z - GROOVE_H / 2, SCREW_Z + GROOVE_H / 2))
-        for y in AB_FC_A:
-            a = a.cut(cs_hole(s * AB_FC_X, y, A_Z0))
         if bumps:
-            a = a.cut(cantilever_cuts(s, *A_BOT_TONGUE, WALL_A))
-            if BUMP_SOLID: a = a.union(bump(s * AB_BX[0], s * AB_BX[1], A_BOT_BUMP, WALL_A[0], -1))
             a = a.cut(pocket(s * AB_BX[0], s * AB_BX[1], B_CLOSED_Y + B_TOP_BUMP, WALL_A[0], +1))
     return a
 
@@ -265,19 +251,16 @@ def plate_b(bumps=True):
     for s in (-1, 1):
         b = b.union(tab(s, B_HALF, TAB_Y0, TAB_Y1, SCREW_Z))
         b = b.cut(xcyl(PILOT_D, s * (B_HALF - 9.0), s * (B_HALF + 2), B_PILOT, SCREW_Z))
-        for y in B_CHOLES:
+        for y in B_CHOLES_USED:
             b = screw_hole(b, s, y, b_half(y), B_IN)
         g0 = C_IN_B + TAB_Y0 - OVER
         g1 = C_IN_B + C_TRAVEL + TAB_Y1 + OVER
         b = b.cut(box(s * (B_IN - 0.5), s * (B_IN + GROOVE_DEPTH), g0, g1, SCREW_Z - GROOVE_H / 2, SCREW_Z + GROOVE_H / 2))
-        for y in AB_FC_B:
-            b = b.cut(zcyl(FC_PILOT_D, s * AB_FC_X, y, B_Z0 - 1, B_Z0 + AB_FC_L - 1.5))
         for y in BC_FC_B:
             b = b.cut(cs_hole(s * BC_FC_X, y, B_Z0))
         if bumps:
             b = b.cut(cantilever_cuts(s, *B_TOP_TONGUE, WALL_B))
             if BUMP_SOLID: b = b.union(bump(s * AB_BX[0], s * AB_BX[1], B_TOP_BUMP, WALL_B[1], +1))
-            b = b.cut(pocket(s * AB_BX[0], s * AB_BX[1], A_BOT_BUMP - B_CLOSED_Y, WALL_B[1], -1))
     if bumps:
         b = b.cut(bridge_cuts(*B_BOT_TONGUE, WALL_B))
         if BUMP_SOLID: b = b.union(bump(-BC_BX, BC_BX, B_BOT_BUMP, WALL_B[0], -1))
@@ -323,11 +306,11 @@ def lock_screws(state):
     db, dc = STATES[state]
     by = B_CLOSED_Y + db
     ay = A_BHOLES[0] if db == 0 else A_BHOLES[1]
-    cyb = B_CHOLES[0] if dc == 0 else B_CHOLES[1]
     out = []
     for s in (-1, 1):
         out.append(("A>B", s, ay, A_IN + SEAT))
-        out.append(("B>C", s, by + cyb, B_IN + SEAT))
+        if dc != 0:
+            out.append(("B>C", s, by + B_CHOLES[1], B_IN + SEAT))
     return out
 
 
@@ -385,7 +368,7 @@ if __name__ == "__main__":
         r["plate_overlap_mm3_without_bumps"] = {f"{n[i]}-{n[j]}": round(vol(bare[n[i]].intersect(bare[n[j]])), 3)
                                                 for i in range(3) for j in range(i + 1, 3)}
         # a bump is "engaged" when it digs into the opposite part (spring bent), "in pocket" when it doesn't
-        other = {"B top -> A": "A", "A bottom -> B": "B", "C top -> B": "B", "B bottom -> C": "C"}
+        other = {"B top -> A": "A", "C top -> B": "B", "B bottom -> C": "C"}
         eng = {}
         for nm, bs in bump_solids(st):
             v = vol(bs.intersect(parts[other[nm]]))
