@@ -1,0 +1,177 @@
+{
+ "plate_A": {
+  "size_mm": [
+   150.0,
+   148.0,
+   15.0
+  ],
+  "volume_cm3": 138.5,
+  "valid": true,
+  "solids": 1
+ },
+ "plate_B": {
+  "size_mm": [
+   111.0,
+   122.0,
+   11.2
+  ],
+  "volume_cm3": 59.8,
+  "valid": true,
+  "solids": 1
+ },
+ "plate_C": {
+  "size_mm": [
+   90.1,
+   118.0,
+   6.4
+  ],
+  "volume_cm3": 26.7,
+  "valid": true,
+  "solids": 1
+ },
+ "closed": {
+  "overall_length_mm": 148.0,
+  "plate_overlap_mm3_without_bumps": {
+   "A-B": 0,
+   "A-C": 0,
+   "B-C": 0
+  },
+  "bumps": {
+   "B top -> A": [
+    "in pocket",
+    "in pocket"
+   ],
+   "C top -> B": [
+    "in pocket"
+   ]
+  },
+  "screws": [
+   {
+    "screw": "A>B",
+    "side": -1,
+    "y": 54.0,
+    "hits_plastic_outside_pilot_mm3": 34.11,
+    "tube_meets": {
+     "A": 7.6,
+     "B": 94.3
+    },
+    "thread_length_mm": 8.55
+   },
+   {
+    "screw": "A>B",
+    "side": 1,
+    "y": 54.0,
+    "hits_plastic_outside_pilot_mm3": 34.11,
+    "tube_meets": {
+     "A": 7.6,
+     "B": 94.3
+    },
+    "thread_length_mm": 8.55
+   }
+  ]
+ },
+ "b_out": {
+  "overall_length_mm": 230.0,
+  "plate_overlap_mm3_without_bumps": {
+   "A-B": 0,
+   "A-C": 0,
+   "B-C": 0
+  },
+  "bumps": {
+   "B top -> A": [
+    "engaged",
+    "engaged"
+   ],
+   "C top -> B": [
+    "in pocket"
+   ]
+  },
+  "screws": [
+   {
+    "screw": "A>B",
+    "side": -1,
+    "y": 136.0,
+    "hits_plastic_outside_pilot_mm3": 34.11,
+    "tube_meets": {
+     "A": 11.2,
+     "B": 94.3
+    },
+    "thread_length_mm": 8.55
+   },
+   {
+    "screw": "A>B",
+    "side": 1,
+    "y": 136.0,
+    "hits_plastic_outside_pilot_mm3": 34.11,
+    "tube_meets": {
+     "A": 11.2,
+     "B": 94.3
+    },
+    "thread_length_mm": 8.55
+   }
+  ]
+ },
+ "full": {
+  "overall_length_mm": 311.0,
+  "plate_overlap_mm3_without_bumps": {
+   "A-B": 0,
+   "A-C": 0,
+   "B-C": 0
+  },
+  "bumps": {
+   "B top -> A": [
+    "engaged",
+    "engaged"
+   ],
+   "C top -> B": [
+    "engaged"
+   ]
+  },
+  "screws": [
+   {
+    "screw": "A>B",
+    "side": -1,
+    "y": 136.0,
+    "hits_plastic_outside_pilot_mm3": 34.11,
+    "tube_meets": {
+     "A": 11.2,
+     "B": 94.3
+    },
+    "thread_length_mm": 8.55
+   },
+   {
+    "screw": "B>C",
+    "side": -1,
+    "y": 201.0,
+    "hits_plastic_outside_pilot_mm3": 16.31,
+    "tube_meets": {
+     "B": 5.9,
+     "C": 57.8
+    },
+    "thread_length_mm": 7.55
+   },
+   {
+    "screw": "A>B",
+    "side": 1,
+    "y": 136.0,
+    "hits_plastic_outside_pilot_mm3": 34.11,
+    "tube_meets": {
+     "A": 11.2,
+     "B": 94.3
+    },
+    "thread_length_mm": 8.55
+   },
+   {
+    "screw": "B>C",
+    "side": 1,
+    "y": 201.0,
+    "hits_plastic_outside_pilot_mm3": 16.31,
+    "tube_meets": {
+     "B": 5.9,
+     "C": 57.8
+    },
+    "thread_length_mm": 7.55
+   }
+  ]
+ }
+}

@@ -1,0 +1,60 @@
+{
+ "case": "seated",
+ "mesh_nodes": 17491,
+ "tets": 55442,
+ "mass_kg_incl_plate": 0.526,
+ "modes_hz": [
+  11.5,
+  48.9,
+  90.2,
+  116.3,
+  150.2,
+  185.1
+ ],
+ "mode1": {
+  "dominant_direction": "Z",
+  "rel_amp_at_A_bottom": 0.093,
+  "rel_amp_at_B_bottom": 0.343,
+  "rel_amp_at_C_bottom": 1.0
+ },
+ "support": "bolts",
+ "10g_up_down": {
+  "max_von_mises_MPa": 64.46,
+  "at_xyz_mm": [
+   0.9,
+   213.2,
+   7.6
+  ],
+  "peak_at_contact_pad_edges_MPa": 42.49,
+  "max_at_bolt_clamp_MPa": 12.1,
+  "max_deflection_mm": 23.485,
+  "SF_vs_25MPa_across_layers": 0.4,
+  "SF_vs_40MPa_along_layers": 0.6
+ },
+ "5g_sideways": {
+  "max_von_mises_MPa": 2.99,
+  "at_xyz_mm": [
+   -44.2,
+   200.4,
+   9.0
+  ],
+  "peak_at_contact_pad_edges_MPa": 2.03,
+  "max_at_bolt_clamp_MPa": 0.86,
+  "max_deflection_mm": 0.107,
+  "SF_vs_25MPa_across_layers": 8.3,
+  "SF_vs_40MPa_along_layers": 13.4
+ },
+ "5g_fore_aft": {
+  "max_von_mises_MPa": 1.63,
+  "at_xyz_mm": [
+   -44.2,
+   200.4,
+   9.0
+  ],
+  "peak_at_contact_pad_edges_MPa": 1.03,
+  "max_at_bolt_clamp_MPa": 0.17,
+  "max_deflection_mm": 0.023,
+  "SF_vs_25MPa_across_layers": 15.4,
+  "SF_vs_40MPa_along_layers": 24.6
+ }
+}
