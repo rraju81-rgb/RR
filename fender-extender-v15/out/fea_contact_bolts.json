@@ -1,60 +1,60 @@
 {
  "case": "contact",
- "mesh_nodes": 21222,
- "tets": 69041,
- "mass_kg_incl_plate": 0.593,
+ "mesh_nodes": 22910,
+ "tets": 75496,
+ "mass_kg_incl_plate": 0.591,
  "modes_hz": [
-  21.6,
-  80.7,
-  132.8,
-  141.7,
-  234.0,
-  296.3
+  21.5,
+  85.3,
+  134.1,
+  141.5,
+  236.5,
+  299.7
  ],
  "mode1": {
   "dominant_direction": "Z",
-  "rel_amp_at_A_bottom": 0.134,
-  "rel_amp_at_B_bottom": 0.388,
+  "rel_amp_at_A_bottom": 0.133,
+  "rel_amp_at_B_bottom": 0.387,
   "rel_amp_at_C_bottom": 1.0
  },
  "support": "bolts",
  "10g_up_down": {
-  "max_von_mises_MPa": 11.42,
+  "max_von_mises_MPa": 11.69,
   "at_xyz_mm": [
-   22.3,
-   210.4,
-   15.6
+   0.9,
+   213.5,
+   11.0
   ],
-  "peak_at_contact_pad_edges_MPa": 17.8,
-  "max_at_bolt_clamp_MPa": 8.92,
-  "max_deflection_mm": 6.765,
-  "SF_vs_25MPa_across_layers": 2.2,
-  "SF_vs_40MPa_along_layers": 3.5
+  "peak_at_contact_pad_edges_MPa": 19.33,
+  "max_at_bolt_clamp_MPa": 7.58,
+  "max_deflection_mm": 6.832,
+  "SF_vs_25MPa_across_layers": 2.1,
+  "SF_vs_40MPa_along_layers": 3.4
  },
  "5g_sideways": {
-  "max_von_mises_MPa": 0.92,
+  "max_von_mises_MPa": 1.26,
   "at_xyz_mm": [
    -0.6,
    213.7,
    11.3
   ],
-  "peak_at_contact_pad_edges_MPa": 1.05,
-  "max_at_bolt_clamp_MPa": 0.81,
+  "peak_at_contact_pad_edges_MPa": 1.07,
+  "max_at_bolt_clamp_MPa": 0.7,
   "max_deflection_mm": 0.075,
-  "SF_vs_25MPa_across_layers": 27.1,
-  "SF_vs_40MPa_along_layers": 43.4
+  "SF_vs_25MPa_across_layers": 19.9,
+  "SF_vs_40MPa_along_layers": 31.8
  },
  "5g_fore_aft": {
-  "max_von_mises_MPa": 0.73,
+  "max_von_mises_MPa": 0.94,
   "at_xyz_mm": [
    -0.6,
    213.7,
    11.3
   ],
-  "peak_at_contact_pad_edges_MPa": 0.44,
-  "max_at_bolt_clamp_MPa": 0.19,
+  "peak_at_contact_pad_edges_MPa": 0.46,
+  "max_at_bolt_clamp_MPa": 0.18,
   "max_deflection_mm": 0.012,
-  "SF_vs_25MPa_across_layers": 34.1,
-  "SF_vs_40MPa_along_layers": 54.6
+  "SF_vs_25MPa_across_layers": 26.6,
+  "SF_vs_40MPa_along_layers": 42.5
  }
 }

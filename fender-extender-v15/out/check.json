@@ -5,7 +5,7 @@
    148.0,
    19.8
   ],
-  "volume_cm3": 170.6,
+  "volume_cm3": 170.2,
   "valid": true,
   "solids": 1
  },
@@ -15,7 +15,7 @@
    122.0,
    15.1
   ],
-  "volume_cm3": 82.3,
+  "volume_cm3": 81.5,
   "valid": true,
   "solids": 1
  },
@@ -25,7 +25,7 @@
    118.0,
    9.2
   ],
-  "volume_cm3": 37.0,
+  "volume_cm3": 36.7,
   "valid": true,
   "solids": 1
  },
@@ -60,7 +60,7 @@
     "hits_plastic_outside_pilot_mm3": 43.64,
     "tube_meets": {
      "A": 49.1,
-     "B": 186.0
+     "B": 185.8
     },
     "thread_length_mm": 7.55
    },
@@ -82,7 +82,7 @@
     "hits_plastic_outside_pilot_mm3": 43.64,
     "tube_meets": {
      "A": 49.1,
-     "B": 186.0
+     "B": 185.8
     },
     "thread_length_mm": 7.55
    },
@@ -130,7 +130,7 @@
     "hits_plastic_outside_pilot_mm3": 43.64,
     "tube_meets": {
      "A": 58.9,
-     "B": 186.0
+     "B": 185.8
     },
     "thread_length_mm": 7.55
    },
@@ -152,7 +152,7 @@
     "hits_plastic_outside_pilot_mm3": 43.64,
     "tube_meets": {
      "A": 58.9,
-     "B": 186.0
+     "B": 185.8
     },
     "thread_length_mm": 7.55
    },
@@ -166,6 +166,42 @@
      "C": 187.1
     },
     "thread_length_mm": 7.55
+   },
+   {
+    "screw": "A>B face",
+    "hits_mm3": {
+     "A": 0.34,
+     "B": 37.12,
+     "C": 0
+    },
+    "thread_mm": 9.25
+   },
+   {
+    "screw": "A>B face",
+    "hits_mm3": {
+     "A": 0.34,
+     "B": 37.12,
+     "C": 0
+    },
+    "thread_mm": 9.25
+   },
+   {
+    "screw": "A>B face",
+    "hits_mm3": {
+     "A": 0.34,
+     "B": 37.12,
+     "C": 0
+    },
+    "thread_mm": 9.25
+   },
+   {
+    "screw": "A>B face",
+    "hits_mm3": {
+     "A": 0.34,
+     "B": 37.12,
+     "C": 0
+    },
+    "thread_mm": 9.25
    }
   ]
  },
@@ -200,7 +236,7 @@
     "hits_plastic_outside_pilot_mm3": 43.64,
     "tube_meets": {
      "A": 58.9,
-     "B": 186.0
+     "B": 185.8
     },
     "thread_length_mm": 7.55
    },
@@ -222,7 +258,7 @@
     "hits_plastic_outside_pilot_mm3": 43.64,
     "tube_meets": {
      "A": 58.9,
-     "B": 186.0
+     "B": 185.8
     },
     "thread_length_mm": 7.55
    },
@@ -236,6 +272,78 @@
      "C": 187.1
     },
     "thread_length_mm": 7.55
+   },
+   {
+    "screw": "A>B face",
+    "hits_mm3": {
+     "A": 0.34,
+     "B": 37.12,
+     "C": 0
+    },
+    "thread_mm": 9.25
+   },
+   {
+    "screw": "A>B face",
+    "hits_mm3": {
+     "A": 0.34,
+     "B": 37.12,
+     "C": 0
+    },
+    "thread_mm": 9.25
+   },
+   {
+    "screw": "B>C face",
+    "hits_mm3": {
+     "A": 0,
+     "B": 0.34,
+     "C": 30.81
+    },
+    "thread_mm": 7.68
+   },
+   {
+    "screw": "B>C face",
+    "hits_mm3": {
+     "A": 0,
+     "B": 0.34,
+     "C": 30.81
+    },
+    "thread_mm": 7.68
+   },
+   {
+    "screw": "A>B face",
+    "hits_mm3": {
+     "A": 0.34,
+     "B": 37.12,
+     "C": 0
+    },
+    "thread_mm": 9.25
+   },
+   {
+    "screw": "A>B face",
+    "hits_mm3": {
+     "A": 0.34,
+     "B": 37.12,
+     "C": 0
+    },
+    "thread_mm": 9.25
+   },
+   {
+    "screw": "B>C face",
+    "hits_mm3": {
+     "A": 0,
+     "B": 0.34,
+     "C": 30.81
+    },
+    "thread_mm": 7.68
+   },
+   {
+    "screw": "B>C face",
+    "hits_mm3": {
+     "A": 0,
+     "B": 0.34,
+     "C": 30.81
+    },
+    "thread_mm": 7.68
    }
   ]
  }

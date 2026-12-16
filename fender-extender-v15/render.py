@@ -65,9 +65,9 @@ def panel(st, R, title, scale=1.6, size=(560, 640), center=(0, -160, 10), screws
 
 front = rot(-25, 20); back = rot(180 + 25, 20)
 row = [panel("closed", front, "CLOSED  148 mm (as printed)\n4 x M5x12 side screws"),
-       panel("b_out", front, "B OUT  230 mm\nsame 4 screws"),
-       panel("full", front, "FULL  311 mm\nsame 4 screws"),
-       panel("full", back, "FULL, bike side\nM6 holes top, plate slots bottom")]
+       panel("b_out", front, "B OUT  230 mm\n4 side screws + 4 M4 face clamps"),
+       panel("full", front, "FULL  311 mm\n4 side screws + 8 M4 face clamps"),
+       panel("full", back, "FULL, bike side: M6 holes top,\norange = M4 face clamps (heads flush)")]
 W = sum(p.width for p in row); out = Image.new("RGB", (W, row[0].height), "white")
 x = 0
 for p in row: out.paste(p, (x, 0)); x += p.width

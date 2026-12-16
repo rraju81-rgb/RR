@@ -156,16 +156,70 @@ def slant_slot(x0, x1, y0, wall):
     return yz_prism(pts, x0, x1)
 
 
+BUMP_SOLID = True                   # False in the FE model: a bump only slides on the opposite wall with ~5 N
+                                    # behind it, so it must not be glued there as a load path
+RELIEF_D = 2.4                      # round end on each slot = no sharp corner where the tongue bends
+
+
+def relief(x, y0, wall):
+    """round hole along the 45 deg slot line at a slot end"""
+    zl, zh = wall[0] - 0.3, wall[1] + 0.3
+    sh = zh - zl
+    cyl = cq.Solid.makeCylinder(RELIEF_D / 2, sh * 2 ** 0.5, cq.Vector(x, y0 + SLOT_W / 2, zh), cq.Vector(0, 1, -1))
+    return cq.Workplane("XY").add(cyl)
+
+
 def cantilever_cuts(s, ya, yb, wall):
     tip, root = AB_X
     c = box(s * (tip - SLOT_W), s * tip, ya - SLOT_W, yb + SLOT_W + 3.5, wall[0] - 0.3, wall[1] + 0.3)
     c = c.union(slant_slot(s * (tip - SLOT_W), s * root, ya - SLOT_W, wall))
     c = c.union(slant_slot(s * (tip - SLOT_W), s * root, yb, wall))
+    c = c.union(relief(s * root, ya - SLOT_W, wall)).union(relief(s * root, yb, wall))
     return c
 
 
 def bridge_cuts(ya, yb, wall):
-    return slant_slot(-BC_X, BC_X, ya - SLOT_W, wall).union(slant_slot(-BC_X, BC_X, yb, wall))
+    c = slant_slot(-BC_X, BC_X, ya - SLOT_W, wall).union(slant_slot(-BC_X, BC_X, yb, wall))
+    for x in (-BC_X, BC_X):
+        c = c.union(relief(x, ya - SLOT_W, wall)).union(relief(x, yb, wall))
+    return c
+
+
+# ---- face clamps: countersunk M4 from the BIKE side, pulling the inner plate back against the
+# outer plate's back wall (the same way the bumps push). Used when extended.
+# The side screws hold one end of each overlap; the face clamp holds the other end, so each
+# joint is held at two points along its length.
+FC_CS_D, FC_CLR_D, FC_PILOT_D = 8.4, 4.5, 3.3      # M4 countersunk (ISO 10642), self-tapping pilot
+# two clamp rows per joint, one at each end of the overlap, so each end is held both ways
+# (screw pulls back, back wall pushes forward)
+AB_FC_X, AB_FC_B = 49.5, (5.0, 33.0)               # |x|; B-local y (A-y 113 and 141 when B is out)
+AB_FC_L = 12.0
+BC_FC_X, BC_FC_B = 39.5, (99.0, 114.0)             # |x|; B-local y (C-local 14 and 29 at full)
+BC_FC_L = 10.0
+AB_FC_A = [B_CLOSED_Y + B_TRAVEL + y for y in AB_FC_B]      # holes in A's back wall
+BC_FC_C = [y - C_IN_B - C_TRAVEL for y in BC_FC_B]          # pilots in C's back rails
+
+
+def cs_hole(x, y, z_face):
+    """countersunk clearance hole from the back face (z_face, head side) going +z"""
+    cone = cq.Workplane("XY").add(cq.Solid.makeCone(FC_CS_D / 2, 0, FC_CS_D / 2, cq.Vector(x, y, z_face - 0.01), cq.Vector(0, 0, 1)))
+    return cone.union(zcyl(FC_CLR_D, x, y, z_face - 1, z_face + T + 1)).union(zcyl(FC_CS_D, x, y, z_face - 1, z_face))
+
+
+def face_screws(state):
+    """(name, solid, z of head) for the face clamps that apply in this state"""
+    by, cy = offsets(state)
+    out = []
+    for s in (-1, 1):
+        for yb in (AB_FC_B if state in ("b_out", "full") else ()):
+            x, y = s * AB_FC_X, by + yb
+            head = cq.Workplane("XY").add(cq.Solid.makeCone(4.0, 0, 4.0, cq.Vector(x, y, A_Z0 + 0.2), cq.Vector(0, 0, 1)))
+            out.append(("A>B face", head.union(zcyl(4.0, x, y, A_Z0 + 0.2, A_Z0 + 0.2 + AB_FC_L))))
+        for yb in (BC_FC_B if state == "full" else ()):
+            x, y = s * BC_FC_X, by + yb
+            head = cq.Workplane("XY").add(cq.Solid.makeCone(4.0, 0, 4.0, cq.Vector(x, y, B_Z0 + 0.2), cq.Vector(0, 0, 1)))
+            out.append(("B>C face", head.union(zcyl(4.0, x, y, B_Z0 + 0.2, B_Z0 + 0.2 + BC_FC_L))))
+    return out
 
 
 def bump_solids(state):
@@ -196,9 +250,11 @@ def plate_a(bumps=True):
         g0 = B_CLOSED_Y + TAB_Y0 - OVER
         g1 = B_CLOSED_Y + B_TRAVEL + TAB_Y1 + OVER
         a = a.cut(box(s * (A_IN - 0.5), s * (A_IN + GROOVE_DEPTH), g0, g1, SCREW_Z - GROOVE_H / 2, SCREW_Z + GROOVE_H / 2))
+        for y in AB_FC_A:
+            a = a.cut(cs_hole(s * AB_FC_X, y, A_Z0))
         if bumps:
             a = a.cut(cantilever_cuts(s, *A_BOT_TONGUE, WALL_A))
-            a = a.union(bump(s * AB_BX[0], s * AB_BX[1], A_BOT_BUMP, WALL_A[0], -1))
+            if BUMP_SOLID: a = a.union(bump(s * AB_BX[0], s * AB_BX[1], A_BOT_BUMP, WALL_A[0], -1))
             a = a.cut(pocket(s * AB_BX[0], s * AB_BX[1], B_CLOSED_Y + B_TOP_BUMP, WALL_A[0], +1))
     return a
 
@@ -214,13 +270,17 @@ def plate_b(bumps=True):
         g0 = C_IN_B + TAB_Y0 - OVER
         g1 = C_IN_B + C_TRAVEL + TAB_Y1 + OVER
         b = b.cut(box(s * (B_IN - 0.5), s * (B_IN + GROOVE_DEPTH), g0, g1, SCREW_Z - GROOVE_H / 2, SCREW_Z + GROOVE_H / 2))
+        for y in AB_FC_B:
+            b = b.cut(zcyl(FC_PILOT_D, s * AB_FC_X, y, B_Z0 - 1, B_Z0 + AB_FC_L - 1.5))
+        for y in BC_FC_B:
+            b = b.cut(cs_hole(s * BC_FC_X, y, B_Z0))
         if bumps:
             b = b.cut(cantilever_cuts(s, *B_TOP_TONGUE, WALL_B))
-            b = b.union(bump(s * AB_BX[0], s * AB_BX[1], B_TOP_BUMP, WALL_B[1], +1))
+            if BUMP_SOLID: b = b.union(bump(s * AB_BX[0], s * AB_BX[1], B_TOP_BUMP, WALL_B[1], +1))
             b = b.cut(pocket(s * AB_BX[0], s * AB_BX[1], A_BOT_BUMP - B_CLOSED_Y, WALL_B[1], -1))
     if bumps:
         b = b.cut(bridge_cuts(*B_BOT_TONGUE, WALL_B))
-        b = b.union(bump(-BC_BX, BC_BX, B_BOT_BUMP, WALL_B[0], -1))
+        if BUMP_SOLID: b = b.union(bump(-BC_BX, BC_BX, B_BOT_BUMP, WALL_B[0], -1))
         b = b.cut(pocket(-BC_BX, BC_BX, C_IN_B + C_TOP_BUMP, WALL_B[0], +1))
     return b
 
@@ -241,10 +301,12 @@ def plate_c(bumps=True):
         slot = zcyl(PLATE_D, x0, PLATE_Y, C_Z0 - 1, C_Z1 + 1).union(zcyl(PLATE_D, x1, PLATE_Y, C_Z0 - 1, C_Z1 + 1)) \
             .union(box(x0, x1, PLATE_Y - PLATE_D / 2, PLATE_Y + PLATE_D / 2, C_Z0 - 1, C_Z1 + 1))
         c = c.cut(slot)
+        for y in BC_FC_C:
+            c = c.cut(zcyl(FC_PILOT_D, s * BC_FC_X, y, C_Z0 - 1, B_Z0 + BC_FC_L))
     if bumps:
         c = c.cut(box(-2, 2, C_TOP_TONGUE[0] - 2, C_TOP_TONGUE[1] + 2, C_Z0 - 1, C_Z1 - T))   # free the bridge from the rib
         c = c.cut(bridge_cuts(*C_TOP_TONGUE, WALL_C))
-        c = c.union(bump(-BC_BX, BC_BX, C_TOP_BUMP, WALL_C[1], +1))
+        if BUMP_SOLID: c = c.union(bump(-BC_BX, BC_BX, C_TOP_BUMP, WALL_C[1], +1))
         c = c.cut(pocket(-BC_BX, BC_BX, B_BOT_BUMP - C_IN_B, WALL_C[1], -1))
     return c
 
@@ -337,12 +399,16 @@ if __name__ == "__main__":
             face = B_HALF if nm == "A>B" else C_HALF
             rows.append({"screw": nm, "side": s, "y": y, "hits_plastic_outside_pilot_mm3": round(hit, 2), "tube_meets": through,
                          "thread_length_mm": round(face - (xs - SCREW_L), 2)})
+        for nm, sc in face_screws(st):
+            hit = {k: round(vol(sc.intersect(p)), 2) for k, p in parts.items()}
+            rows.append({"screw": nm, "hits_mm3": hit,
+                         "thread_mm": round(vol(sc.intersect(parts["B" if nm.startswith("A") else "C"])) / (3.14159 * (4.0 ** 2 - FC_PILOT_D ** 2) / 4), 2)})
         r["screws"] = rows
         report[st] = r
         for k, p in parts.items():
             cq.exporters.export(p, os.path.join(OUT, f"_{st}_{k}.stl"), tolerance=0.05)
         allsc = screws[0][1]
-        for _, s in screws[1:]: allsc = allsc.union(s)
+        for _, s in screws[1:] + face_screws(st): allsc = allsc.union(s)
         cq.exporters.export(allsc, os.path.join(OUT, f"screws_{st}.stl"), tolerance=0.05)
     # the single print file: closed, nested, upright
     parts, _, _ = assembly("closed", A, B, Cc)

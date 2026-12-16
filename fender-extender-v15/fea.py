@@ -8,8 +8,11 @@ Model: the three plates in the FULL position joined into one solid by
     back-side pads at both ends of each overlap + the bumps (bonded, = their spring tongues)
   * case "springs": joints lifted off the back wall (above the bumps' preload): only the 4 screws
     and the bump spring tongues connect the plates
-  The plates carry their bumps, which in the FULL position dig into the opposite wall, so the
-  bumps are always part of the model.
+  * case "clamped": side screws + the 8 face-clamp screws (countersunk M4 from the bike side, a
+    row at each end of each overlap) holding each inner plate seated on the back wall (back-side
+    pads at both ends) + bumps. Valid while the screw tension stays below the clamp preload.
+  The bumps themselves are left out (they slide on the opposite wall with only 5-16 N behind
+  them); the tongues and slots stay in. Earlier runs ("seated", "springs") had them glued on.
 Supports: both M6 bosses clamped (bore + 16 mm washer area front and back).
 Plate + light: 0.30 kg spread over the lower 32 mm of plate C's face.
 Material (printed ASA upright, 4 walls / 40 % infill, knocked down): E = 1600 MPa, nu = 0.35,
@@ -22,6 +25,7 @@ from skfem import MeshTet, Basis, ElementVector, ElementTetP2, BilinearForm, asm
 from skfem.models.elasticity import linear_elasticity, lame_parameters
 from skfem.helpers import dot
 import build as g
+g.BUMP_SOLID = False   # bumps slide (spring force ~5-16 N): not a load path in the linear model
 
 E, NU, RHO = 1600.0, 0.35, 1.0e-9   # printed upright: bending runs across the layers
 PLATE_KG, G = 0.30, 9810.0
@@ -39,6 +43,14 @@ solid = parts["A"].union(parts["B"]).union(parts["C"])
 for n, s, y, xs in g.lock_screws("full"):
     solid = solid.union(g.xcyl(7.0, s * (xs + 0.1), s * (xs - g.SCREW_L), y, g.SCREW_Z))
 pads = {"contact": g.contact_pads("full"), "seated": g.contact_pads("full", front=False)}.get(case, [])
+if case == "clamped":
+    pads = g.contact_pads("full", front=False)   # the clamps hold each inner plate seated on the back wall
+    # face clamps (countersunk M4 from the bike side): screw + head as plastic plug, clamped area bridging the gap
+    for nm, sc in g.face_screws("full"):
+        solid = solid.union(sc)
+        bb = sc.val().BoundingBox(); x, y = (bb.xmin + bb.xmax) / 2, (bb.ymin + bb.ymax) / 2
+        z0, z1 = (g.A_Z0 + g.T, g.B_Z0) if nm.startswith("A") else (g.B_Z0 + g.T, g.C_Z0)
+        pads.append(g.zcyl(10.0, x, y, z0, z1))
 if pads:
     for p in pads:
         solid = solid.union(p)
