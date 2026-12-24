@@ -13,7 +13,12 @@ meshed with, so the thin-skin lay-up is checked by hand instead:
 Cases: REV C (4 / 8 / 4, printed PA-CF core), REV D (0.3 / 10 / 0.3, PA-CF core), REV E (the same
 lay-up with the rib support moulded in carbon fibre), REV F (REV E with 8 waves: pitch 18 -> 23.5), REV G
 (8 waves at pitch 22 inside a 10 mm frame) and REV K (a square-wave rib: flat lands joined by webs square to
-the faces, pitch 21.2).
+the faces, pitch 21.2; with the REV M chamfers this is the current blade).
+REV N (printed handle): the carbon is only the 26 cm blade; the whole handle is printed and its two prongs grip
+the blade's throat, bonded and bolted.  The hand is two reactions at the ends of the grip band (fea.GRIP_Y), so
+inside it the moment falls linearly from the clamp moment to zero at the heel; above it the printed section
+carries all of it, then the prongs, which hand it to the blade over the overlap (see printed_handle).  REV C-M
+are checked on their own outline, with carbon down to the butt.
 The same method run on the REV C lay-up (4 / 8 / 4) is compared with its FEA to give calibration factors
 for the skin stress (FEA / beam = 1.4: the throat fillet and plate effects) and the deflection (1.7: shear
 and the flexible handle).  The core is quoted as the plain beam bending stress: its REV C FEA peak was a
@@ -23,6 +28,7 @@ Writes analysis/hand_check.json.
 import json
 import math
 import sys
+from dataclasses import replace
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -30,8 +36,8 @@ sys.path.insert(0, str(ROOT))
 
 import numpy as np  # noqa: E402
 
-from paddle import fea, wave  # noqa: E402
-from paddle.geometry import CONSTRUCTION, DESIGNS, build  # noqa: E402
+from paddle import fea, grip, wave  # noqa: E402
+from paddle.geometry import CONSTRUCTION, DESIGNS, HANDLE, build  # noqa: E402
 
 EF, NUF = fea.CF["E1"], fea.CF["nu12"]
 A = fea.ALLOW
@@ -86,9 +92,10 @@ def section(o, y: float, i_wave: float) -> tuple[float, float, float]:
     return w, EF * i_skin + CORE["E"] * i_core, h + t
 
 
-def beam(o, y_load: float, P: float = 500.0) -> dict:
+def beam(o, y_load: float, P: float = 500.0, y0: float | None = None) -> dict:
+    """The carbon as a cantilever from y0 (default: the top of the hand) to the ball."""
     C = CONSTRUCTION
-    y0 = fea.GRIP_Y[1]
+    y0 = fea.GRIP_Y[1] if y0 is None else y0
     i_wave = wave_I_per_width()
     ys = np.linspace(y0, y_load, 1200)
     secs = [section(o, y, i_wave) for y in ys]
@@ -141,9 +148,129 @@ def skin_strip(p: float, b: float, t: float, n: int = 201) -> dict:
     return dict(stress=float(sig.max()), membrane=float(N / t), deflection=float(w.max()), linear_stress=float(lin))
 
 
+def second_moment(poly) -> tuple[float, float]:
+    """(I about the centroidal x axis, area) of a shapely (Multi)Polygon in the paddle (x, z) plane: bending in z."""
+    A = Az = Az2 = 0.0
+    for g in getattr(poly, "geoms", [poly]):
+        for ring, sign in [(g.exterior, 1.0)] + [(r, -1.0) for r in g.interiors]:
+            x, z = np.array(ring.coords).T
+            cr = x[:-1] * z[1:] - x[1:] * z[:-1]
+            a = cr.sum() / 2
+            k = sign * np.sign(a)
+            A += k * a                                       # = sign * |a|
+            Az += k * ((z[:-1] + z[1:]) * cr).sum() / 6
+            Az2 += k * ((z[:-1] ** 2 + z[:-1] * z[1:] + z[1:] ** 2) * cr).sum() / 12
+    zc = Az / A
+    return Az2 - A * zc ** 2, A
+
+
+def printed_section(mesh, y: float, walls: float | None = None) -> dict:
+    """Section of the printed handle at height y (the blade, where it is in the slot, is not part of it): solid, or
+    only the outer `walls` band where the handle is printed with infill (the infill is ignored)."""
+    from shapely.geometry import Polygon
+    sec = grip.cross_section(mesh, y)
+    if walls:
+        outer = Polygon(max(getattr(sec, "geoms", [sec]), key=lambda g: g.area).exterior)
+        sec = outer.difference(outer.buffer(-walls))
+    I, A = second_moment(sec)
+    zmax = max(abs(sec.bounds[1]), abs(sec.bounds[3]))
+    return dict(I=I, area=A, zmax=zmax, Z=I / zmax)
+
+
+def printed_handle(o, cal: dict) -> dict:
+    """REV N checks of the printed handle, its socket over the blade's throat and the carbon round it.
+
+    The hand is two reactions at the ends of the grip band, so inside it the moment falls linearly from the clamp
+    moment to zero at the heel.  Above the hand the whole moment passes through the printed section, then through
+    the two prongs; within 10 mm of the blade's end they carry all of it (the blade picks its share up over that
+    length), beyond it prongs and blade share it in proportion to EI.  The bond transfers the moment from the
+    prongs into the blade over the overlap (average shear); the bolts clamp the bond and hold the handle on if it
+    lets go (their bearing in the prongs alone)."""
+    C, sp, H = CONSTRUCTION, o.spec, HANDLE
+    mesh = grip.handle_mesh(grip.DEFAULT)
+    y_heel, y_top = fea.GRIP_Y
+    y_end, y_tip = sp.handle_length, H.top                     # the blade's end, the prong tips
+    i_wave = wave_I_per_width()
+    h, t = C.core_t / 2, C.face_t
+    zone = y_end + 10.0                                        # the prongs carry the whole moment up to here
+    secs = dict(walls_below_solid=(H.solid_from - 1.0, printed_section(mesh, H.solid_from - 1.0, H.walls)),
+                top_of_hand=(y_top, printed_section(mesh, y_top)),
+                collar=(y_end - 1.0, printed_section(mesh, y_end - 1.0)))
+    zs = [(y, printed_section(mesh, y)) for y in np.arange(y_end + 0.5, zone + 0.01, 0.5)]
+    secs["prongs_first_10mm"] = min(zs, key=lambda q: q[1]["Z"])
+    bolts = {yb: printed_section(mesh, yb) for yb in H.bolt_y}
+    # the bond: the faces of the slot (both faces of the blade inside the socket)
+    yy = np.arange(y_end + 0.25, y_tip, 0.5)
+    sil = grip.silhouettes(mesh)["face"]
+    width = np.interp(yy, sil[: len(sil) // 2, 1], 2 * sil[: len(sil) // 2, 0])
+    blade_w = np.array([2 * o.half_width_at(y) for y in yy])
+    a_face = float(np.sum(np.minimum(width, blade_w)) * 0.5) - len(H.bolt_y) * math.pi * H.bolt_hole ** 2 / 4
+    # the bolts on their own: bearing of the shank in each prong (less the counterbore / nut pocket)
+    z_out = mesh.metadata["z_out"]
+    prong_t = z_out - H.slot(sp)[0] / 2
+    t_bear = prong_t - max(H.cbore_depth, H.nut_depth)
+    arm = H.slot(sp)[0] / 2 + prong_t / 2 + H.slot(sp)[0] / 2 + prong_t / 2     # prong centroid to prong centroid
+    n_bolt = len(H.bolt_y)
+    M_bolts = n_bolt * H.allow_bearing * 4.0 * t_bear * arm
+    res = dict(material=H.material, walls_mm=H.walls, infill_below=H.infill, solid_from=H.solid_from, E=H.E,
+               allow_across_layers=H.allow_layers, allow_bearing=H.allow_bearing, bond_allow=H.bond_allow,
+               grip_band=[y_heel, y_top], blade_from=y_end, prong_tips=y_tip, transfer_zone_to=zone,
+               sections={k: dict(y=round(y, 1), **{q: round(v, 1) for q, v in d.items()}) for k, (y, d) in secs.items()},
+               bolt_sections={str(yb): {q: round(v, 1) for q, v in d.items()} for yb, d in bolts.items()},
+               bond_area_cm2=round(2 * a_face / 100, 1), prong_thickness=round(prong_t, 2),
+               bolts_alone=dict(bearing_length=round(t_bear, 2), arm=round(arm, 2), M_Nm=round(M_bolts / 1000, 1)),
+               print_mass_g=round(grip.print_mass(mesh)["mass_g"], 1), loads={})
+
+    def moment(lc, y):
+        if y >= y_top:
+            return lc.force * (lc.y - y)
+        return lc.force * (lc.y - y_top) * max(y - y_heel, 0.0) / (y_top - y_heel)
+
+    for lc in fea.LOADS:
+        r = dict(M_top_Nm=round(moment(lc, y_top) / 1000, 1), heel_force_N=round(moment(lc, y_top) / (y_top - y_heel)))
+        for k, (y, d) in secs.items():
+            sig = moment(lc, y) / d["Z"]
+            r[k] = dict(y=round(y, 1), M_Nm=round(moment(lc, y) / 1000, 1), stress=round(sig, 1),
+                        rf=round(H.allow_layers / sig, 2))
+        r["at_bolts"] = []
+        for yb, d in bolts.items():
+            ei_p, ei_b = H.E * d["I"], section(o, yb, i_wave)[1]
+            share = ei_p / (ei_p + ei_b)
+            Mb = moment(lc, yb)
+            sig = share * Mb / d["Z"]
+            w = 2 * o.half_width_at(yb)                          # the carbon round the bolt hole: net section, Kt 3
+            skin = EF * (1 - share) * Mb * (h + t) / ei_b * w / (w - H.bolt_hole) * 3.0
+            r["at_bolts"].append(dict(y=yb, prong_share=round(share, 2), stress=round(sig, 1),
+                                      rf=round(H.allow_layers / sig, 2), carbon_skin_at_hole=round(skin),
+                                      rf_carbon=round(A["cf_t"] / skin, 2)))
+        tau = moment(lc, y_end) / (a_face * sp.thickness)
+        r["bond"] = dict(tau_avg=round(tau, 2), rf=round(H.bond_allow / tau, 2))
+        r["bolts_alone_rf"] = round(M_bolts / moment(lc, y_end), 2)
+        Ms = moment(lc, y_tip)                                   # bare carbon where it leaves the socket
+        EI = section(o, y_tip, i_wave)[1]
+        skin = EF * Ms * (h + t) / EI * cal["skin"]
+        core = CORE["E"] * Ms * h / EI
+        r["carbon_at_prong_tips"] = dict(y=y_tip, M_Nm=round(Ms / 1000, 1), skin=round(skin), rf_skin=round(A["cf_c"] / skin, 2),
+                                         core=round(core, 1), rf_core=round(CORE["allow"] / core, 2))
+        r["blade_beyond_socket"] = beam(o, lc.y, y0=y_tip)
+        res["loads"][lc.key] = r
+    # what the handle's weakest section gives in other materials / print orientations (LC2)
+    lc2 = next(lc for lc in fea.LOADS if lc.key == "LC2")
+    worst = min(res["loads"]["LC2"][k]["rf"] for k in secs)
+    res["materials_LC2"] = [dict(case=c, allow=a, rf_500N=round(worst * a / H.allow_layers, 2),
+                                 rf_340N=round(worst * a / H.allow_layers * 500 / 340, 2))
+                            for c, a in (("PETG, butt down (as specified)", 25.0), ("PLA, butt down", 25.0),
+                                         ("PA-CF, butt down", 35.0), ("PETG, printed on its side", 45.0))]
+    res["solid_print_needed"] = dict(
+        walls_only_top_of_hand_rf=round(H.allow_layers / (moment(lc2, y_top) / printed_section(mesh, y_top, H.walls)["Z"]), 2))
+    return res
+
+
 def main() -> None:
     out = {}
-    outlines = {sp.key: build(sp) for sp in DESIGNS}  # plan outlines do not depend on the lay-up
+    # plan outlines do not depend on the lay-up.  REV C-M had carbon down to the butt, so their checks (and the
+    # FEA calibration) run on that outline; REV N's carbon starts at the split line (printed_handle below)
+    outlines = {sp.key: build(replace(sp, body_from=5.0)) for sp in DESIGNS}
     p = 500.0 / (math.pi * 15.0 ** 2)             # ball contact pressure, 500 N on a 30 mm patch
     for tag, kw, core in CASES:
         lay_up(**kw)
@@ -184,6 +311,8 @@ def main() -> None:
     out["allowables_MPa"] = dict(cf_tension=A["cf_t"], cf_compression=A["cf_c"],
                                  **{f"core_{k}": v["allow"] for k, v in CORES.items()})
     lay_up(**LAYUP)
+    CORE.update(CORES["moulded carbon"])
+    out["REV_N_printed_handle"] = printed_handle(build(DESIGNS[0]), cal)
     (ROOT / "analysis" / "hand_check.json").write_text(json.dumps(out, indent=1))
 
     print("calibration FEA / beam (REV C elongated):", out["calibration_fea_over_beam"])
@@ -200,6 +329,22 @@ def main() -> None:
         s = r["skin_between_lands"]
         print(f"  skin between lands under the ball: {s['stress']:.0f} MPa (linear {s['linear_stress']:.0f}), "
               f"deflection {s['deflection']:.3f} mm, RF {s['rf']:.2f}")
+    r = out["REV_N_printed_handle"]
+    print(f"\nREV N printed handle ({r['material']}, solid from y {r['solid_from']:g}, {r['print_mass_g']:.0f} g), blade from "
+          f"y {r['blade_from']:g}, prongs to y {r['prong_tips']:g}, bond {r['bond_area_cm2']} cm2")
+    for lc, v in r["loads"].items():
+        print(f"  {lc}: " + " | ".join(f"{k} {v[k]['stress']:.1f} MPa RF {v[k]['rf']:.2f}" for k in r["sections"]))
+        for b in v["at_bolts"]:
+            print(f"      bolt y {b['y']:g}: prongs carry {b['prong_share']:.0%}, {b['stress']:.1f} MPa RF {b['rf']:.2f}; "
+                  f"carbon at the hole {b['carbon_skin_at_hole']} MPa RF {b['rf_carbon']:.2f}")
+        c = v["carbon_at_prong_tips"]
+        print(f"      bond {v['bond']['tau_avg']:.2f} MPa RF {v['bond']['rf']:.2f} | bolts alone RF {v['bolts_alone_rf']:.2f} | "
+              f"carbon at the prong tips: skin {c['skin']} MPa RF {c['rf_skin']:.2f}, core {c['core']} MPa RF {c['rf_core']:.2f}"
+              f" | blade beyond: skin {v['blade_beyond_socket']['skin_max'] * cal['skin']:.0f} MPa at y "
+              f"{v['blade_beyond_socket']['skin_at_y']:.0f}")
+    for m in r["materials_LC2"]:
+        print(f"  {m['case']:32s} weakest section RF {m['rf_500N']:.2f} at 500 N, {m['rf_340N']:.2f} at 340 N")
+    print(f"  walls only (no solid print) at the top of the hand: RF {r['solid_print_needed']['walls_only_top_of_hand_rf']:.2f}")
 
 
 if __name__ == "__main__":

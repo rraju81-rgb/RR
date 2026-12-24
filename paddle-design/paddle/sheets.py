@@ -1,12 +1,12 @@
-"""Engineering drawing sheets (carbon / wave-rib sandwich with the printed grip).
+"""Engineering drawing sheets (26 cm carbon blade, wave-rib sandwich, in a printed handle that grips its throat).
 
 Per paddle:
-  Sheet 1 - A3 landscape general arrangement: front view with the grip, side view with the
-            lay-up, sections A-A (blade, wave core) and B-B (handle in the grip),
+  Sheet 1 - A3 landscape general arrangement: front view with the printed handle, side view with the
+            lay-up, sections A-A (blade, wave core) and B-B (the handle's prongs on the throat),
             isometric view, notes, title block; first-angle projection, 1:2.
   Sheet 2 - A3 portrait full-size (1:1) body profile template with the geometry table.
   Sheet 3 - rib support / core (sheets_construction.core_sheet).
-Shared by both paddles: PB-GR-002 printed grip - paddle interface (sheets_construction.grip_sheet) and
+Shared by both paddles: PB-GR-002 printed handle - blade interface (sheets_construction.grip_sheet) and
 PB-MO-003 rib support stack mould (sheets_mould.mould_sheet).
 """
 from __future__ import annotations
@@ -15,11 +15,12 @@ import numpy as np
 
 from . import wave
 from .geometry import CONSTRUCTION as C
-from .geometry import GRIP, Outline, PaddleSpec
+from .geometry import HANDLE, Outline, PaddleSpec
+from .grip import SOCKET_Y
 from .pictorial import ISOMETRIC, project
 from .svgkit import Doc, View, f, fmt, frame_iso, hatch_pattern, projection_symbol_first_angle
 
-ISSUE = {"rev": "M", "date": "2026-11-28", "drawn": "Claude Code", "status": "ISSUED FOR REVIEW"}
+ISSUE = {"rev": "N", "date": "2026-12-24", "drawn": "Claude Code", "status": "ISSUED FOR REVIEW"}
 SHEETS = 3                                  # sheets per paddle drawing (mould: PB-MO-003, CNC: PB-MO-004/005)
 USAP_SUM, USAP_LEN = 609.6, 431.8          # 24 in (length + width), 17 in (length)
 GREY = "#555"
@@ -114,8 +115,8 @@ def ga_notes(o: Outline, mass: dict | None = None) -> list[str]:
         "ALL DIMENSIONS IN MILLIMETRES. DO NOT SCALE THE DRAWING. UNLESS STATED: LINEAR ±0.5, ANGULAR ±0.5°.",
         "PROFILE SYMMETRICAL ABOUT THE CENTRE LINE. ALL ARCS TANGENT TO ADJOINING EDGES.",
         f"SANDWICH: CF FACE SHEET {fmt(C.face_t)} + WAVE-RIB CORE {fmt(C.core_t)} + CF FACE SHEET {fmt(C.face_t)} = "
-        f"{fmt(sp.thickness)} ±0.2, UNIFORM OVER\nBLADE AND HANDLE. BODY (SHEETS + CORE) FROM y = {fmt(sp.cap_length)} "
-        f"TO THE TIP; GRIP BASE y = 0 … {fmt(GRIP.base)}.",
+        f"{fmt(sp.thickness)} ±0.2, UNIFORM OVER\nTHE BLADE. CARBON ONLY FROM THE SPLIT LINE y = {fmt(sp.body_from)} TO "
+        f"THE TIP y = {fmt(sp.length)} (A {fmt(sp.length - sp.body_from)} BLADE); THE HANDLE IS FULLY PRINTED.",
         f"FACE SHEETS (2 OFF, IDENTICAL): WOVEN CARBON/EPOXY {fmt(C.face_t)} THK (CURED), CUT TO "
         f"{sp.drawing_no}_profile.dxf\n(TEMPLATE: SHEET 2)" + (", OUTER EDGES R0.8." if C.face_t > 1.6 else
                                                                    ", TRIMMED FLUSH WITH THE CORE EDGE."),
@@ -125,18 +126,17 @@ def ga_notes(o: Outline, mass: dict | None = None) -> list[str]:
         f"SOLID TO y = {fmt(C.solid_to)}, 45° FLUTE RAMPS – SEE SHEET 3.",
         "SKINS BONDED TO THE CORE: EPOXY, ABRADED + PRIMED FACES, PRESSED FLAT BETWEEN PLATENS OR IN A\n"
         "VACUUM BAG.",
-        "STRENGTH: NOT QUALIFIED BY FEA. HAND CHECK (analysis/hand_check.json, README): THE BLADE PASSES ON\n"
-        "0.3 SKINS; A TIP HIT FAILS THE SOLID HANDLE ZONE (HANDLE SKIN, CORE); 0.6 SKINS PASS EVERY CHECK.",
-        f"GRIP: PRINTED PLA GRIP (ANY OF THE TEN REV-8 DESIGNS; DRAWN: {g['name']}, {g['mass_g']:.0f} g), LOCKED BY A "
-        f"DIN 7984\nM3 × {fmt(GRIP.screw_len)} SCREW INTO A BONDED M3 INSERT. " +
-        (f"REV-8 SLOT {fmt(GRIP.slot_t)} > HANDLE {fmt(sp.thickness)}: REGENERATE – PB-GR-002."
-         if GRIP.slot_t - sp.thickness > 0.6 else "SEE PB-GR-002."),
+        strength_note(),
+        f"HANDLE (y 0–{fmt(HANDLE.length)}): 3-D PRINTED {HANDLE.material} ({g['name']} SURFACE, "
+        f"{(mass['parts']['handle']['mass_g'] if mass else g['mass_g']):.0f} g); "
+        f"ITS PRONGS GRIP THE THROAT TO\ny = {fmt(HANDLE.top)}, BONDED (METHACRYLATE) + 2 × DIN 912 M4 × "
+        f"{fmt(HANDLE.screw_len)} WITH NUTS THROUGH THE THROAT – SEE PB-GR-002.",
         f"USA PICKLEBALL LIMITS: L + W = {fmt(s)} ≤ {fmt(USAP_SUM)} (24 in), L = {fmt(sp.length)} ≤ {fmt(USAP_LEN)} "
-        f"(17 in), INCL. GRIP.\nAN EDGE GUARD COUNTS TOWARDS THESE LIMITS (MARGIN {fmt(USAP_SUM - s)}).",
+        f"(17 in), INCL. HANDLE.\nAN EDGE GUARD COUNTS TOWARDS THESE LIMITS (MARGIN {fmt(USAP_SUM - s)}).",
     ]
     if mass:
-        notes.append(f"MASS {mass['mass_g']:.0f} g WITH THE GRIP, BALANCE POINT {mass['balance_mm']:.0f} FROM THE BUTT "
-                     f"(FROM THE 3D MODEL).")
+        notes.append(f"MASS {mass['mass_g']:.0f} g WITH THE PRINTED HANDLE, BALANCE POINT {mass['balance_mm']:.0f} FROM "
+                     f"THE BUTT (FROM THE 3D MODEL).")
     return notes
 
 
@@ -173,26 +173,37 @@ def fill(pattern: str) -> str:
     return f'style="fill:{pattern}"'
 
 
-def hidden_runs(o: Outline, y_max: float) -> list[list[tuple[float, float]]]:
-    """Runs of the body outline below y_max (the part of the handle that is inside the grip)."""
+def strength_note() -> str:
+    """GA note on strength, from analysis/hand_check.json (tools/hand_check.py)."""
+    import json
+    from pathlib import Path
+    try:
+        hc = json.loads((Path(__file__).resolve().parent.parent / "analysis" / "hand_check.json").read_text())
+        r = hc["REV_N_printed_handle"]
+        l2, l1 = r["loads"]["LC2"], r["loads"]["LC1"]
+        w2, w1 = min(l2[k]["rf"] for k in r["sections"]), min(l1[k]["rf"] for k in r["sections"])
+    except (OSError, ValueError, KeyError):
+        return "STRENGTH: NOT QUALIFIED BY FEA. SEE THE HAND CHECK (tools/hand_check.py) AND THE README."
+    return ("STRENGTH: NOT QUALIFIED BY FEA. HAND CHECK (analysis/hand_check.json, README): BLADE, BOND AND BOLTS PASS;\n"
+            f"THE PRINTED HANDLE IS RF {w2:.2f} AT A 500 N TIP HIT ({w1:.2f} SWEET SPOT), RF {w2 * 500 / 340:.2f} AT A "
+            "REALISTIC 340 N TIP HIT.")
+
+
+def hidden_runs(o: Outline, cover) -> list[list[tuple[float, float]]]:
+    """Runs of the body outline inside the polygon `cover` (the blade under the printed handle)."""
+    from shapely.geometry import LineString
     ring = o.polyline(0.5)
-    start = next(i for i, p in enumerate(ring) if p[1] > y_max)
-    ring = ring[start:] + ring[:start]
-    runs, cur = [], []
-    for p in ring + ring[:1]:
-        if p[1] <= y_max:
-            cur.append(p)
-        elif cur:
-            runs.append(cur)
-            cur = []
-    return runs + ([cur] if cur else [])
+    inside = LineString(ring + ring[:1]).intersection(cover)
+    return [list(gm.coords) for gm in getattr(inside, "geoms", [inside]) if gm.length > 0.05]
 
 
 def grip_front(d: Doc, v: View, o: Outline, white: str = "#fff") -> None:
-    """The printed grip in the face (XY) view, drawn over the handle; the handle inside it is hidden."""
+    """The printed handle in the face (XY) view, drawn over the blade; the blade's end and edges under it are hidden."""
+    from shapely.geometry import Polygon
     from .grip import drawing_data
-    d.poly([v.P(tuple(p)) for p in drawing_data()["face"]], "vis", closed=True, extra=f'style="fill:{white}"')
-    for run in hidden_runs(o, GRIP.length):
+    face = drawing_data()["face"]
+    d.poly([v.P(tuple(p)) for p in face], "vis", closed=True, extra=f'style="fill:{white}"')
+    for run in hidden_runs(o, Polygon(face).buffer(-0.15)):
         d.poly([v.P(p) for p in run], "hid")
 
 
@@ -225,14 +236,17 @@ def ga_sheet(o: Outline, mass: dict | None = None) -> Doc:
     d.dim_linear(P((-gw, 0)), P(top_ref), "y", x2, fmt(sp.length))
     d.text((x1 + 2.2, P((0, t / 2))[1] + 13), "HANDLE", 2.5, rot=-90, fill=GREY)
     d.text((x1 + 2.2, P((0, t + sp.blade_length / 2))[1] + 12), "BLADE", 2.5, rot=-90, fill=GREY)
-    d.leader_note(P((g["face"][:, 0].max() - 1.0, 62)), (P((0, 0))[0] + 26, P((0, 72))[1]), "GRIP – SEE PB-GR-002", 3.0)
+    d.leader_note(P((g["face"][:, 0].max() - 1.0, 62)), (P((0, 0))[0] + 26, P((0, 72))[1]),
+                  "PRINTED HANDLE – SEE PB-GR-002", 3.0)
+    d.leader_note(P((-sp.handle_width / 2 + 2.0, t)), P((-34.0, t - 30)), "SPLIT LINE (BLADE END)", 3.0, dot=True,
+                  arrow=False)
 
     tv = (h, o.info["throat_vertex_y"])
     fv.line(o.pts["taper_lo"], tv)
     fv.line(tv, (h + 44, tv[1]))
     fv.dim_angle(tv, 0.0, sp.taper_deg, 19.0, f"{fmt(sp.taper_deg)}°", text_r=24.0)
-    c, r = o.centres["throat"]
-    fv.dim_radius(c, r, 150, f"2×R{fmt(r)}", 25, side="in")
+    c, r = o.centres["throat"]                            # leader on the part of the arc outside the handle's prongs
+    fv.dim_radius(c, r, 128, f"2×R{fmt(r)}", 25, side="in")
     c, r = o.centres["shoulder"]
     fv.dim_radius(c, r, -32, f"2×R{fmt(r)}", 13, side="out")
     if sp.head == "square":
@@ -246,20 +260,20 @@ def ga_sheet(o: Outline, mass: dict | None = None) -> Doc:
         fv.dim_radius(c, r, 30, f"2×R{fmt(r)}", 11, side="out")
 
     fv.section_line(280.0, -a - 15, a + 15, "A")
-    fv.section_line(70.0, -gw - 12, gw + 12, "B")
+    fv.section_line(SOCKET_Y, -o.half_width_at(SOCKET_Y) - 10, o.half_width_at(SOCKET_Y) + 10, "B")
     d.text((cx, 259), "FRONT VIEW", 3.5, weight="bold")
 
     # ---- side view (from the left, placed on the right: first angle)
     sv_x = 212.0
     sv = View(d, (sv_x, butt_y), S)
     T, hc = sp.thickness / 2, C.core_t / 2
-    y0 = sp.cap_length
+    y0, yp = sp.body_from, HANDLE.top                     # the blade's end; the prong tips cover it up to here
     d.poly([sv.P((-T, y0)), sv.P((T, y0)), sv.P((T, L)), sv.P((-T, L))], "vis", closed=True)
     for z in (-hc, hc):                                   # bond lines between sheets and core
-        sv.line((z, GRIP.length), (z, L), "vis")
+        sv.line((z, yp), (z, L), "vis")
     d.poly([sv.P((p[0], p[1])) for p in g["side"]], "vis", closed=True, extra='style="fill:#fff"')
     for z in (-T, T):
-        sv.line((z, y0), (z, GRIP.length), "hid")
+        sv.line((z, y0), (z, yp - 0.5), "hid")
     sv.line((-T, y0), (T, y0), "hid")
     sv.line((0, -9), (0, L + 9), "ctr")
     d.dim_linear(sv.P((-T, L)), sv.P((T, L)), "x", tip_y - 11, fmt(sp.thickness), outside=True)
@@ -289,37 +303,38 @@ def ga_sheet(o: Outline, mass: dict | None = None) -> Doc:
     d.text((xa, ya + 16.2), f"SCALE 1:2 · CF {fmt(C.face_t)} / WAVE-RIB CORE {fmt(C.core_t)} / CF {fmt(C.face_t)} · "
            "CORE DETAIL: SHEET 3", 2.5)
 
-    # ---- section B-B (handle in the grip, 1:1): the real cut through the grip, sealed hollow core included
-    xb, yb = 370.0, 118.0
+    # ---- section B-B (the prongs on the throat, 1:1): the real cut through the socket
+    xb, yb = 368.0, 118.0
 
     def B(x: float, z: float):
         return (xb + x, yb - z)
 
-    d.path(polygon_path(g["sec_e"], B), "vis", extra=f'style="fill:{H["grip"]}" fill-rule="evenodd"')
+    bw = o.half_width_at(SOCKET_Y)
     for z0, key in ((hc, "cf"), (-hc, "core"), (-T, "cf")):
         zt = z0 + (C.face_t if key == "cf" else C.core_t)
-        p, q = B(-h, zt), B(h, z0)
+        p, q = B(-bw, zt), B(bw, z0)
         d.rect(p[0], p[1], q[0] - p[0], q[1] - p[1], "vis", extra=fill(H[key]))
-    gx0, gz0, gx1, gz1 = g["sec_e"].bounds
-    ww, wt = max(-gx0, gx1), max(-gz0, gz1)
-    d.dim_linear(B(-h, T), B(h, T), "x", yb - wt - 4.5, fmt(sp.handle_width))
-    d.dim_linear(B(gx0, gz1), B(gx1, gz1), "x", yb - wt - 10.5, f"{gx1 - gx0:.1f} MAX")
-    d.dim_linear(B(h, T), B(h, -T), "y", xb + ww + 4.5, fmt(sp.thickness))
+    d.path(polygon_path(g["sec_s"], B), "vis", extra=f'style="fill:{H["grip"]}" fill-rule="evenodd"')
+    gx0, gz0, gx1, gz1 = g["sec_s"].bounds
+    ww, wt = max(-gx0, gx1, bw), max(-gz0, gz1)
+    d.dim_linear(B(-bw, -T), B(bw, -T), "x", yb + wt + 6.5, f"{2 * bw:.1f}")
+    d.dim_linear(B(gx0, gz1), B(gx1, gz1), "x", yb - wt - 4.5, f"{gx1 - gx0:.1f} MAX")
+    d.dim_linear(B(bw, T), B(bw, -T), "y", xb + ww + 4.5, fmt(sp.thickness))
     d.dim_linear(B(gx1, gz1), B(gx1, gz0), "y", xb + ww + 10.5, f"{gz1 - gz0:.1f} MAX")
     d.line((xb - ww - 4, yb), (xb + ww + 2, yb), "ctr")
     d.line((xb, yb - wt - 2), (xb, yb + wt + 3), "ctr")
-    d.text((xb, yb + wt + 9), "SECTION B–B", 3.5, weight="bold")
-    d.text((xb, yb + wt + 13.2), f"SCALE 1:1 · REV-8 GRIP, SLOT {fmt(GRIP.slot_t)}: PB-GR-002", 2.5)
+    d.text((xb, yb + wt + 12), "SECTION B–B", 3.5, weight="bold")
+    d.text((xb, yb + wt + 16.2), f"SCALE 1:1 · PRONGS ON THE THROAT, SLOT {fmt(HANDLE.slot(sp)[0])}", 2.5)
 
     # ---- isometric view
     draw_pictorial(d, o, ISOMETRIC, (318.0, 52.0), 0.25)
     d.text((318.0, 91.0), "ISOMETRIC VIEW", 3.5, weight="bold")
-    d.text((318.0, 95.5), "SCALE 1:4 (BODY ONLY)", 2.8)
+    d.text((318.0, 95.5), "SCALE 1:4 (THE CARBON BLADE)", 2.8)
 
     # ---- notes + title block
     notes_block(d, 228.0, 152.0, ga_notes(o, mass), size=2.5, lead=3.75)
     title_block(d, 225.0, 236.0, sp, f"GENERAL ARRANGEMENT  ·  {fmt(sp.length)} × {fmt(sp.width)} "
-                f"× {fmt(sp.thickness)} mm  ·  CF / WAVE-RIB SANDWICH", "1:2", f"1 / {SHEETS}", "A3")
+                f"× {fmt(sp.thickness)} mm  ·  CF BLADE + PRINTED HANDLE", "1:2", f"1 / {SHEETS}", "A3")
     return d
 
 
@@ -332,6 +347,8 @@ def geometry_rows(o: Outline) -> list[tuple[str, str, float, float]]:
             ("P3", "Throat arc / taper", *p["taper_lo"]),
             ("P4", "Taper / shoulder arc", *p["taper_hi"]),
             ("P5", "Shoulder arc / side", *p["side_lo"])]
+    if abs(p["butt"][1] - p["throat"][1]) < 1e-6:          # the carbon starts at the throat: one corner, renumbered
+        rows = [("P1", "Blade end / throat arc", *p["throat"])] + [(f"P{int(r[0][1:]) - 1}",) + r[1:] for r in rows[2:]]
     if o.spec.head == "square":
         rows += [("P6", "Side / tip-corner arc", *p["side_hi"]),
                  ("P7", "Tip-corner arc / tip edge", *p["crown"]),
@@ -346,6 +363,8 @@ def geometry_rows(o: Outline) -> list[tuple[str, str, float, float]]:
                  ("C2", f"Shoulder centre  R{fmt(c['shoulder'][1])}", *c["shoulder"][0]),
                  ("C3", f"Crown-shoulder centre  R{fmt(c['dome_shoulder'][1])}", *c["dome_shoulder"][0]),
                  ("C4", f"Dome centre  R{fmt(c['dome'][1])}", *c["dome"][0])]
+    if abs(p["butt"][1] - p["throat"][1]) < 1e-6:
+        rows = [(f"P{int(r[0][1:]) - 1}",) + r[1:] if r[0].startswith("P") and int(r[0][1:]) >= 6 else r for r in rows]
     return rows
 
 
@@ -365,13 +384,12 @@ def template_sheet(o: Outline) -> Doc:
     d.text((cx, v.P((0, 285))[1]), sp.name, 14, weight="bold", fill="#c9cfd6")
     d.text((cx, v.P((0, 285))[1] + 8), f"{fmt(L)} × {fmt(sp.width)} × {fmt(sp.thickness)} mm",
            6, fill="#c9cfd6")
-    d.text((cx + 8.5, v.P((0, 65))[1]), f"HANDLE {fmt(sp.handle_width)} × {fmt(sp.handle_length)}",
-           3.2, rot=-90, fill="#8a939c")
 
-    # light reference lines: grip butt face, core frame inner edge, end of the solid core zone
+    # light reference lines: handle butt face, core frame inner edge, end of the solid core zone
     ref = 'fill="none" stroke="#9aa3ad" stroke-width="0.25" stroke-dasharray="6 1.5 1.5 1.5"'
     d.line(v.P((-h - 22, 0)), v.P((h + 22, 0)), "", ref)
-    d.text(v.P((-h - 24, 1.0)), "GRIP BUTT FACE y = 0 (GRIP NOT ON THIS TEMPLATE)", 2.4, anchor="end", fill="#7c8590")
+    d.text(v.P((-h - 24, 1.0)), "HANDLE BUTT FACE y = 0 (PRINTED HANDLE NOT ON THIS TEMPLATE)", 2.4, anchor="end",
+           fill="#7c8590")
     inner = core_inner(o)
     for ring in [inner.exterior]:
         d.poly([v.P(q) for q in ring.coords], "", extra=ref)
@@ -389,8 +407,13 @@ def template_sheet(o: Outline) -> Doc:
     yt = sp.handle_length
     v.line((-h - 34, yt), (h + 34, yt), "hid")
     d.text(v.P((h + 36, yt + 1.6)), "BLADE ↑", 3.0, anchor="start", fill=GREY)
-    d.text(v.P((h + 36, yt - 4.2)), "HANDLE ↓", 3.0, anchor="start", fill=GREY)
-    d.text(v.P((-h - 36, yt - 1.4)), f"{fmt(yt)} FROM BUTT", 3.0, anchor="end", fill=GREY)
+    d.text(v.P((h + 36, yt - 4.2)), "HANDLE ↓ (PRINTED)", 3.0, anchor="start", fill=GREY)
+    for yb in HANDLE.bolt_y:                               # bolt holes, drilled through the handle's printed holes
+        v.centre_mark((0, yb), 4.0)
+        d.circle(v.P((0, yb)), HANDLE.bolt_hole / 2, "thin")
+    d.leader_note(v.P((-HANDLE.bolt_hole / 2, HANDLE.bolt_y[0])), v.P((-46.0, 137.0)),
+                  f"2 × Ø{fmt(HANDLE.bolt_hole)}: DRILL THROUGH THE HANDLE", 2.4, dot=True, arrow=False)
+    d.text(v.P((-h - 36, yt - 1.4)), f"SPLIT LINE, {fmt(yt)} FROM BUTT", 3.0, anchor="end", fill=GREY)
 
     # tangent points, arc centres, labels (right half labelled; left half is the mirror)
     rows = geometry_rows(o)
@@ -403,6 +426,9 @@ def template_sheet(o: Outline) -> Doc:
                 v.centre_mark((sx * x, y), 3.0)
     offsets = {"P1": (3, -4), "P2": (2.0, -5.5), "P3": (2.5, 3.5), "P4": (2, 4), "P5": (2.5, -2), "P6": (2.5, 3.5),
                "P7": (2, 4.5), "P8": (2, 4.5), "C1": (2.5, -3), "C2": (2.5, -3), "C3": (2.5, -3), "C4": (2.5, -3)}
+    if rows[0][1].startswith("Blade end"):                 # renumbered: each label keeps its old offset
+        offsets = {"P1": (2.0, -5.5), "P2": (2.5, 3.5), "P3": (2, 4), "P4": (2.5, -2), "P5": (2.5, 3.5),
+                   "P6": (2, 4.5), "P7": (2, 4.5), "C1": (2.5, -3), "C2": (2.5, -3), "C3": (2.5, -3), "C4": (2.5, -3)}
     for lab, _, x, y in rows:
         px, py = v.P((x, y))
         ox, oy = offsets[lab]
@@ -430,8 +456,8 @@ def template_sheet(o: Outline) -> Doc:
             cell(d, xx, yy, wv, rh, "", vals[k], 2.7, anchor="start" if k == 1 else "middle")
             xx += wv
     yy = ty + rh * (len(rows) + 1) + 4.2
-    d.text((tx, yy), f"Origin: centre of the grip's butt face (y = 0); the body starts at y = {fmt(sp.cap_length)}.",
-           2.5, anchor="start", fill=GREY)
+    d.text((tx, yy), f"Origin: centre of the handle's butt face (y = 0); the carbon starts at the split line y = "
+           f"{fmt(sp.body_from)}.", 2.5, anchor="start", fill=GREY)
     d.text((tx, yy + 3.8), "All arcs tangent. Dots = tangent points, + = arc centres.", 2.5,
            anchor="start", fill=GREY)
 

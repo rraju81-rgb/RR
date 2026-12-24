@@ -55,10 +55,11 @@ def main() -> None:
         old.unlink()
     report = dict(note=f"rib support = {C.core_t:g} mm wave-rib core ({C.rib_profile} profile), frame {C.frame_w:g} mm, "
                        f"wave pitch {C.rib_pitch:g} / wall {C.rib_t:g} mm, solid to y = {C.solid_to:g} "
-                       f"with 45 deg run-outs, M3 insert bore in the butt; one piece, print flat, 100 % infill, "
+                       f"with 45 deg run-outs, as moulded (the 2 bolt holes are drilled at assembly, through the handle); one "
+                       f"piece, print flat, 100 % infill, "
                        f"no supports", designs={})
     for sp in DESIGNS:
-        r = write(cad.rib_core(build(sp)), OUT / f"{sp.key}_rib_support.stl")
+        r = write(cad.rib_core(build(sp), with_hole=False), OUT / f"{sp.key}_rib_support.stl")
         report["designs"][sp.key] = r
         print(f"{sp.name:9s} {r['size_mm']} mm  {r['mass_g']['PA-CF']} g PA-CF  closed={r['watertight']} "
               f"bodies={r['bodies']}  fits: {', '.join(r['fits_bed']) or 'none listed'}")

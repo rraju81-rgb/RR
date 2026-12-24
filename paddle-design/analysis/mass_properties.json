@@ -1,81 +1,84 @@
 {
- "grip": {
+ "handle": {
   "design": "06_carbon_matrix",
   "name": "CARBON MATRIX",
-  "material": "PLA 1.24 g/cm3, 100 % infill"
+  "material": "PETG 1.27 g/cm3, solid from y = 45, below it 1.8 mm walls + 25% gyroid",
+  "printed_g": 160.4,
+  "solid_g": 196.8,
+  "volume_cm3": 154.98
  },
  "elongated": {
   "parts": {
    "face_sheet_top": {
-    "volume_cm3": 14.72,
-    "mass_g": 22.82,
+    "volume_cm3": 13.59,
+    "mass_g": 21.06,
     "watertight": true
    },
    "rib_core": {
-    "volume_cm3": 222.75,
-    "mass_g": 334.12,
+    "volume_cm3": 200.71,
+    "mass_g": 301.06,
     "watertight": true
    },
    "face_sheet_bottom": {
-    "volume_cm3": 14.72,
-    "mass_g": 22.82,
+    "volume_cm3": 13.59,
+    "mass_g": 21.06,
     "watertight": true
    },
-   "screw_M3x12_DIN7984": {
-    "volume_cm3": 0.13,
-    "mass_g": 1.01,
+   "screw_M4x25_DIN912": {
+    "volume_cm3": 0.9,
+    "mass_g": 7.14,
     "watertight": true
    },
-   "insert_M3": {
-    "volume_cm3": 0.04,
-    "mass_g": 0.37,
+   "nut_M4_DIN934": {
+    "volume_cm3": 0.22,
+    "mass_g": 1.71,
     "watertight": true
    },
-   "grip": {
-    "volume_cm3": 49.34,
-    "mass_g": 61.18,
+   "handle": {
+    "volume_cm3": 155.13,
+    "mass_g": 160.56,
     "watertight": true
    }
   },
-  "mass_g": 442.3,
-  "balance_mm": 213.1,
-  "swing_weight_kgcm2": 113.0
+  "mass_g": 512.6,
+  "balance_mm": 201.8,
+  "swing_weight_kgcm2": 115.5
  },
  "hybrid": {
   "parts": {
    "face_sheet_top": {
-    "volume_cm3": 13.77,
-    "mass_g": 21.35,
+    "volume_cm3": 12.64,
+    "mass_g": 19.59,
     "watertight": true
    },
    "rib_core": {
-    "volume_cm3": 211.89,
-    "mass_g": 317.83,
+    "volume_cm3": 189.85,
+    "mass_g": 284.78,
     "watertight": true
    },
    "face_sheet_bottom": {
-    "volume_cm3": 13.77,
-    "mass_g": 21.35,
+    "volume_cm3": 12.64,
+    "mass_g": 19.59,
     "watertight": true
    },
-   "screw_M3x12_DIN7984": {
-    "volume_cm3": 0.13,
-    "mass_g": 1.01,
+   "screw_M4x25_DIN912": {
+    "volume_cm3": 0.9,
+    "mass_g": 7.14,
     "watertight": true
    },
-   "insert_M3": {
-    "volume_cm3": 0.04,
-    "mass_g": 0.37,
+   "nut_M4_DIN934": {
+    "volume_cm3": 0.22,
+    "mass_g": 1.71,
     "watertight": true
    },
-   "grip": {
-    "volume_cm3": 49.34,
-    "mass_g": 61.18,
+   "handle": {
+    "volume_cm3": 155.13,
+    "mass_g": 160.56,
     "watertight": true
    }
   },
-  "mass_g": 423.1,
-  "balance_mm": 207.8,
-  "swing_weight_kgcm2": 101.8
+  "mass_g": 493.4,
+  "balance_mm": 196.8,
+  "swing_weight_kgcm2": 104.3
  }
 }

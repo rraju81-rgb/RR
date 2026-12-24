@@ -108,12 +108,14 @@ class PaddleSpec:
     key: str
     name: str
     drawing_no: str
-    length: float = 390.0           # overall length incl. the grip's solid base, butt to tip
+    length: float = 390.0           # overall length, butt of the printed handle to the tip
     width: float = 200.0            # blade width
-    handle_length: float = 130.0    # handle incl. the grip base: butt to the end of the straight 30 mm section
-    handle_width: float = 30.0
+    handle_length: float = 130.0    # the printed handle, butt to the split line: the end of the straight 30 mm
+                                    # section, where the carbon blade's throat starts
+    handle_width: float = 30.0      # width of the blade's end at the split line, where the R15 throat fillets start
     thickness: float = 10.6         # = Construction.thickness: 0.3 + 10 + 0.3 (checked)
-    cap_length: float = 5.0         # solid base of the printed grip below the body: sheets + core start here
+    body_from: float = 130.0        # the carbon body (skins + rib support) starts here: at the split line, so the
+                                    # carbon is only the 26 cm blade and the handle is fully printed
     head: str = "square"            # "square" (corner radii) or "dome"
     corner_r: float = 48.0          # square head: tip corner radius
     dome_r: float = 150.0           # dome head: crown radius
@@ -128,13 +130,14 @@ class PaddleSpec:
 
     @property
     def body_length(self) -> float:
-        """Length of the face plates / rib core (overall length minus the grip base)."""
-        return self.length - self.cap_length
+        """Length of the carbon body (face plates / rib core): the blade, split line to tip."""
+        return self.length - self.body_from
+
 
 
 @dataclass(frozen=True)
 class Construction:
-    """Sandwich lay-up, wave-rib core and butt fixing shared by both paddles (mm)."""
+    """Sandwich lay-up and wave-rib core shared by both paddles (mm)."""
     face_t: float = 0.3          # carbon-fibre face sheet, top and bottom (identical parts)
     core_t: float = 10.0         # rib core height between the face sheets
     frame_w: float = 10.0        # closed perimeter frame of the rib core (covers the whole side)
@@ -153,14 +156,10 @@ class Construction:
     edge_chamfer: float = 0.5    # 45 deg chamfer where each mould cavity's floor meets its wall: the rib support's
                                  # perimeter edge on its bottom face
     rib_amp: float = 5.2         # sine profile: centre-line amplitude; crests are cut flat at the faces = lands
-    solid_to: float = 150.0      # core is solid from the butt up to this height (handle + throat)
+    solid_to: float = 175.0      # core is solid from its end (the split line) up to here: the throat, which the
+                                 # printed handle's prongs grip and bolt through (HandleSpec.top)
     runout_len: float = 10.0     # flute run-out: 45 deg ramp, longest at the flute's open face so the mould
                                  # tooth pulls straight out (and it prints without support); 0 = square
-    insert_d: float = 4.0        # bore drilled in the moulded core butt for a bonded M3 x 5.7 brass insert
-    insert_depth: float = 7.0
-    insert_len: float = 5.7
-    screw_relief_d: float = 3.2  # clearance beyond the insert, deep enough for an M3 x 16 screw
-    screw_relief_depth: float = 15.0
 
     @property
     def thickness(self) -> float:
@@ -172,32 +171,72 @@ CONSTRUCTION = Construction()
 
 @dataclass(frozen=True)
 class GripInterface:
-    """The printed grip family (branch claude/kind-volta-vs8ck6, pickleball_grips revision 8) as the paddle sees it.
-
-    Ten surface designs share this interface; the grip slides over the handle and is pinned by one
-    low-head M3 screw through its solid base into an M3 insert bonded in the core.  The grip's own
-    frame (z along its axis, slot wide axis x) maps to the paddle as x -> x, z -> y, y -> -z."""
+    """The rev-8 printed grip family (branch claude/kind-volta-vs8ck6, pickleball_grips) as it was made: a sleeve
+    with a slot along its axis.  REV N builds the printed handle from one of these grips (paddle.grip), so only
+    the slot and slits matter here: they are filled.  The grip's own frame (z along its axis, slot wide axis x)
+    maps to the paddle as x -> x, z -> y, y -> -z."""
     length: float = 135.0        # butt face to the top of the grip
-    base: float = 5.0            # solid base under the slot (= PaddleSpec.cap_length)
-    slot_w: float = 30.2         # handle width 30 + 0.2 clearance
-    slot_t: float = 16.0         # handle thickness, as marked by the user (fit-test coupon: 15.6 / 16.0 / 16.4)
-    slit_depth: float = 20.0     # both 30-mm-direction end walls are open over the top 20 mm, for the throat flare
-    lead_in: float = 1.0         # 45 deg chamfer at the slot mouth
-    head_wall: float = 3.5       # minimum wall around the slot over the head
-    hole_d: float = 3.5          # screw hole through the base
-    cbore_d: float = 6.2         # counterbore for a DIN 7984 low-head M3 cap screw (head 5.5 x 2.0)
-    cbore_depth: float = 2.2     # leaves 2.8 mm of floor under the head
-    screw_head_d: float = 5.5
-    screw_head_h: float = 2.0
-    screw_len: float = 12.0      # DIN 7984 M3 x 12 (x 16 also fits the core bore)
-    pla_density: float = 1.24    # g/cm3, 100 % infill (the walls hold a sealed hollow core)
-
-    @property
-    def slot_depth(self) -> float:
-        return self.length - self.base
+    base: float = 5.0            # solid base under the slot
+    slot_w: float = 30.2         # REV M handle width 30 + 0.2 clearance
+    slot_t: float = 16.0         # as the user marked it (fit-test coupon: 15.6 / 16.0 / 16.4)
+    slit_from: float = 115.0     # both 30-mm-direction end walls are open from here to the top
 
 
 GRIP = GripInterface()
+
+
+@dataclass(frozen=True)
+class HandleSpec:
+    """REV N printed handle: the whole 13 cm handle is 3-D printed, and the carbon is only the 26 cm blade.
+
+    The handle's top splits into two prongs that grip the blade's throat on both faces from the split line
+    up to y = length + prong_len, bonded with epoxy and held by 2 M4 bolts through the blade's solid throat.
+    The outside is one of the ten rev-8 grip designs: paddle.grip.handle_mesh fills the grip's slot and
+    hollow core, gives it a smooth collar that runs on into the prongs, and cuts the slot and the bolt holes."""
+    length: float = 130.0        # butt face to the split line (= PaddleSpec.handle_length): where the carbon starts
+    collar_from: float = 114.0   # the smooth collar runs from here up into the prongs
+    collar_ref: float = 100.0    # height of the grip section whose convex hull is the collar and prong outline
+    prong_len: float = 45.0      # the prongs grip the blade from the split line to y = 175
+    prong_clear: float = 0.2     # bond line each face: slot = blade thickness + 2 x 0.2
+    slot_gap: float = 0.5        # epoxy gap between the slot floor and the blade's end
+    taper_len: float = 15.0      # each prong tapers over its last 15 mm ...
+    tip_t: float = 1.5           # ... to 1.5 mm at the tip, so the stiffness steps down gently
+    tip_r: float = 8.0           # plan radius of the prong tip corners
+    slot_r: float = 1.0          # fillets along the slot floor corners (the prong roots); the blade end clears them
+    bolt_y: tuple = (144.0, 156.0)   # M4 bolts on the centre line, through the prongs and the blade's solid throat:
+                                     # clear of the first 10 mm, where the prongs still carry the whole moment
+    bolt_hole: float = 4.3       # clearance, prongs and blade
+    cbore_d: float = 7.5         # front prong: counterbore for a DIN 912 M4 head (7.0 x 4.0)
+    cbore_depth: float = 4.5
+    nut_af: float = 7.2          # back prong: hex pocket for a DIN 934 M4 nut (7 AF x 3.2)
+    nut_depth: float = 4.5
+    screw_len: float = 25.0      # DIN 912 M4 x 25: from the counterbore floor through the nut
+    screw_head_d: float = 7.0
+    screw_head_h: float = 4.0
+    nut_h: float = 3.2
+    material: str = "PETG"       # tougher than PLA under impact; PA-CF is stronger across the layers
+    density: float = 1.27        # g/cm3, solid
+    walls: float = 1.8           # 4 perimeters of a 0.45 mm line ...
+    infill: float = 0.25         # gyroid below solid_from ...
+    solid_from: float = 45.0     # ... and solid (100 %) from here up: the hand's moment grows towards the top of the
+                                 # hand and the whole moment passes through the printed section (a height-range modifier)
+    allow_layers: float = 25.0   # MPa, tension across the layers (it prints butt down, so bending pulls the layers
+                                 # apart): PETG ~25-30, PLA ~25, PA-CF ~35
+    allow_bearing: float = 50.0  # MPa, PETG under a bolt
+    bond_allow: float = 8.0      # MPa, lap shear of a structural methacrylate adhesive on abraded PETG and carbon
+    E: float = 2100.0            # MPa, PETG
+
+    def slot(self, sp: "PaddleSpec") -> tuple[float, float]:
+        """Slot between the prongs: thickness and floor height for paddle sp."""
+        return sp.thickness + 2 * self.prong_clear, sp.handle_length - self.slot_gap
+
+    @property
+    def top(self) -> float:
+        """Prong tips."""
+        return self.length + self.prong_len
+
+
+HANDLE = HandleSpec()
 
 
 ELONGATED = PaddleSpec(key="elongated", name="ELONGATED", drawing_no="PB-EL-001",
@@ -280,15 +319,16 @@ def _taper(spec: PaddleSpec) -> dict:
 
 
 def build(spec: PaddleSpec) -> Outline:
-    """Outline of the paddle body (face plates / rib core); the grip base fills y = 0 .. cap_length."""
+    """Outline of the carbon body (face plates / rib core) from y = body_from: the blade above the split line
+    y = handle_length (and the straight 30 mm section below it, if body_from is lower).  The printed handle fills
+    y = 0 .. handle_length."""
     a, h, t, L = spec.width / 2, spec.handle_width / 2, spec.handle_length, spec.length
-    y0 = spec.cap_length
+    y0 = spec.body_from
     b = math.radians(spec.taper_deg)
     tp = _taper(spec)
     y1, p1, p2 = tp["y1"], tp["p1"], tp["p2"]
 
-    right: list[Segment] = [
-        Line((h, y0), (h, t)),                                               # handle side
+    right: list[Segment] = ([Line((h, y0), (h, t))] if t - y0 > 1e-9 else []) + [   # handle side, if any
         Arc(tp["c_throat"], spec.throat_r, math.pi, -(math.pi / 2 - b)),      # throat fillet (concave)
         Line(p2, p1),                                                        # taper
         Arc(tp["c_shoulder"], spec.shoulder_r, -(math.pi / 2 - b), math.pi / 2 - b),  # shoulder (convex)
@@ -367,7 +407,7 @@ def check(o: Outline) -> None:
     assert kinks == 2, f"expected only the 2 butt corners, found {kinks} corners"
     x0, y0, x1, y1 = o.bbox()
     sp = o.spec
-    assert abs((x1 - x0) - sp.width) < 1e-3 and abs(y0 - sp.cap_length) < 1e-3 and abs(y1 - sp.length) < 1e-3, \
+    assert abs((x1 - x0) - sp.width) < 1e-3 and abs(y0 - sp.body_from) < 1e-3 and abs(y1 - sp.length) < 1e-3, \
         (x0, y0, x1, y1)
     assert o.area > 0, "outline must be counter-clockwise"
     assert abs(sp.thickness - CONSTRUCTION.thickness) < 1e-9, (sp.thickness, CONSTRUCTION.thickness)

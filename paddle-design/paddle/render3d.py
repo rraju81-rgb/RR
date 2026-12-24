@@ -6,12 +6,15 @@ per shot and runs tools/blender_scene.py in headless Blender.
 """
 from __future__ import annotations
 
+import math
+
 import json
 import subprocess
 from pathlib import Path
 
 from .cad import PartDef, assembly, tessellate
 from .geometry import Outline
+from .geometry import HANDLE
 from .grip import PADDLE_GRIP
 from .render import SANS, THEMES, defs_for, inset_polyline, model_path
 from .svgkit import f, fmt
@@ -32,8 +35,8 @@ def hex_rgb(h: str) -> tuple[float, float, float]:
 def face_texture_svg(o: Outline, key: str, with_text: bool, px_per_mm: float) -> tuple[str, tuple]:
     sp = o.spec
     th = THEMES[sp.key]
-    x0, y0 = -sp.width / 2 - 3, sp.cap_length - 3
-    w, h = sp.width + 6, sp.length - sp.cap_length + 6
+    x0, y0 = -sp.width / 2 - 3, sp.body_from - 3
+    w, h = sp.width + 6, sp.length - sp.body_from + 6
     t = sp.handle_length
     name_y = o.pts["side_lo"][1] + 14
     text = ""
@@ -51,9 +54,9 @@ def face_texture_svg(o: Outline, key: str, with_text: bool, px_per_mm: float) ->
   <rect x="{f(x0)}" y="{f(y0)}" width="{f(w)}" height="{f(h)}" fill="#141517"/>
   <rect x="{f(x0)}" y="{f(y0)}" width="{f(w)}" height="{f(h)}" fill="url(#carbon-{key})"/>
   <g clip-path="url(#blade-{key})">
-    <polyline points="{inset_polyline(o, 11.0, t + 6)}" fill="none" stroke="{th['accent']}" stroke-width="1.4"
+    <polyline points="{inset_polyline(o, 11.0, t + 20)}" fill="none" stroke="{th['accent']}" stroke-width="1.4"
               stroke-linejoin="round"/>
-    <polyline points="{inset_polyline(o, 14.0, t + 9)}" fill="none" stroke="{th['accent']}" stroke-width="0.5"
+    <polyline points="{inset_polyline(o, 14.0, t + 20)}" fill="none" stroke="{th['accent']}" stroke-width="0.5"
               stroke-linejoin="round" opacity="0.6"/>
   </g>{text}
   <path d="{model_path(o)}" fill="none" stroke="#0b0b0c" stroke-width="1.6"/>
@@ -106,17 +109,18 @@ def materials(key: str, tex: dict) -> dict:
         f"core_{key}": dict(color=acc, roughness=0.55, specular=0.35,
                             bump=dict(type="bands", direction="Z", scale=1100.0, strength=0.08, distance=0.0002)),
         f"accent_{key}": dict(color=acc, roughness=0.32, specular=0.5),
-        f"grip_{key}": dict(color=GRIP_COLOUR[key], roughness=0.58, specular=0.32),     # printed PLA grip
+        f"grip_{key}": dict(color=GRIP_COLOUR[key], roughness=0.58, specular=0.32),     # printed PETG handle
         "steel": dict(color=(0.62, 0.63, 0.66), metallic=1.0, roughness=0.22),
         "mould": dict(color=(0.07, 0.09, 0.12), roughness=0.6, specular=0.3),          # printed mould halves
         "brass": dict(color=(0.75, 0.55, 0.22), metallic=1.0, roughness=0.28),
     }
 
 
+SCREW, NUT = f"screw_M4x{HANDLE.screw_len:g}_DIN912", "nut_M4_DIN934"
 PART_MATERIAL = {"face_sheet_top": "cf_top", "face_sheet_bottom": "cf_bottom", "rib_core": "core", "grip": "grip",
-                 "screw_M3x12_DIN7984": "steel", "insert_M3": "brass", "mould_bottom": "mould",
+                 SCREW: "steel", NUT: "steel", "mould_bottom": "mould",
                  "mould_top": "mould", "mould_main": "mould"}
-GRIPS = PADDLE_GRIP                     # any of the ten grips fits both paddles
+GRIPS = PADDLE_GRIP                     # the printed handle's surface: any of the ten grips fits both paddles
 GRIP_COLOUR = {"elongated": (0.022, 0.022, 0.025), "hybrid": (0.05, 0.052, 0.058)}
 
 
@@ -177,9 +181,20 @@ def cutaway(o: Outline):
 
 SHOTS = ("hero", "cutaway", "exploded_elongated", "exploded_hybrid", "handle", "mould")
 EXPLODE = {"face_sheet_top": (0, 0, 58), "face_sheet_bottom": (0, 0, -58), "grip": (0, -150, 0),
-           "screw_M3x12_DIN7984": (0, -185, 0), "insert_M3": (0, -8, 0)}
-HANDLE_EXPLODE = {"grip": (0, -175, 0), "screw_M3x12_DIN7984": (0, -215, 0), "insert_M3": (0, -9, 0)}
+           SCREW: (0, -150, 48), NUT: (0, -150, -48)}
+HANDLE_EXPLODE = {"grip": (0, -55, 0), SCREW: (0, -55, 34), NUT: (0, -55, -24)}   # the handle off the throat
+HANDLE_Z = 0.040                     # m: the paddle floats high enough for the nuts to stay above the floor
 MOULD_GAP, MOULD_LIFT = 280.0, 55.0   # mm: plates side by side, parts lifted out of their cavities
+
+
+def handle_view(target_y: float = 0.122, eye_rel: tuple = (0.150, 0.040, 0.120), rot_deg: float = -60.0):
+    """Target and camera (world, m) for the handle shot, given in the paddle's own axes (x across, y along from the
+    butt, z out of the face): the gap between the pulled-off prongs and the blade's end, seen from the side above."""
+    c, s_ = math.cos(math.radians(rot_deg)), math.sin(math.radians(rot_deg))
+
+    def w(x, y, z):
+        return (round(c * x - s_ * y, 4), round(s_ * x + c * y, 4), round(z + HANDLE_Z, 4))
+    return w(0.0, target_y, 0.0), w(eye_rel[0], target_y + eye_rel[1], eye_rel[2])
 
 
 def shot_scene(shot: str, meshes: dict, cut: dict, moulds: dict | None = None) -> tuple[list[dict], dict, tuple]:
@@ -203,11 +218,11 @@ def shot_scene(shot: str, meshes: dict, cut: dict, moulds: dict | None = None) -
         key = shot.split("_", 1)[1]
         return ([dict(name="X", location=(0.02, -0.02, 0.135), rotation=(10, 0, -32), parts=parts(key, EXPLODE))],
                 dict(location=(0.50, -0.62, 0.52), target=(0.075, 0.13, 0.11), lens=42), (0.05, 0.12, 0.12))
-    if shot == "handle":                          # grip pulled off the handle: slot mouth, slits, insert
-        return ([dict(name="H", location=(0.0, 0.0, 0.0184), rotation=(0, 0, -60),
+    if shot == "handle":                          # printed handle pulled off the blade: prongs, slot, bolts
+        tgt, eye = handle_view()
+        return ([dict(name="H", location=(0.0, 0.0, HANDLE_Z), rotation=(0, 0, -60),
                       parts=parts("elongated", HANDLE_EXPLODE))],
-                dict(location=(0.135, -0.269, 0.228), target=(-0.032, -0.022, 0.012), lens=45,
-                     dof=dict(fstop=8.0, distance=0.38)), (-0.03, -0.02, 0.02))
+                dict(location=eye, target=tgt, lens=38, dof=dict(fstop=9.0, distance=math.dist(eye, tgt))), tgt)
     if shot == "mould":                           # opened stack: top plate, main plate, bottom plate, parts lifted
         from .mould import BOTTOM, MOULD, TOP
         ps = [dict(name=n, mesh=moulds[n], material="mould", offset=(0, 0, 0), smooth_angle=28)
@@ -224,7 +239,7 @@ def shot_scene(shot: str, meshes: dict, cut: dict, moulds: dict | None = None) -
 def render_all(outlines: list[Outline], out: Path, resolution=(1920, 1200), samples: int = 128,
                shots=SHOTS, log=print) -> list[Path]:
     """Export meshes + textures from the CAD and render every shot to out/paddles_3d_<shot>.png."""
-    from .grip import load as load_grip
+    from .grip import handle_mesh
     from build123d import Pos
 
     from .cad import rib_core
@@ -235,7 +250,7 @@ def render_all(outlines: list[Outline], out: Path, resolution=(1920, 1200), samp
         key = o.spec.key
         meshes[key] = export_meshes(assembly(o), work / "mesh", key)
         meshes[key]["grip"] = str(work / "mesh" / f"{key}_grip.ply")
-        load_grip(GRIPS[key]).export(meshes[key]["grip"])
+        handle_mesh(GRIPS[key]).export(meshes[key]["grip"])
         top, core = cutaway(o)
         cut[key] = export_meshes([PartDef("face_sheet_top", top, "cf", (0, 0, 0)),
                                   PartDef("rib_core", core, "core", (0, 0, 0))], work / "mesh", key + "_cut")

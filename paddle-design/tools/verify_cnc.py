@@ -26,6 +26,7 @@ import trimesh  # noqa: E402
 from paddle.cam_mould import (BLANK, FIXTURE, FIXTURE_T, STOCK_T, TOOLS, layout_cache, notch_rect, obstacles,  # noqa: E402
                                plate_outline, pt_m, to_m)
 from paddle.cam_sim import Grid, Sim, cast, compare  # noqa: E402
+from paddle.geometry import ELONGATED  # noqa: E402
 from paddle.mould import BOTTOM, TOP  # noqa: E402
 from paddle.mould import MOULD as SPEC  # noqa: E402
 
@@ -43,7 +44,7 @@ def files_for(post: str, key: str) -> list[tuple[Path, int | None]]:
 
 def simulate(grid, H0, keys, post, t):
     """Run the programs in order; each with the obstacles of its set-up (OP 10: toe clamps on the blank;
-    main plate faces: 18 bolt heads + clamps; clamp plates: clamps)."""
+    main plate faces: the bolt heads + clamps; clamp plates: clamps)."""
     sim = Sim(grid, H0, TOOLS, [], z_bottom=-t)
     for key in keys:
         sim.obstacles = ([] if key.startswith("OP00") else
@@ -62,7 +63,8 @@ def expected_zones(XX, YY, plate, main: bool, lay):
     import shapely
     corners = []
     if main:
-        corners += [(5.0, 15.0), (5.0, -15.0)]                    # cavity butt corners (paddle (+-15, 5))
+        y0 = ELONGATED.body_from                                    # the cavity's end: the split line
+        corners += [(y0, ELONGATED.handle_width / 2), (y0, -ELONGATED.handle_width / 2)]
     for n in lay.notches:
         for c in list(to_m(notch_rect(n)).exterior.coords)[:-1]:
             if plate.buffer(-0.5).contains(shapely.Point(c)):

@@ -1,15 +1,21 @@
-# Pickleball paddle designs – Elongated & Hybrid (REV M)
+# Pickleball paddle designs – Elongated & Hybrid (REV N)
 
-Two 39 cm paddles traced from your hand-made templates and sketches. Each is a carbon-fibre /
-wave-rib sandwich: two 0.3 mm carbon skins bonded to a 10 mm rib support, with a 10 mm frame and
-a square-wave rib, 8 waves across the blade. The rib support is moulded in carbon fibre, in one
-piece. One stack mould makes both paddles' rib supports at once: a 30 mm main plate with the
-Elongated cavity in its top face and the Hybrid cavity in its bottom face, between two 10 mm clamp
-plates (18.4 mm with their teeth); closed, the stack is 50 mm. The plates carry the wave as rows
-of square teeth that interlock, with chamfered edges so the plates slide together. Your rev-8
-printed grip goes on the handle and is locked by a screw in the butt. The repo holds:
+Two 39 cm paddles traced from your hand-made templates and sketches, now split at the throat as you
+marked: a **26 cm carbon blade** and a **13 cm 3-D printed handle**. The blade is a carbon-fibre /
+wave-rib sandwich: two 0.3 mm carbon skins bonded to a 10 mm rib support, with a 10 mm frame and a
+square-wave rib, 8 waves across the blade. The rib support is moulded in carbon fibre in one piece.
+The carbon ends at the split line, so there is none in the handle. The printed handle is your rev-8
+grip surface, filled solid. Its top is a socket: two prongs grip the blade's throat on both faces
+for 45 mm above the split line, bonded on and held by two M4 bolts.
+
+One stack mould makes both paddles' rib supports at once: a 30 mm main plate with the Elongated
+cavity in its top face and the Hybrid cavity in its bottom face, between two 10 mm clamp plates
+(18.4 mm with their teeth); closed, the stack is 50 mm. The plates carry the wave as rows of square
+teeth that interlock, with chamfered edges so the plates slide together. The repo holds:
 
 - the engineering drawings, full-size templates and DXF cut profiles;
+- the printed handle: print files with your grip surfaces, a slot fit-test coupon and the interface
+  drawing;
 - the rib-support mould (STL + STEP) and a trial-print rib support;
 - the CNC machining of that mould in aluminium: a machining blueprint (PB-MO-004), a CNC machining
   diagram (PB-MO-005) and the G-code for a VMC and for a router, checked by simulation;
@@ -19,31 +25,31 @@ printed grip goes on the handle and is locked by a screw in the butt. The repo h
 ![3D render](output/render/paddles_3d_hero.png)
 
 > **Before you build: two open issues.**
-> - **Weight.** The moulded carbon rib support weighs 334 g (Elongated), so the paddle comes to
->   442 g with the grip. Most paddles weigh 210–240 g. See [Weight](#weight) for where the mass is
->   and what reduces it.
-> - **Strength.** The square-wave rib supports the 0.3 mm skins every 10.2 mm, so the blade now
->   passes the 500 N design hit. The solid handle zone still fails a tip hit (reserve factor 0.90
->   on the skin, 0.78 on the core); at a realistic 340 N hit everything passes. 0.6 mm skins pass
->   every check at 500 N. See [Strength](#strength).
+> - **Weight.** The paddle comes to 513 g with the printed handle (Elongated). Most paddles
+>   weigh 210–240 g. The moulded carbon rib support is 301 g of it, and the solid printed handle
+>   161 g. See [Weight](#weight).
+> - **Strength.** The carbon blade, the bond and the bolts pass the 500 N design hit. The printed
+>   handle is the weak link: reserve factor 0.90 on a 500 N tip hit, from the top of the hand to
+>   where the prongs leave the collar. It passes a 500 N sweet-spot hit (1.39) and a realistic
+>   340 N tip hit (1.32). Printed in PA-CF it reaches 1.26 at 500 N. See [Strength](#strength).
 >
-> Every file here is parametric, so a different lay-up or wall thickness is a quick rebuild.
+> Every file here is parametric, so a different lay-up, socket or handle surface is a quick
+> rebuild.
 
 ## Specification
 
 | | **Elongated** (PB-EL-001) | **Hybrid** (PB-HY-001) |
 |---|---|---|
-| Overall length (incl. the grip base) | 390 mm | 390 mm |
-| Blade (face) length | 260 mm | 260 mm |
-| Handle | 130 mm incl. the 5 mm grip base, body 30 × 10.6 mm | same |
+| Overall length | 390 mm | 390 mm |
+| Blade, carbon (split line to tip) | 260 mm: skins and rib support, nothing else | same |
+| Handle, 3-D printed (butt to split line) | 130 mm, 37 × 31 mm, PETG with your rev-8 CARBON MATRIX surface (any of the ten fits). Its two prongs grip the blade's throat up to y = 175 mm, bonded and held by 2 × DIN 912 M4 × 25 with nuts. See [Printed handle](#printed-handle) | same |
 | Blade width | **200 mm** | **190 mm** |
 | Thickness | **10.6 mm: 0.3 mm carbon + 10 mm wave-rib core + 0.3 mm carbon**. The mould sets the core height | same |
 | Head shape | Square head, **R48** tip corners | Domed head, **R150** crown + **R30** shoulders (dome rise 49.1 mm) |
-| Blade → handle | R25 shoulder → 30° straight taper → R15 throat fillet | same |
+| Blade → handle | R25 shoulder → 30° straight taper → R15 throat fillets, which end at the split line in the blade's 30 mm wide end | same |
 | Straight sides | y = 202.2 … 342.0 mm from the butt | y = 199.3 … 340.9 mm from the butt |
-| Body profile area | 491 cm² | 459 cm² |
-| Grip | Printed PLA grip (rev 8), DIN 7984 M3 screw lock. **Its 16.0 mm slot must be regenerated for the 10.6 mm handle**, see [Printed grip](#printed-grip) | same |
-| Mass with the grip (3D model) | 442 g, balance point 213 mm from the butt | 423 g, 208 mm |
+| Carbon profile area | 453 cm² | 422 cm² |
+| Mass (3D model) | 513 g, balance point 202 mm from the butt | 493 g, 197 mm |
 | USA Pickleball L + W ≤ 609.6 mm (24 in) | 590 mm ✔ (19.6 mm margin) | 580 mm ✔ (29.6 mm margin) |
 | USA Pickleball L ≤ 431.8 mm (17 in) | 390 mm ✔ | 390 mm ✔ |
 
@@ -55,9 +61,13 @@ towards the USA Pickleball limits, so keep it within the margins above.
 | | |
 |---|---|
 | ![Cutaway](output/render/paddles_3d_cutaway.png) | ![Exploded view](output/render/paddles_3d_exploded_elongated.png) |
-| ![Exploded view, hybrid](output/render/paddles_3d_exploded_hybrid.png) | ![Printed grip pulled off the handle: slot, end-wall slits and the M3 insert](output/render/paddles_3d_handle.png) |
+| ![Exploded view, hybrid](output/render/paddles_3d_exploded_hybrid.png) | ![Printed handle pulled off the blade: the prongs, the slot between them and the M4 bolts](output/render/paddles_3d_handle.png) |
 
-- **Skins.** Two identical 0.3 mm woven carbon/epoxy skins, cut to the body profile
+- **Split line.** The carbon blade ends at y = 130 mm, where the R15 throat fillets begin; its end
+  there is 30 mm wide. Below the split line the handle is all printed. The handle's socket grips the
+  throat on both faces from the split line up to y = 175 mm, so the join sits on the throat, which
+  widens fast, rather than on a narrow neck.
+- **Skins.** Two identical 0.3 mm woven carbon/epoxy skins, cut to the blade profile
   (`*_profile.dxf`, template sheet 2). They are bonded to the moulded rib support:
   1. Abrade (P120) and degrease both faces.
   2. Bond with epoxy, pressing flat between platens or in a vacuum bag.
@@ -73,14 +83,16 @@ towards the USA Pickleball limits, so keep it within the margins above.
     face, running along the paddle, open alternately to the top and the bottom face. The crests sit
     symmetric about the centre line, 4 on each side.
     It replaces the sine-wave rib of REV B–J, whose sloping walls read as triangles in section.
-  - The core is solid from its butt to y = 150 mm (handle and throat). Each flute starts with a
-    45° ramp, 10 mm long. The ramp is longest at the flute's open face, so the mould teeth pull
-    straight out.
-- **Grip.** Your printed rev-8 grip slides over the handle. Its 5 mm solid base is the butt of the
-  paddle, so the skins and the rib support start at y = 5 mm and the overall length stays 390 mm.
-- **Screw lock.** A DIN 7984 M3 × 12 low-head screw goes up through the grip base into an M3 × 5.7
-  brass insert. The insert is bonded with epoxy into a Ø4.0 × 7 bore drilled in the moulded butt,
-  with a Ø3.2 × 15 clearance bore beyond it. A heat-set insert won't work in a thermoset.
+  - The core is solid from the split line (y = 130 mm) to y = 175 mm: that is the throat the
+    handle's prongs grip. Each flute starts with a 45° ramp, 10 mm long. The ramp is longest at the
+    flute's open face, so the mould teeth pull straight out.
+- **Printed handle.** The whole handle, y = 0 … 130 mm, is 3-D printed, and its two prongs carry on
+  over the throat to y = 175 mm (see [Printed handle](#printed-handle)). The throat is bonded into
+  the slot between the prongs with a structural methacrylate adhesive.
+- **Bolts.** Two DIN 912 M4 × 25 cap screws go through the prongs and the throat at y = 144 and
+  156 mm, into DIN 934 nuts in hex pockets on the back face. The holes in the blade are drilled at
+  assembly, through the handle's printed holes. The bolts clamp the bond while it cures and keep the
+  handle on if the bond ever lets go.
 
 ## Rib support mould
 
@@ -113,12 +125,13 @@ that align the closed stack; they also locate the plates on the CNC fixture (nex
   - Closing the stack slides each clamp plate's square teeth between the main plate's. The 1.6 mm
     gaps between neighbouring teeth form the webs, the 1.6 mm gap between each tooth's tip and the
     opposite floor forms a land, the 10 mm band around each pocket edge forms the frame, and the
-    toothless handle end forms the solid zone.
+    toothless throat end forms the solid zone.
   - Each clamp plate seats flat on the main plate, so each cavity is exactly 10 mm deep and each
     rib support is 1 cm thick.
-  - The Hybrid outline fits inside the Elongated one, so both cavities share one 244 × 429 mm
-    plate and one ring of bolts.
-  - The 2 dowel pins locate the plates and the 18 through-bolts clamp them. There is no plug any
+  - The Hybrid outline fits inside the Elongated one, so both cavities share one 244 × 304 mm
+    plate and one ring of bolts. The cavities end at the split line, 125 mm shorter than when the
+    carbon ran down to the butt.
+  - The 2 dowel pins locate the plates and the 14 through-bolts clamp them. There is no plug any
     more: with the pockets exactly 10 mm deep, the clamp plates close flat.
 - **Smooth closing.** Both long edges of every tooth are chamfered 0.5 × 45°, at the tip and at the
   root, on all four toothed faces (both faces of the main plate and both clamp plates):
@@ -133,20 +146,19 @@ that align the closed stack; they also locate the plates on the CNC fixture (nex
   face than at its floor, and the teeth pull straight out. The 45° ramps at the flute starts lean
   the same way. The CAD check finds zero overlap between the plates and the parts, and each closed
   cavity matches its rib support exactly.
-- **Sizes** (all 244 × 429 mm):
+- **Sizes** (all 244 × 304 mm):
 
   | Plate | Thickness | PLA, solid |
   |---|---|---|
-  | Main plate | 30 mm | 1.84 kg |
-  | – upper half / lower half (for printing) | 15 mm each | 0.90 / 0.94 kg |
-  | Top clamp plate | 10 mm + 8.4 mm teeth = 18.4 mm | 1.08 kg |
-  | Bottom clamp plate | 10 mm + 8.4 mm teeth = 18.4 mm | 1.06 kg |
+  | Main plate | 30 mm | 1.58 kg |
+  | – upper half / lower half (for printing) | 15 mm each | 0.77 / 0.81 kg |
+  | Top clamp plate | 10 mm + 8.4 mm teeth = 18.4 mm | 0.96 kg |
+  | Bottom clamp plate | 10 mm + 8.4 mm teeth = 18.4 mm | 0.93 kg |
 
   The teeth sit inside the cavities when the stack is closed, so only the 10 mm plates add to
   the 50 mm.
 
-  All need a bed of at least 440 mm (500 × 500 class), or you can machine the STEP from
-  aluminium.
+  All fit a 360 × 360 bed (Prusa XL) now, or you can machine the STEP from aluminium.
 - **Printing.**
   - Print the clamp plates back down, teeth up.
   - The main plate has a cavity in each face, so one face would always print upside down on
@@ -155,7 +167,7 @@ that align the closed stack; they also locate the plates on the CNC fixture (nex
   - Use at least 5 walls and 40 % infill, with 0.12–0.16 mm layers for the teeth.
 - **Features:**
   - around each pocket: a 2 mm land, then a 2 × 1.5 mm resin overflow groove, with 6 vents;
-  - 18 × M6 bolts through all three plates (60 mm long);
+  - 14 × M6 bolts through all three plates (60 mm long);
   - 2 × Ø6 H7 dowel holes through all three plates;
   - 0.5 × 45° chamfers on every tooth's tip and root edges, and round each cavity floor;
   - 2 pry notches at each parting face.
@@ -165,11 +177,11 @@ that align the closed stack; they also locate the plates on the CNC fixture (nex
   1. Dry fit. Print both trial rib supports (below) in PLA and close the stack on them: both
      clamp plates must seat fully.
   2. Sand the cavity faces (P400 → P800), seal them with an epoxy coat, then apply wax ×3 + PVA.
-  3. Mix the forged carbon: about 368 g for the Elongated and 350 g for the Hybrid, each half
+  3. Mix the forged carbon: about 332 g for the Elongated and 314 g for the Hybrid, each half
      chopped carbon tow (10–25 mm) and half epoxy by mass, which is about 40 % fibre by volume.
      That is the part plus 10 %.
   4. Fill the Hybrid side first. Lay the main plate Hybrid face up and pack its cavity: the wall
-     gaps and the frame first, then the solid handle zone. Push the 2 dowel pins through the main
+     gaps and the frame first, then the solid throat zone. Push the 2 dowel pins through the main
      plate, put the bottom plate on over them and fit 4 bolts.
   5. Turn the pair over and pack the Elongated cavity the same way. Put the top plate on over the
      pins.
@@ -177,13 +189,13 @@ that align the closed stack; they also locate the plates on the CNC fixture (nex
      until both clamp plates seat. Then tighten the bolts. Excess resin leaves through the grooves
      and the vents.
   7. Cure for 24 h at room temperature. Split the stack at the pry notches and ease each part out
-     from the butt end with a plastic wedge.
-  8. Trim the flash, drill the insert bores and bond the inserts.
+     from the throat end with a plastic wedge.
+  8. Trim the flash. The two bolt holes are drilled at assembly, through the handle (PB-GR-002).
 
-  With a clamp plate off, a cavity holds about 1.6 times its part's volume (there is no loading
+  With a clamp plate off, a cavity holds about 1.7 times its part's volume (there is no loading
   well now), so pack the charge firmly.
 - **Woven fabric option.** You can also drape woven carbon over the main plate's teeth and let the
-  clamp plate press it into the wave; the frame and handle zone still take chopped fill. The tooth
+  clamp plate press it into the wave; the frame and the throat zone still take chopped fill. The tooth
   gap is `rib_t`: 1.6 mm takes about 6–7 plies of 200 g/m² fabric.
 - **Temperature.** PLA softens near 55 °C, so use a room-temperature-cure epoxy. For a warm cure,
   print the mould in PETG, ASA or PA-CF, or machine it in aluminium (next section).
@@ -210,15 +222,17 @@ ALCA 5 / MIC-6) instead of printed. It is stiffer, keeps its size and takes a wa
 
   | Program | Set-up | VMC | Router |
   |---|---|---|---|
-  | O0100 | OP 00 fixture plate: tapped bolt pattern with drill reliefs, dowel holes, clamp studs, relief groove under the profile | 7 min | 0.5 h |
-  | O0110 | OP 10 main plate blank (30 mm): spot, 18 bolt holes, 2 dowel holes reamed H7 | 4 min | 0.3 h |
-  | O0210 | OP 10 clamp plate blanks (20 mm), run twice | 3 min | 0.3 h |
+  | O0100 | OP 00 fixture plate: tapped bolt pattern with drill reliefs, dowel holes, clamp studs, relief groove under the profile | 6 min | 0.5 h |
+  | O0110 | OP 10 main plate blank (30 mm): spot, 14 bolt holes, 2 dowel holes reamed H7 | 4 min | 0.3 h |
+  | O0210 | OP 10 clamp plate blanks (20 mm), run twice | 3 min | 0.2 h |
   | – | press the 2 dowel pins into the fixture | | |
-  | O0120 | OP 20 main plate face A on the pins, 18 bolts: Elongated cavity, teeth and their chamfers, ramps, groove, vents, notches | 87 min | 3.2 h |
-  | O0130 | OP 30 main plate turned over about X: Hybrid cavity (the same operations), then the outer profile | 102 min | 4.2 h |
-  | O0220 / O0320 | OP 20 top / bottom clamp plate, teeth up, toe clamps on the waste: seat face, teeth and their chamfers, ramps, notches; M0 to fit the bolts, then the profile | 102 / 102 min | 4.8 / 4.8 h |
+  | O0120 | OP 20 main plate face A on the pins, 14 bolts: Elongated cavity, teeth and their chamfers, ramps, groove, vents, notches | 83 min | 3.0 h |
+  | O0130 | OP 30 main plate turned over about X: Hybrid cavity (the same operations), then the outer profile | 94 min | 3.8 h |
+  | O0220 / O0320 | OP 20 top / bottom clamp plate, teeth up, toe clamps on the waste: seat face, teeth and their chamfers, ramps, notches; M0 to fit the bolts, then the profile | 92 / 93 min | 4.2 / 4.3 h |
 
-  That is about 6.8 h on a VMC and 18 h on a router.
+  That is about 6.3 h on a VMC and 16.6 h on a router, with O0210 run twice. The blanks are 320 × 260 mm
+  (445 × 260 before the split). Two toe clamps a side hold the waste beside the throat end and one each tip corner,
+  all clear of the profile cutter by 3.7 mm or more.
 - **How the teeth are cut.** The cavity floor (and the clamp plates' seat face) sits at Z−10 and
   the teeth stand 8.4 mm tall on it. The floor finish (T3) runs right up to the teeth and also
   trims the tooth ends and the sides cut off by the frame line, which stay vertical as in the CAD.
@@ -240,9 +254,10 @@ ALCA 5 / MIC-6) instead of printed. It is stiffer, keeps its size and takes a wa
   - `generic/<program>/NN_Tn_*.nc`: GRBL / LinuxCNC / Mach3 style, one file per tool, plain G0/G1
     with the drilling written out. Touch off each tool at Z0 before its file.
 
-  G54 is X0 at the paddle butt reference (X runs along the plate, with the handle towards −X), Y0
-  on the centre line and Z0 on the top of the stock. Probe the two dowel pins: X0 Y0 lies 332.17 mm
-  in −X from their mid-point. The tool list (14 tools, T1–T14 = H1–H14) is on PB-MO-005. All
+  G54 is X0 at the paddle butt reference (the printed handle's butt, off the plate: the cavity
+  starts at the split line, X130; X runs along the plate, with the handle towards −X), Y0 on the
+  centre line and Z0 on the top of the stock. Probe the two dowel pins: X0 Y0 lies 388.14 mm in −X
+  from their mid-point. The tool list (14 tools, T1–T14 = H1–H14) is on PB-MO-005. All
   feeds and speeds are starting values, so prove them on scrap first.
 - **Checked by simulation.** `python tools/verify_cnc.py` runs every program on a 0.25 mm stock
   model. It sweeps each real tool shape and checks for rapids into stock, cutting beyond the
@@ -252,14 +267,15 @@ ALCA 5 / MIC-6) instead of printed. It is stiffer, keeps its size and takes a wa
     by design.
   - The finished faces, tooth chamfers included, match the CAD within ±0.03 mm, except where the
     design cannot be met exactly by a rotating tool:
-    - R3 tool radius in the two cavity corners at the butt and in the notch corners;
+    - R3 tool radius in the two cavity corners at the blade end and in the notch corners;
     - the 0.4 × 45° chamfers on the bolt holes.
 
 ## Trial rib support STL
 
 `python tools/export_rib_support.py` writes one STL per paddle to
-[`output/rib_support/`](output/rib_support). It is the whole rib support in one piece, lying flat
-in its print orientation (z = 0 … 10 mm), centred on x = y = 0, in mm. It is a single closed body.
+[`output/rib_support/`](output/rib_support). It is the whole rib support in one piece, as moulded (the bolt
+holes are drilled at assembly), lying flat in its print orientation (z = 0 … 10 mm), centred on x = y = 0, in mm.
+It is a single closed body.
 Uses:
 - print it in PLA to check that the mould closes;
 - print it in PA-CF as a printed alternative to the moulded part. With 0.3 mm skins that is the
@@ -267,8 +283,8 @@ Uses:
 
 | File | Size (mm) | Mass, PA-CF (PETG / PLA) | Printer bed |
 |---|---|---|---|
-| `elongated_rib_support.stl` | 200 × 385 × 10 | 263 g (283 / 276 g) | ≥ 391 × 206 mm (400 mm class) |
-| `hybrid_rib_support.stl` | 190 × 385 × 10 | 250 g (269 / 263 g) | ≥ 391 × 196 mm (400 mm class) |
+| `elongated_rib_support.stl` | 200 × 260 × 10 | 237 g (255 / 249 g) | ≥ 266 × 206 mm (300 mm class) |
+| `hybrid_rib_support.stl` | 190 × 260 × 10 | 224 g (242 / 236 g) | ≥ 266 × 196 mm (300 mm class) |
 
 Print it at 100 % infill (the 1.6 mm webs and lands are 4 perimeters of a 0.4 mm nozzle), 0.2 mm
 layers and no supports. The checks (closed mesh, bodies, volume, bed fit) are in
@@ -278,58 +294,86 @@ layers and no supports. The checks (closed mesh, bodies, volume, bed fit) are in
 
 | Elongated | Mass |
 |---|---|
-| Rib support, moulded carbon (1.5 g/cm³) | **334 g** |
-| – solid handle and throat zone, to y = 150 | 69 g |
-| – 10 mm frame | 105 g |
-| – square-wave webs, lands and ramps (29 % of the blade volume) | 160 g |
-| Skins, 2 × 0.3 mm | 46 g |
-| Grip (CARBON MATRIX, PLA) | 61 g |
-| Screw + insert | 1.4 g |
-| **Paddle** | **442 g** (Hybrid 423 g) |
+| Rib support, moulded carbon (1.5 g/cm³) | **301 g** |
+| – solid throat zone, y = 130 … 175 | 55 g |
+| – 10 mm frame | 90 g |
+| – square-wave webs, lands and ramps | 156 g |
+| Skins, 2 × 0.3 mm | 42 g |
+| Printed handle (CARBON MATRIX surface, PETG, solid from y = 45; below that 1.8 mm walls + 25 % gyroid) | 161 g |
+| 2 × M4 screws + 2 nuts | 9 g |
+| **Paddle** | **513 g** (Hybrid 493 g) |
 
-The square wave weighs 48 g more than the sine wave of REV G: its webs run the full height and its
-lands are 11.0 mm wide instead of 5.0 mm. The chamfers on its bends add as much at the inside
-corners as they take off the outside ones, so they leave the mass unchanged.
+Against the tang version of REV N (442 g) the carbon is 20 g lighter, since it now ends at the split
+line. The handle, though, has to print solid to carry the hit: 161 g instead of 77 g.
 
-Most paddles weigh 210–240 g. The moulded core is heavy because its webs, lands, frame and handle
-are solid carbon. Here is what each change does (Elongated, same hand check; strength in the next
-section):
+Most paddles weigh 210–240 g. The moulded core is heavy because its webs, lands, frame and throat
+are solid carbon, and the handle is solid plastic. Here is what each change does (Elongated, same
+hand check; strength in the next section):
 
 | Change | Rib support | Paddle | Strength |
 |---|---|---|---|
-| As built: 0.3 skins, webs 1.6 | 334 g | 442 g | blade passes; the handle fails a 500 N tip hit |
-| 0.3 skins, webs 1.0 | 278 g | 386 g | blade passes, buckling only just (RF 1.00); the handle fails a 500 N tip hit |
-| 0.6 mm skins, webs 1.6 | 334 g | 488 g | passes |
-| 0.6 mm skins, webs 1.0 | 278 g | 432 g | passes |
+| As built: 0.3 skins, webs 1.6 | 301 g | 513 g | blade, bond and bolts pass; the printed handle is RF 0.90 on a 500 N tip hit |
+| 0.3 skins, webs 1.0 | 248 g | 460 g | blade passes, buckling only just (RF 1.00); handle as above |
+| 0.6 mm skins, webs 1.6 | 301 g | 555 g | carbon passes; handle as above |
+| 0.6 mm skins, webs 1.0 | 248 g | 502 g | carbon passes; handle as above |
 
 A 1.0 mm web is hard to fill with chopped fibre; woven fabric draped in the mould (4–5 plies) suits
-it better. Getting down to a normal paddle weight takes more than parameter changes, because the
-frame and handle zone alone weigh 174 g. Options:
-- a lighter handle zone (hollow, or a foam insert);
+it better. Getting down to a normal paddle weight takes more than parameter changes: the frame and
+the throat zone alone weigh 145 g, and the handle 161 g. Options:
 - a narrower frame;
-- a printed grip with a lighter infill.
+- a handle printed on its side, so its layers run along it (RF 1.62 solid at 500 N). That margin
+  could pay for some infill, but this hasn't been checked;
+- a stronger plastic for the handle (PA-CF).
 
-## Printed grip
+The throat zone has to stay solid where the prongs grip it.
 
-![Grip interface drawing](output/grip/PB-GR-002_printed_grip_interface.png)
+## Printed handle
 
-The grip is your rev-8 printed grip (`pickleball_grips/` on branch `claude/kind-volta-vs8ck6`, commit
-`c594433`). All ten designs share the same interface. Drawing
-[`PB-GR-002`](output/grip/PB-GR-002_printed_grip_interface.pdf) shows how it fits:
+![Printed handle interface drawing](output/grip/PB-GR-002_printed_grip_interface.png)
 
-- 135 mm long, with a solid 5 mm base, a 30.2 mm wide slot 130 mm deep with a 1 mm lead-in, and
-  head walls at least 3.5 mm thick.
-- Both end walls are slit over the top 20 mm, so the throat flare (from y = 130) can pass.
-- The M3 screw goes through a Ø3.5 hole with a Ø6.2 × 2.2 counterbore, leaving 2.8 mm of PLA under
-  the head. Tighten it by hand (about 0.5 N·m) with a low-strength threadlocker.
+The whole 13 cm handle is 3-D printed. Its outside is your rev-8 printed grip (`pickleball_grips/` on
+branch `claude/kind-volta-vs8ck6`, commit `c594433`); the default is CARBON MATRIX, and any of the ten
+surfaces fits. `python tools/export_cad.py` builds it from the grip's STL and writes the print files
+to [`output/handle/`](output/handle). Drawing
+[`PB-GR-002`](output/grip/PB-GR-002_printed_grip_interface.pdf) shows how it fits.
 
-**The rev-8 slot no longer fits.** It is 16.0 mm thick, but the handle has been 10.6 mm since
-REV D, so the grip would sit 5.4 mm loose. Since the grips are not printed yet, regenerate them on
-the grip branch:
-- set `SLOT_T = 10.6` in `pickleball_grips/scripts/grip_core.py`;
-- make a new fit-test coupon at 10.2 / 10.6 / 11.0 mm.
+How the handle is made from the grip:
+- the grip's slot and its sealed hollow core are filled, so the handle is solid;
+- its slit top is replaced by a smooth collar from y = 114 mm to the split line, y = 130 mm: the grip's
+  section at y = 100 mm, slightly inset, carried straight up;
+- above the split line the collar carries on as two prongs to y = 175 mm, one on each face of the
+  blade. Each prong is 9.4 mm thick and tapers over its last 15 mm to 1.5 mm at the tip, with R8 corners;
+- the slot between the prongs is 11.0 mm: the blade (10.6 mm) plus a 0.2 mm bond line each face. In
+  plan it follows the blade outline plus 0.2 mm, so from y = 130 to 139 mm, where the collar is wider
+  than the throat, the handle also wraps the throat's edges. The slot floor is at y = 129.5 mm, which
+  leaves a 0.5 mm gap under the blade's end, with R1 fillets in its corners;
+- two bolt holes at y = 144 and 156 mm: Ø4.3 through, with a Ø7.5 × 4.5 counterbore on the front face
+  for the screw head and a 7.2 AF × 4.5 hex pocket on the back face for the nut.
 
-The drawings still show the rev-8 grip (CARBON MATRIX, 61 g), so its sections show the gap.
+**Print it** butt down with no supports, in PETG, at 100 % infill from y = 45 mm up (a height-range
+modifier in the slicer); below that, 1.8 mm walls and 25 % gyroid are enough. That is about 161 g
+(197 g fully solid). The strength check needs the solid print: with walls only, the top of the hand
+is RF 0.34. PETG is tougher than PLA under impact; PA-CF is stronger still.
+
+| File | What it is |
+|---|---|
+| `output/handle/06_carbon_matrix_handle.stl` | the handle with the CARBON MATRIX surface, print orientation (the 3-D model uses this one) |
+| `output/handle/01_vortex_grip_handle.stl` | the same with the VORTEX GRIP surface |
+| `output/handle/fit_test_slot.stl` | three blocks on one base, each with a 12 mm deep slot through it: 10.6 mm + 0.1 / 0.2 / 0.3 mm each face (1, 2 and 3 dimples) |
+| `python tools/export_cad.py --all-handles` | every one of the ten surfaces (the grip branch must be fetched) |
+
+**Assembly**
+1. Print the fit-test coupon first and try it on the finished blade's throat (skins on). If +0.2 is
+   tight or loose, set `prong_clear` in `HandleSpec` (`paddle/geometry.py`) and rebuild.
+2. Dry-fit the handle on the throat, square to the face, with the blade's end 0.5 mm off the slot
+   floor. Drill the blade Ø4.3 through the two printed holes.
+3. Abrade the throat and the slot faces (P120) and degrease them. Spread a structural methacrylate
+   adhesive for plastics on both faces of the throat and slide the handle back on to the same place.
+4. Fit the two DIN 912 M4 × 25 screws, with the DIN 934 nuts in their hex pockets and a medium
+   threadlocker, snug (about 0.6 N·m). Wipe off the squeeze-out and cure for 24 h.
+
+The old rev-8 slot problem (a 16.0 mm slot on a 10.6 mm handle) is gone: the handle is made from the
+grip's outside, so the grips don't need regenerating.
 
 ## Strength
 
@@ -348,9 +392,9 @@ The moulded core is taken as chopped carbon/epoxy with E = 25 GPa and a 120 MPa 
 allowable. That is conservative for a hand-packed part with some voids; pressed SMC-grade parts
 reach 35–40 GPa and about 250 MPa.
 
-| 500 N ball impact | REV C 4 / 8 / 4 (FEA) | REV G–J: sine wave λ22 | **REV M: square wave λ21.2, chamfered** | Allowable |
+| 500 N ball impact | REV C 4 / 8 / 4 (FEA) | REV G–J: sine wave λ22 | **REV M/N: square wave λ21.2, chamfered** | Allowable |
 |---|---|---|---|---|
-| Skin stress in the handle just above the grip, tip hit | 141 MPa (RF 3.6) | 556 MPa (RF 0.90) | **556 MPa (RF 0.90)** | 500 MPa (compression) |
+| Skin stress in the carbon handle just above the hand, tip hit (REV M; REV N has no carbon there) | 141 MPa (RF 3.6) | 556 MPa (RF 0.90) | **556 MPa (RF 0.90)** | 500 MPa (compression) |
 | Same, sweet-spot hit | – | 359 MPa (RF 1.39) | **359 MPa (RF 1.39)** | 500 MPa |
 | Core bending stress there, tip hit | 17.5 MPa (local peak) | 154 MPa (RF 0.78) | **154 MPa (RF 0.78)** | 120 MPa moulded |
 | Same, sweet-spot hit | – | 99 MPa (RF 1.21) | **99 MPa (RF 1.21)** | 120 MPa |
@@ -360,8 +404,9 @@ reach 35–40 GPa and about 250 MPa.
 | Same, sweet-spot hit | – | 93 MPa (RF 0.66) | **77 MPa (RF 2.20)** | – |
 | Tip deflection, tip hit | 3.85 mm | ≈ 28 mm | **≈ 26 mm** | – |
 
-The current design is the `REV_K` entry of `analysis/hand_check.json` (the square wave of REV K,
-with the REV M chamfers). REV D (printed PA-CF core), REV E (11 waves) and REV F are there too, for
+The blade is the `REV_K` entry of `analysis/hand_check.json` (the square wave of REV K, with the REV M
+chamfers), computed with REV M's carbon running down through the handle; the printed handle is the
+`REV_N_printed_handle` entry. REV D (printed PA-CF core), REV E (11 waves) and REV F are there too, for
 reference. All are 0.3 / 10 / 0.3 with the moulded core except REV C and D.
 
 What this means:
@@ -371,27 +416,74 @@ What this means:
    and against buckling (RF 1.25 on a tip hit), and the paddle is a little stiffer. The REV M
    chamfers take 0.5 mm off each edge of every land, which costs some margin (it was RF 1.58 and
    1.54 with square bends) but the blade still passes.
-2. **Handle and core.** The handle zone is solid, so the rib doesn't change it. A sweet-spot hit
-   passes; a 500 N tip hit fails (handle skin RF 0.90, core RF 0.78).
-3. **At a realistic 340 N peak hit** (500 N includes a 1.5 safety factor) everything passes:
-   handle skin RF 1.32, core 1.14, skin between the lands 1.90, buckling 1.84.
+2. **The handle zone.** REV M's 30 mm carbon handle failed a 500 N tip hit (skin RF 0.90, core
+   RF 0.78). REV N has no carbon there: the printed handle carries the hand's moment, and the carbon
+   starts inside the socket, where the prongs share the moment with it (next section). The printed
+   handle is about 1.5 times as stiff in bending as that carbon neck (EI 1.4 against
+   0.9 × 10⁸ N·mm²), so the deflection above is on the safe side.
+3. **At a realistic 340 N peak hit** (500 N includes a 1.5 safety factor) everything passes: the
+   skin between the lands RF 1.90, buckling 1.84, the printed handle 1.32.
 
-Lay-up options at 500 N (Elongated, moulded core, square wave, the same method; the bold rows pass
-every check):
+### The printed handle (REV N)
 
-| Lay-up, web | Skins + rib support | Handle skin RF (tip / sweet spot) | Core RF (tip) | Buckling RF (tip) | Skin-between-lands RF | Tip deflection | Paddle |
-|---|---|---|---|---|---|---|---|
-| 0.3 / 10 / 0.3, web 1.6 (as built) | 46 + 334 g | 0.90 / 1.39 | 0.78 | 1.25 | 1.32 | 26 mm | 442 g |
-| 0.3 / 10 / 0.3, web 1.0 | 46 + 278 g | 0.90 / 1.39 | 0.78 | 1.00 | 1.21 | 27 mm | 386 g |
-| 0.45 / 10 / 0.45, web 1.6 | 68 + 334 g | 1.02 / 1.59 | 0.91 | 3.43 | 2.87 | 22 mm | 465 g |
-| **0.6 / 10 / 0.6, web 1.6** | 91 + 334 g | 1.15 / 1.78 | 1.05 | 7.19 | 5.14 | 18 mm | 488 g |
-| **0.6 / 10 / 0.6, web 1.0** | 91 + 278 g | 1.15 / 1.78 | 1.05 | 5.99 | 4.58 | 19 mm | 432 g |
+The hand is modelled as two reactions at the ends of the grip band (y = 14 and 112 mm, as in the
+FEA). Inside the band the moment falls from the clamp moment at the top of the hand to zero at the
+heel. Below the split line the printed handle carries it alone, as a solid section (walls only below
+y = 45 mm). The handle prints butt down, so bending pulls the layers apart: the allowable is 25 MPa
+across the layers. In the socket the prongs and the blade share the moment in proportion to their
+stiffness, and the bond passes it from one to the other.
 
-- **With the square wave the blade passes on 0.3 mm skins.** Only the solid handle zone needs more.
-- **0.6 mm skins (2 plies per side) pass every check at 500 N.** A local doubler on the handle and
-  throat instead would keep the 0.3 mm skins on the blade.
+| 500 N ball impact | Tip hit (LC2) | Sweet spot (LC1) | Allowable |
+|---|---|---|---|
+| Handle, walls only, y = 44 (1.8 mm walls) | 23.3 MPa (RF 1.07) | 15.3 MPa (RF 1.64) | 25 MPa |
+| Handle at the top of the hand, y = 112 | 27.3 MPa (RF 0.92) | 17.9 MPa (RF 1.39) | 25 MPa |
+| Collar just below the split line, y = 129 | 27.2 MPa (RF 0.92) | 17.1 MPa (RF 1.46) | 25 MPa |
+| Prongs where they leave the collar, y = 139 (they carry it all until the bond takes over) | 27.8 MPa (RF 0.90) | 17.0 MPa (RF 1.47) | 25 MPa |
+| Prongs at the bolt holes, y = 144 / 156 (37 % / 24 % of the moment) | RF 1.81 / 2.96 | RF 3.01 / 5.13 | 25 MPa |
+| Carbon skin at the bolt holes, y = 144 / 156 (net section, Kt 3) | 446 MPa (RF 1.34) / 262 MPa (RF 2.29) | RF 2.23 / 3.98 | 600 MPa (tension) |
+| Bond, 30.8 cm² on both faces of the throat, average shear | 6.58 MPa (RF 1.22) | 4.13 MPa (RF 1.94) | 8 MPa (methacrylate) |
+| Carbon at the prong tips, y = 175, skin / core | RF 6.18 / 5.35 | RF 11.7 / 10.1 | 500 / 120 MPa |
+| Carbon blade just beyond the socket, y = 183, skin (FEA factor ×1.42) | 101 MPa (RF 4.9) | 51 MPa (RF 9.7) | 500 MPa |
+
+- **At 500 N** a tip hit takes the printed handle just past its allowable: RF 0.90–0.92 from the
+  top of the hand to where the prongs leave the collar. A sweet-spot hit passes (RF 1.39).
+- **At 340 N** everything passes; the handle's lowest RF is 1.32.
+- **The joint is stronger than the handle.** The bond (RF 1.22), the carbon at the bolt holes (1.34)
+  and the prongs at the bolts (1.81) all pass at 500 N. The bolts sit 14 and 26 mm above the split
+  line, out of the first 10 mm, where the prongs still carry the whole moment.
+- **The bolts on their own**, if the bond let go, hold up to about a 185 N tip hit (RF 0.37 at
+  500 N): enough to keep the handle on while you notice it is loose, but the bond carries the
+  design hit.
+- **Material and print direction** (tip hit, the weakest section):
+
+  | Handle | RF at 500 N | RF at 340 N |
+  |---|---|---|
+  | **PETG, butt down (as specified)** | 0.90 | 1.32 |
+  | PLA, butt down | 0.90 | 1.32 |
+  | PA-CF, butt down | 1.26 | 1.85 |
+  | PETG, printed on its side | 1.62 | 2.38 |
+
+  Printed on its side, the layers run along the handle and bending no longer pulls them apart, but
+  the grip surface then needs supports. PLA has about the same layer strength as PETG, but it is
+  brittle under impact.
+- **Walls only won't do.** With 1.8 mm walls and sparse infill the top of the hand is RF 0.34, so the
+  handle prints solid from y = 45 mm. Below that the moment is small enough for the walls (RF 1.07).
+
+Lay-up options at 500 N (Elongated, moulded core, square wave, the same method; blade checks):
+
+| Lay-up, web | Skins + rib support | Buckling RF (tip) | Skin-between-lands RF | Tip deflection | Paddle |
+|---|---|---|---|---|---|
+| 0.3 / 10 / 0.3, web 1.6 (as built) | 42 + 301 g | 1.25 | 1.32 | 26 mm | 513 g |
+| 0.3 / 10 / 0.3, web 1.0 | 42 + 248 g | 1.00 | 1.21 | 27 mm | 460 g |
+| 0.45 / 10 / 0.45, web 1.6 | 63 + 301 g | 3.43 | 2.87 | 22 mm | 534 g |
+| 0.6 / 10 / 0.6, web 1.6 | 84 + 301 g | 7.19 | 5.14 | 18 mm | 555 g |
+| 0.6 / 10 / 0.6, web 1.0 | 84 + 248 g | 5.99 | 4.58 | 19 mm | 502 g |
+
+- **With the square wave the blade passes on 0.3 mm skins.** Thicker skins add margin to the blade
+  and to the carbon round the bolt holes, but they don't help the printed handle.
 - **What a change involves.** `face_t`, `core_t`, `frame_w`, `rib_profile`, `rib_pitch` and `rib_t`
-  in `paddle/geometry.py` drive everything, including the mould pocket depth and the teeth.
+  in `paddle/geometry.py` drive everything, including the mould pocket depth and the teeth. The
+  socket (prong length, slot clearance, bolt positions) is in `HandleSpec`.
 
 The full FEA report, [`output/fea/paddle_stress_report.pdf`](output/fea/paddle_stress_report.pdf),
 covers the REV C 4 / 8 / 4 lay-up. It stays as the reference the hand check is calibrated against.
@@ -402,25 +494,26 @@ To run the FEA on thin skins, the model's skins need shell or single-layer wedge
 | File | What it is |
 |---|---|
 | [`output/paddle_drawing_set.pdf`](output/paddle_drawing_set.pdf) | All 10 drawing sheets in one PDF |
-| `output/<design>/*_sheet1_general_arrangement.(pdf/svg/png)` | **General arrangement**, A3, 1:2, first angle: front view with the grip, side view with the 0.3/10/0.3 lay-up, section A–A through the wave core, section B–B through the grip, isometric view, notes |
-| `output/<design>/*_sheet2_template_1to1.(pdf/svg/png)` | **Full-size body template**, A3 portrait, 1:1: tangent points, arc centres, coordinate table, core-frame and solid-zone reference lines, scale-check bars |
-| `output/<design>/*_sheet3_rib_core.(pdf/svg/png)` | **Rib support**: plan view 1:2 with lands and flute ramps, section C–C across the wave 2:1, section D–D through the ramp 2:1, material and moulding notes |
-| `output/grip/PB-GR-002_printed_grip_interface.(pdf/svg/png)` | **Printed grip – paddle interface** (both paddles): handle in the grip, sections E–E and G–G across the grip, section F–F through the screw, insert and bores, the fit-test coupon, bill of materials, notes |
-| `output/<design>/*_profile.dxf` | 1:1 cut profile of the skins (mm) for CNC / laser: closed polyline with true arcs |
+| `output/<design>/*_sheet1_general_arrangement.(pdf/svg/png)` | **General arrangement**, A3, 1:2, first angle: front view with the printed handle and the split line, side view with the 0.3/10/0.3 lay-up, section A–A through the wave core, section B–B through the socket (the prongs on the throat), isometric view of the carbon blade, notes |
+| `output/<design>/*_sheet2_template_1to1.(pdf/svg/png)` | **Full-size skin template** (the blade), A3 portrait, 1:1: tangent points, arc centres, coordinate table, split line, bolt holes, core-frame and solid-zone reference lines, scale-check bars |
+| `output/<design>/*_sheet3_rib_core.(pdf/svg/png)` | **Rib support**: plan view 1:2 with lands, flute ramps, the split line and the bolt holes, section C–C across the wave 2:1, section D–D through the ramp 2:1, material and moulding notes |
+| `output/grip/PB-GR-002_printed_grip_interface.(pdf/svg/png)` | **Printed handle – blade interface** (both paddles): the handle on the blade's throat, section E–E across the handle, G–G across the socket and F–F along it through the M4 bolts, the slot fit-test coupon, bill of materials, notes |
+| `output/handle/<grip>_handle.stl`, `output/handle/fit_test_slot.stl` | **Printed handle** print files (butt down) and the slot fit-test coupon |
+| `output/<design>/*_profile.dxf` | 1:1 cut profile of the skins (the blade, mm) for CNC / laser: closed polyline with true arcs |
 | `output/mould/PB-MO-003_rib_support_stack_mould.(pdf/svg/png)` | **Rib support stack mould** (both paddles): main plate top and bottom faces 1:3, section X–X through the closed stack 1:2, detail Y 2:1, hardware, moulding steps |
 | `output/mould/mould_main_plate.stl` (+ `.step`), `mould_main_upper_half.stl`, `mould_main_lower_half.stl`, `mould_top_plate.stl` / `mould_bottom_plate.stl` (+ `.step`) | **Stack mould plates**, in print orientation, plus `mould_report.json` (sizes, charges, cavity checks) |
 | `output/cnc/PB-MO-004_machining_blueprint.(pdf/svg/png)` | **Machining blueprint** (A2, blueprint colours): the four machined faces 1:3 with G54, sections A–A, B–B, C–C 2:1, hole table, tooth table, tolerances, finish |
 | `output/cnc/PB-MO-005_cnc_machining_diagram.(pdf/svg/png)` | **CNC machining diagram** (A2): process, fixture set-up, toolpaths by tool, tool list, programs, simulation check |
 | `output/cnc/iso/*.nc`, `output/cnc/generic/*/*.nc` | **G-code**: ISO programs (VMC) and generic per-tool files (router), plus `cnc_report.json` (operations, times), `toolpaths.json`, `verify_report.json` and `verify_*.png` (simulation) |
 | `output/rib_support/<design>_rib_support.stl` | **Trial rib support**, one piece, plus `rib_support_report.json` |
-| `output/cad/<design>_assembly.step` | 3-D assembly: skins, rib support, screw and insert (named solids) |
-| `output/cad/<design>_assembly.3mf` | The same assembly with the printed grip (a mesh, so it is not in the STEP) |
+| `output/cad/<design>_assembly.step` | 3-D assembly: skins, rib support, 2 screws and 2 nuts (named solids) |
+| `output/cad/<design>_assembly.3mf` | The same assembly with the printed handle (a mesh, so it is not in the STEP) |
 | `output/cad/<design>_rib_core.step` / `.stl`, `output/cad/<design>_<part>.stl` | The rib support and every other part, in mm |
-| `output/render/paddles_3d_*.png` | Photoreal renders: hero, cutaway, exploded with the grip and screw (each design), handle close-up, the opened mould with the moulded rib support |
+| `output/render/paddles_3d_*.png` | Photoreal renders: hero, cutaway, exploded with the printed handle and bolts (each design), the handle pulled off the blade, the opened mould with the moulded rib support |
 | `output/render/paddles_2d_render.(png/svg)` | 2-D presentation render (face and 3/4 views) |
-| `analysis/hand_check.json`, `analysis/mass_properties.json` | Strength hand check (REV C calibration, REV D, E, F, G, and K = the current square wave) and masses |
+| `analysis/hand_check.json`, `analysis/mass_properties.json` | Strength hand check (REV C calibration, REV D, E, F, G, K = the current square wave, and the REV N printed handle) and masses |
 | `output/fea/paddle_stress_report.pdf`, `output/fea/fea_*.png`, `analysis/fea/*.json` | REV C FEA report, figures and raw results (4 / 8 / 4 lay-up) |
-| `reference/grips/*.stl` | Copies of the CARBON MATRIX and VORTEX GRIP STLs and the fit-test coupon from the grip branch |
+| `reference/grips/*.stl` | Copies of the CARBON MATRIX and VORTEX GRIP STLs from the grip branch (the handle surfaces), and the old rev-8 slot coupon |
 | [`reference/cad_outline_vs_your_templates.jpg`](reference/cad_outline_vs_your_templates.jpg) | The CAD outline overlaid on your template photos |
 
 **Printing the template.** Print the sheet-2 PDF on A3 at **100 % / "Actual size"**, with no
@@ -454,7 +547,7 @@ you want the taper exactly where the template is, set `throat_r` to about 6 mm.
 ```bash
 pip install -r requirements.txt
 python -m playwright install chromium     # one-off, for PDF/PNG export
-python tools/export_cad.py                # STEP / STL / 3MF + analysis/mass_properties.json
+python tools/export_cad.py                # STEP / STL / 3MF, handle print files + analysis/mass_properties.json
 python tools/export_rib_support.py        # trial rib support, one piece
 python tools/export_mould.py              # rib support stack mould: 3 plates (STL + STEP)
 python tools/hand_check.py                # strength hand check -> analysis/hand_check.json
@@ -462,7 +555,7 @@ python tools/export_cnc.py                # G-code for the aluminium mould (outp
 python tools/verify_cnc.py --generic      # stock-removal simulation of all the programs vs the mould STLs
 python build.py                           # drawings (incl. PB-MO-003/004/005), templates, DXF, 2-D render
 python tools/render_3d.py                 # photoreal renders (Blender 4.x with Cycles on PATH)
-python tools/export_cad.py --grip 03_tessel_block   # the 3-D files with another of the ten grips
+python tools/export_cad.py --grip 03_tessel_block   # the handle with another of the ten grip surfaces
 ```
 
 A grip STL that is not in `reference/grips/` is copied from the grip branch the first time it is
@@ -470,11 +563,16 @@ needed, so fetch that branch first (`git fetch origin claude/kind-volta-vs8ck6`)
 
 The inputs live in `paddle/geometry.py` and `paddle/mould.py`:
 
-- **Outlines** (`ELONGATED`, `HYBRID`): length, width, handle, grip base, thickness, corner and dome
-  radii, shoulder radius, taper angle and throat radius.
+- **Outlines** (`ELONGATED`, `HYBRID`): length, width, handle (the split line), where the carbon
+  body starts (`body_from`, the split line), thickness, corner and dome radii, shoulder radius, taper
+  angle and throat radius.
 - **`Construction`**: skin and core thickness, frame width, rib profile (square or sine), wave pitch,
-  phase, wall, draft (square) and amplitude (sine), solid zone, ramp length and the insert bore.
-- **`GripInterface`**: the printed grip's length, base, slot, slits, counterbore and screw.
+  phase, wall, draft (square) and amplitude (sine), solid zone and ramp length.
+- **`HandleSpec`**: the printed handle's length and collar; the socket (prong length, slot clearance
+  and gap, prong taper, tip and floor radii); the bolts, counterbores and nut pockets; material,
+  print settings (solid from y = 45 mm) and the allowables across the layers, in bearing and for the
+  bond.
+  **`GripInterface`** holds the rev-8 grip's slot and slits, which the handle build fills.
 - **`MouldSpec`**: main plate and clamp plate thickness (the plate, not counting its teeth), flange,
   land, groove, vents, bolts, dowels and notches. Machining (blanks, fixture, clamps, tools, cutting
   data) is in `paddle/cam_mould.py`. The pocket depth and the teeth follow the core height and
@@ -530,3 +628,13 @@ and exactly the specified size, and the specified thickness matches the lay-up.
   wide, and the unsupported skin is 10.2 mm; the blade still passes. The CNC programs gain a 90°
   chamfer mill (T13) for the tip chamfers and a corner-chamfer end mill (T14) for the root chamfers
   and the cavity wall. The mass is unchanged (442 / 423 g).
+- **N.** Split design: a 26 cm carbon blade and a 13 cm 3-D printed handle, split at the throat
+  line (y = 130 mm). The rib support and skins are the blade only, from the split line to the tip,
+  solid to y = 175 mm. The handle is made from your rev-8 grip surface (slot and hollow filled, smooth
+  collar) and printed solid from y = 45 mm. Its top is a socket: two prongs grip the throat on both
+  faces up to y = 175 mm, bonded with a structural methacrylate and held by 2 × DIN 912 M4 × 25 with
+  nuts through the throat. There is a slot fit-test coupon. Drawing PB-GR-002 becomes the handle
+  interface drawing. The mould plates shrink to 244 × 304 mm with 14 bolts and fit a 360 mm bed; the
+  CNC programs (fixturing from the plate outline), the simulation and the hand check (the printed
+  handle and its joint) are updated. (An interim version of REV N had a 90 mm carbon tang inside the
+  handle instead of the socket.) 513 / 493 g.

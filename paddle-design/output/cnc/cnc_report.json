@@ -520,29 +520,29 @@
      ],
      "ops": [
       {
-       "name": "DRILL RELIEFS D8 X 4 DEEP AT THE 18 BOLT HOLES (PLUNGE)",
+       "name": "DRILL RELIEFS D8 X 4 DEEP AT THE 14 BOLT HOLES (PLUNGE)",
        "tool": 2,
        "rpm": 10000,
        "feed": 0,
        "plunge": 300,
        "ap": 0.0,
        "ae": 0.0,
-       "minutes": 0.44,
-       "cut_m": 0.11,
-       "rapid_m": 1.25,
+       "minutes": 0.35,
+       "cut_m": 0.08,
+       "rapid_m": 0.99,
        "stop": ""
       },
       {
-       "name": "SPOT THE 18 RELIEF FLOORS",
+       "name": "SPOT THE 14 RELIEF FLOORS",
        "tool": 7,
        "rpm": 3500,
        "feed": 0,
        "plunge": 250,
        "ap": 0.0,
        "ae": 0.0,
-       "minutes": 0.55,
-       "cut_m": 0.12,
-       "rapid_m": 1.26,
+       "minutes": 0.43,
+       "cut_m": 0.09,
+       "rapid_m": 1.0,
        "stop": ""
       },
       {
@@ -555,7 +555,7 @@
        "ae": 0.0,
        "minutes": 0.06,
        "cut_m": 0.01,
-       "rapid_m": 0.27,
+       "rapid_m": 0.23,
        "stop": ""
       },
       {
@@ -568,20 +568,20 @@
        "ae": 0.0,
        "minutes": 0.24,
        "cut_m": 0.04,
-       "rapid_m": 1.15,
+       "rapid_m": 1.05,
        "stop": ""
       },
       {
-       "name": "DRILL 18 X D5.0 X 18 DEEP (M6 TAP DRILL, BLIND)",
+       "name": "DRILL 14 X D5.0 X 18 DEEP (M6 TAP DRILL, BLIND)",
        "tool": 11,
        "rpm": 5500,
        "feed": 0,
        "plunge": 450,
        "ap": 0.0,
        "ae": 0.0,
-       "minutes": 1.17,
-       "cut_m": 0.41,
-       "rapid_m": 3.72,
+       "minutes": 0.91,
+       "cut_m": 0.32,
+       "rapid_m": 2.91,
        "stop": ""
       },
       {
@@ -592,9 +592,9 @@
        "plunge": 350,
        "ap": 0.0,
        "ae": 0.0,
-       "minutes": 0.53,
+       "minutes": 0.52,
        "cut_m": 0.14,
-       "rapid_m": 1.97,
+       "rapid_m": 1.86,
        "stop": ""
       },
       {
@@ -607,7 +607,7 @@
        "ae": 0.0,
        "minutes": 0.11,
        "cut_m": 0.04,
-       "rapid_m": 0.47,
+       "rapid_m": 0.42,
        "stop": ""
       },
       {
@@ -620,7 +620,7 @@
        "ae": 0.0,
        "minutes": 0.25,
        "cut_m": 0.06,
-       "rapid_m": 0.26,
+       "rapid_m": 0.22,
        "stop": ""
       },
       {
@@ -631,13 +631,13 @@
        "plunge": 400,
        "ap": 1.5,
        "ae": 0.0,
-       "minutes": 2.89,
-       "cut_m": 2.56,
+       "minutes": 2.33,
+       "cut_m": 2.07,
        "rapid_m": 0.07,
        "stop": ""
       }
      ],
-     "minutes": 7.2,
+     "minutes": 6.1,
      "files": [
       "output/cnc/iso/O0100_OP00_fixture_plate.nc"
      ]
@@ -657,16 +657,16 @@
      ],
      "ops": [
       {
-       "name": "SPOT 18 BOLT HOLES (0.4 X 45 DEG CHAMFER)",
+       "name": "SPOT 14 BOLT HOLES (0.4 X 45 DEG CHAMFER)",
        "tool": 7,
        "rpm": 3500,
        "feed": 0,
        "plunge": 250,
        "ap": 0.0,
        "ae": 0.0,
-       "minutes": 0.49,
-       "cut_m": 0.1,
-       "rapid_m": 1.25,
+       "minutes": 0.38,
+       "cut_m": 0.08,
+       "rapid_m": 0.99,
        "stop": ""
       },
       {
@@ -679,20 +679,20 @@
        "ae": 0.0,
        "minutes": 0.06,
        "cut_m": 0.01,
-       "rapid_m": 0.27,
+       "rapid_m": 0.23,
        "stop": ""
       },
       {
-       "name": "DRILL 18 X D6.6 THRU (PECK)",
+       "name": "DRILL 14 X D6.6 THRU (PECK)",
        "tool": 8,
        "rpm": 4500,
        "feed": 0,
        "plunge": 450,
        "ap": 0.0,
        "ae": 0.0,
-       "minutes": 2.19,
-       "cut_m": 0.72,
-       "rapid_m": 8.8,
+       "minutes": 1.7,
+       "cut_m": 0.56,
+       "rapid_m": 6.86,
        "stop": ""
       },
       {
@@ -705,7 +705,7 @@
        "ae": 0.0,
        "minutes": 0.25,
        "cut_m": 0.08,
-       "rapid_m": 1.11,
+       "rapid_m": 1.07,
        "stop": ""
       },
       {
@@ -716,13 +716,13 @@
        "plunge": 240,
        "ap": 0.0,
        "ae": 0.0,
-       "minutes": 0.57,
+       "minutes": 0.56,
        "cut_m": 0.13,
-       "rapid_m": 0.26,
+       "rapid_m": 0.22,
        "stop": ""
       }
      ],
-     "minutes": 4.1,
+     "minutes": 3.5,
      "files": [
       "output/cnc/iso/O0110_OP10_main_plate_drill.nc"
      ]
@@ -742,16 +742,16 @@
      ],
      "ops": [
       {
-       "name": "SPOT 18 BOLT HOLES (0.4 X 45 DEG CHAMFER)",
+       "name": "SPOT 14 BOLT HOLES (0.4 X 45 DEG CHAMFER)",
        "tool": 7,
        "rpm": 3500,
        "feed": 0,
        "plunge": 250,
        "ap": 0.0,
        "ae": 0.0,
-       "minutes": 0.49,
-       "cut_m": 0.1,
-       "rapid_m": 1.25,
+       "minutes": 0.38,
+       "cut_m": 0.08,
+       "rapid_m": 0.99,
        "stop": ""
       },
       {
@@ -764,20 +764,20 @@
        "ae": 0.0,
        "minutes": 0.06,
        "cut_m": 0.01,
-       "rapid_m": 0.27,
+       "rapid_m": 0.23,
        "stop": ""
       },
       {
-       "name": "DRILL 18 X D6.6 THRU (PECK)",
+       "name": "DRILL 14 X D6.6 THRU (PECK)",
        "tool": 8,
        "rpm": 4500,
        "feed": 0,
        "plunge": 450,
        "ap": 0.0,
        "ae": 0.0,
-       "minutes": 1.5,
-       "cut_m": 0.51,
-       "rapid_m": 5.4,
+       "minutes": 1.17,
+       "cut_m": 0.4,
+       "rapid_m": 4.22,
        "stop": ""
       },
       {
@@ -788,9 +788,9 @@
        "plunge": 450,
        "ap": 0.0,
        "ae": 0.0,
-       "minutes": 0.18,
+       "minutes": 0.17,
        "cut_m": 0.06,
-       "rapid_m": 0.73,
+       "rapid_m": 0.69,
        "stop": ""
       },
       {
@@ -803,11 +803,11 @@
        "ae": 0.0,
        "minutes": 0.4,
        "cut_m": 0.09,
-       "rapid_m": 0.26,
+       "rapid_m": 0.22,
        "stop": ""
       }
      ],
-     "minutes": 3.2,
+     "minutes": 2.7,
      "files": [
       "output/cnc/iso/O0210_OP10_clamp_plates_drill.nc"
      ]
@@ -837,9 +837,9 @@
        "plunge": 450,
        "ap": 2.05,
        "ae": 3.2,
-       "minutes": 44.68,
-       "cut_m": 59.95,
-       "rapid_m": 6.47,
+       "minutes": 41.58,
+       "cut_m": 55.75,
+       "rapid_m": 4.99,
        "stop": ""
       },
       {
@@ -850,9 +850,9 @@
        "plunge": 350,
        "ap": 0.2,
        "ae": 3.6,
-       "minutes": 10.32,
-       "cut_m": 10.05,
-       "rapid_m": 1.7,
+       "minutes": 9.39,
+       "cut_m": 9.15,
+       "rapid_m": 1.4,
        "stop": ""
       },
       {
@@ -876,8 +876,8 @@
        "plunge": 300,
        "ap": 0.0,
        "ae": 0.0,
-       "minutes": 1.16,
-       "cut_m": 1.03,
+       "minutes": 0.88,
+       "cut_m": 0.78,
        "rapid_m": 0.08,
        "stop": ""
       },
@@ -889,9 +889,9 @@
        "plunge": 300,
        "ap": 0.0,
        "ae": 0.0,
-       "minutes": 4.05,
-       "cut_m": 3.54,
-       "rapid_m": 0.62,
+       "minutes": 3.85,
+       "cut_m": 3.36,
+       "rapid_m": 0.61,
        "stop": ""
       },
       {
@@ -902,8 +902,8 @@
        "plunge": 200,
        "ap": 0.0,
        "ae": 0.0,
-       "minutes": 6.2,
-       "cut_m": 3.67,
+       "minutes": 5.9,
+       "cut_m": 3.49,
        "rapid_m": 0.37,
        "stop": ""
       },
@@ -915,9 +915,9 @@
        "plunge": 300,
        "ap": 0.0,
        "ae": 0.0,
-       "minutes": 4.32,
-       "cut_m": 3.38,
-       "rapid_m": 0.37,
+       "minutes": 4.01,
+       "cut_m": 3.14,
+       "rapid_m": 0.36,
        "stop": ""
       },
       {
@@ -928,9 +928,9 @@
        "plunge": 400,
        "ap": 0.0,
        "ae": 1.0,
-       "minutes": 0.37,
-       "cut_m": 0.61,
-       "rapid_m": 0.18,
+       "minutes": 0.96,
+       "cut_m": 1.63,
+       "rapid_m": 0.32,
        "stop": ""
       },
       {
@@ -941,9 +941,9 @@
        "plunge": 400,
        "ap": 0.0,
        "ae": 0.25,
-       "minutes": 1.35,
-       "cut_m": 1.98,
-       "rapid_m": 0.19,
+       "minutes": 3.69,
+       "cut_m": 5.46,
+       "rapid_m": 0.33,
        "stop": ""
       },
       {
@@ -954,8 +954,8 @@
        "plunge": 100,
        "ap": 0.5,
        "ae": 0.0,
-       "minutes": 11.08,
-       "cut_m": 3.3,
+       "minutes": 8.58,
+       "cut_m": 2.55,
        "rapid_m": 0.06,
        "stop": ""
       },
@@ -967,13 +967,13 @@
        "plunge": 100,
        "ap": 0.4,
        "ae": 0.0,
-       "minutes": 2.29,
+       "minutes": 2.3,
        "cut_m": 0.59,
-       "rapid_m": 0.62,
+       "rapid_m": 0.68,
        "stop": ""
       }
      ],
-     "minutes": 87.4,
+     "minutes": 82.7,
      "files": [
       "output/cnc/iso/O0120_OP20_main_plate_face_A_elongated.nc"
      ]
@@ -1004,9 +1004,9 @@
        "plunge": 450,
        "ap": 2.05,
        "ae": 3.2,
-       "minutes": 42.88,
-       "cut_m": 57.52,
-       "rapid_m": 5.31,
+       "minutes": 40.01,
+       "cut_m": 53.61,
+       "rapid_m": 5.16,
        "stop": ""
       },
       {
@@ -1017,9 +1017,9 @@
        "plunge": 350,
        "ap": 0.2,
        "ae": 3.6,
-       "minutes": 9.9,
-       "cut_m": 9.6,
-       "rapid_m": 2.13,
+       "minutes": 8.98,
+       "cut_m": 8.75,
+       "rapid_m": 1.38,
        "stop": ""
       },
       {
@@ -1043,8 +1043,8 @@
        "plunge": 300,
        "ap": 0.0,
        "ae": 0.0,
-       "minutes": 1.12,
-       "cut_m": 1.0,
+       "minutes": 0.85,
+       "cut_m": 0.75,
        "rapid_m": 0.08,
        "stop": ""
       },
@@ -1056,9 +1056,9 @@
        "plunge": 300,
        "ap": 0.0,
        "ae": 0.0,
-       "minutes": 3.92,
-       "cut_m": 3.43,
-       "rapid_m": 0.62,
+       "minutes": 3.72,
+       "cut_m": 3.25,
+       "rapid_m": 0.61,
        "stop": ""
       },
       {
@@ -1069,8 +1069,8 @@
        "plunge": 200,
        "ap": 0.0,
        "ae": 0.0,
-       "minutes": 6.01,
-       "cut_m": 3.56,
+       "minutes": 5.71,
+       "cut_m": 3.38,
        "rapid_m": 0.37,
        "stop": ""
       },
@@ -1082,9 +1082,9 @@
        "plunge": 300,
        "ap": 0.0,
        "ae": 0.0,
-       "minutes": 4.17,
-       "cut_m": 3.27,
-       "rapid_m": 0.37,
+       "minutes": 3.87,
+       "cut_m": 3.03,
+       "rapid_m": 0.36,
        "stop": ""
       },
       {
@@ -1095,9 +1095,9 @@
        "plunge": 400,
        "ap": 0.0,
        "ae": 1.0,
-       "minutes": 0.37,
-       "cut_m": 0.61,
-       "rapid_m": 0.18,
+       "minutes": 0.96,
+       "cut_m": 1.63,
+       "rapid_m": 0.32,
        "stop": ""
       },
       {
@@ -1108,9 +1108,9 @@
        "plunge": 400,
        "ap": 0.0,
        "ae": 0.25,
-       "minutes": 1.35,
-       "cut_m": 1.98,
-       "rapid_m": 0.19,
+       "minutes": 3.69,
+       "cut_m": 5.46,
+       "rapid_m": 0.33,
        "stop": ""
       },
       {
@@ -1121,8 +1121,8 @@
        "plunge": 100,
        "ap": 0.5,
        "ae": 0.0,
-       "minutes": 10.77,
-       "cut_m": 3.21,
+       "minutes": 8.27,
+       "cut_m": 2.46,
        "rapid_m": 0.06,
        "stop": ""
       },
@@ -1136,7 +1136,7 @@
        "ae": 0.0,
        "minutes": 2.33,
        "cut_m": 0.6,
-       "rapid_m": 0.62,
+       "rapid_m": 0.67,
        "stop": ""
       },
       {
@@ -1147,13 +1147,13 @@
        "plunge": 400,
        "ap": 4.0,
        "ae": 0.0,
-       "minutes": 17.41,
-       "cut_m": 12.17,
+       "minutes": 13.85,
+       "cut_m": 9.68,
        "rapid_m": 0.15,
        "stop": ""
       }
      ],
-     "minutes": 102.0,
+     "minutes": 94.0,
      "files": [
       "output/cnc/iso/O0130_OP30_main_plate_face_B_hybrid.nc"
      ]
@@ -1183,9 +1183,9 @@
        "plunge": 400,
        "ap": 2.05,
        "ae": 5.0,
-       "minutes": 50.32,
-       "cut_m": 72.29,
-       "rapid_m": 6.92,
+       "minutes": 43.94,
+       "cut_m": 63.01,
+       "rapid_m": 5.79,
        "stop": ""
       },
       {
@@ -1196,9 +1196,9 @@
        "plunge": 350,
        "ap": 0.2,
        "ae": 3.6,
-       "minutes": 18.0,
-       "cut_m": 17.68,
-       "rapid_m": 1.71,
+       "minutes": 15.38,
+       "cut_m": 15.07,
+       "rapid_m": 1.56,
        "stop": ""
       },
       {
@@ -1222,9 +1222,9 @@
        "plunge": 300,
        "ap": 0.0,
        "ae": 0.0,
-       "minutes": 4.42,
-       "cut_m": 3.86,
-       "rapid_m": 0.71,
+       "minutes": 4.22,
+       "cut_m": 3.68,
+       "rapid_m": 0.7,
        "stop": ""
       },
       {
@@ -1235,9 +1235,9 @@
        "plunge": 200,
        "ap": 0.0,
        "ae": 0.0,
-       "minutes": 6.81,
-       "cut_m": 4.04,
-       "rapid_m": 0.42,
+       "minutes": 6.51,
+       "cut_m": 3.86,
+       "rapid_m": 0.41,
        "stop": ""
       },
       {
@@ -1248,9 +1248,9 @@
        "plunge": 300,
        "ap": 0.0,
        "ae": 0.0,
-       "minutes": 4.71,
-       "cut_m": 3.68,
-       "rapid_m": 0.43,
+       "minutes": 4.41,
+       "cut_m": 3.44,
+       "rapid_m": 0.42,
        "stop": ""
       },
       {
@@ -1261,9 +1261,9 @@
        "plunge": 400,
        "ap": 0.0,
        "ae": 1.0,
-       "minutes": 0.4,
-       "cut_m": 0.68,
-       "rapid_m": 0.15,
+       "minutes": 0.98,
+       "cut_m": 1.68,
+       "rapid_m": 0.28,
        "stop": ""
       },
       {
@@ -1274,9 +1274,9 @@
        "plunge": 400,
        "ap": 0.0,
        "ae": 0.25,
-       "minutes": 1.54,
-       "cut_m": 2.27,
-       "rapid_m": 0.15,
+       "minutes": 3.81,
+       "cut_m": 5.65,
+       "rapid_m": 0.29,
        "stop": ""
       },
       {
@@ -1287,13 +1287,13 @@
        "plunge": 400,
        "ap": 4.0,
        "ae": 0.0,
-       "minutes": 13.93,
-       "cut_m": 9.74,
+       "minutes": 11.08,
+       "cut_m": 7.75,
        "rapid_m": 0.12,
-       "stop": "FIT THE 18 BOLTS M6 X 25 THROUGH THE FLANGE INTO THE FIXTURE (HEADS ON THE SEAT FACE), KEEP THE TOE CLAMPS ON THE WASTE, CYCLE START"
+       "stop": "FIT THE 14 BOLTS M6 X 25 THROUGH THE FLANGE INTO THE FIXTURE (HEADS ON THE SEAT FACE), KEEP THE TOE CLAMPS ON THE WASTE, CYCLE START"
       }
      ],
-     "minutes": 101.7,
+     "minutes": 91.9,
      "files": [
       "output/cnc/iso/O0220_OP20_top_clamp_plate.nc"
      ]
@@ -1323,9 +1323,9 @@
        "plunge": 400,
        "ap": 2.05,
        "ae": 5.0,
-       "minutes": 51.89,
-       "cut_m": 74.44,
-       "rapid_m": 7.76,
+       "minutes": 45.64,
+       "cut_m": 65.32,
+       "rapid_m": 6.72,
        "stop": ""
       },
       {
@@ -1336,9 +1336,9 @@
        "plunge": 350,
        "ap": 0.2,
        "ae": 3.6,
-       "minutes": 18.52,
-       "cut_m": 18.18,
-       "rapid_m": 1.86,
+       "minutes": 15.93,
+       "cut_m": 15.59,
+       "rapid_m": 1.93,
        "stop": ""
       },
       {
@@ -1362,9 +1362,9 @@
        "plunge": 300,
        "ap": 0.0,
        "ae": 0.0,
-       "minutes": 3.91,
-       "cut_m": 3.42,
-       "rapid_m": 0.61,
+       "minutes": 3.72,
+       "cut_m": 3.25,
+       "rapid_m": 0.6,
        "stop": ""
       },
       {
@@ -1375,8 +1375,8 @@
        "plunge": 200,
        "ap": 0.0,
        "ae": 0.0,
-       "minutes": 6.57,
-       "cut_m": 3.89,
+       "minutes": 6.27,
+       "cut_m": 3.71,
        "rapid_m": 0.41,
        "stop": ""
       },
@@ -1388,8 +1388,8 @@
        "plunge": 300,
        "ap": 0.0,
        "ae": 0.0,
-       "minutes": 4.17,
-       "cut_m": 3.26,
+       "minutes": 3.87,
+       "cut_m": 3.02,
        "rapid_m": 0.37,
        "stop": ""
       },
@@ -1401,9 +1401,9 @@
        "plunge": 400,
        "ap": 0.0,
        "ae": 1.0,
-       "minutes": 0.4,
-       "cut_m": 0.68,
-       "rapid_m": 0.15,
+       "minutes": 0.98,
+       "cut_m": 1.68,
+       "rapid_m": 0.28,
        "stop": ""
       },
       {
@@ -1414,9 +1414,9 @@
        "plunge": 400,
        "ap": 0.0,
        "ae": 0.25,
-       "minutes": 1.54,
-       "cut_m": 2.27,
-       "rapid_m": 0.15,
+       "minutes": 3.81,
+       "cut_m": 5.65,
+       "rapid_m": 0.29,
        "stop": ""
       },
       {
@@ -1427,19 +1427,19 @@
        "plunge": 400,
        "ap": 4.0,
        "ae": 0.0,
-       "minutes": 13.93,
-       "cut_m": 9.74,
+       "minutes": 11.08,
+       "cut_m": 7.75,
        "rapid_m": 0.12,
-       "stop": "FIT THE 18 BOLTS M6 X 25 THROUGH THE FLANGE INTO THE FIXTURE (HEADS ON THE SEAT FACE), KEEP THE TOE CLAMPS ON THE WASTE, CYCLE START"
+       "stop": "FIT THE 14 BOLTS M6 X 25 THROUGH THE FLANGE INTO THE FIXTURE (HEADS ON THE SEAT FACE), KEEP THE TOE CLAMPS ON THE WASTE, CYCLE START"
       }
      ],
-     "minutes": 102.5,
+     "minutes": 92.9,
      "files": [
       "output/cnc/iso/O0320_OP20_bottom_clamp_plate.nc"
      ]
     }
    ],
-   "total_hours": 6.8
+   "total_hours": 6.2
   },
   "router": {
    "post": "generic",
@@ -1462,29 +1462,29 @@
      ],
      "ops": [
       {
-       "name": "DRILL RELIEFS D8 X 4 DEEP AT THE 18 BOLT HOLES (PLUNGE)",
+       "name": "DRILL RELIEFS D8 X 4 DEEP AT THE 14 BOLT HOLES (PLUNGE)",
        "tool": 2,
        "rpm": 16000,
        "feed": 0,
        "plunge": 150,
        "ap": 0.0,
        "ae": 0.0,
-       "minutes": 0.93,
-       "cut_m": 0.11,
-       "rapid_m": 1.25,
+       "minutes": 0.72,
+       "cut_m": 0.08,
+       "rapid_m": 0.99,
        "stop": ""
       },
       {
-       "name": "SPOT THE 18 RELIEF FLOORS",
+       "name": "SPOT THE 14 RELIEF FLOORS",
        "tool": 7,
        "rpm": 8000,
        "feed": 0,
        "plunge": 150,
        "ap": 0.0,
        "ae": 0.0,
-       "minutes": 0.99,
-       "cut_m": 0.12,
-       "rapid_m": 1.26,
+       "minutes": 0.77,
+       "cut_m": 0.09,
+       "rapid_m": 1.0,
        "stop": ""
       },
       {
@@ -1495,9 +1495,9 @@
        "plunge": 150,
        "ap": 0.0,
        "ae": 0.0,
-       "minutes": 0.12,
+       "minutes": 0.11,
        "cut_m": 0.01,
-       "rapid_m": 0.27,
+       "rapid_m": 0.23,
        "stop": ""
       },
       {
@@ -1508,22 +1508,22 @@
        "plunge": 150,
        "ap": 0.0,
        "ae": 0.0,
-       "minutes": 0.47,
+       "minutes": 0.45,
        "cut_m": 0.04,
-       "rapid_m": 1.15,
+       "rapid_m": 1.05,
        "stop": ""
       },
       {
-       "name": "DRILL 18 X D5.0 X 18 DEEP (M6 TAP DRILL, BLIND)",
+       "name": "DRILL 14 X D5.0 X 18 DEEP (M6 TAP DRILL, BLIND)",
        "tool": 11,
        "rpm": 6000,
        "feed": 0,
        "plunge": 240,
        "ap": 0.0,
        "ae": 0.0,
-       "minutes": 2.62,
-       "cut_m": 0.44,
-       "rapid_m": 4.67,
+       "minutes": 2.04,
+       "cut_m": 0.34,
+       "rapid_m": 3.64,
        "stop": ""
       },
       {
@@ -1534,9 +1534,9 @@
        "plunge": 180,
        "ap": 0.0,
        "ae": 0.0,
-       "minutes": 1.2,
+       "minutes": 1.18,
        "cut_m": 0.15,
-       "rapid_m": 2.28,
+       "rapid_m": 2.18,
        "stop": ""
       },
       {
@@ -1547,9 +1547,9 @@
        "plunge": 240,
        "ap": 0.0,
        "ae": 0.0,
-       "minutes": 0.25,
+       "minutes": 0.24,
        "cut_m": 0.04,
-       "rapid_m": 0.51,
+       "rapid_m": 0.47,
        "stop": ""
       },
       {
@@ -1560,9 +1560,9 @@
        "plunge": 300,
        "ap": 0.0,
        "ae": 0.0,
-       "minutes": 0.23,
+       "minutes": 0.22,
        "cut_m": 0.06,
-       "rapid_m": 0.26,
+       "rapid_m": 0.22,
        "stop": ""
       },
       {
@@ -1573,13 +1573,13 @@
        "plunge": 300,
        "ap": 0.75,
        "ae": 0.0,
-       "minutes": 6.3,
-       "cut_m": 5.0,
+       "minutes": 5.05,
+       "cut_m": 4.0,
        "rapid_m": 0.07,
        "stop": ""
       }
      ],
-     "minutes": 30.6,
+     "minutes": 28.3,
      "files": [
       "output/cnc/generic/0100_OP00_fixture_plate/01_T2_flat_D8.nc",
       "output/cnc/generic/0100_OP00_fixture_plate/02_T7_spot_D10.nc",
@@ -1605,16 +1605,16 @@
      ],
      "ops": [
       {
-       "name": "SPOT 18 BOLT HOLES (0.4 X 45 DEG CHAMFER)",
+       "name": "SPOT 14 BOLT HOLES (0.4 X 45 DEG CHAMFER)",
        "tool": 7,
        "rpm": 8000,
        "feed": 0,
        "plunge": 150,
        "ap": 0.0,
        "ae": 0.0,
-       "minutes": 0.89,
-       "cut_m": 0.1,
-       "rapid_m": 1.25,
+       "minutes": 0.7,
+       "cut_m": 0.08,
+       "rapid_m": 0.99,
        "stop": ""
       },
       {
@@ -1625,22 +1625,22 @@
        "plunge": 150,
        "ap": 0.0,
        "ae": 0.0,
-       "minutes": 0.12,
+       "minutes": 0.11,
        "cut_m": 0.01,
-       "rapid_m": 0.27,
+       "rapid_m": 0.23,
        "stop": ""
       },
       {
-       "name": "DRILL 18 X D6.6 THRU (PECK)",
+       "name": "DRILL 14 X D6.6 THRU (PECK)",
        "tool": 8,
        "rpm": 6000,
        "feed": 0,
        "plunge": 240,
        "ap": 0.0,
        "ae": 0.0,
-       "minutes": 5.33,
-       "cut_m": 0.77,
-       "rapid_m": 12.63,
+       "minutes": 4.15,
+       "cut_m": 0.6,
+       "rapid_m": 9.84,
        "stop": ""
       },
       {
@@ -1653,7 +1653,7 @@
        "ae": 0.0,
        "minutes": 0.61,
        "cut_m": 0.09,
-       "rapid_m": 1.54,
+       "rapid_m": 1.49,
        "stop": ""
       },
       {
@@ -1666,11 +1666,11 @@
        "ae": 0.0,
        "minutes": 0.48,
        "cut_m": 0.13,
-       "rapid_m": 0.26,
+       "rapid_m": 0.22,
        "stop": ""
       }
      ],
-     "minutes": 17.4,
+     "minutes": 16.0,
      "files": [
       "output/cnc/generic/0110_OP10_main_plate_drill/01_T7_spot_D10.nc",
       "output/cnc/generic/0110_OP10_main_plate_drill/02_T8_drill_D6.6.nc",
@@ -1693,16 +1693,16 @@
      ],
      "ops": [
       {
-       "name": "SPOT 18 BOLT HOLES (0.4 X 45 DEG CHAMFER)",
+       "name": "SPOT 14 BOLT HOLES (0.4 X 45 DEG CHAMFER)",
        "tool": 7,
        "rpm": 8000,
        "feed": 0,
        "plunge": 150,
        "ap": 0.0,
        "ae": 0.0,
-       "minutes": 0.89,
-       "cut_m": 0.1,
-       "rapid_m": 1.25,
+       "minutes": 0.7,
+       "cut_m": 0.08,
+       "rapid_m": 0.99,
        "stop": ""
       },
       {
@@ -1713,22 +1713,22 @@
        "plunge": 150,
        "ap": 0.0,
        "ae": 0.0,
-       "minutes": 0.12,
+       "minutes": 0.11,
        "cut_m": 0.01,
-       "rapid_m": 0.27,
+       "rapid_m": 0.23,
        "stop": ""
       },
       {
-       "name": "DRILL 18 X D6.6 THRU (PECK)",
+       "name": "DRILL 14 X D6.6 THRU (PECK)",
        "tool": 8,
        "rpm": 6000,
        "feed": 0,
        "plunge": 240,
        "ap": 0.0,
        "ae": 0.0,
-       "minutes": 3.47,
-       "cut_m": 0.55,
-       "rapid_m": 7.1,
+       "minutes": 2.7,
+       "cut_m": 0.43,
+       "rapid_m": 5.53,
        "stop": ""
       },
       {
@@ -1739,9 +1739,9 @@
        "plunge": 240,
        "ap": 0.0,
        "ae": 0.0,
-       "minutes": 0.41,
+       "minutes": 0.4,
        "cut_m": 0.06,
-       "rapid_m": 0.92,
+       "rapid_m": 0.88,
        "stop": ""
       },
       {
@@ -1752,13 +1752,13 @@
        "plunge": 300,
        "ap": 0.0,
        "ae": 0.0,
-       "minutes": 0.35,
+       "minutes": 0.34,
        "cut_m": 0.09,
-       "rapid_m": 0.26,
+       "rapid_m": 0.22,
        "stop": ""
       }
      ],
-     "minutes": 15.2,
+     "minutes": 14.3,
      "files": [
       "output/cnc/generic/0210_OP10_clamp_plates_drill/01_T7_spot_D10.nc",
       "output/cnc/generic/0210_OP10_clamp_plates_drill/02_T8_drill_D6.6.nc",
@@ -1791,9 +1791,9 @@
        "plunge": 300,
        "ap": 1.0,
        "ae": 3.0,
-       "minutes": 120.68,
-       "cut_m": 127.65,
-       "rapid_m": 12.82,
+       "minutes": 112.1,
+       "cut_m": 118.72,
+       "rapid_m": 10.45,
        "stop": ""
       },
       {
@@ -1804,9 +1804,9 @@
        "plunge": 250,
        "ap": 0.2,
        "ae": 3.0,
-       "minutes": 13.08,
-       "cut_m": 11.39,
-       "rapid_m": 1.27,
+       "minutes": 12.09,
+       "cut_m": 10.44,
+       "rapid_m": 1.58,
        "stop": ""
       },
       {
@@ -1830,8 +1830,8 @@
        "plunge": 250,
        "ap": 0.0,
        "ae": 0.0,
-       "minutes": 1.31,
-       "cut_m": 1.03,
+       "minutes": 1.0,
+       "cut_m": 0.78,
        "rapid_m": 0.08,
        "stop": ""
       },
@@ -1843,9 +1843,9 @@
        "plunge": 250,
        "ap": 0.0,
        "ae": 0.0,
-       "minutes": 4.62,
-       "cut_m": 3.54,
-       "rapid_m": 0.62,
+       "minutes": 4.39,
+       "cut_m": 3.36,
+       "rapid_m": 0.61,
        "stop": ""
       },
       {
@@ -1856,8 +1856,8 @@
        "plunge": 150,
        "ap": 0.0,
        "ae": 0.0,
-       "minutes": 8.3,
-       "cut_m": 3.67,
+       "minutes": 7.89,
+       "cut_m": 3.49,
        "rapid_m": 0.37,
        "stop": ""
       },
@@ -1869,9 +1869,9 @@
        "plunge": 200,
        "ap": 0.0,
        "ae": 0.0,
-       "minutes": 5.0,
-       "cut_m": 3.38,
-       "rapid_m": 0.37,
+       "minutes": 4.66,
+       "cut_m": 3.14,
+       "rapid_m": 0.36,
        "stop": ""
       },
       {
@@ -1882,9 +1882,9 @@
        "plunge": 300,
        "ap": 0.0,
        "ae": 1.0,
-       "minutes": 0.56,
-       "cut_m": 0.61,
-       "rapid_m": 0.18,
+       "minutes": 1.45,
+       "cut_m": 1.63,
+       "rapid_m": 0.32,
        "stop": ""
       },
       {
@@ -1895,9 +1895,9 @@
        "plunge": 300,
        "ap": 0.0,
        "ae": 0.25,
-       "minutes": 2.03,
-       "cut_m": 1.98,
-       "rapid_m": 0.19,
+       "minutes": 5.55,
+       "cut_m": 5.46,
+       "rapid_m": 0.33,
        "stop": ""
       },
       {
@@ -1908,8 +1908,8 @@
        "plunge": 100,
        "ap": 0.25,
        "ae": 0.0,
-       "minutes": 16.32,
-       "cut_m": 6.5,
+       "minutes": 12.57,
+       "cut_m": 5.0,
        "rapid_m": 0.06,
        "stop": ""
       },
@@ -1921,13 +1921,13 @@
        "plunge": 100,
        "ap": 0.2,
        "ae": 0.0,
-       "minutes": 2.41,
+       "minutes": 2.42,
        "cut_m": 0.83,
-       "rapid_m": 0.62,
+       "rapid_m": 0.68,
        "stop": ""
       }
      ],
-     "minutes": 192.7,
+     "minutes": 182.6,
      "files": [
       "output/cnc/generic/0120_OP20_main_plate_face_A_elongated/01_T2_flat_D8.nc",
       "output/cnc/generic/0120_OP20_main_plate_face_A_elongated/02_T3_flat_D6.nc",
@@ -1964,9 +1964,9 @@
        "plunge": 300,
        "ap": 1.0,
        "ae": 3.0,
-       "minutes": 112.75,
-       "cut_m": 119.46,
-       "rapid_m": 10.91,
+       "minutes": 103.48,
+       "cut_m": 109.25,
+       "rapid_m": 11.16,
        "stop": ""
       },
       {
@@ -1977,9 +1977,9 @@
        "plunge": 250,
        "ap": 0.2,
        "ae": 3.0,
-       "minutes": 12.4,
-       "cut_m": 10.74,
-       "rapid_m": 1.54,
+       "minutes": 11.43,
+       "cut_m": 9.9,
+       "rapid_m": 1.4,
        "stop": ""
       },
       {
@@ -2003,8 +2003,8 @@
        "plunge": 250,
        "ap": 0.0,
        "ae": 0.0,
-       "minutes": 1.27,
-       "cut_m": 1.0,
+       "minutes": 0.96,
+       "cut_m": 0.75,
        "rapid_m": 0.08,
        "stop": ""
       },
@@ -2016,9 +2016,9 @@
        "plunge": 250,
        "ap": 0.0,
        "ae": 0.0,
-       "minutes": 4.48,
-       "cut_m": 3.43,
-       "rapid_m": 0.62,
+       "minutes": 4.25,
+       "cut_m": 3.25,
+       "rapid_m": 0.61,
        "stop": ""
       },
       {
@@ -2029,8 +2029,8 @@
        "plunge": 150,
        "ap": 0.0,
        "ae": 0.0,
-       "minutes": 8.04,
-       "cut_m": 3.56,
+       "minutes": 7.64,
+       "cut_m": 3.38,
        "rapid_m": 0.37,
        "stop": ""
       },
@@ -2042,9 +2042,9 @@
        "plunge": 200,
        "ap": 0.0,
        "ae": 0.0,
-       "minutes": 4.84,
-       "cut_m": 3.27,
-       "rapid_m": 0.37,
+       "minutes": 4.5,
+       "cut_m": 3.03,
+       "rapid_m": 0.36,
        "stop": ""
       },
       {
@@ -2055,9 +2055,9 @@
        "plunge": 300,
        "ap": 0.0,
        "ae": 1.0,
-       "minutes": 0.56,
-       "cut_m": 0.61,
-       "rapid_m": 0.18,
+       "minutes": 1.45,
+       "cut_m": 1.63,
+       "rapid_m": 0.32,
        "stop": ""
       },
       {
@@ -2068,9 +2068,9 @@
        "plunge": 300,
        "ap": 0.0,
        "ae": 0.25,
-       "minutes": 2.03,
-       "cut_m": 1.98,
-       "rapid_m": 0.19,
+       "minutes": 5.55,
+       "cut_m": 5.46,
+       "rapid_m": 0.33,
        "stop": ""
       },
       {
@@ -2081,8 +2081,8 @@
        "plunge": 100,
        "ap": 0.25,
        "ae": 0.0,
-       "minutes": 15.86,
-       "cut_m": 6.31,
+       "minutes": 12.11,
+       "cut_m": 4.81,
        "rapid_m": 0.06,
        "stop": ""
       },
@@ -2094,9 +2094,9 @@
        "plunge": 100,
        "ap": 0.2,
        "ae": 0.0,
-       "minutes": 2.46,
+       "minutes": 2.47,
        "cut_m": 0.85,
-       "rapid_m": 0.62,
+       "rapid_m": 0.67,
        "stop": ""
       },
       {
@@ -2107,13 +2107,13 @@
        "plunge": 300,
        "ap": 1.0,
        "ae": 0.0,
-       "minutes": 66.98,
-       "cut_m": 40.17,
+       "minutes": 53.29,
+       "cut_m": 31.96,
        "rapid_m": 0.15,
        "stop": ""
       }
      ],
-     "minutes": 252.6,
+     "minutes": 228.1,
      "files": [
       "output/cnc/generic/0130_OP30_main_plate_face_B_hybrid/01_T2_flat_D8.nc",
       "output/cnc/generic/0130_OP30_main_plate_face_B_hybrid/02_T3_flat_D6.nc",
@@ -2150,9 +2150,9 @@
        "plunge": 300,
        "ap": 1.0,
        "ae": 4.0,
-       "minutes": 174.7,
-       "cut_m": 168.84,
-       "rapid_m": 14.1,
+       "minutes": 151.25,
+       "cut_m": 145.79,
+       "rapid_m": 13.45,
        "stop": ""
       },
       {
@@ -2163,9 +2163,9 @@
        "plunge": 250,
        "ap": 0.2,
        "ae": 3.0,
-       "minutes": 23.29,
-       "cut_m": 20.36,
-       "rapid_m": 2.22,
+       "minutes": 20.1,
+       "cut_m": 17.49,
+       "rapid_m": 2.29,
        "stop": ""
       },
       {
@@ -2189,9 +2189,9 @@
        "plunge": 250,
        "ap": 0.0,
        "ae": 0.0,
-       "minutes": 5.04,
-       "cut_m": 3.86,
-       "rapid_m": 0.71,
+       "minutes": 4.82,
+       "cut_m": 3.68,
+       "rapid_m": 0.7,
        "stop": ""
       },
       {
@@ -2202,9 +2202,9 @@
        "plunge": 150,
        "ap": 0.0,
        "ae": 0.0,
-       "minutes": 9.12,
-       "cut_m": 4.04,
-       "rapid_m": 0.42,
+       "minutes": 8.72,
+       "cut_m": 3.86,
+       "rapid_m": 0.41,
        "stop": ""
       },
       {
@@ -2215,9 +2215,9 @@
        "plunge": 200,
        "ap": 0.0,
        "ae": 0.0,
-       "minutes": 5.46,
-       "cut_m": 3.68,
-       "rapid_m": 0.43,
+       "minutes": 5.12,
+       "cut_m": 3.44,
+       "rapid_m": 0.42,
        "stop": ""
       },
       {
@@ -2228,9 +2228,9 @@
        "plunge": 300,
        "ap": 0.0,
        "ae": 1.0,
-       "minutes": 0.6,
-       "cut_m": 0.68,
-       "rapid_m": 0.15,
+       "minutes": 1.48,
+       "cut_m": 1.68,
+       "rapid_m": 0.28,
        "stop": ""
       },
       {
@@ -2241,9 +2241,9 @@
        "plunge": 300,
        "ap": 0.0,
        "ae": 0.25,
-       "minutes": 2.31,
-       "cut_m": 2.27,
-       "rapid_m": 0.15,
+       "minutes": 5.73,
+       "cut_m": 5.65,
+       "rapid_m": 0.29,
        "stop": ""
       },
       {
@@ -2254,13 +2254,13 @@
        "plunge": 300,
        "ap": 1.0,
        "ae": 0.0,
-       "minutes": 46.69,
-       "cut_m": 28.0,
+       "minutes": 37.15,
+       "cut_m": 22.27,
        "rapid_m": 0.12,
-       "stop": "FIT THE 18 BOLTS M6 X 25 THROUGH THE FLANGE INTO THE FIXTURE (HEADS ON THE SEAT FACE), KEEP THE TOE CLAMPS ON THE WASTE, CYCLE START"
+       "stop": "FIT THE 14 BOLTS M6 X 25 THROUGH THE FLANGE INTO THE FIXTURE (HEADS ON THE SEAT FACE), KEEP THE TOE CLAMPS ON THE WASTE, CYCLE START"
       }
      ],
-     "minutes": 285.7,
+     "minutes": 252.8,
      "files": [
       "output/cnc/generic/0220_OP20_top_clamp_plate/01_T1_flat_D10.nc",
       "output/cnc/generic/0220_OP20_top_clamp_plate/02_T3_flat_D6.nc",
@@ -2296,9 +2296,9 @@
        "plunge": 300,
        "ap": 1.0,
        "ae": 4.0,
-       "minutes": 179.18,
-       "cut_m": 173.32,
-       "rapid_m": 14.0,
+       "minutes": 156.74,
+       "cut_m": 150.96,
+       "rapid_m": 14.06,
        "stop": ""
       },
       {
@@ -2309,9 +2309,9 @@
        "plunge": 250,
        "ap": 0.2,
        "ae": 3.0,
-       "minutes": 23.8,
-       "cut_m": 20.85,
-       "rapid_m": 2.12,
+       "minutes": 20.66,
+       "cut_m": 18.01,
+       "rapid_m": 2.09,
        "stop": ""
       },
       {
@@ -2335,9 +2335,9 @@
        "plunge": 250,
        "ap": 0.0,
        "ae": 0.0,
-       "minutes": 4.47,
-       "cut_m": 3.42,
-       "rapid_m": 0.61,
+       "minutes": 4.25,
+       "cut_m": 3.25,
+       "rapid_m": 0.6,
        "stop": ""
       },
       {
@@ -2348,8 +2348,8 @@
        "plunge": 150,
        "ap": 0.0,
        "ae": 0.0,
-       "minutes": 8.79,
-       "cut_m": 3.89,
+       "minutes": 8.39,
+       "cut_m": 3.71,
        "rapid_m": 0.41,
        "stop": ""
       },
@@ -2361,8 +2361,8 @@
        "plunge": 200,
        "ap": 0.0,
        "ae": 0.0,
-       "minutes": 4.83,
-       "cut_m": 3.26,
+       "minutes": 4.49,
+       "cut_m": 3.02,
        "rapid_m": 0.37,
        "stop": ""
       },
@@ -2374,9 +2374,9 @@
        "plunge": 300,
        "ap": 0.0,
        "ae": 1.0,
-       "minutes": 0.6,
-       "cut_m": 0.68,
-       "rapid_m": 0.15,
+       "minutes": 1.48,
+       "cut_m": 1.68,
+       "rapid_m": 0.28,
        "stop": ""
       },
       {
@@ -2387,9 +2387,9 @@
        "plunge": 300,
        "ap": 0.0,
        "ae": 0.25,
-       "minutes": 2.31,
-       "cut_m": 2.27,
-       "rapid_m": 0.15,
+       "minutes": 5.73,
+       "cut_m": 5.65,
+       "rapid_m": 0.29,
        "stop": ""
       },
       {
@@ -2400,13 +2400,13 @@
        "plunge": 300,
        "ap": 1.0,
        "ae": 0.0,
-       "minutes": 46.69,
-       "cut_m": 28.0,
+       "minutes": 37.15,
+       "cut_m": 22.27,
        "rapid_m": 0.12,
-       "stop": "FIT THE 18 BOLTS M6 X 25 THROUGH THE FLANGE INTO THE FIXTURE (HEADS ON THE SEAT FACE), KEEP THE TOE CLAMPS ON THE WASTE, CYCLE START"
+       "stop": "FIT THE 14 BOLTS M6 X 25 THROUGH THE FLANGE INTO THE FIXTURE (HEADS ON THE SEAT FACE), KEEP THE TOE CLAMPS ON THE WASTE, CYCLE START"
       }
      ],
-     "minutes": 289.1,
+     "minutes": 257.3,
      "files": [
       "output/cnc/generic/0320_OP20_bottom_clamp_plate/01_T1_flat_D10.nc",
       "output/cnc/generic/0320_OP20_bottom_clamp_plate/02_T3_flat_D6.nc",
@@ -2418,7 +2418,7 @@
      ]
     }
    ],
-   "total_hours": 18.1
+   "total_hours": 16.3
   }
  }
 }

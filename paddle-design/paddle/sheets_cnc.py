@@ -136,11 +136,21 @@ def axes(d: Doc, p, L: float = 9.0) -> None:
 
 
 def ordinates_x(d: Doc, T, marks: list[tuple[float, str]], y_feature: float, y_base: float, size: float = 2.2) -> None:
-    """Ordinate dimensions along X from the G54 datum: a leg from the feature down to the base line."""
-    for X, lab in marks:
+    """Ordinate dimensions along X from the G54 datum: a leg from the feature down to the base line.
+
+    Labels of legs closer than a text height apart are spread to the right so they stay legible."""
+    last = -1e9
+    for X, lab in sorted(marks):
         a, b = T(X, y_feature), T(X, y_base)
         d.line(a, b, "xthin")
-        d.text((b[0] + 0.8, b[1] + 1.0), lab, size, anchor="end", rot=-90)
+        tx = max(b[0] + 0.8, last + size * 0.95)
+        d.text((tx, b[1] + 1.0), lab, size, anchor="end", rot=-90)
+        last = tx
+
+
+def ramp_window() -> tuple[float, float]:
+    """Machine X range of section B-B (along a tooth through its 45 deg ramp at the throat end)."""
+    return CM.Teeth.y_ramp(CM.Z_FLOOR) - 12.0, CM.Teeth.y_ramp(CM.Z_TOP) + 17.6
 
 
 def table(d: Doc, x: float, y: float, widths, rows, h: float = 4.6, size: float = 2.2, head_bold: bool = True) -> float:
@@ -170,8 +180,9 @@ def blueprint_notes() -> list[str]:
         f"ALL TEETH, BOTH FACES OF THE MAIN PLATE AND BOTH CLAMP PLATES: {fmt(C.rib_chamfer)} × 45° CHAMFER ALONG BOTH "
         f"LONG EDGES AT THE TIP\n(LEAD-IN: THE PLATES CLOSE SMOOTHLY) AND AT THE ROOT; CAVITY FLOOR-TO-WALL CORNER "
         f"{fmt(C.edge_chamfer)} × 45°.",
-        "TOOTH HANDLE ENDS: 45° RAMPS (ROOT AT X150, TIP AT X158.4), BALL-NOSE FINISH, ≤ R0.25 LEFT AT THE ROOT. "
-        "CAVITY\nCORNERS AT THE BUTT R3 (TOOL), NOTCH CORNERS R3. ALL OTHER EDGES SHARP AS DRAWN.",
+        f"TOOTH ENDS AT THE THROAT: 45° RAMPS (ROOT AT X{fmt(CM.Teeth.y_ramp(CM.Z_FLOOR))}, TIP AT "
+        f"X{fmt(CM.Teeth.y_ramp(CM.Z_TOP), 1)}), BALL-NOSE FINISH, ≤ R0.25 LEFT AT THE ROOT. "
+        "CAVITY\nCORNERS AT THE BLADE END R3 (TOOL), NOTCH CORNERS R3. ALL OTHER EDGES SHARP AS DRAWN.",
         "SURFACES IN CONTACT WITH THE PART (CAVITY FLOOR AND WALL, TEETH, SEAT FACES): Ra 0.8 MACHINED, THEN POLISH TO\n"
         "Ra 0.4 (P800 → P1500 → POLISH) FOR RELEASE. OTHER SURFACES Ra 3.2. DEBURR 0.2 EXCEPT THE CAVITY AND TOOTH EDGES.",
         f"OVERFLOW GROOVE {fmt(M.groove_w)} × {fmt(M.groove_d)} AT {fmt(M.land)} FROM THE CAVITY EDGE; "
@@ -234,9 +245,10 @@ def section_main(d: Doc, H_, x0: float, y0: float, S: float, y_cut: float) -> No
 
 
 def section_ramp(d: Doc, H_, x0: float, y0: float, S: float) -> None:
-    """Section B-B along a tooth of face A through its 45 deg ramp (machine X 138 .. 176), top 20 mm."""
+    """Section B-B along a tooth of face A through its 45 deg ramp (ramp_window(): the ramp's root - 12 to its
+    tip + 17.6), top 20 mm."""
     zf, zt = CM.Z_FLOOR, CM.Z_TOP
-    Xa, Xb = 138.0, 176.0
+    Xa, Xb = ramp_window()
     y_r0, y_r1 = CM.Teeth.y_ramp(zf), CM.Teeth.y_ramp(zt)
     prof = Polygon([(Xa, -20.0), (Xa, zf), (y_r0, zf), (y_r1, zt), (Xb, zt), (Xb, -20.0)])
 
@@ -295,8 +307,9 @@ def machining_blueprint(report: dict | None = None) -> Doc:
     frame_iso(d)
     G = faces_geometry()
     S = 1 / 3
-    X0, X1 = -17.0, 412.0
-    pos = {"main_A": (40.0, 30.0), "main_B": (222.0, 30.0), "top": (40.0, 148.0), "bottom": (222.0, 148.0)}
+    outlines_, _ = CM.layout_cache()
+    X0, _, X1, _ = CM.to_m(CM.plate_outline((outlines_[TOP], outlines_[BOTTOM]))).bounds
+    pos = {"main_A": (46.0, 30.0), "main_B": (228.0, 30.0), "top": (46.0, 148.0), "bottom": (228.0, 148.0)}
     for key, (sx, sy) in pos.items():
         g = G[key]
         cx, cy = sx - X0 * S, sy + 122.0 * S
@@ -304,7 +317,8 @@ def machining_blueprint(report: dict | None = None) -> Doc:
         draw_face(d, g, cx, cy, S)
         marks = [(X0, fmt(X0)), (0.0, "0"), (C.solid_to, fmt(C.solid_to))]
         if "pocket" in g:
-            marks += [(5.0, "5"), (390.0, "390")]
+            marks += [(outlines_[TOP].spec.body_from, fmt(outlines_[TOP].spec.body_from)),
+                      (outlines_[TOP].spec.length, fmt(outlines_[TOP].spec.length))]
         marks += [(X1, fmt(X1)), (g["dowels"][0][0], f"{g['dowels'][0][0]:.2f}")]
         ordinates_x(d, T, marks, -122.0, -131.0, 2.0)
         for Y, lab in ((122.0, "+122"), (-122.0, "−122"), (g["dowels"][0][1], f"{g['dowels'][0][1]:+.0f}"),
@@ -323,7 +337,7 @@ def machining_blueprint(report: dict | None = None) -> Doc:
     d.leader_note(T(*CM.pt_m(10.6, 300.0)), (T(300, 140)[0] + 8, T(300, 140)[1] - 1), "TOOTH (FOOTPRINT AT THE ROOT)",
                   2.0, dot=True, arrow=False)
     dw = max(G["main_A"]["dowels"], key=lambda q: q[1])
-    d.leader_note(T(*dw), (T(332, 140)[0] + 20, T(332, 140)[1] + 4), f"2 × Ø{fmt(M.dowel_d)} H7 THRU", 2.0)
+    d.leader_note(T(*dw), (T(dw[0], 140)[0] + 20, T(dw[0], 140)[1] + 4), f"2 × Ø{fmt(M.dowel_d)} H7 THRU", 2.0)
     T = _T(pos["top"][0] - X0 * S, pos["top"][1] + 122 * S, S)
     d.leader_note(T(*CM.pt_m(-95.0, 300.0)), (T(300, 140)[0] + 8, T(300, 140)[1] - 1),
                   "FRAME LINE OF THE PART (REF.)", 2.0, dot=True, arrow=False)
@@ -347,8 +361,9 @@ def machining_blueprint(report: dict | None = None) -> Doc:
         for p in (a, b):
             d.text((p[0] + 1.5, p[1] + (-0.8 if p is a else 3.0)), lab, 3.2, anchor="start", weight="bold")
     T = _T(pos["main_A"][0] - X0 * S, pos["main_A"][1] + 122 * S, S)
-    d.line(T(135, -10.6), T(180, -10.6), "ctr")
-    d.text((T(135, -10.6)[0] - 1.0, T(135, -10.6)[1] + 1.0), "B", 3.2, anchor="end", weight="bold")
+    xa_, xb_ = ramp_window()
+    d.line(T(xa_ - 3, -10.6), T(xb_ + 4, -10.6), "ctr")
+    d.text((T(xa_ - 3, -10.6)[0] - 1.0, T(xa_ - 3, -10.6)[1] + 1.0), "B", 3.2, anchor="end", weight="bold")
 
     # hole table
     _, lay = CM.layout_cache()
@@ -384,8 +399,8 @@ def machining_blueprint(report: dict | None = None) -> Doc:
     yy2 = table(d, tx2, ty, (19, 16, 22, 14, 32, 32), rows, 4.4, 2.2)
     d.text((tx2, yy2 + 4.0), "ROOT W / TIP W: TOOTH BODY (SHARP), 0.5 × 45° CHAMFERS ON TOP; BOTH SIDES 1.5°. RAMP 45° AT THE",
            2.0, anchor="start")
-    d.text((tx2, yy2 + 7.0), "X-FROM END WHERE THE ROOT STARTS AT X150 (ELSE THE FRAME LINE CUTS IT). HY CLAMP: OUTER TEETH CUT TO 4.83.",
-           2.0, anchor="start")
+    d.text((tx2, yy2 + 7.0), f"X-FROM END WHERE THE ROOT STARTS AT X{fmt(CM.Teeth.y_ramp(CM.Z_FLOOR))} (ELSE THE FRAME "
+           "LINE CUTS IT). HY CLAMP: OUTER TEETH CUT TO 4.83.", 2.0, anchor="start")
 
     notes_block(d, 30.0, 336.0, blueprint_notes(), size=2.15, lead=3.05)
     title_block(d, 399.0, 359.0, None, f"ALUMINIUM MAIN PLATE {fmt(M.main)} + 2 CLAMP PLATES (BLANK 20) · "
@@ -395,10 +410,11 @@ def machining_blueprint(report: dict | None = None) -> Doc:
 
 
 # ------------------------------------------------------------------------------------------ PB-MO-005
+N_BOLTS = len(CM.layout_cache()[1].bolts)
 PROCESS = [("OP 00", "FIXTURE PLATE", "O0100", "tap the bolt pattern, ream\nthe dowels, relief groove"),
-           ("OP 10", "DRILL 3 BLANKS", "O0110 / O0210", "on the fixture, no pins:\n18 bolt + 2 dowel holes"),
+           ("OP 10", "DRILL 3 BLANKS", "O0110 / O0210", f"on the fixture, no pins:\n{N_BOLTS} bolt + 2 dowel holes"),
            ("PINS", "FIT 2 DOWEL PINS", "manual", "press Ø6 m6 × 20 into\nthe fixture, 8 proud"),
-           ("OP 20", "MAIN PLATE FACE A", "O0120", "on the pins, 18 bolts:\nElongated cavity"),
+           ("OP 20", "MAIN PLATE FACE A", "O0120", f"on the pins, {N_BOLTS} bolts:\nElongated cavity"),
            ("OP 30", "MAIN PLATE FACE B", "O0130", "turned over about X:\nHybrid cavity + profile"),
            ("OP 20", "TOP CLAMP PLATE", "O0220", "teeth, ramps, seat;\nM0: bolts in, profile"),
            ("OP 20", "BOTTOM CLAMP PLATE", "O0320", "teeth, ramps, seat;\nM0: bolts in, profile")]
@@ -459,7 +475,7 @@ def setup_plan(d: Doc, cx: float, cy: float, S: float) -> None:
     d.leader_note(T(dX, abs(dY)), (T(fx1, 0)[0] + 9, T(0, 60)[1]), f"2 PINS X{dX:.2f} Y±{abs(dY):.0f}", 2.1)
     d.leader_note(T(*CM.CLAMPS[2]), (T(fx1, 0)[0] + 9, T(0, 150)[1] - 2), "TOE CLAMPS ON THE WASTE", 2.1)
     bolt = min((CM.pt_m(*b) for b in lay.bolts), key=lambda q: (q[1], -q[0]))
-    d.leader_note(T(*bolt), (T(250, fy0)[0], T(0, fy0)[1] + 9.0), "18 × M6 SHCS (FACE PROGRAMS)", 2.1)
+    d.leader_note(T(*bolt), (T(250, fy0)[0], T(0, fy0)[1] + 9.0), f"{N_BOLTS} × M6 SHCS (FACE PROGRAMS)", 2.1)
 
 
 def setup_section(d: Doc, x0: float, y0: float, S: float) -> None:
@@ -505,18 +521,21 @@ def toolpath_plot(d: Doc, ops: list, plate, cx: float, cy: float, S: float, titl
 
 
 def cnc_notes(report: dict | None) -> list[str]:
+    _, lay = CM.layout_cache()
+    dx = CM.pt_m(*lay.dowels[0])[0]
     return [
         "MACHINE: 3-AXIS VMC, X ≥ 500, Y ≥ 300 TRAVEL, 10 000 rpm, FLOOD COOLANT (ISO PROGRAMS, output/cnc/iso). "
         "ROUTER WITH A 24k\nSPINDLE: output/cnc/generic, ONE FILE PER TOOL, MIST / AIR BLAST. FEEDS ARE STARTING VALUES "
         "– PROVE THEM ON SCRAP.",
-        "G54: PROBE THE 2 DOWEL PINS; X0 Y0 LIES 332.17 IN -X FROM THEIR MID-POINT, ON THEIR CENTRE LINE. Z0 ON THE "
-        "STOCK TOP.\nTOOL LENGTHS IN H1-H12 (ISO). GENERIC FILES: TOUCH EACH TOOL OFF AT Z0 BEFORE ITS FILE.",
+        f"G54: PROBE THE 2 DOWEL PINS; X0 Y0 LIES {dx:.2f} IN -X FROM THEIR MID-POINT, ON THEIR CENTRE LINE. Z0 ON "
+        f"THE STOCK TOP.\nTOOL LENGTHS IN H1-H{len(CM.TOOLS)} (ISO). GENERIC FILES: TOUCH EACH TOOL OFF AT Z0 BEFORE ITS "
+        f"FILE.",
         "CLEARANCE Z30, LINKS AT Z3 (Z12 WHERE A LINK PASSES A BOLT HEAD). MINIMUM STICK-OUTS IN THE TOOL LIST "
         "CLEAR THE BOLT\nHEADS AND CLAMPS. KEEP THE TOE CLAMPS ON THE MARKED WASTE ZONES; NOTHING ELSE MAY STAND ON "
         "THE BLANK.",
         "OP 30 AND THE CLAMP PROFILES CUT THROUGH: THE WASTE STAYS UNDER THE TOE CLAMPS, THE PLATE ON ITS BOLTS. "
-        "CLAMP PLATES:\nM0 BEFORE THE PROFILE – FIT THE 18 BOLTS (M6 × 25) THROUGH THE FINISHED FLANGE.",
-        "FIXTURE (BLIND HOLES, IT LIES ON THE TABLE): TAP 18 × M6 AND 6 × M10, 15 DEEP, BY HAND OR RIGID TAP; "
+        f"CLAMP PLATES:\nM0 BEFORE THE PROFILE – FIT THE {N_BOLTS} BOLTS (M6 × 25) THROUGH THE FINISHED FLANGE.",
+        f"FIXTURE (BLIND HOLES, IT LIES ON THE TABLE): TAP {N_BOLTS} × M6 AND 6 × M10, 15 DEEP, BY HAND OR RIGID TAP; "
         "PINS Ø6 × 20 PRESSED\n12 DEEP. THE T2 RELIEF BORES PLUNGE 4 mm BY DESIGN. THE FIXTURE STAYS ON THE TABLE FOR "
         "ALL SET-UPS.",
         "SIMULATION (tools/verify_cnc.py): EVERY PROGRAM RUN ON A 0.25 mm STOCK MODEL AGAINST THE MOULD STLs – "
@@ -576,7 +595,7 @@ def cnc_diagram(report: dict | None, toolpaths: dict | None, verify: dict | None
     use = {1: ("rough_clamp", "CLAMP PLATES CLEARING, PROFILES, FIXTURE RELIEF"), 2: ("rough", "CAVITY ROUGHING"),
            3: ("floor", "FLOORS, SEAT FACES, TOOTH ENDS, NOTCHES"), 4: ("taper", "TOOTH SIDES 1.5° (ONE PASS)"),
            5: ("ball", "45° TOOTH RAMPS (SEMI + FINISH)"), 6: ("groove", "OVERFLOW GROOVES, VENTS"),
-           7: ("spot", "SPOT / CHAMFER ALL HOLES"), 8: ("drill66", "18 BOLT HOLES THRU"),
+           7: ("spot", "SPOT / CHAMFER ALL HOLES"), 8: ("drill66", f"{N_BOLTS} BOLT HOLES THRU"),
            9: ("drill58", "DOWEL PILOTS"), 10: ("ream", "DOWEL HOLES Ø6 H7"), 11: ("drill50", "FIXTURE M6 TAP DRILL"),
            12: ("drill85", "FIXTURE M10 TAP DRILL"), 13: ("chamfer", "TOOTH TIP CHAMFERS 0.5 × 45°"),
            14: ("cflat", "ROOT CHAMFERS, CAVITY WALL + FLOOR CHAMFER")}
@@ -629,7 +648,7 @@ def cnc_diagram(report: dict | None, toolpaths: dict | None, verify: dict | None
     table(d, 228.0, vy, (24, 16, 15, 14, 12, 82), rows, 4.4, 2.1)
     d.text((228.0, vy + len(rows) * 4.4 + 4.0), "GOUGE / LEFT: LARGEST DEVIATION FROM THE CAD OUTSIDE THE BY-DESIGN "
            "FEATURES (mm, TOLERANCE ±0.03 AT 0.25 mm CELLS);", 2.0, anchor="start")
-    d.text((228.0, vy + len(rows) * 4.4 + 7.0), "R3 = TOOL RADIUS IN THE CAVITY CORNERS AT THE BUTT AND IN THE NOTCH "
+    d.text((228.0, vy + len(rows) * 4.4 + 7.0), "R3 = TOOL RADIUS IN THE CAVITY CORNERS AT THE BLADE END AND IN THE NOTCH "
            "CORNERS; CHAMFERS 0.4 × 45° ON THE UNMACHINED PARTING FACE.", 2.0, anchor="start")
     img = Path(__file__).resolve().parent.parent / "output" / "cnc" / "sim_main_A.png"
     if img.exists():

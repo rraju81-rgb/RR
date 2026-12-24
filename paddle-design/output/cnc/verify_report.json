@@ -8,409 +8,389 @@
      {
       "kind": "PLUNGE INTO MATERIAL",
       "line": 23,
-      "text": "T2 plunging 4.00 into solid at X-7.00 Y0.00"
+      "text": "T2 plunging 4.00 into solid at X118.00 Y0.00"
      },
      {
       "kind": "PLUNGE INTO MATERIAL",
       "line": 24,
-      "text": "T2 plunging 4.00 into solid at X33.58 Y-27.00"
+      "text": "T2 plunging 4.00 into solid at X145.31 Y-50.52"
      },
      {
       "kind": "PLUNGE INTO MATERIAL",
       "line": 25,
-      "text": "T2 plunging 4.00 into solid at X33.58 Y27.00"
+      "text": "T2 plunging 4.00 into solid at X178.28 Y-103.25"
      },
      {
       "kind": "PLUNGE INTO MATERIAL",
       "line": 26,
-      "text": "T2 plunging 4.00 into solid at X96.01 Y27.00"
+      "text": "T2 plunging 4.00 into solid at X238.61 Y-112.00"
      },
      {
       "kind": "PLUNGE INTO MATERIAL",
       "line": 27,
-      "text": "T2 plunging 4.00 into solid at X96.01 Y-27.00"
+      "text": "T2 plunging 4.00 into solid at X301.02 Y-112.00"
      },
      {
       "kind": "PLUNGE INTO MATERIAL",
       "line": 28,
-      "text": "T2 plunging 4.00 into solid at X145.25 Y-50.41"
+      "text": "T2 plunging 4.00 into solid at X362.98 Y-108.21"
      },
      {
       "kind": "PLUNGE INTO MATERIAL",
       "line": 29,
-      "text": "T2 plunging 4.00 into solid at X178.20 Y-103.19"
+      "text": "T2 plunging 4.00 into solid at X401.10 Y-62.36"
      },
      {
       "kind": "PLUNGE INTO MATERIAL",
       "line": 30,
-      "text": "T2 plunging 4.00 into solid at X238.53 Y-112.00"
-     },
-     {
-      "kind": "PLUNGE INTO MATERIAL",
-      "line": 31,
-      "text": "T2 plunging 4.00 into solid at X300.96 Y-112.00"
-     },
-     {
-      "kind": "PLUNGE INTO MATERIAL",
-      "line": 32,
-      "text": "T2 plunging 4.00 into solid at X362.94 Y-108.23"
-     },
-     {
-      "kind": "PLUNGE INTO MATERIAL",
-      "line": 33,
-      "text": "T2 plunging 4.00 into solid at X401.10 Y-62.38"
-     },
-     {
-      "kind": "PLUNGE INTO MATERIAL",
-      "line": 34,
       "text": "T2 plunging 4.00 into solid at X402.00 Y0.00"
      },
      {
       "kind": "PLUNGE INTO MATERIAL",
+      "line": 31,
+      "text": "T2 plunging 4.00 into solid at X401.10 Y62.36"
+     },
+     {
+      "kind": "PLUNGE INTO MATERIAL",
+      "line": 32,
+      "text": "T2 plunging 4.00 into solid at X362.98 Y108.21"
+     },
+     {
+      "kind": "PLUNGE INTO MATERIAL",
+      "line": 33,
+      "text": "T2 plunging 4.00 into solid at X301.02 Y112.00"
+     },
+     {
+      "kind": "PLUNGE INTO MATERIAL",
+      "line": 34,
+      "text": "T2 plunging 4.00 into solid at X238.61 Y112.00"
+     },
+     {
+      "kind": "PLUNGE INTO MATERIAL",
       "line": 35,
-      "text": "T2 plunging 4.00 into solid at X401.10 Y62.38"
+      "text": "T2 plunging 4.00 into solid at X178.28 Y103.25"
      },
      {
       "kind": "PLUNGE INTO MATERIAL",
       "line": 36,
-      "text": "T2 plunging 4.00 into solid at X362.94 Y108.23"
-     },
-     {
-      "kind": "PLUNGE INTO MATERIAL",
-      "line": 37,
-      "text": "T2 plunging 4.00 into solid at X300.96 Y112.00"
-     },
-     {
-      "kind": "PLUNGE INTO MATERIAL",
-      "line": 38,
-      "text": "T2 plunging 4.00 into solid at X238.53 Y112.00"
-     },
-     {
-      "kind": "PLUNGE INTO MATERIAL",
-      "line": 39,
-      "text": "T2 plunging 4.00 into solid at X178.20 Y103.19"
-     },
-     {
-      "kind": "PLUNGE INTO MATERIAL",
-      "line": 40,
-      "text": "T2 plunging 4.00 into solid at X145.25 Y50.41"
+      "text": "T2 plunging 4.00 into solid at X145.31 Y50.52"
      }
     ],
     "removed_cm3": {
-     "T2": 3.7,
+     "T2": 2.8,
      "T7": 0.9,
-     "T11": 4.6,
+     "T11": 3.6,
      "T12": 4.6,
      "T9": 0.6,
-     "T10": 0.1,
-     "T1": 26.3
+     "T10": 0.0,
+     "T1": 20.9
     }
    },
    "main_A": {
-    "max_gouge": 0.13614632189273834,
-    "max_leftover": 10.0,
-    "gouge_cells": 448,
-    "leftover_cells": 112,
-    "cells": 1159566,
+    "max_gouge": 0.1379503309726715,
+    "max_leftover": 9.889372625818403,
+    "gouge_cells": 384,
+    "leftover_cells": 96,
+    "cells": 1015576,
     "max_leftover_other": 3.5762786865234375e-07,
     "max_gouge_other": 7.748603820800781e-07,
-    "max_leftover_expected": 10.0,
-    "max_gouge_expected": 0.13614632189273834,
+    "max_leftover_expected": 9.889372625818403,
+    "max_gouge_expected": 0.1379503309726715,
     "events": [],
     "removed_cm3": {
-     "T7": 1.0,
-     "T8": 18.2,
+     "T7": 0.8,
+     "T8": 14.2,
      "T9": 1.6,
      "T10": 0.1,
-     "T2": 343.8,
-     "T3": 7.1,
-     "T14": 7.9,
-     "T4": 3.9,
+     "T2": 315.6,
+     "T3": 6.4,
+     "T14": 6.9,
+     "T4": 3.7,
      "T13": 0.4,
-     "T5": 0.2,
-     "T6": 3.4
+     "T5": 0.5,
+     "T6": 2.6
     },
-    "moves": 16121,
+    "moves": 20806,
     "leftover_clusters": [
      {
-      "max": 10.0,
-      "cells": 26,
-      "X": 5.9,
-      "Y": -14.1
+      "max": 9.889,
+      "cells": 19,
+      "X": 130.8,
+      "Y": -14.2
      },
      {
-      "max": 10.0,
-      "cells": 26,
-      "X": 5.9,
-      "Y": 14.1
+      "max": 9.889,
+      "cells": 19,
+      "X": 130.8,
+      "Y": 14.2
      },
      {
       "max": 2.5,
       "cells": 15,
-      "X": 263.5,
+      "X": 338.5,
       "Y": -116.7
      },
      {
       "max": 2.5,
       "cells": 15,
-      "X": 276.0,
-      "Y": -116.7
-     },
-     {
-      "max": 2.5,
-      "cells": 15,
-      "X": 263.5,
+      "X": 338.5,
       "Y": 116.7
      },
      {
       "max": 2.5,
-      "cells": 15,
-      "X": 276.0,
+      "cells": 14,
+      "X": 325.9,
+      "Y": -116.7
+     },
+     {
+      "max": 2.5,
+      "cells": 14,
+      "X": 325.9,
       "Y": 116.7
      }
     ],
     "leftover_cluster_count": 6,
     "gouge_clusters": [
      {
-      "max": 0.136,
+      "max": 0.138,
       "cells": 7,
-      "X": 359.4,
-      "Y": -108.1
+      "X": 384.9,
+      "Y": -90.4
      },
      {
-      "max": 0.136,
+      "max": 0.138,
       "cells": 7,
-      "X": 178.1,
-      "Y": -99.6
+      "X": 384.9,
+      "Y": 90.4
      },
      {
-      "max": 0.136,
+      "max": 0.132,
       "cells": 7,
-      "X": 178.1,
-      "Y": 99.6
+      "X": 388.1,
+      "Y": -93.6
      },
      {
-      "max": 0.136,
+      "max": 0.132,
       "cells": 7,
-      "X": 359.4,
-      "Y": 108.1
+      "X": 148.9,
+      "Y": -50.6
      },
      {
-      "max": 0.121,
+      "max": 0.132,
       "cells": 7,
-      "X": 174.6,
-      "Y": -103.1
+      "X": 148.9,
+      "Y": 50.6
      },
      {
-      "max": 0.121,
+      "max": 0.132,
       "cells": 7,
-      "X": 174.6,
-      "Y": 103.1
+      "X": 388.1,
+      "Y": 93.6
      },
      {
-      "max": 0.115,
-      "cells": 6,
-      "X": 297.4,
-      "Y": -112.0
-     },
-     {
-      "max": 0.115,
-      "cells": 6,
-      "X": 297.4,
-      "Y": 112.0
-     },
-     {
-      "max": 0.101,
-      "cells": 6,
-      "X": 242.1,
-      "Y": -112.0
-     },
-     {
-      "max": 0.101,
-      "cells": 6,
-      "X": 242.1,
-      "Y": 112.0
-     },
-     {
-      "max": 0.1,
-      "cells": 6,
-      "X": 328.9,
-      "Y": -112.0
-     },
-     {
-      "max": 0.1,
-      "cells": 6,
-      "X": 328.9,
-      "Y": 112.0
-     },
-     {
-      "max": 0.096,
+      "max": 0.11,
       "cells": 6,
       "X": 363.0,
       "Y": -104.6
      },
      {
-      "max": 0.096,
+      "max": 0.11,
       "cells": 6,
       "X": 363.0,
       "Y": 104.6
      },
      {
-      "max": 0.084,
+      "max": 0.102,
       "cells": 6,
-      "X": 99.6,
-      "Y": -27.0
+      "X": 181.9,
+      "Y": -103.2
      },
      {
-      "max": 0.084,
+      "max": 0.102,
       "cells": 6,
-      "X": 99.6,
-      "Y": 27.0
+      "X": 181.9,
+      "Y": 103.2
      },
      {
-      "max": 0.077,
-      "cells": 5,
-      "X": 141.6,
-      "Y": -50.4
+      "max": 0.099,
+      "cells": 6,
+      "X": 359.4,
+      "Y": -108.2
      },
      {
-      "max": 0.077,
+      "max": 0.099,
+      "cells": 6,
+      "X": 359.4,
+      "Y": 108.2
+     },
+     {
+      "max": 0.091,
+      "cells": 6,
+      "X": 304.6,
+      "Y": -112.0
+     },
+     {
+      "max": 0.091,
+      "cells": 6,
+      "X": 304.6,
+      "Y": 112.0
+     },
+     {
+      "max": 0.089,
       "cells": 5,
-      "X": 141.6,
-      "Y": 50.4
+      "X": 145.4,
+      "Y": -54.1
+     },
+     {
+      "max": 0.089,
+      "cells": 5,
+      "X": 145.4,
+      "Y": 54.1
      },
      {
       "max": 0.075,
       "cells": 5,
-      "X": 33.6,
-      "Y": -30.6
-     },
-     {
-      "max": 0.075,
-      "cells": 5,
-      "X": 33.6,
-      "Y": -23.4
-     },
-     {
-      "max": 0.075,
-      "cells": 5,
-      "X": 33.6,
-      "Y": 23.4
-     },
-     {
-      "max": 0.075,
-      "cells": 5,
-      "X": 33.6,
-      "Y": 30.6
-     },
-     {
-      "max": 0.073,
-      "cells": 5,
-      "X": 148.9,
-      "Y": -50.4
-     },
-     {
-      "max": 0.073,
-      "cells": 5,
-      "X": 148.9,
-      "Y": 50.4
-     },
-     {
-      "max": 0.074,
-      "cells": 4,
-      "X": 238.5,
+      "X": 238.6,
       "Y": -115.6
      },
      {
-      "max": 0.074,
+      "max": 0.075,
+      "cells": 5,
+      "X": 238.6,
+      "Y": -108.4
+     },
+     {
+      "max": 0.075,
+      "cells": 5,
+      "X": 238.6,
+      "Y": 108.4
+     },
+     {
+      "max": 0.075,
+      "cells": 5,
+      "X": 238.6,
+      "Y": 115.6
+     },
+     {
+      "max": 0.077,
+      "cells": 4,
+      "X": 178.2,
+      "Y": -106.9
+     },
+     {
+      "max": 0.077,
+      "cells": 4,
+      "X": 178.2,
+      "Y": 106.9
+     },
+     {
+      "max": 0.073,
       "cells": 4,
       "X": 301.0,
       "Y": -115.6
      },
      {
-      "max": 0.074,
-      "cells": 4,
-      "X": 238.5,
-      "Y": -108.4
-     },
-     {
-      "max": 0.074,
+      "max": 0.073,
       "cells": 4,
       "X": 301.0,
       "Y": -108.4
      },
      {
-      "max": 0.074,
+      "max": 0.073,
       "cells": 4,
-      "X": 238.5,
-      "Y": 108.4
+      "X": 118.0,
+      "Y": -3.6
      },
      {
-      "max": 0.074,
+      "max": 0.073,
       "cells": 4,
-      "X": 301.0,
-      "Y": 108.4
+      "X": 402.0,
+      "Y": -3.6
+     },
+     {
+      "max": 0.073,
+      "cells": 4,
+      "X": 114.4,
+      "Y": 0.0
+     },
+     {
+      "max": 0.073,
+      "cells": 4,
+      "X": 121.6,
+      "Y": 0.0
+     },
+     {
+      "max": 0.073,
+      "cells": 4,
+      "X": 398.4,
+      "Y": 0.0
+     },
+     {
+      "max": 0.073,
+      "cells": 4,
+      "X": 405.6,
+      "Y": 0.0
      }
     ],
-    "gouge_cluster_count": 244
+    "gouge_cluster_count": 206
    },
    "main_B": {
     "max_gouge": 0.0,
-    "max_leftover": 10.0,
+    "max_leftover": 9.889372625818403,
     "gouge_cells": 0,
-    "leftover_cells": 112,
-    "cells": 1159566,
+    "leftover_cells": 96,
+    "cells": 1015576,
     "max_leftover_other": 0.0,
     "max_gouge_other": 0.0,
-    "max_leftover_expected": 10.0,
+    "max_leftover_expected": 9.889372625818403,
     "max_gouge_expected": 0.0,
     "events": [],
     "removed_cm3": {
-     "T2": 317.4,
-     "T3": 6.6,
-     "T14": 7.7,
-     "T4": 3.8,
+     "T2": 289.1,
+     "T3": 5.9,
+     "T14": 6.7,
+     "T4": 3.6,
      "T13": 0.4,
-     "T5": 0.2,
-     "T6": 3.3,
-     "T1": 346.4
+     "T5": 0.5,
+     "T6": 2.6,
+     "T1": 268.6
     },
-    "moves": 21147,
+    "moves": 24844,
     "leftover_clusters": [
      {
-      "max": 10.0,
-      "cells": 26,
-      "X": 5.9,
-      "Y": -14.1
+      "max": 9.889,
+      "cells": 19,
+      "X": 130.8,
+      "Y": -14.2
      },
      {
-      "max": 10.0,
-      "cells": 26,
-      "X": 5.9,
-      "Y": 14.1
+      "max": 9.889,
+      "cells": 19,
+      "X": 130.8,
+      "Y": 14.2
      },
      {
       "max": 2.5,
       "cells": 15,
-      "X": 263.5,
+      "X": 338.5,
       "Y": -116.7
      },
      {
       "max": 2.5,
       "cells": 15,
-      "X": 276.0,
-      "Y": -116.7
-     },
-     {
-      "max": 2.5,
-      "cells": 15,
-      "X": 263.5,
+      "X": 338.5,
       "Y": 116.7
      },
      {
       "max": 2.5,
-      "cells": 15,
-      "X": 276.0,
+      "cells": 14,
+      "X": 325.9,
+      "Y": -116.7
+     },
+     {
+      "max": 2.5,
+      "cells": 14,
+      "X": 325.9,
       "Y": 116.7
      }
     ],
@@ -422,49 +402,49 @@
     "max_gouge": 0.0,
     "max_leftover": 2.5,
     "gouge_cells": 0,
-    "leftover_cells": 60,
-    "cells": 1159566,
+    "leftover_cells": 58,
+    "cells": 1015576,
     "max_leftover_other": 3.5762786865234375e-07,
     "max_gouge_other": 0.0,
     "max_leftover_expected": 2.5,
     "max_gouge_expected": 0.0,
     "events": [],
     "removed_cm3": {
-     "T7": 1.0,
-     "T8": 12.1,
+     "T7": 0.8,
+     "T8": 9.4,
      "T9": 1.1,
      "T10": 0.1,
-     "T1": 800.6,
-     "T3": 12.0,
-     "T14": 6.4,
-     "T4": 3.7,
+     "T1": 666.9,
+     "T3": 10.1,
+     "T14": 6.1,
+     "T4": 3.5,
      "T13": 0.4,
-     "T5": 0.2
+     "T5": 0.5
     },
-    "moves": 20999,
+    "moves": 24482,
     "leftover_clusters": [
      {
       "max": 2.5,
       "cells": 15,
-      "X": 263.5,
+      "X": 338.5,
       "Y": -116.7
      },
      {
       "max": 2.5,
       "cells": 15,
-      "X": 276.0,
-      "Y": -116.7
-     },
-     {
-      "max": 2.5,
-      "cells": 15,
-      "X": 263.5,
+      "X": 338.5,
       "Y": 116.7
      },
      {
       "max": 2.5,
-      "cells": 15,
-      "X": 276.0,
+      "cells": 14,
+      "X": 325.9,
+      "Y": -116.7
+     },
+     {
+      "max": 2.5,
+      "cells": 14,
+      "X": 325.9,
       "Y": 116.7
      }
     ],
@@ -476,49 +456,49 @@
     "max_gouge": 0.0,
     "max_leftover": 2.5,
     "gouge_cells": 0,
-    "leftover_cells": 60,
-    "cells": 1159566,
+    "leftover_cells": 58,
+    "cells": 1015576,
     "max_leftover_other": 3.5762786865234375e-07,
     "max_gouge_other": 0.0,
     "max_leftover_expected": 2.5,
     "max_gouge_expected": 0.0,
     "events": [],
     "removed_cm3": {
-     "T7": 1.0,
-     "T8": 12.1,
+     "T7": 0.8,
+     "T8": 9.4,
      "T9": 1.1,
      "T10": 0.1,
-     "T1": 817.2,
-     "T3": 13.0,
-     "T14": 5.8,
-     "T4": 3.4,
-     "T13": 0.4,
-     "T5": 0.2
+     "T1": 683.5,
+     "T3": 11.2,
+     "T14": 5.6,
+     "T4": 3.2,
+     "T13": 0.3,
+     "T5": 0.5
     },
-    "moves": 21230,
+    "moves": 24629,
     "leftover_clusters": [
      {
       "max": 2.5,
       "cells": 15,
-      "X": 263.5,
+      "X": 338.5,
       "Y": -116.7
      },
      {
       "max": 2.5,
       "cells": 15,
-      "X": 276.0,
-      "Y": -116.7
-     },
-     {
-      "max": 2.5,
-      "cells": 15,
-      "X": 263.5,
+      "X": 338.5,
       "Y": 116.7
      },
      {
       "max": 2.5,
-      "cells": 15,
-      "X": 276.0,
+      "cells": 14,
+      "X": 325.9,
+      "Y": -116.7
+     },
+     {
+      "max": 2.5,
+      "cells": 14,
+      "X": 325.9,
       "Y": 116.7
      }
     ],
@@ -533,409 +513,389 @@
      {
       "kind": "PLUNGE INTO MATERIAL",
       "line": 20,
-      "text": "T2 plunging 4.00 into solid at X-7.00 Y0.00"
+      "text": "T2 plunging 4.00 into solid at X118.00 Y0.00"
      },
      {
       "kind": "PLUNGE INTO MATERIAL",
       "line": 25,
-      "text": "T2 plunging 4.00 into solid at X33.58 Y-27.00"
+      "text": "T2 plunging 4.00 into solid at X145.31 Y-50.52"
      },
      {
       "kind": "PLUNGE INTO MATERIAL",
       "line": 30,
-      "text": "T2 plunging 4.00 into solid at X33.58 Y27.00"
+      "text": "T2 plunging 4.00 into solid at X178.28 Y-103.25"
      },
      {
       "kind": "PLUNGE INTO MATERIAL",
       "line": 35,
-      "text": "T2 plunging 4.00 into solid at X96.01 Y27.00"
+      "text": "T2 plunging 4.00 into solid at X238.61 Y-112.00"
      },
      {
       "kind": "PLUNGE INTO MATERIAL",
       "line": 40,
-      "text": "T2 plunging 4.00 into solid at X96.01 Y-27.00"
+      "text": "T2 plunging 4.00 into solid at X301.02 Y-112.00"
      },
      {
       "kind": "PLUNGE INTO MATERIAL",
       "line": 45,
-      "text": "T2 plunging 4.00 into solid at X145.25 Y-50.41"
+      "text": "T2 plunging 4.00 into solid at X362.98 Y-108.21"
      },
      {
       "kind": "PLUNGE INTO MATERIAL",
       "line": 50,
-      "text": "T2 plunging 4.00 into solid at X178.20 Y-103.19"
+      "text": "T2 plunging 4.00 into solid at X401.10 Y-62.36"
      },
      {
       "kind": "PLUNGE INTO MATERIAL",
       "line": 55,
-      "text": "T2 plunging 4.00 into solid at X238.53 Y-112.00"
-     },
-     {
-      "kind": "PLUNGE INTO MATERIAL",
-      "line": 60,
-      "text": "T2 plunging 4.00 into solid at X300.96 Y-112.00"
-     },
-     {
-      "kind": "PLUNGE INTO MATERIAL",
-      "line": 65,
-      "text": "T2 plunging 4.00 into solid at X362.94 Y-108.23"
-     },
-     {
-      "kind": "PLUNGE INTO MATERIAL",
-      "line": 70,
-      "text": "T2 plunging 4.00 into solid at X401.10 Y-62.38"
-     },
-     {
-      "kind": "PLUNGE INTO MATERIAL",
-      "line": 75,
       "text": "T2 plunging 4.00 into solid at X402.00 Y0.00"
      },
      {
       "kind": "PLUNGE INTO MATERIAL",
+      "line": 60,
+      "text": "T2 plunging 4.00 into solid at X401.10 Y62.36"
+     },
+     {
+      "kind": "PLUNGE INTO MATERIAL",
+      "line": 65,
+      "text": "T2 plunging 4.00 into solid at X362.98 Y108.21"
+     },
+     {
+      "kind": "PLUNGE INTO MATERIAL",
+      "line": 70,
+      "text": "T2 plunging 4.00 into solid at X301.02 Y112.00"
+     },
+     {
+      "kind": "PLUNGE INTO MATERIAL",
+      "line": 75,
+      "text": "T2 plunging 4.00 into solid at X238.61 Y112.00"
+     },
+     {
+      "kind": "PLUNGE INTO MATERIAL",
       "line": 80,
-      "text": "T2 plunging 4.00 into solid at X401.10 Y62.38"
+      "text": "T2 plunging 4.00 into solid at X178.28 Y103.25"
      },
      {
       "kind": "PLUNGE INTO MATERIAL",
       "line": 85,
-      "text": "T2 plunging 4.00 into solid at X362.94 Y108.23"
-     },
-     {
-      "kind": "PLUNGE INTO MATERIAL",
-      "line": 90,
-      "text": "T2 plunging 4.00 into solid at X300.96 Y112.00"
-     },
-     {
-      "kind": "PLUNGE INTO MATERIAL",
-      "line": 95,
-      "text": "T2 plunging 4.00 into solid at X238.53 Y112.00"
-     },
-     {
-      "kind": "PLUNGE INTO MATERIAL",
-      "line": 100,
-      "text": "T2 plunging 4.00 into solid at X178.20 Y103.19"
-     },
-     {
-      "kind": "PLUNGE INTO MATERIAL",
-      "line": 105,
-      "text": "T2 plunging 4.00 into solid at X145.25 Y50.41"
+      "text": "T2 plunging 4.00 into solid at X145.31 Y50.52"
      }
     ],
     "removed_cm3": {
-     "T2": 3.7,
+     "T2": 2.8,
      "T7": 0.9,
-     "T11": 4.6,
+     "T11": 3.6,
      "T12": 4.6,
      "T9": 0.6,
-     "T10": 0.1,
-     "T1": 26.3
+     "T10": 0.0,
+     "T1": 20.9
     }
    },
    "main_A": {
-    "max_gouge": 0.13614632189273834,
-    "max_leftover": 10.0,
-    "gouge_cells": 448,
-    "leftover_cells": 112,
-    "cells": 1159566,
+    "max_gouge": 0.1379503309726715,
+    "max_leftover": 9.889372625818403,
+    "gouge_cells": 384,
+    "leftover_cells": 96,
+    "cells": 1015576,
     "max_leftover_other": 3.5762786865234375e-07,
     "max_gouge_other": 7.748603820800781e-07,
-    "max_leftover_expected": 10.0,
-    "max_gouge_expected": 0.13614632189273834,
+    "max_leftover_expected": 9.889372625818403,
+    "max_gouge_expected": 0.1379503309726715,
     "events": [],
     "removed_cm3": {
-     "T7": 1.0,
-     "T8": 18.2,
+     "T7": 0.8,
+     "T8": 14.2,
      "T9": 1.6,
      "T10": 0.1,
-     "T2": 344.0,
-     "T3": 7.1,
-     "T14": 7.8,
-     "T4": 3.9,
+     "T2": 315.9,
+     "T3": 6.4,
+     "T14": 6.8,
+     "T4": 3.7,
      "T13": 0.4,
-     "T5": 0.1,
-     "T6": 3.4
+     "T5": 0.3,
+     "T6": 2.6
     },
-    "moves": 27851,
+    "moves": 31688,
     "leftover_clusters": [
      {
-      "max": 10.0,
-      "cells": 26,
-      "X": 5.9,
-      "Y": -14.1
+      "max": 9.889,
+      "cells": 19,
+      "X": 130.8,
+      "Y": -14.2
      },
      {
-      "max": 10.0,
-      "cells": 26,
-      "X": 5.9,
-      "Y": 14.1
+      "max": 9.889,
+      "cells": 19,
+      "X": 130.8,
+      "Y": 14.2
      },
      {
       "max": 2.5,
       "cells": 15,
-      "X": 263.5,
+      "X": 338.5,
       "Y": -116.7
      },
      {
       "max": 2.5,
       "cells": 15,
-      "X": 276.0,
-      "Y": -116.7
-     },
-     {
-      "max": 2.5,
-      "cells": 15,
-      "X": 263.5,
+      "X": 338.5,
       "Y": 116.7
      },
      {
       "max": 2.5,
-      "cells": 15,
-      "X": 276.0,
+      "cells": 14,
+      "X": 325.9,
+      "Y": -116.7
+     },
+     {
+      "max": 2.5,
+      "cells": 14,
+      "X": 325.9,
       "Y": 116.7
      }
     ],
     "leftover_cluster_count": 6,
     "gouge_clusters": [
      {
-      "max": 0.136,
+      "max": 0.138,
       "cells": 7,
-      "X": 359.4,
-      "Y": -108.1
+      "X": 384.9,
+      "Y": -90.4
      },
      {
-      "max": 0.136,
+      "max": 0.138,
       "cells": 7,
-      "X": 178.1,
-      "Y": -99.6
+      "X": 384.9,
+      "Y": 90.4
      },
      {
-      "max": 0.136,
+      "max": 0.132,
       "cells": 7,
-      "X": 178.1,
-      "Y": 99.6
+      "X": 388.1,
+      "Y": -93.6
      },
      {
-      "max": 0.136,
+      "max": 0.132,
       "cells": 7,
-      "X": 359.4,
-      "Y": 108.1
+      "X": 148.9,
+      "Y": -50.6
      },
      {
-      "max": 0.121,
+      "max": 0.132,
       "cells": 7,
-      "X": 174.6,
-      "Y": -103.1
+      "X": 148.9,
+      "Y": 50.6
      },
      {
-      "max": 0.121,
+      "max": 0.132,
       "cells": 7,
-      "X": 174.6,
-      "Y": 103.1
+      "X": 388.1,
+      "Y": 93.6
      },
      {
-      "max": 0.115,
-      "cells": 6,
-      "X": 297.4,
-      "Y": -112.0
-     },
-     {
-      "max": 0.115,
-      "cells": 6,
-      "X": 297.4,
-      "Y": 112.0
-     },
-     {
-      "max": 0.101,
-      "cells": 6,
-      "X": 242.1,
-      "Y": -112.0
-     },
-     {
-      "max": 0.101,
-      "cells": 6,
-      "X": 242.1,
-      "Y": 112.0
-     },
-     {
-      "max": 0.1,
-      "cells": 6,
-      "X": 328.9,
-      "Y": -112.0
-     },
-     {
-      "max": 0.1,
-      "cells": 6,
-      "X": 328.9,
-      "Y": 112.0
-     },
-     {
-      "max": 0.096,
+      "max": 0.11,
       "cells": 6,
       "X": 363.0,
       "Y": -104.6
      },
      {
-      "max": 0.096,
+      "max": 0.11,
       "cells": 6,
       "X": 363.0,
       "Y": 104.6
      },
      {
-      "max": 0.084,
+      "max": 0.102,
       "cells": 6,
-      "X": 99.6,
-      "Y": -27.0
+      "X": 181.9,
+      "Y": -103.2
      },
      {
-      "max": 0.084,
+      "max": 0.102,
       "cells": 6,
-      "X": 99.6,
-      "Y": 27.0
+      "X": 181.9,
+      "Y": 103.2
      },
      {
-      "max": 0.077,
-      "cells": 5,
-      "X": 141.6,
-      "Y": -50.4
+      "max": 0.099,
+      "cells": 6,
+      "X": 359.4,
+      "Y": -108.2
      },
      {
-      "max": 0.077,
+      "max": 0.099,
+      "cells": 6,
+      "X": 359.4,
+      "Y": 108.2
+     },
+     {
+      "max": 0.091,
+      "cells": 6,
+      "X": 304.6,
+      "Y": -112.0
+     },
+     {
+      "max": 0.091,
+      "cells": 6,
+      "X": 304.6,
+      "Y": 112.0
+     },
+     {
+      "max": 0.089,
       "cells": 5,
-      "X": 141.6,
-      "Y": 50.4
+      "X": 145.4,
+      "Y": -54.1
+     },
+     {
+      "max": 0.089,
+      "cells": 5,
+      "X": 145.4,
+      "Y": 54.1
      },
      {
       "max": 0.075,
       "cells": 5,
-      "X": 33.6,
-      "Y": -30.6
-     },
-     {
-      "max": 0.075,
-      "cells": 5,
-      "X": 33.6,
-      "Y": -23.4
-     },
-     {
-      "max": 0.075,
-      "cells": 5,
-      "X": 33.6,
-      "Y": 23.4
-     },
-     {
-      "max": 0.075,
-      "cells": 5,
-      "X": 33.6,
-      "Y": 30.6
-     },
-     {
-      "max": 0.073,
-      "cells": 5,
-      "X": 148.9,
-      "Y": -50.4
-     },
-     {
-      "max": 0.073,
-      "cells": 5,
-      "X": 148.9,
-      "Y": 50.4
-     },
-     {
-      "max": 0.074,
-      "cells": 4,
-      "X": 238.5,
+      "X": 238.6,
       "Y": -115.6
      },
      {
-      "max": 0.074,
+      "max": 0.075,
+      "cells": 5,
+      "X": 238.6,
+      "Y": -108.4
+     },
+     {
+      "max": 0.075,
+      "cells": 5,
+      "X": 238.6,
+      "Y": 108.4
+     },
+     {
+      "max": 0.075,
+      "cells": 5,
+      "X": 238.6,
+      "Y": 115.6
+     },
+     {
+      "max": 0.077,
+      "cells": 4,
+      "X": 178.2,
+      "Y": -106.9
+     },
+     {
+      "max": 0.077,
+      "cells": 4,
+      "X": 178.2,
+      "Y": 106.9
+     },
+     {
+      "max": 0.073,
       "cells": 4,
       "X": 301.0,
       "Y": -115.6
      },
      {
-      "max": 0.074,
-      "cells": 4,
-      "X": 238.5,
-      "Y": -108.4
-     },
-     {
-      "max": 0.074,
+      "max": 0.073,
       "cells": 4,
       "X": 301.0,
       "Y": -108.4
      },
      {
-      "max": 0.074,
+      "max": 0.073,
       "cells": 4,
-      "X": 238.5,
-      "Y": 108.4
+      "X": 118.0,
+      "Y": -3.6
      },
      {
-      "max": 0.074,
+      "max": 0.073,
       "cells": 4,
-      "X": 301.0,
-      "Y": 108.4
+      "X": 402.0,
+      "Y": -3.6
+     },
+     {
+      "max": 0.073,
+      "cells": 4,
+      "X": 114.4,
+      "Y": 0.0
+     },
+     {
+      "max": 0.073,
+      "cells": 4,
+      "X": 121.6,
+      "Y": 0.0
+     },
+     {
+      "max": 0.073,
+      "cells": 4,
+      "X": 398.4,
+      "Y": 0.0
+     },
+     {
+      "max": 0.073,
+      "cells": 4,
+      "X": 405.6,
+      "Y": 0.0
      }
     ],
-    "gouge_cluster_count": 244
+    "gouge_cluster_count": 206
    },
    "main_B": {
     "max_gouge": 0.0,
-    "max_leftover": 10.0,
+    "max_leftover": 9.889372625818403,
     "gouge_cells": 0,
-    "leftover_cells": 112,
-    "cells": 1159566,
+    "leftover_cells": 96,
+    "cells": 1015576,
     "max_leftover_other": 0.0,
     "max_gouge_other": 0.0,
-    "max_leftover_expected": 10.0,
+    "max_leftover_expected": 9.889372625818403,
     "max_gouge_expected": 0.0,
     "events": [],
     "removed_cm3": {
-     "T2": 317.5,
-     "T3": 6.6,
-     "T14": 7.6,
-     "T4": 3.8,
+     "T2": 289.5,
+     "T3": 5.9,
+     "T14": 6.6,
+     "T4": 3.6,
      "T13": 0.4,
-     "T5": 0.1,
-     "T6": 3.3,
-     "T1": 346.4
+     "T5": 0.3,
+     "T6": 2.6,
+     "T1": 268.6
     },
-    "moves": 43899,
+    "moves": 47546,
     "leftover_clusters": [
      {
-      "max": 10.0,
-      "cells": 26,
-      "X": 5.9,
-      "Y": -14.1
+      "max": 9.889,
+      "cells": 19,
+      "X": 130.8,
+      "Y": -14.2
      },
      {
-      "max": 10.0,
-      "cells": 26,
-      "X": 5.9,
-      "Y": 14.1
+      "max": 9.889,
+      "cells": 19,
+      "X": 130.8,
+      "Y": 14.2
      },
      {
       "max": 2.5,
       "cells": 15,
-      "X": 263.5,
+      "X": 338.5,
       "Y": -116.7
      },
      {
       "max": 2.5,
       "cells": 15,
-      "X": 276.0,
-      "Y": -116.7
-     },
-     {
-      "max": 2.5,
-      "cells": 15,
-      "X": 263.5,
+      "X": 338.5,
       "Y": 116.7
      },
      {
       "max": 2.5,
-      "cells": 15,
-      "X": 276.0,
+      "cells": 14,
+      "X": 325.9,
+      "Y": -116.7
+     },
+     {
+      "max": 2.5,
+      "cells": 14,
+      "X": 325.9,
       "Y": 116.7
      }
     ],
@@ -947,49 +907,49 @@
     "max_gouge": 0.0,
     "max_leftover": 2.5,
     "gouge_cells": 0,
-    "leftover_cells": 60,
-    "cells": 1159566,
+    "leftover_cells": 58,
+    "cells": 1015576,
     "max_leftover_other": 3.5762786865234375e-07,
     "max_gouge_other": 0.0,
     "max_leftover_expected": 2.5,
     "max_gouge_expected": 0.0,
     "events": [],
     "removed_cm3": {
-     "T7": 1.0,
-     "T8": 12.1,
+     "T7": 0.8,
+     "T8": 9.4,
      "T9": 1.1,
      "T10": 0.1,
-     "T1": 801.0,
-     "T3": 12.0,
-     "T14": 6.1,
-     "T4": 3.7,
+     "T1": 667.5,
+     "T3": 10.1,
+     "T14": 5.8,
+     "T4": 3.5,
      "T13": 0.4,
-     "T5": 0.1
+     "T5": 0.3
     },
-    "moves": 38952,
+    "moves": 42605,
     "leftover_clusters": [
      {
       "max": 2.5,
       "cells": 15,
-      "X": 263.5,
+      "X": 338.5,
       "Y": -116.7
      },
      {
       "max": 2.5,
       "cells": 15,
-      "X": 276.0,
-      "Y": -116.7
-     },
-     {
-      "max": 2.5,
-      "cells": 15,
-      "X": 263.5,
+      "X": 338.5,
       "Y": 116.7
      },
      {
       "max": 2.5,
-      "cells": 15,
-      "X": 276.0,
+      "cells": 14,
+      "X": 325.9,
+      "Y": -116.7
+     },
+     {
+      "max": 2.5,
+      "cells": 14,
+      "X": 325.9,
       "Y": 116.7
      }
     ],
@@ -1001,49 +961,49 @@
     "max_gouge": 0.0,
     "max_leftover": 2.5,
     "gouge_cells": 0,
-    "leftover_cells": 60,
-    "cells": 1159566,
+    "leftover_cells": 58,
+    "cells": 1015576,
     "max_leftover_other": 3.5762786865234375e-07,
     "max_gouge_other": 0.0,
     "max_leftover_expected": 2.5,
     "max_gouge_expected": 0.0,
     "events": [],
     "removed_cm3": {
-     "T7": 1.0,
-     "T8": 12.1,
+     "T7": 0.8,
+     "T8": 9.4,
      "T9": 1.1,
      "T10": 0.1,
-     "T1": 817.5,
-     "T3": 13.0,
-     "T14": 5.6,
-     "T4": 3.4,
-     "T13": 0.4,
-     "T5": 0.1
+     "T1": 684.0,
+     "T3": 11.1,
+     "T14": 5.3,
+     "T4": 3.1,
+     "T13": 0.3,
+     "T5": 0.3
     },
-    "moves": 39523,
+    "moves": 42490,
     "leftover_clusters": [
      {
       "max": 2.5,
       "cells": 15,
-      "X": 263.5,
+      "X": 338.5,
       "Y": -116.7
      },
      {
       "max": 2.5,
       "cells": 15,
-      "X": 276.0,
-      "Y": -116.7
-     },
-     {
-      "max": 2.5,
-      "cells": 15,
-      "X": 263.5,
+      "X": 338.5,
       "Y": 116.7
      },
      {
       "max": 2.5,
-      "cells": 15,
-      "X": 276.0,
+      "cells": 14,
+      "X": 325.9,
+      "Y": -116.7
+     },
+     {
+      "max": 2.5,
+      "cells": 14,
+      "X": 325.9,
       "Y": 116.7
      }
     ],

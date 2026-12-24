@@ -1,9 +1,10 @@
 """3-D solid model (build123d / OpenCASCADE) of the sandwich paddle and its butt fixing.
 
 Global axes match the 2-D drawings: x across the face, y from the butt (y = 0 is the
-butt face of the printed grip) to the tip, z through the thickness (z = 0 on the
+butt face of the printed handle) to the tip, z through the thickness (z = 0 on the
 mid-plane).  Lay-up: bottom CF skin, wave-rib core (moulded carbon), top CF skin, sizes from
-geometry.CONSTRUCTION.  The printed grip itself is a mesh (paddle.grip).
+geometry.CONSTRUCTION; the carbon body is the 26 cm blade, from the split line (PaddleSpec.body_from) to the tip.
+The printed handle itself is a mesh (paddle.grip.handle_mesh); its prongs are bolted through the blade's throat.
 """
 from __future__ import annotations
 
@@ -16,7 +17,7 @@ from build123d import (Align, Axis, Box, Compound, Cylinder, Edge, Face, Kind, L
 
 from . import wave
 from .geometry import CONSTRUCTION as C
-from .geometry import GRIP, Line, Outline, PaddleSpec
+from .geometry import HANDLE, Line, Outline, PaddleSpec
 
 # densities [g/cm^3]
 DENSITY = {"cf": 1.55, "core": 1.50, "pla": 1.24, "steel": 7.9, "brass": 8.5}   # core: moulded chopped carbon/epoxy
@@ -91,6 +92,15 @@ def _axial_cylinder(d: float, y0: float, length: float):
     return Pos(0, y0, 0) * Rot(-90, 0, 0) * Cylinder(d / 2, length, align=(Align.CENTER, Align.CENTER, Align.MIN))
 
 
+def _z_cylinder(d: float, x: float, y: float, z0: float, z1: float):
+    return Pos(x, y, z0) * Cylinder(d / 2, z1 - z0, align=(Align.CENTER, Align.CENTER, Align.MIN))
+
+
+def bolt_holes():
+    """The 2 bolt holes through the blade's solid throat (skins and core), where the handle's prongs grip it."""
+    return Part() + [_z_cylinder(HANDLE.bolt_hole, 0.0, yb, -20.0, 20.0) for yb in HANDLE.bolt_y]
+
+
 def flute_voids(o: Outline) -> dict[int, Part]:
     """The open flutes of the rib support, {+1: opening to the top face, -1: to the bottom face}.
 
@@ -121,19 +131,18 @@ def core_slab(o: Outline, height: float | None = None):
 
 
 def rib_core(o: Outline, with_hole: bool = True):
-    """Closed perimeter frame + solid handle/throat zone + the wave rib (square or sine profile), one part."""
-    sp = o.spec
+    """Closed perimeter frame + solid throat zone + the wave rib (square or sine profile), one part; the 2 bolt holes
+    drilled through the throat."""
     voids = flute_voids(o)
     core = core_slab(o) - voids[+1] - voids[-1]
     if with_hole:
-        core = core - _axial_cylinder(C.insert_d, sp.cap_length, C.insert_depth) \
-                    - _axial_cylinder(C.screw_relief_d, sp.cap_length, C.screw_relief_depth)
+        core = core - bolt_holes()
     return core
 
 
 def face_sheet(o: Outline, top: bool, edge_r: float = 0.8):
     z0 = C.core_t / 2 if top else -C.core_t / 2 - C.face_t
-    plate = extrude(outline_face(o, z0), amount=C.face_t)
+    plate = extrude(outline_face(o, z0), amount=C.face_t) - bolt_holes()
     if edge_r and C.face_t > 2 * edge_r:               # thin skins keep a sharp, trimmed edge
         zo = z0 + C.face_t if top else z0               # exposed (outer) face
         edges = plate.edges().filter_by(lambda e: abs(e.center().Z - zo) < 1e-6 and
@@ -146,20 +155,25 @@ def face_sheet(o: Outline, top: bool, edge_r: float = 0.8):
 
 
 def fixing_parts(sp: PaddleSpec) -> list[PartDef]:
-    """DIN 7984 M3 low-head cap screw through the grip base into an M3 brass insert bonded into the core."""
-    yb = GRIP.cbore_depth                               # head bears on the floor of the grip's counterbore
-    hh = GRIP.screw_head_h
-    head = _axial_cylinder(GRIP.screw_head_d, yb - hh, hh)
-    try:
-        head = fillet(head.edges().filter_by(lambda e: abs(e.center().Y - (yb - hh)) < 1e-6), 0.4)
-    except Exception:
-        pass
-    hexsock = Pos(0, yb - hh - 0.01, 0) * Rot(-90, 0, 0) * extrude(Plane.XY * _hexagon(2.0), amount=1.3)
-    screw = head - hexsock + _axial_cylinder(3.0, yb, GRIP.screw_len)
-    y0 = sp.cap_length
-    insert = _axial_cylinder(C.insert_d, y0, C.insert_len) - _axial_cylinder(2.5, y0 - 1, C.insert_len + 2)
-    return [PartDef("screw_M3x12_DIN7984", screw, "steel", (0.75, 0.75, 0.78)),
-            PartDef("insert_M3", insert, "brass", (0.78, 0.6, 0.25))]
+    """2 DIN 912 M4 cap screws through the handle's prongs and the blade's throat, heads in the front counterbores,
+    DIN 934 M4 nuts in the hex pockets behind."""
+    from .grip import handle_mesh
+    H = HANDLE
+    z_out = handle_mesh().metadata["z_out"]
+    zh, zn = z_out - H.cbore_depth, -(z_out - H.nut_depth)        # under the head; the nut's seat (pocket floor)
+    screws, nuts = [], []
+    for yb in H.bolt_y:
+        head = _z_cylinder(H.screw_head_d, 0.0, yb, zh, zh + H.screw_head_h)
+        try:
+            head = fillet(head.edges().filter_by(lambda e: abs(e.center().Z - (zh + H.screw_head_h)) < 1e-6), 0.3)
+        except Exception:
+            pass
+        sock = Pos(0, yb, zh + H.screw_head_h - 2.0) * extrude(Plane.XY * _hexagon(3.0), amount=2.1)
+        screws.append(head - sock + _z_cylinder(4.0, 0.0, yb, zh - H.screw_len, zh))
+        nut = Pos(0, yb, zn - H.nut_h) * extrude(Plane.XY * _hexagon(7.0), amount=H.nut_h)
+        nuts.append(nut - _z_cylinder(3.3, 0.0, yb, zn - H.nut_h - 1, zn + 1))
+    return [PartDef(f"screw_M4x{H.screw_len:g}_DIN912", Part() + screws, "steel", (0.75, 0.75, 0.78)),
+            PartDef("nut_M4_DIN934", Part() + nuts, "steel", (0.72, 0.72, 0.75))]
 
 
 def _hexagon(af: float):
@@ -176,7 +190,8 @@ def assembly(o: Outline) -> list[PartDef]:
 def mass_properties(parts: list[PartDef], meshes=(), pivot_y: float = 100.0) -> dict:
     """Mass [g], balance point [mm from butt], swing weight [kg cm^2 about x at y = pivot_y].
 
-    meshes: (name, trimesh, density g/cm^3) for parts that only exist as meshes (the printed grip)."""
+    meshes: (name, trimesh, density g/cm^3) for parts that only exist as meshes (the printed handle, at the
+    density that gives its printed mass)."""
     import trimesh
     items = []
     for p in parts:

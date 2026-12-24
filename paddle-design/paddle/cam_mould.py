@@ -6,14 +6,15 @@ Programs (tools/export_cnc.py):
   OP 00  FIXTURE      20 mm fixture plate carrying the mould's own bolt pattern (tapped M6 with a drill
                       relief), the 2 dowel holes, 6 clamp-stud holes and a relief groove under the profile
   OP 10  each blank   blank on the fixture, dowel pins not fitted yet, toe clamps on the waste: spot,
-                      drill the 18 bolt holes, drill and ream the 2 dowel holes (all through)
-  OP 20  MAIN A       main plate top face up, on the 2 pins, 18 bolts: Elongated cavity, groove, vents, notches
+                      drill the bolt holes (14 with REV N's plates), drill and ream the 2 dowel holes (all through)
+  OP 20  MAIN A       main plate top face up, on the 2 pins and its bolts: Elongated cavity, groove, vents, notches
   OP 30  MAIN B       turned over about X onto the same pins: Hybrid cavity, groove, vents, notches, profile
   OP 20  TOP / BOTTOM clamp plate, teeth side up, on the pins, toe clamps on the waste: seat face, teeth,
                       ramps, notches; M0, fit the bolts; outer profile
 
-Machine coordinates (all set-ups, G54): X along the plate = paddle y, X0 at the butt reference (the rib
-starts at X5, the handle points to -X); Y = -paddle x, Y0 on the centre line; Z0 on the top of the
+Machine coordinates (all set-ups, G54): X along the plate = paddle y, X0 at the butt reference (the butt of
+the printed handle, off the plate: the rib support starts at the split line, X130, and the handle points to -X);
+Y = -paddle x, Y0 on the centre line; Z0 on the top of the
 stock (the parting face of the main plate, the uncut top of a clamp-plate blank).  Every machined face
 is symmetric about Y0, so turning the main plate over about X keeps the same program frame.
 
@@ -42,12 +43,35 @@ BLUEPRINT_NO, DIAGRAM_NO = "PB-MO-004", "PB-MO-005"
 M = MOULD
 MATERIAL = "ALUMINIUM 6061-T651 OR CAST TOOLING PLATE (ALCA 5 / MIC-6)"
 STOCK_T = {"main": M.main, "clamp": 20.0}             # blank thickness: main plate at size, clamp blank 20
-BLANK = (-25.0, -130.0, 420.0, 130.0)                 # X0, Y0, X1, Y1 of every mould blank (machine)
-FIXTURE = (-65.0, -160.0, 460.0, 160.0)               # fixture plate, 20 mm thick
 FIXTURE_T = 20.0
-CLAMPS = [(40.0, 122.0), (110.0, 122.0), (415.0, 125.0), (40.0, -122.0), (110.0, -122.0), (415.0, -125.0)]
 CLAMP_R = 15.0                                        # toe-clamp envelope on the blank (radius)
-STUDS = [(40.0, 147.0), (110.0, 147.0), (437.0, 143.0), (40.0, -147.0), (110.0, -147.0), (437.0, -143.0)]
+
+
+def _fixturing():
+    """Blank, fixture plate, toe clamps and their studs, from the plate outline (machine coordinates): the blank is
+    the plate with 8 mm all round, the fixture 48 mm beyond the plate's ends; two toe clamps a side on the waste
+    beside the handle end (clear of the profile by the clamp radius + the D10 tool + 4, and of each other) and one at
+    each tip corner. The profile's cutter centre runs 5.3 outside the plate, so a clamp clears it by 3.7 or more."""
+    from shapely.geometry import Point
+    from .geometry import DESIGNS, build
+    plate = to_m(Polygon(union_ring([build(sp) for sp in DESIGNS], M.flange)))
+    x0, y0, x1, y1 = plate.bounds
+    blank = (x0 - 8.0, y0 - 8.0, x1 + 8.0, y1 + 8.0)
+    fixture = (x0 - 48.0, y0 - 38.0, x1 + 48.0, y1 + 38.0)
+    yc = blank[3] - 8.0
+    clear = CLAMP_R + 2 * TOOLS[1].r + 4.0
+    first = blank[0] + 8.0                                                  # overhangs the blank's end a little
+    xs = [float(x) for x in np.arange(first + 2 * CLAMP_R + 4.0, first + 70.0, 1.0)
+          if plate.exterior.distance(Point(x, yc)) >= clear]
+    if not xs:
+        raise ValueError("no room for a second toe clamp beside the handle end: widen the blank")
+    near = [first, max(xs)]
+    clamps = [(near[0], yc), (near[1], yc), (blank[2] - 5.0, blank[3] - 5.0)]
+    studs = [(near[0], y1 + 25.0), (near[1], y1 + 25.0), (blank[2] + 17.0, y1 + 21.0)]
+    mirror = lambda pts: pts + [(x, -y) for x, y in pts]                     # noqa: E731
+    return blank, fixture, mirror(clamps), mirror(studs)
+
+
 BOLT_HEAD = dict(r=5.0, h=6.0)                        # M6 socket head cap screw
 STOCK_WALL, STOCK_FLOOR = 0.3, 0.2                    # finishing allowances left by roughing
 RELIEF_D = 1.5                                        # fixture relief groove depth (profile breaks 0.5 into it)
@@ -112,6 +136,9 @@ def to_m(g):
 
 def pt_m(x: float, y: float) -> tuple[float, float]:
     return (y, -x)
+
+
+BLANK, FIXTURE, CLAMPS, STUDS = _fixturing()   # X0, Y0, X1, Y1 / toe clamps (X, Y) / their studs in the fixture
 
 
 def ring_m(r, tol: float = 0.003) -> list[tuple[float, float]]:
@@ -526,10 +553,12 @@ def drill_ops(prof: str, t: float, lay) -> list[Op]:
     K = CUTS[prof]
     bolts = cam.order_points([pt_m(*b) for b in lay.bolts], start=(BLANK[0], 0.0))
     dowels = cam.order_points([pt_m(*d) for d in lay.dowels], start=bolts[-1])
+    n = len(bolts)
     return [
-        cam.drill("SPOT 18 BOLT HOLES (0.4 X 45 DEG CHAMFER)", TOOLS[7], K["spot"], "spot", bolts, -(M.bolt_d / 2 + 0.4)),
+        cam.drill(f"SPOT {n} BOLT HOLES (0.4 X 45 DEG CHAMFER)", TOOLS[7], K["spot"], "spot", bolts,
+                  -(M.bolt_d / 2 + 0.4)),
         cam.drill("SPOT 2 DOWEL HOLES", TOOLS[7], K["spot"], "spot", dowels, -(M.dowel_d / 2 + 0.4)),
-        cam.drill(f"DRILL 18 X D{M.bolt_d:g} THRU (PECK)", TOOLS[8], K["drill66"], "peck", bolts, -(t + 2.5)),
+        cam.drill(f"DRILL {n} X D{M.bolt_d:g} THRU (PECK)", TOOLS[8], K["drill66"], "peck", bolts, -(t + 2.5)),
         cam.drill("DRILL 2 X D5.8 THRU (DOWEL PILOT)", TOOLS[9], K["drill58"], "peck", dowels, -(t + 2.5)),
         cam.drill(f"REAM 2 X D{M.dowel_d:g} H7 THRU", TOOLS[10], K["ream"], "ream", dowels, -(t + 1.0)),
     ]
@@ -540,13 +569,14 @@ def fixture_ops(prof: str, outlines, lay, setup: Setup) -> list[Op]:
     bolts = cam.order_points([pt_m(*b) for b in lay.bolts], start=(FIXTURE[0], 0.0))
     dowels = [pt_m(*d) for d in lay.dowels]
     studs = cam.order_points(STUDS, start=bolts[-1])
+    n = len(bolts)
     ops = [
-        cam.drill("DRILL RELIEFS D8 X 4 DEEP AT THE 18 BOLT HOLES (PLUNGE)", TOOLS[2], K["cbore"], "spot", bolts, -4.0),
-        cam.drill("SPOT THE 18 RELIEF FLOORS", TOOLS[7], K["spot"], "spot", bolts, -4.5),
+        cam.drill(f"DRILL RELIEFS D8 X 4 DEEP AT THE {n} BOLT HOLES (PLUNGE)", TOOLS[2], K["cbore"], "spot", bolts, -4.0),
+        cam.drill(f"SPOT THE {n} RELIEF FLOORS", TOOLS[7], K["spot"], "spot", bolts, -4.5),
         cam.drill("SPOT 2 DOWEL HOLES", TOOLS[7], K["spot"], "spot", dowels, -(M.dowel_d / 2 + 0.4)),
         cam.drill("SPOT 6 CLAMP-STUD HOLES", TOOLS[7], K["spot"], "spot", studs, -5.0),
         # blind holes: the fixture lies on the machine table
-        cam.drill("DRILL 18 X D5.0 X 18 DEEP (M6 TAP DRILL, BLIND)", TOOLS[11], K["drill50"], "peck", bolts, -18.0),
+        cam.drill(f"DRILL {n} X D5.0 X 18 DEEP (M6 TAP DRILL, BLIND)", TOOLS[11], K["drill50"], "peck", bolts, -18.0),
         cam.drill("DRILL 6 X D8.5 X 18 DEEP (M10 TAP DRILL, BLIND)", TOOLS[12], K["drill85"], "peck", studs, -18.0),
         cam.drill("DRILL 2 X D5.8 X 14 DEEP (DOWEL PILOT, BLIND)", TOOLS[9], K["drill58"], "peck", dowels, -14.0),
         cam.drill(f"REAM 2 X D{M.dowel_d:g} H7 X 12 DEEP (PRESS FIT FOR M6 PINS)", TOOLS[10], K["ream"], "ream", dowels,

@@ -1,9 +1,9 @@
-"""Construction drawings (REV H): the moulded rib support (core) of each paddle and the shared printed grip.
+"""Construction drawings: the moulded rib support (core) of each paddle and the shared printed handle (REV N).
 
-  core_sheet(o)  - PB-xx-001 sheet 3: rib support plan view 1:2, section C-C across the wave 2:1,
-                   section D-D along a land through the flute run-out 2:1, print notes.
-  grip_sheet()   - PB-GR-002: handle in the printed grip 1:1, sections E-E / G-G across the grip and F-F through
-                   the M3 screw and insert 2:1, fit-test coupon, bill of materials, notes.
+  core_sheet(o)  - PB-xx-001 sheet 3: rib support (the 26 cm blade) plan view 1:2, section C-C across the wave 2:1,
+                   section D-D along a land through the flute run-out 2:1, notes.
+  grip_sheet()   - PB-GR-002: the printed handle on the blade's throat 1:1, sections E-E across the handle, G-G across
+                   the socket and F-F along it through the M4 bolts 2:1, slot fit-test coupon, bill of materials, notes.
 """
 from __future__ import annotations
 
@@ -14,7 +14,7 @@ from shapely.geometry import LineString, Polygon, box
 
 from . import wave
 from .geometry import CONSTRUCTION as C
-from .geometry import GRIP, Outline, PaddleSpec
+from .geometry import HANDLE, Outline, PaddleSpec
 from .sheets import (GREY, SHEETS, cell, core_inner, fill, grip_front, hatches, notes_block, polygon_path,
                      title_block)
 from .svgkit import Doc, View, f, fmt, frame_iso
@@ -74,14 +74,14 @@ def core_notes(o: Outline, mass: dict | None) -> list[str]:
          f"BOTTOM PERIMETER EDGE {fmt(C.edge_chamfer)} × 45°." if wave.is_square() and C.rib_chamfer > 0 else "."),
         f"FRAME {fmt(C.frame_w)}, CLOSED. SOLID TO y = {fmt(C.solid_to)}; EACH FLUTE ENDS IN A 45° RAMP, "
         f"{fmt(C.runout_len)} LONG, LONGEST AT\nITS OPEN FACE (D–D), SO THE MOULD TEETH PULL STRAIGHT OUT.",
-        f"AFTER MOULDING DRILL Ø{fmt(C.insert_d)} × {fmt(C.insert_depth)} + Ø{fmt(C.screw_relief_d)} × "
-        f"{fmt(C.screw_relief_depth)} IN THE BUTT FACE AND BOND AN M3 BRASS INSERT\n(EPOXY) FOR THE GRIP SCREW "
-        "– SEE PB-GR-002.",
+        f"THE PRINTED HANDLE'S PRONGS GRIP THE SOLID THROAT UP TO y = {fmt(HANDLE.top)}; DRILL 2 × Ø{fmt(HANDLE.bolt_hole)} "
+        f"THROUGH (y = {' AND '.join(fmt(y) for y in HANDLE.bolt_y)},\nCENTRE LINE) THROUGH THE HANDLE'S PRINTED HOLES "
+        "AFTER THE SKINS ARE ON – SEE PB-GR-002.",
         "BONDING THE SKINS: ABRADE (P120) AND DEGREASE BOTH FACES, EPOXY, PRESS FLAT BETWEEN PLATENS OR IN A "
         "VACUUM BAG.",
         f"PRINT FILE output/rib_support/{sp.key}_rib_support.stl (TRIAL PIECE: CHECKS THE MOULD CLOSES): FLAT, BED ≥ "
-        f"{fmt(sp.length - sp.cap_length + 6)} × {fmt(sp.width + 6)}.",
-        f"{m}y FROM THE GRIP BUTT FACE (y = 0); THE RIB SUPPORT STARTS AT y = {fmt(sp.cap_length)}.",
+        f"{fmt(sp.length - sp.body_from + 6)} × {fmt(sp.width + 6)}.",
+        f"{m}y FROM THE HANDLE BUTT FACE (y = 0); THE RIB SUPPORT STARTS AT THE SPLIT LINE y = {fmt(sp.body_from)}.",
     ]
 
 
@@ -119,11 +119,9 @@ def core_sheet(o: Outline, mass: dict | None = None) -> Doc:
         pts = [(xs_, C.solid_to + C.runout_len * (hc_ - zs_) / (2 * hc_)) for xs_, zs_ in floor]
         for seg in _segments(LineString(pts).intersection(inner)):
             d.poly([P(q) for q in seg], "vis")
-    y0 = sp.cap_length                            # insert bore + clearance (hidden)
-    r1, r2 = C.insert_d / 2, C.screw_relief_d / 2
-    d.poly([P((-r1, y0)), P((-r1, y0 + C.insert_depth)), P((-r2, y0 + C.insert_depth)),
-            P((-r2, y0 + C.screw_relief_depth)), P((r2, y0 + C.screw_relief_depth)), P((r2, y0 + C.insert_depth)),
-            P((r1, y0 + C.insert_depth)), P((r1, y0))], "hid")
+    y0 = sp.body_from                             # the blade's end; bolt holes drilled at assembly
+    for yb in HANDLE.bolt_y:
+        d.circle(P((0, yb)), HANDLE.bolt_hole / 2 * S, "thin")
     pv.line((0, -6), (0, L + 9), "ctr")
     # dimensions
     yside = o.pts["side_hi"][1]
@@ -137,11 +135,13 @@ def core_sheet(o: Outline, mass: dict | None = None) -> Doc:
     xr_land = sum(next(iv for iv in lands if iv[0] > C.rib_pitch / 2)) / 2
     d.leader_note(P((xr_land, 262)), (P((a, 0))[0] + 10, P((0, 256))[1]),
                   f"LANDS {wave.land_width():.2f} @ {fmt(C.rib_pitch)}", 3.0, dot=True, arrow=False)
-    d.leader_note(P((0.0, y0 + 8)), (P((0, 0))[0] + 22, P((0, y0 + 26))[1]), "M3 INSERT BORE", 3.0)
+    d.leader_note(P((-0.6, HANDLE.bolt_y[0])), P((-40.0, 150.0)), f"2 × Ø{fmt(HANDLE.bolt_hole)} (AT ASSEMBLY)", 2.8)
+    d.leader_note(P((hb * 0.5, sp.handle_length)), (P((0, 0))[0] + 22, P((0, sp.handle_length - 9))[1]),
+                  f"SPLIT LINE y = {fmt(sp.handle_length)}: THE BLADE'S END", 3.0, dot=True, arrow=False)
     # cutting planes: C-C across the blade, D-D along the land nearest the centre line
     pv.section_line(280.0, -a - 12, a + 12, "C")
     x_dd = min(wave.crests(-C.rib_pitch, C.rib_pitch), key=lambda x: (abs(x), -x))
-    ya_d, yb_d = 128.0, 196.0
+    ya_d, yb_d = C.solid_to - 22.0, C.solid_to + 46.0
     pa, pb = P((x_dd, yb_d)), P((x_dd, ya_d))
     for p, s in ((pa, 1), (pb, -1)):
         d.line(p, (p[0], p[1] + s * 6), "cut")
@@ -191,7 +191,7 @@ def core_sheet(o: Outline, mass: dict | None = None) -> Doc:
     view_label(d, xc + (xs + aw) / 2 * S2, zb + 25, "SECTION C–C (PART)", "SCALE 2:1 · FACE SHEETS SHOWN PHANTOM")
 
     # ---- section D-D (along the centre land x = 0, through the flute run-out), 2:1
-    yd0, yd1 = 134.0, 184.0
+    yd0, yd1 = C.solid_to - 16.0, C.solid_to + C.runout_len + 24.0
     xd, zd = 252.0 - yd0 * S2, 140.0
 
     def D(y: float, z: float):
@@ -215,203 +215,244 @@ def core_sheet(o: Outline, mass: dict | None = None) -> Doc:
            "thin")
     d.text((fx + 14.0, fy - 2.0), "45°", 3.0)
     d.dim_linear(D(yd1, z_top), D(yd1, hc), "y", D(yd1, 0)[0] + 7, f"{wave.under_land_wall():.1f}", outside=True)
-    d.text(D(170, -1.5), "BOTTOM FLUTE", 2.6, fill=GREY)
-    d.text((D(yd0, 0)[0] + 18, D(yd0, 0)[1] + 1), "SOLID CORE", 2.6, fill=GREY)
+    d.text(D((y_head + yd1) / 2, (z_top - hc) / 2 - 0.6), "BOTTOM FLUTE", 2.6, fill=GREY)
+    d.text(D((yd0 + y_foot) / 2 - 1.0, -0.6), "SOLID CORE", 2.6, fill=GREY)
     view_label(d, (D(yd0, 0)[0] + D(yd1, 0)[0]) / 2, zd + (hc + C.face_t) * S2 + 15, "SECTION D–D (PART)",
                f"SCALE 2:1 · ON {'THE CENTRE LAND' if abs(x_dd) < 1e-9 else 'A LAND'} (x = {x_dd:g}), RAMP FROM "
                f"y = {fmt(C.solid_to)}; TOP FLUTES MIRROR IT")
 
     # ---- notes + title block
     notes_block(d, 228.0, 188.0, core_notes(o, mass), size=2.3, lead=3.4)
-    title_block(d, 225.0, 236.0, sp, f"RIB SUPPORT (CORE)  ·  MOULDED CARBON, ONE PIECE  ·  {fmt(L - sp.cap_length)} × "
+    title_block(d, 225.0, 236.0, sp, f"RIB SUPPORT (CORE)  ·  MOULDED CARBON, ONE PIECE  ·  {fmt(L - sp.body_from)} × "
                 f"{fmt(sp.width)} × {fmt(C.core_t)} mm", "1:2, 2:1", f"3 / {SHEETS}", "A3",
                 title=f"RIB SUPPORT – {sp.name}", material="CARBON / EPOXY (NOTE 1)")
     return d
 
 
-# --------------------------------------------------------------------------- PB-GR-002: printed grip interface
+# --------------------------------------------------------------------------- PB-GR-002: printed handle interface
 GRIP_NO = "PB-GR-002"
+
+
+def _hand_check() -> dict | None:
+    import json
+    from pathlib import Path
+    f = Path(__file__).resolve().parent.parent / "analysis" / "hand_check.json"
+    try:
+        return json.loads(f.read_text()).get("REV_N_printed_handle")
+    except (OSError, ValueError):
+        return None
 
 
 def grip_notes(sp: PaddleSpec, g: dict, masses: dict | None) -> list[str]:
     tot = " / ".join(f"{masses[k]['mass_g']:.0f}" for k in ("elongated", "hybrid")) if masses else "–"
+    Hd = HANDLE
+    st, sf = Hd.slot(sp)
+    hc = _hand_check()
+    if hc:
+        l2, l1 = hc["loads"]["LC2"], hc["loads"]["LC1"]
+        keys = list(hc["sections"])
+        w2, w1 = min(l2[k]["rf"] for k in keys), min(l1[k]["rf"] for k in keys)
+        strength = (f"STRENGTH (HAND CHECK, 500 N): PRINTED SECTIONS RF {w2:.2f} TIP HIT / {w1:.2f} SWEET SPOT, RF "
+                    f"{w2 * 500 / 340:.2f} AT A REALISTIC 340 N TIP HIT;\nBOND RF {l2['bond']['rf']:.2f}, CARBON AT THE "
+                    f"BOLT HOLES RF {min(b['rf_carbon'] for b in l2['at_bolts']):.2f}. IN PA-CF THE HANDLE REACHES RF "
+                    f"{hc['materials_LC2'][2]['rf_500N']:.2f} – SEE THE README.")
+        bolts_alone = f"(ON THEIR OWN, UP TO A ≈{l2['bolts_alone_rf'] * 500:.0f} N TIP HIT)"
+    else:
+        strength, bolts_alone = "STRENGTH: SEE THE HAND CHECK (tools/hand_check.py) AND THE README.", ""
+    hm = masses["elongated"]["parts"]["handle"]["mass_g"] if masses else g["mass_g"]
     return [
-        f"GRIP (3): ANY OF THE TEN REV-8 PRINTED GRIPS (pickleball_grips) - SAME INTERFACE, DIFFERENT SURFACE; DRAWN: "
-        f"{g['name']}.\nPLA 60–65 g ({g['mass_g']:.1f} g DRAWN). PRINT UPRIGHT, BUTT DOWN, 100 % INFILL, NO SUPPORTS.",
-        f"REV-8 SLOT {fmt(GRIP.slot_w)} × {fmt(GRIP.slot_t)} × {fmt(GRIP.slot_depth)} DEEP, {fmt(GRIP.lead_in)} LEAD-IN; "
-        f"HANDLE {fmt(sp.handle_width)} × {fmt(sp.thickness)} ({fmt(C.face_t)} / {fmt(C.core_t)} / {fmt(C.face_t)}, "
-        f"MOULDED) = {fmt(GRIP.slot_t - sp.thickness)} LOOSE.\nREGENERATE THE GRIPS WITH SLOT_T = {fmt(sp.thickness)} "
-        f"(pickleball_grips/scripts/grip_core.py) AND THE COUPON AT {fmt(sp.thickness - 0.4)} / {fmt(sp.thickness)} / "
-        f"{fmt(sp.thickness + 0.4)}.",
-        f"END WALLS SLIT OVER THE TOP {fmt(GRIP.slit_depth)} (y {fmt(GRIP.length - GRIP.slit_depth)}–{fmt(GRIP.length)}) "
-        f"SO THE THROAT FLARE (FROM y = {fmt(sp.handle_length)}) PASSES;\nTHE GRIP SEATS ON THE BODY BUTT AT "
-        f"y = {fmt(sp.cap_length)} (= GRIP BASE {fmt(GRIP.base)}).",
-        f"INSERT (5): BRASS M3 × {fmt(C.insert_len)}, BONDED WITH EPOXY INTO THE Ø{fmt(C.insert_d)} BORE DRILLED "
-        "IN THE MOULDED CORE BUTT, FLUSH.",
-        f"SCREW (4): DIN 7984 M3 × {fmt(GRIP.screw_len)} LOW-HEAD (M3 × 16 ALSO FITS), LOW-STRENGTH THREADLOCKER, "
-        f"HAND-TIGHT (≈0.5 N·m)\nSO THE PLA BASE DOES NOT CRACK; {fmt(GRIP.base - GRIP.cbore_depth)} OF FLOOR UNDER "
-        "THE HEAD.",
-        f"OVERALL LENGTH {fmt(sp.length)} INCL. THE {fmt(GRIP.base)} GRIP BASE; HANDLE {fmt(sp.handle_length)} FROM THE "
-        f"BUTT TO THE THROAT. MASS WITH GRIP {tot} g (EL / HY).",
-        "SAME GRIP ON PB-EL-001 AND PB-HY-001. ALL DIMENSIONS IN mm.",
+        f"HANDLE (2): {Hd.material}, PRINTED BUTT DOWN, NO SUPPORTS, 100 % INFILL FROM y = {fmt(Hd.solid_from)} UP "
+        f"(HEIGHT-RANGE MODIFIER), BELOW IT\n{fmt(Hd.walls)} WALLS + {Hd.infill:.0%} GYROID ≈ {hm:.0f} g. "
+        f"SURFACE: REV-8 {g['name']} GRIP (ANY OF THE TEN), SLOT AND HOLLOW FILLED.",
+        f"SOCKET: TWO PRONGS GRIP THE BLADE'S THROAT FROM THE SPLIT LINE y = {fmt(Hd.length)} TO y = {fmt(Hd.top)}; "
+        f"SLOT {fmt(st)} = BLADE {fmt(sp.thickness)}\n+ {fmt(Hd.prong_clear)} BOND LINE EACH FACE, ITS PLAN = THE BLADE "
+        f"OUTLINE + {fmt(Hd.prong_clear)}; R{fmt(Hd.slot_r)} AT THE FLOOR (y = {fmt(sf)}). PRINT THE COUPON FIRST;\n"
+        f"IF THE BLADE IS TIGHT OR LOOSE, SET HandleSpec.prong_clear AND REBUILD.",
+        f"DRY-FIT THE HANDLE AND DRILL THE BLADE Ø{fmt(Hd.bolt_hole)} THROUGH THE PRINTED HOLES (y = "
+        f"{' AND '.join(fmt(y) for y in Hd.bolt_y)}, ON THE CENTRE LINE).",
+        f"BOND: ABRADE THE THROAT AND THE SLOT (P120), DEGREASE; STRUCTURAL METHACRYLATE ADHESIVE FOR PLASTICS ON BOTH "
+        f"FACES;\nPUSH THE HANDLE ON UNTIL THE BLADE'S END SITS {fmt(Hd.slot_gap)} OFF THE SLOT FLOOR, SQUARE TO THE FACE; "
+        f"FIT THE BOLTS; WIPE THE SQUEEZE-OUT, CURE 24 h.",
+        f"BOLTS (3, 4): 2 × DIN 912 M4 × {fmt(Hd.screw_len)} IN THE Ø{fmt(Hd.cbore_d)} ↧{fmt(Hd.cbore_depth)} "
+        f"COUNTERBORES, DIN 934 M4 NUTS IN THE {fmt(Hd.nut_af)} AF ↧{fmt(Hd.nut_depth)} HEX\nPOCKETS, MEDIUM "
+        f"THREADLOCKER, SNUG (≈0.6 N·m). THEY CLAMP THE BOND AND HOLD THE HANDLE ON IF IT LETS GO\n{bolts_alone}.",
+        strength,
+        f"OVERALL {fmt(sp.length)} = HANDLE {fmt(sp.handle_length)} + BLADE {fmt(sp.blade_length)}; SAME HANDLE ON "
+        f"PB-EL-001 AND PB-HY-001 ({tot} g). DIMENSIONS IN mm.",
     ]
 
 
 def grip_sheet(sp: PaddleSpec, masses: dict | None = None) -> Doc:
-    """PB-GR-002: the printed grip on the paddle handle (shared by both paddles).
+    """PB-GR-002: the printed handle and its socket over the carbon blade's throat (shared by both paddles).
 
     masses: the mass_properties.json content (optional, for the BOM mass column)."""
     from shapely.geometry import box as sbox
 
     from .geometry import build
-    from .grip import drawing_data, fit_test_section
+    from .grip import COUPON_CLEAR, SOCKET_Y, drawing_data, fit_test_section
     g = drawing_data()
-    d = Doc(420, 297, f"{GRIP_NO} printed grip - paddle interface")
+    d = Doc(420, 297, f"{GRIP_NO} printed handle - blade interface")
     H = hatches(d)
     frame_iso(d)
-    h, T, hc, y0 = sp.handle_width / 2, sp.thickness / 2, C.core_t / 2, sp.cap_length
+    Hd = HANDLE
+    T, hc, t = sp.thickness / 2, C.core_t / 2, sp.handle_length
+    st, sf = Hd.slot(sp)
     o = build(sp)
     gw = float(g["face"][:, 0].max())
     gy = float(g["face"][int(np.argmax(g["face"][:, 0])), 1])
+    z_out = g["z_out"]
 
-    # ---- face view of the handle in the grip, 1:1
-    cx, butt_y = 80.0, 250.0
+    # ---- face view: the printed handle on the blade's throat, 1:1
+    cx, butt_y = 72.0, 256.0
     fv = View(d, (cx, butt_y), 1.0)
     P = fv.P
-    y_cut = 152.0
-    for seg in _segments(Polygon(o.polyline(0.3)).exterior.intersection(sbox(-200, GRIP.length - 0.01, 200, y_cut))):
+    y_cut = 148.0
+    for seg in _segments(Polygon(o.polyline(0.3)).exterior.intersection(sbox(-200, t + 0.2, 200, y_cut))):
         d.poly([P(q) for q in seg], "vis")
-    half_cut = o.half_width_at(y_cut)
-    break_line(d, P((-half_cut - 4, y_cut)), P((half_cut + 4, y_cut)), 1.2)
+    hw = o.half_width_at(y_cut)
+    for sx in (-1, 1):
+        break_line(d, P((sx * (hw - 4), y_cut)), P((sx * (hw + 4), y_cut)), 1.2)
     grip_front(d, fv, o)
-    fv.line((0, -6), (0, y_cut + 4), "ctr")
-    fv.line((-gw - 12, sp.handle_length), (gw + 4, sp.handle_length), "phan")
-    d.text((P((-gw - 6.5, 0))[0], P((0, sp.handle_length))[1] - 1.0), "THROAT", 2.2, fill=GREY)
-    xl, xl2 = cx - gw - 14, cx - gw - 23
-    d.dim_linear(P((-gw, 0)), P((-gw, GRIP.base)), "y", xl, fmt(GRIP.base), outside=True)
-    d.dim_linear(P((-gw, GRIP.base)), P((-gw, GRIP.length)), "y", xl, fmt(GRIP.slot_depth))
-    d.dim_linear(P((-gw, 0)), P((-gw, GRIP.length)), "y", xl2, fmt(GRIP.length))
-    d.dim_linear(P((gw, GRIP.length - GRIP.slit_depth)), P((gw, GRIP.length)), "y", cx + gw + 14, fmt(GRIP.slit_depth))
-    d.text((cx + gw + 17.5, P((0, GRIP.length - GRIP.slit_depth / 2))[1]), "SLITS", 2.4, rot=-90, fill=GREY)
+    for yb in Hd.bolt_y:
+        d.circle(P((0, yb)), Hd.cbore_d / 2, "vis")
+        d.circle(P((0, yb)), Hd.screw_head_d / 2, "thin")
+        d.circle(P((0, yb)), 1.5, "thin")
+    fv.line((0, -6), (0, Hd.top + 5), "ctr")
+    xl = cx - gw - 10                                            # ordinates from the butt (the bolts: section F-F)
+    d.dim_linear(P((-gw, 0)), P((-gw, t)), "y", xl, f"{fmt(t)} SPLIT LINE")
+    d.dim_linear(P((-gw, 0)), P((-gw + 3.0, Hd.top)), "y", xl - 7, fmt(Hd.top))
+    xr = cx + gw + 9
     d.dim_linear(P((-gw, gy)), P((gw, gy)), "x", butt_y + 13, f"{2 * gw:.1f}")
-    fv.section_line(70.0, -gw - 4, gw + 4, "E")
-    fv.section_line(120.0, -gw - 4, gw + 4, "G", up=True)        # looking up keeps the arrows clear of the 20 dim
-    for p, s in ((P((0, 46)), 1), (P((0, -6.5)), -1)):  # plane x = 0, looking towards -x
-        d.line(p, (p[0], p[1] + s * 4), "cut")
-        tail = (p[0], p[1] + s * 2)
+    d.dim_linear(P((gw - 1.0, Hd.collar_from)), P((gw - 1.0, t)), "y", xr, fmt(t - Hd.collar_from), outside=True)
+    d.text((xr + 3.5, P((0, (Hd.collar_from + t) / 2))[1]), "COLLAR", 2.2, rot=-90, fill=GREY)
+    ye = 70.0
+    w_e = Polygon(g["face"]).intersection(sbox(-100, ye - 0.01, 100, ye + 0.01)).bounds
+    w_e = max(-w_e[0], w_e[2])
+    fv.section_line(ye, -w_e - 3, w_e + 3, "E")
+    hs = o.half_width_at(SOCKET_Y)                               # letters clear of the blade's edge, arrows clear of 1
+    fv.section_line(SOCKET_Y, -hs - 9, hs + 9, "G", up=True)
+    for pp, sgn in ((P((0, Hd.top + 4)), 1), (P((0, -6.5)), -1)):   # plane x = 0, looking towards -x
+        d.line(pp, (pp[0], pp[1] + sgn * 4), "cut")
+        tail = (pp[0], pp[1] + sgn * 2)
         d.line(tail, (tail[0] - 6, tail[1]), "thin")
         d.arrow((tail[0] - 7.5, tail[1]), (-1, 0), 3.0, 1.4)
         d.text((tail[0] - 9.5, tail[1] + 1.8), "F", 5.0, anchor="end", weight="bold")
-    _balloon(d, P((gw - 1.5, 92)), (P((gw, 92))[0] + 14, P((0, 98))[1]), 3)
-    _balloon(d, P((h - 4, y_cut - 6)), (P((gw, 0))[0] + 10.7, P((0, 141.5))[1]), 1)
-    view_label(d, cx, 270, "HANDLE IN THE GRIP (FACE VIEW)", f"SCALE 1:1 · DRAWN: {g['name']}")
+    _balloon(d, P((gw - 1.5, 92)), (P((gw, 92))[0] + 6, P((0, 96))[1]), 2)
+    _balloon(d, P((21.0, 145.5)), P((25.0, 163.0)), 1)          # on the blade beside the prong, under the break
+    view_label(d, cx, 277, "HANDLE ON THE BLADE (FACE VIEW)", f"SCALE 1:1 · SURFACE: {g['name']}")
 
     S2 = 2.0
-    # ---- section E-E across the grip at y = 70, 2:1 (sealed hollow core of the grip shown white)
-    xe, ze = 163.0, 64.0
+
+    def blade(T_, w_half):                                       # skins + core of the blade, in a section transform
+        for zb, zt, key in ((hc, T, "cf"), (-hc, hc, "core"), (-T, -hc, "cf")):
+            pa, pb = T_(-w_half, zt), T_(w_half, zb)
+            d.rect(pa[0], pa[1], pb[0] - pa[0], pb[1] - pa[1], "vis", extra=fill(H[key]))
+
+    # ---- section E-E across the handle at y = 70, 2:1
+    xe, ze = 162.0, 58.0
 
     def E(x: float, z: float):
         return (xe + x * S2, ze - z * S2)
 
     d.path(polygon_path(g["sec_e"], E), "vis", extra=f'style="fill:{H["grip"]}" fill-rule="evenodd"')
-    for zb, zt, key in ((hc, T, "cf"), (-hc, hc, "core"), (-T, -hc, "cf")):
-        p, q = E(-h, zt), E(h, zb)
-        d.rect(p[0], p[1], q[0] - p[0], q[1] - p[1], "vis", extra=fill(H[key]))
     ex0, ez0, ex1, ez1 = g["sec_e"].bounds
-    d.dim_linear(E(-h, T), E(h, T), "x", ze - ez1 * S2 - 5, fmt(sp.handle_width))
-    d.dim_linear(E(ex0, ez1), E(ex1, ez1), "x", ze - ez1 * S2 - 11, f"{ex1 - ex0:.1f} MAX")
-    d.dim_linear(E(h, T), E(h, -T), "y", xe + ex1 * S2 + 5, fmt(sp.thickness))
-    d.dim_linear(E(ex1, ez1), E(ex1, ez0), "y", xe + ex1 * S2 + 11, f"{ez1 - ez0:.1f} MAX")
-    d.leader_note(E(-h - 0.05, -4.0), (E(ex0, 0)[0] - 5, ze + 14),
-                  f"SLOT {fmt(GRIP.slot_w)} × {fmt(GRIP.slot_t)}", 2.6)
-    cav = max((Polygon(r) for r in g["sec_e"].interiors), key=lambda q: q.centroid.y)     # topmost cavity
-    d.leader_note(E(cav.centroid.x - 4.0, cav.centroid.y), (E(ex0, 0)[0] - 5, ze - 12), "SEALED HOLLOW CORE", 2.4,
-                  dot=True, arrow=False)
+    d.dim_linear(E(ex0, ez1), E(ex1, ez1), "x", ze - ez1 * S2 - 5, f"{ex1 - ex0:.1f} MAX")
+    d.dim_linear(E(ex1, ez1), E(ex1, ez0), "y", xe + ex1 * S2 + 5, f"{ez1 - ez0:.1f} MAX")
     d.line((xe + ex0 * S2 - 3, ze), (xe + ex1 * S2 + 2, ze), "ctr")
-    view_label(d, xe, ze + ez1 * S2 + 15, "SECTION E–E", "SCALE 2:1")
+    d.line((xe, ze - ez1 * S2 - 2), (xe, ze - ez0 * S2 + 2), "ctr")
+    view_label(d, xe, ze - ez0 * S2 + 9, "SECTION E–E", f"SCALE 2:1 · SOLID (100 % INFILL FROM y = {fmt(Hd.solid_from)})")
 
-    # ---- section G-G through the head at y = 125: end walls slit away, two plates remain, 2:1
-    xg, zg = 163.0, 156.0
+    # ---- section G-G through the socket, 2:1: prongs, slot, blade
+    xg, zg = 162.0, 146.0
 
     def Gp(x: float, z: float):
         return (xg + x * S2, zg - z * S2)
 
-    d.path(polygon_path(g["sec_g"], Gp), "vis", extra=f'style="fill:{H["grip"]}" fill-rule="evenodd"')
-    for zb, zt, key in ((hc, T, "cf"), (-hc, hc, "core"), (-T, -hc, "cf")):
-        p, q = Gp(-h, zt), Gp(h, zb)
-        d.rect(p[0], p[1], q[0] - p[0], q[1] - p[1], "vis", extra=fill(H[key]))
-    gx0, gz0, gx1, gz1 = g["sec_g"].bounds
-    ts = GRIP.slot_t / 2                              # slot face (the handle may be thinner: see note 2)
-    plate = min(gz1 - ts, -ts - gz0)
+    bw = o.half_width_at(SOCKET_Y)
+    blade(Gp, bw)
+    d.path(polygon_path(g["sec_s"], Gp), "vis", extra=f'style="fill:{H["grip"]}" fill-rule="evenodd"')
+    gx0, gz0, gx1, gz1 = g["sec_s"].bounds
     d.dim_linear(Gp(gx0, gz1), Gp(gx1, gz1), "x", zg - gz1 * S2 - 5, f"{gx1 - gx0:.1f}")
-    d.dim_linear(Gp(gx1, gz1), Gp(gx1, ts), "y", xg + gx1 * S2 + 5, f"{plate:.1f}", outside=True)
-    d.leader_note(Gp(gx1 - 0.6, 0.0), (Gp(gx1, 0)[0] + 9, zg + gz1 * S2 + 6), "OPEN SLIT", 2.4)
-    d.line((xg + gx0 * S2 - 3, zg), (xg + gx1 * S2 + 2, zg), "ctr")
-    view_label(d, xg, zg + gz1 * S2 + 16, "SECTION G–G", "SCALE 2:1 · HEAD, IN THE SLIT ZONE (y = 120)")
+    d.dim_linear(Gp(-bw, -T), Gp(bw, -T), "x", zg - gz0 * S2 + 6, f"{2 * bw:.1f} (BLADE AT y = {fmt(SOCKET_Y)})")
+    d.dim_linear(Gp(gx1, gz1), Gp(gx1, gz0), "y", xg + max(gx1, bw) * S2 + 5, f"{gz1 - gz0:.1f}")
+    d.dim_linear(Gp(bw, st / 2), Gp(bw, -st / 2), "y", xg + max(gx1, bw) * S2 + 13, f"SLOT {fmt(st)}")
+    d.line((xg - max(-gx0, bw) * S2 - 3, zg), (xg + max(gx1, bw) * S2 + 2, zg), "ctr")
+    view_label(d, xg, zg - gz0 * S2 + 16, "SECTION G–G", "SCALE 2:1 · THE PRONGS ON THE THROAT")
 
-    # ---- fit-test coupon, plan section, 1:1
+    # ---- fit-test coupon for the slot, section, 1:1
     cpn = fit_test_section()
-    xc, yc = 163.0, 228.0
+    xc, yc = 162.0, 240.0
 
-    def K(x: float, y: float):
-        return (xc + y, yc + x)                       # coupon turned 90 deg: its long axis across the sheet
+    def K(y: float, z: float):
+        return (xc + y, yc - z)
 
     d.path(polygon_path(cpn, K), "vis", extra=f'style="fill:{H["grip"]}" fill-rule="evenodd"')
-    for hole, label in zip(sorted(cpn.interiors, key=lambda r: Polygon(r).bounds[1]), ("15.6", "16.0", "16.4")):
-        b0, b1, b2, b3 = Polygon(hole).bounds
-        d.text((xc + (b1 + b3) / 2, yc + 1.0), label, 2.6, weight="bold")
-    cb = cpn.bounds
-    view_label(d, xc, yc + cb[2] + 10, "FIT-TEST COUPON (fit_test_slot.stl)",
-               "SCALE 1:1 · 8 THK · REV-8 SLOTS 15.6 / 16.0 / 16.4 × 30.2")
+    from .grip import COUPON
+    ts = [sp.thickness + 2 * c for c in COUPON_CLEAR]            # the coupon's blocks along y, centred
+    w_all = sum(ts) + len(ts) * 2 * COUPON["wall"] + (len(ts) - 1) * COUPON["gap"]
+    y_ = -w_all / 2
+    for t_, c in zip(ts, COUPON_CLEAR):
+        ym = y_ + COUPON["wall"] + t_ / 2
+        d.text((xc + ym, yc - COUPON["base"] - COUPON["depth"] - 2.0), f"+{c:g}", 2.6, weight="bold")
+        y_ += t_ + 2 * COUPON["wall"] + COUPON["gap"]
+    view_label(d, xc, yc + 8, "SLOT FIT-TEST COUPON (fit_test_slot.stl)",
+               f"SCALE 1:1 · SLOTS {fmt(sp.thickness)} + 0.1 / 0.2 / 0.3 EACH FACE, 12 DEEP, THROUGH")
 
-    # ---- section F-F through the screw, butt end (y = 0 .. 40), 2:1
-    yf1 = 40.0
-    xf, zf = 268.0, 60.0
+    # ---- section F-F along the centre line through the socket (y = 118 .. 180), 2:1
+    yf0, yf1 = 122.0, 181.0
+    xf, zf = 224.0, 72.0
 
     def F(y: float, z: float):
-        return (xf + y * S2, zf - z * S2)
+        return (xf + (y - yf0) * S2, zf - z * S2)
 
     def box_(y_a, y_b, z_a, z_b, style, cls="vis"):
-        p, q = F(y_a, max(z_a, z_b)), F(y_b, min(z_a, z_b))
-        d.rect(p[0], p[1], q[0] - p[0], q[1] - p[1], cls, extra=style)
+        pa, pb = F(y_a, max(z_a, z_b)), F(y_b, min(z_a, z_b))
+        d.rect(pa[0], pa[1], pb[0] - pa[0], pb[1] - pa[1], cls, extra=style)
 
-    longf = g["long"].intersection(sbox(-1, -40, yf1, 40))
+    longf = g["long"].intersection(sbox(yf0, -40, yf1, 40))
     d.path(polygon_path(longf, F), "vis", extra=f'style="fill:{H["grip"]}" fill-rule="evenodd"')
-    for zb, zt in ((hc, T), (-T, -hc)):
-        box_(y0, yf1, zb, zt, fill(H["cf"]))
-    r1, r2 = C.insert_d / 2, C.screw_relief_d / 2
-    yi, yr = y0 + C.insert_depth, y0 + C.screw_relief_depth
-    core = [F(y0, r1), F(yi, r1), F(yi, r2), F(yr, r2), F(yr, -r2), F(yi, -r2), F(yi, -r1), F(y0, -r1),
-            F(y0, -hc), F(yf1, -hc), F(yf1, hc), F(y0, hc)]
-    d.poly(core, "vis", closed=True, extra=fill(H["core"]))
-    ins_i = 1.25
-    for s in (1, -1):
-        box_(y0, y0 + C.insert_len, s * ins_i, s * r1, fill(H["metal"]))
-    yb = GRIP.cbore_depth
-    hr = GRIP.screw_head_d / 2
-    head = [F(yb - GRIP.screw_head_h, hr - 0.4), F(yb - GRIP.screw_head_h, -hr + 0.4), F(yb - GRIP.screw_head_h + 0.4, -hr),
-            F(yb, -hr), F(yb, hr), F(yb - GRIP.screw_head_h + 0.4, hr)]
-    d.poly(head, "vis", closed=True, extra='style="fill:#fff"')
-    box_(yb, yb + GRIP.screw_len, -1.5, 1.5, 'style="fill:#fff"')
-    for s in (1, -1):                                 # thread root lines over the engaged length
-        d.line(F(y0 + 0.3, s * 1.23), F(yb + GRIP.screw_len - 0.4, s * 1.23), "thin")
-    break_line(d, F(yf1, 19.5), F(yf1, -19.5))
-    d.line(F(-3, 0), F(yf1 + 3, 0), "ctr")
-    lz0, lz1 = longf.bounds[1], longf.bounds[3]
-    d.dim_linear(F(0, lz1), F(GRIP.base, lz1), "x", zf - lz1 * S2 - 6, fmt(GRIP.base), outside=True)
-    d.dim_linear(F(0, lz0), F(0, lz1), "y", xf - 9, f"{lz1 - lz0:.1f}")
-    d.leader_note(F(GRIP.cbore_depth / 2, -GRIP.cbore_d / 2), (F(0, 0)[0] - 4, zf + 19.5 * S2 + 8),
-                  f"⌴Ø{fmt(GRIP.cbore_d)} ↧{fmt(GRIP.cbore_depth)}, Ø{fmt(GRIP.hole_d)} THRU", 2.6)
-    d.leader_note(F(y0 + 3.5, -r1), (F(y0, 0)[0] + 16, zf + 19.5 * S2 + 8),
-                  f"BORE Ø{fmt(C.insert_d)} × {fmt(C.insert_depth)}, Ø{fmt(C.screw_relief_d)} × "
-                  f"{fmt(C.screw_relief_depth)}", 2.6)
-    d.leader_note(F(y0 + 3.0, ins_i + 0.35), (F(16, 0)[0] + 16, zf - lz1 * S2 - 4), f"INSERT M3 × {fmt(C.insert_len)} (5)", 2.6)
-    d.leader_note(F(yb + 9, 0.4), (F(yf1, 0)[0] + 8, zf - 3), f"DIN 7984 M3 × {fmt(GRIP.screw_len)} (4)", 2.6,
+    for zb, zt in ((hc, T), (-T, -hc)):                         # the blade, broken off at yf1: no edge there
+        box_(t, yf1, zb, zt, fill(H["cf"]), cls="fill")
+    box_(t, yf1, -hc, hc, fill(H["core"]), cls="fill")
+    for z in (T, hc, -hc, -T):
+        d.line(F(t, z), F(yf1, z), "vis")
+    d.line(F(t, T), F(t, -T), "vis")
+    zh, zn = z_out - Hd.cbore_depth, -(z_out - Hd.nut_depth)
+    for yb in Hd.bolt_y:
+        hr = Hd.screw_head_d / 2
+        box_(yb - hr, yb + hr, zh, zh + Hd.screw_head_h, fill(H["metal"]))
+        box_(yb - 2.0, yb + 2.0, zh - Hd.screw_len, zh, 'style="fill:#fff"')
+        for sgn in (1, -1):                                      # thread root lines
+            d.line(F(yb + sgn * 1.65, zh - 1.0), F(yb + sgn * 1.65, zh - Hd.screw_len + 0.3), "thin")
+        box_(yb - Hd.nut_af / 2, yb + Hd.nut_af / 2, zn - Hd.nut_h, zn, fill(H["metal"]))
+    break_line(d, F(yf1, 19.0), F(yf1, -19.0))
+    d.line(F(yf0 - 3, 0), F(yf1 + 3, 0), "ctr")
+    d.line(F(t, -21), F(t, 21), "phan")
+    lz1 = longf.bounds[3]
+    yd = zf - lz1 * S2
+    d.dim_linear(F(t, lz1), F(Hd.bolt_y[0], lz1), "x", yd - 6, fmt(Hd.bolt_y[0] - t))
+    d.dim_linear(F(t, lz1), F(Hd.bolt_y[1], lz1), "x", yd - 12, fmt(Hd.bolt_y[1] - t))
+    d.dim_linear(F(t, lz1), F(Hd.top, lz1), "x", yd - 18, fmt(Hd.prong_len))
+    d.dim_linear(F(yf0 + 2, z_out), F(yf0 + 2, -z_out), "y", xf - 7, f"{2 * z_out:.1f}")
+    d.dim_linear(F(Hd.top, -st / 2), F(Hd.top, -st / 2 - Hd.tip_t), "y", F(Hd.top, 0)[0] + 9, fmt(Hd.tip_t),
+                 outside=True, shift=8.5)                        # lower prong (clear of the bond-line leader), text below
+    d.text(F(t - 1.0, -21.5), "SPLIT LINE", 2.2, anchor="end", fill=GREY)
+    xn = F(yf1, 0)[0] + 4                                        # labels right of the break line, level with targets
+    d.leader_note(F(Hd.bolt_y[1] + Hd.screw_head_d / 2, zh + Hd.screw_head_h / 2), (xn, zf - 2 * (zh + 3.0)),
+                  f"DIN 912 M4 × {fmt(Hd.screw_len)} (3), Ø{fmt(Hd.cbore_d)} ↧{fmt(Hd.cbore_depth)}", 2.3, dot=True,
+                  arrow=False)
+    d.leader_note(F(Hd.top - 4.0, T + 0.1), (xn, zf - 2 * (T + 2.2)), f"BOND LINE {fmt(Hd.prong_clear)}", 2.3,
                   dot=True, arrow=False)
-    view_label(d, F(yf1 / 2, 0)[0], zf + 19.5 * S2 + 17, "SECTION F–F (BUTT END)", "SCALE 2:1")
+    d.leader_note(F(Hd.top + 2.0, 0.0), (xn, zf + 1.0), f"BLADE (1), Ø{fmt(Hd.bolt_hole)} THROUGH", 2.3, dot=True,
+                  arrow=False)
+    d.leader_note(F(Hd.bolt_y[1] + Hd.nut_af / 2, zn - Hd.nut_h / 2), (xn, zf + 2 * (-zn + 4.0)),
+                  f"DIN 934 M4 (4), {fmt(Hd.nut_af)} AF ↧{fmt(Hd.nut_depth)}", 2.3, dot=True, arrow=False)
+    d.leader_note(F(t - Hd.slot_gap / 2, -2.0), (F(t, 0)[0] + 6, zf + 2 * z_out + 6),
+                  f"EPOXY GAP {fmt(Hd.slot_gap)}, R{fmt(Hd.slot_r)} AT THE SLOT FLOOR", 2.3, dot=True, arrow=False)
+    view_label(d, F((yf0 + yf1) / 2, 0)[0], zf + 19.5 * S2 + 11, "SECTION F–F (THE SOCKET)", "SCALE 2:1")
 
     # ---- bill of materials
-    bx, by = 228.0, 124.0
+    bx, by = 228.0, 138.0
     cols = (("ITEM", 11), ("PART", 34), ("MATERIAL / SPECIFICATION", 86), ("QTY", 10), ("MASS g EL / HY", 31))
     rh = 5.4
     xx = bx
@@ -419,23 +460,22 @@ def grip_sheet(sp: PaddleSpec, masses: dict | None = None) -> Doc:
         cell(d, xx, by, w, rh + 0.6, "", cap, 2.4, weight="bold")
         xx += w
 
-    def mass(part: str) -> str:
+    def mass(part: str, n: int = 1) -> str:
         if not masses:
             return "–"
-        v = [masses[k]["parts"][part]["mass_g"] for k in ("elongated", "hybrid")]
+        v = [masses[k]["parts"][part]["mass_g"] / n for k in ("elongated", "hybrid")]
         if abs(v[0] - v[1]) < 0.05:
             return f"{v[0]:.1f}" if v[0] < 10 else f"{v[0]:.0f}"
         return " / ".join(f"{x:.0f}" for x in v)
-    rows = [("1", "Face sheet", f"Woven carbon/epoxy {fmt(C.face_t)} thk, cut to the profile DXF", "2",
-             mass("face_sheet_top")),
-            ("2", "Rib support", "Moulded carbon, one piece – sheets 3 + 4 of PB-EL/HY-001", "1",
-             mass("rib_core")),
-            ("3", "Grip", f"PLA printed, rev 8 (drawn {g['name']}), slot: note 2", "1", mass("grip")),
-            ("4", "Screw", f"DIN 7984 M3 × {fmt(GRIP.screw_len)} low-head cap screw, A2 stainless", "1",
-             mass("screw_M3x12_DIN7984")),
-            ("5", "Threaded insert", f"M3 brass, {fmt(C.insert_len)} long, bonded in a Ø{fmt(C.insert_d)} bore",
-             "1", mass("insert_M3")),
-            ("6", "Adhesive", "Epoxy: skins onto the rib support, insert", "a/r", "–")]
+    rows = [("1", "Carbon blade", "Woven carbon skins on the moulded rib support, PB-EL/HY-001", "1",
+             " / ".join(f"{sum(masses[k]['parts'][q]['mass_g'] for q in ('face_sheet_top', 'face_sheet_bottom', 'rib_core')):.0f}"
+                        for k in ("elongated", "hybrid")) if masses else "–"),
+            ("2", "Printed handle", f"{Hd.material}, solid from y = {fmt(Hd.solid_from)}, {g['name']} surface", "1",
+             mass("handle")),
+            ("3", "Screw", f"DIN 912 M4 × {fmt(Hd.screw_len)} socket head cap screw, A2 stainless", "2",
+             mass(f"screw_M4x{Hd.screw_len:g}_DIN912", 2)),
+            ("4", "Nut", "DIN 934 M4 hexagon nut, A2 stainless", "2", mass("nut_M4_DIN934", 2)),
+            ("5", "Adhesive", "Structural methacrylate for plastics: handle onto the throat", "a/r", "–")]
     for i, r in enumerate(rows):
         yy = by + rh + 0.6 + i * rh
         xx = bx
@@ -445,16 +485,15 @@ def grip_sheet(sp: PaddleSpec, masses: dict | None = None) -> Doc:
     if masses:
         yy = by + rh + 0.6 + len(rows) * rh
         tot = " / ".join(f"{masses[k]['mass_g']:.0f}" for k in ("elongated", "hybrid"))
-        cell(d, bx, yy, sum(w for _, w in cols[:4]), rh, "", "COMPLETE PADDLE WITH GRIP (3D MODEL)", 2.35,
+        cell(d, bx, yy, sum(w for _, w in cols[:4]), rh, "", "COMPLETE PADDLE WITH THE PRINTED HANDLE (3D MODEL)", 2.35,
              weight="bold", anchor="start")
         cell(d, bx + sum(w for _, w in cols[:4]), yy, cols[4][1], rh, "", tot, 2.35, weight="bold")
 
     # ---- notes + title block
-    notes_block(d, 228.0, 172.0, grip_notes(sp, g, masses), size=2.25, lead=3.3)
-    title_block(d, 225.0, 236.0, None, f"PRINTED GRIP {fmt(GRIP.length)} LONG, SLOT {fmt(GRIP.slot_w)} × "
-                f"{fmt(GRIP.slot_t)}  ·  M3 LOW-HEAD SCREW + BONDED INSERT  ·  BOTH PADDLES",
-                "1:1, 2:1", "1 / 1", "A3", title="PRINTED GRIP – PADDLE INTERFACE", drawing_no=GRIP_NO,
-                material="SEE BOM")
+    notes_block(d, 228.0, 180.5, grip_notes(sp, g, masses), size=2.1, lead=2.9)
+    title_block(d, 225.0, 236.0, None, f"PRINTED HANDLE {fmt(Hd.length)} + PRONGS {fmt(Hd.prong_len)} OVER THE THROAT  ·  "
+                f"BONDED + 2 × M4  ·  BOTH PADDLES", "1:1, 2:1", "1 / 1", "A3",
+                title="PRINTED HANDLE – BLADE INTERFACE", drawing_no=GRIP_NO, material="SEE BOM")
     return d
 
 

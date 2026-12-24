@@ -14,27 +14,27 @@
      "skin_max": 64.104,
      "skin_at_y": 120.039,
      "core_max": 2.137,
-     "tip_deflection": 1.354,
-     "skin_blade_max": 14.681,
-     "skin_blade_at_y": 158.066,
+     "tip_deflection": 1.353,
+     "skin_blade_max": 6.001,
+     "skin_blade_at_y": 183.077,
      "skin_expected": 90.907,
      "rf_core": 21.059,
      "deflection_expected": 2.243,
      "rf_skin": 5.5,
-     "rf_dimpling": 1140.064
+     "rf_dimpling": 2788.893
     },
     "LC2": {
      "skin_max": 99.427,
      "skin_at_y": 120.162,
      "core_max": 3.314,
-     "tip_deflection": 2.332,
-     "skin_blade_max": 25.674,
-     "skin_blade_at_y": 158.056,
+     "tip_deflection": 2.33,
+     "skin_blade_max": 11.851,
+     "skin_blade_at_y": 183.124,
      "skin_expected": 141.0,
      "rf_core": 13.578,
      "deflection_expected": 3.862,
      "rf_skin": 3.546,
-     "rf_dimpling": 651.897
+     "rf_dimpling": 1412.292
     }
    },
    "hybrid": {
@@ -43,26 +43,26 @@
      "skin_at_y": 120.039,
      "core_max": 2.137,
      "tip_deflection": 1.358,
-     "skin_blade_max": 14.681,
-     "skin_blade_at_y": 158.066,
+     "skin_blade_max": 6.143,
+     "skin_blade_at_y": 183.077,
      "skin_expected": 90.907,
      "rf_core": 21.059,
      "deflection_expected": 2.25,
      "rf_skin": 5.5,
-     "rf_dimpling": 1140.064
+     "rf_dimpling": 2724.561
     },
     "LC2": {
      "skin_max": 99.427,
      "skin_at_y": 120.162,
      "core_max": 3.314,
-     "tip_deflection": 2.346,
-     "skin_blade_max": 25.674,
-     "skin_blade_at_y": 158.056,
+     "tip_deflection": 2.344,
+     "skin_blade_max": 12.133,
+     "skin_blade_at_y": 183.124,
      "skin_expected": 141.0,
      "rf_core": 13.578,
      "deflection_expected": 3.885,
      "rf_skin": 3.546,
-     "rf_dimpling": 651.897
+     "rf_dimpling": 1379.491
     }
    }
   },
@@ -92,27 +92,27 @@
      "skin_max": 596.309,
      "skin_at_y": 120.039,
      "core_max": 37.504,
-     "tip_deflection": 19.793,
-     "skin_blade_max": 150.302,
-     "skin_blade_at_y": 160.108,
+     "tip_deflection": 19.337,
+     "skin_blade_max": 64.772,
+     "skin_blade_at_y": 185.118,
      "skin_expected": 845.639,
      "rf_core": 1.2,
-     "deflection_expected": 32.783,
+     "deflection_expected": 32.051,
      "rf_skin": 0.591,
-     "rf_dimpling": 0.63
+     "rf_dimpling": 1.461
     },
     "LC2": {
      "skin_max": 924.891,
      "skin_at_y": 120.162,
      "core_max": 58.169,
-     "tip_deflection": 34.524,
-     "skin_blade_max": 264.08,
-     "skin_blade_at_y": 160.193,
+     "tip_deflection": 33.719,
+     "skin_blade_max": 129.746,
+     "skin_blade_at_y": 185.068,
      "skin_expected": 1311.609,
      "rf_core": 0.774,
-     "deflection_expected": 57.183,
+     "deflection_expected": 55.888,
      "rf_skin": 0.381,
-     "rf_dimpling": 0.358
+     "rf_dimpling": 0.729
     }
    },
    "hybrid": {
@@ -120,27 +120,27 @@
      "skin_max": 596.309,
      "skin_at_y": 120.039,
      "core_max": 37.504,
-     "tip_deflection": 19.863,
-     "skin_blade_max": 150.302,
-     "skin_blade_at_y": 160.108,
+     "tip_deflection": 19.407,
+     "skin_blade_max": 66.659,
+     "skin_blade_at_y": 185.118,
      "skin_expected": 845.639,
      "rf_core": 1.2,
-     "deflection_expected": 32.899,
+     "deflection_expected": 32.167,
      "rf_skin": 0.591,
-     "rf_dimpling": 0.63
+     "rf_dimpling": 1.42
     },
     "LC2": {
      "skin_max": 924.891,
      "skin_at_y": 120.162,
      "core_max": 58.169,
-     "tip_deflection": 34.763,
-     "skin_blade_max": 264.08,
-     "skin_blade_at_y": 160.193,
+     "tip_deflection": 33.957,
+     "skin_blade_max": 133.51,
+     "skin_blade_at_y": 185.068,
      "skin_expected": 1311.609,
      "rf_core": 0.774,
-     "deflection_expected": 57.578,
+     "deflection_expected": 56.283,
      "rf_skin": 0.381,
-     "rf_dimpling": 0.358
+     "rf_dimpling": 0.709
     }
    }
   },
@@ -170,27 +170,27 @@
      "skin_max": 252.86,
      "skin_at_y": 120.039,
      "core_max": 99.395,
-     "tip_deflection": 9.454,
-     "skin_blade_max": 97.784,
-     "skin_blade_at_y": 160.108,
+     "tip_deflection": 8.672,
+     "skin_blade_max": 43.783,
+     "skin_blade_at_y": 185.118,
      "skin_expected": 358.586,
      "rf_core": 1.207,
-     "deflection_expected": 15.66,
+     "deflection_expected": 14.373,
      "rf_skin": 1.394,
-     "rf_dimpling": 0.968
+     "rf_dimpling": 2.161
     },
     "LC2": {
      "skin_max": 392.192,
      "skin_at_y": 120.162,
      "core_max": 154.164,
-     "tip_deflection": 17.102,
-     "skin_blade_max": 171.847,
-     "skin_blade_at_y": 160.193,
+     "tip_deflection": 15.716,
+     "skin_blade_max": 87.701,
+     "skin_blade_at_y": 185.068,
      "skin_expected": 556.177,
      "rf_core": 0.778,
-     "deflection_expected": 28.326,
+     "deflection_expected": 26.05,
      "rf_skin": 0.899,
-     "rf_dimpling": 0.551
+     "rf_dimpling": 1.079
     }
    },
    "hybrid": {
@@ -198,27 +198,27 @@
      "skin_max": 252.86,
      "skin_at_y": 120.039,
      "core_max": 99.395,
-     "tip_deflection": 9.5,
-     "skin_blade_max": 97.784,
-     "skin_blade_at_y": 160.108,
+     "tip_deflection": 8.717,
+     "skin_blade_max": 44.992,
+     "skin_blade_at_y": 185.118,
      "skin_expected": 358.586,
      "rf_core": 1.207,
-     "deflection_expected": 15.734,
+     "deflection_expected": 14.448,
      "rf_skin": 1.394,
-     "rf_dimpling": 0.968
+     "rf_dimpling": 2.103
     },
     "LC2": {
      "skin_max": 392.192,
      "skin_at_y": 120.162,
      "core_max": 154.164,
-     "tip_deflection": 17.255,
-     "skin_blade_max": 171.847,
-     "skin_blade_at_y": 160.193,
+     "tip_deflection": 15.87,
+     "skin_blade_max": 90.113,
+     "skin_blade_at_y": 185.068,
      "skin_expected": 556.177,
      "rf_core": 0.778,
-     "deflection_expected": 28.581,
+     "deflection_expected": 26.304,
      "rf_skin": 0.899,
-     "rf_dimpling": 0.551
+     "rf_dimpling": 1.05
     }
    }
   },
@@ -248,27 +248,27 @@
      "skin_max": 252.86,
      "skin_at_y": 120.039,
      "core_max": 99.395,
-     "tip_deflection": 9.545,
-     "skin_blade_max": 100.63,
-     "skin_blade_at_y": 160.108,
+     "tip_deflection": 8.713,
+     "skin_blade_max": 45.205,
+     "skin_blade_at_y": 185.118,
      "skin_expected": 358.586,
      "rf_core": 1.207,
-     "deflection_expected": 15.809,
+     "deflection_expected": 14.441,
      "rf_skin": 1.394,
-     "rf_dimpling": 0.533
+     "rf_dimpling": 1.186
     },
     "LC2": {
      "skin_max": 392.192,
      "skin_at_y": 120.162,
      "core_max": 154.164,
-     "tip_deflection": 17.313,
-     "skin_blade_max": 176.851,
-     "skin_blade_at_y": 160.193,
+     "tip_deflection": 15.84,
+     "skin_blade_max": 90.549,
+     "skin_blade_at_y": 185.068,
      "skin_expected": 556.177,
      "rf_core": 0.778,
-     "deflection_expected": 28.676,
+     "deflection_expected": 26.255,
      "rf_skin": 0.899,
-     "rf_dimpling": 0.303
+     "rf_dimpling": 0.592
     }
    },
    "hybrid": {
@@ -276,27 +276,27 @@
      "skin_max": 252.86,
      "skin_at_y": 120.039,
      "core_max": 99.395,
-     "tip_deflection": 9.591,
-     "skin_blade_max": 100.63,
-     "skin_blade_at_y": 160.108,
+     "tip_deflection": 8.759,
+     "skin_blade_max": 46.447,
+     "skin_blade_at_y": 185.118,
      "skin_expected": 358.586,
      "rf_core": 1.207,
-     "deflection_expected": 15.886,
+     "deflection_expected": 14.518,
      "rf_skin": 1.394,
-     "rf_dimpling": 0.533
+     "rf_dimpling": 1.154
     },
     "LC2": {
      "skin_max": 392.192,
      "skin_at_y": 120.162,
      "core_max": 154.164,
-     "tip_deflection": 17.471,
-     "skin_blade_max": 176.851,
-     "skin_blade_at_y": 160.193,
+     "tip_deflection": 15.998,
+     "skin_blade_max": 93.026,
+     "skin_blade_at_y": 185.068,
      "skin_expected": 556.177,
      "rf_core": 0.778,
-     "deflection_expected": 28.937,
+     "deflection_expected": 26.516,
      "rf_skin": 0.899,
-     "rf_dimpling": 0.303
+     "rf_dimpling": 0.576
     }
    }
   },
@@ -326,27 +326,27 @@
      "skin_max": 252.86,
      "skin_at_y": 120.039,
      "core_max": 99.395,
-     "tip_deflection": 9.339,
-     "skin_blade_max": 92.771,
-     "skin_blade_at_y": 160.108,
+     "tip_deflection": 8.648,
+     "skin_blade_max": 42.92,
+     "skin_blade_at_y": 185.118,
      "skin_expected": 358.586,
      "rf_core": 1.207,
-     "deflection_expected": 15.468,
+     "deflection_expected": 14.334,
      "rf_skin": 1.394,
-     "rf_dimpling": 0.664
+     "rf_dimpling": 1.435
     },
     "LC2": {
      "skin_max": 392.192,
      "skin_at_y": 120.162,
      "core_max": 154.164,
-     "tip_deflection": 16.872,
-     "skin_blade_max": 163.069,
-     "skin_blade_at_y": 160.193,
+     "tip_deflection": 15.648,
+     "skin_blade_max": 85.971,
+     "skin_blade_at_y": 185.068,
      "skin_expected": 556.177,
      "rf_core": 0.778,
-     "deflection_expected": 27.946,
+     "deflection_expected": 25.936,
      "rf_skin": 0.899,
-     "rf_dimpling": 0.378
+     "rf_dimpling": 0.717
     }
    },
    "hybrid": {
@@ -354,27 +354,27 @@
      "skin_max": 252.86,
      "skin_at_y": 120.039,
      "core_max": 99.395,
-     "tip_deflection": 9.381,
-     "skin_blade_max": 92.771,
-     "skin_blade_at_y": 160.108,
+     "tip_deflection": 8.69,
+     "skin_blade_max": 44.048,
+     "skin_blade_at_y": 185.118,
      "skin_expected": 358.586,
      "rf_core": 1.207,
-     "deflection_expected": 15.538,
+     "deflection_expected": 14.404,
      "rf_skin": 1.394,
-     "rf_dimpling": 0.664
+     "rf_dimpling": 1.399
     },
     "LC2": {
      "skin_max": 392.192,
      "skin_at_y": 120.162,
      "core_max": 154.164,
-     "tip_deflection": 17.016,
-     "skin_blade_max": 163.069,
-     "skin_blade_at_y": 160.193,
+     "tip_deflection": 15.791,
+     "skin_blade_max": 88.219,
+     "skin_blade_at_y": 185.068,
      "skin_expected": 556.177,
      "rf_core": 0.778,
-     "deflection_expected": 28.184,
+     "deflection_expected": 26.174,
      "rf_skin": 0.899,
-     "rf_dimpling": 0.378
+     "rf_dimpling": 0.698
     }
    }
   },
@@ -404,27 +404,27 @@
      "skin_max": 252.86,
      "skin_at_y": 120.039,
      "core_max": 99.395,
-     "tip_deflection": 8.826,
-     "skin_blade_max": 77.119,
-     "skin_blade_at_y": 160.108,
+     "tip_deflection": 8.404,
+     "skin_blade_max": 34.512,
+     "skin_blade_at_y": 185.118,
      "skin_expected": 358.586,
      "rf_core": 1.207,
-     "deflection_expected": 14.619,
+     "deflection_expected": 13.929,
      "rf_skin": 1.394,
-     "rf_dimpling": 2.202
+     "rf_dimpling": 4.921
     },
     "LC2": {
      "skin_max": 392.192,
      "skin_at_y": 120.162,
      "core_max": 154.164,
-     "tip_deflection": 15.661,
-     "skin_blade_max": 135.53,
-     "skin_blade_at_y": 160.193,
+     "tip_deflection": 14.913,
+     "skin_blade_max": 69.131,
+     "skin_blade_at_y": 185.068,
      "skin_expected": 556.177,
      "rf_core": 0.778,
-     "deflection_expected": 25.94,
+     "deflection_expected": 24.718,
      "rf_skin": 0.899,
-     "rf_dimpling": 1.253
+     "rf_dimpling": 2.457
     }
    },
    "hybrid": {
@@ -432,27 +432,27 @@
      "skin_max": 252.86,
      "skin_at_y": 120.039,
      "core_max": 99.395,
-     "tip_deflection": 8.862,
-     "skin_blade_max": 77.119,
-     "skin_blade_at_y": 160.108,
+     "tip_deflection": 8.439,
+     "skin_blade_max": 35.466,
+     "skin_blade_at_y": 185.118,
      "skin_expected": 358.586,
      "rf_core": 1.207,
-     "deflection_expected": 14.678,
+     "deflection_expected": 13.988,
      "rf_skin": 1.394,
-     "rf_dimpling": 2.202
+     "rf_dimpling": 4.788
     },
     "LC2": {
      "skin_max": 392.192,
      "skin_at_y": 120.162,
      "core_max": 154.164,
-     "tip_deflection": 15.782,
-     "skin_blade_max": 135.53,
-     "skin_blade_at_y": 160.193,
+     "tip_deflection": 15.034,
+     "skin_blade_max": 71.033,
+     "skin_blade_at_y": 185.068,
      "skin_expected": 556.177,
      "rf_core": 0.778,
-     "deflection_expected": 26.14,
+     "deflection_expected": 24.919,
      "rf_skin": 0.899,
-     "rf_dimpling": 1.253
+     "rf_dimpling": 2.391
     }
    }
   },
@@ -469,12 +469,246 @@
  },
  "calibration_fea_over_beam": {
   "skin": 1.418,
-  "deflection": 1.656
+  "deflection": 1.658
  },
  "allowables_MPa": {
   "cf_tension": 600.0,
   "cf_compression": 500.0,
   "core_PA-CF print": 45.0,
   "core_moulded carbon": 120.0
+ },
+ "REV_N_printed_handle": {
+  "material": "PETG",
+  "walls_mm": 1.8,
+  "infill_below": 0.25,
+  "solid_from": 45.0,
+  "E": 2100.0,
+  "allow_across_layers": 25.0,
+  "allow_bearing": 50.0,
+  "bond_allow": 8.0,
+  "grip_band": [
+   14.0,
+   112.0
+  ],
+  "blade_from": 130.0,
+  "prong_tips": 175.0,
+  "transfer_zone_to": 140.0,
+  "sections": {
+   "walls_below_solid": {
+    "y": 44.0,
+    "I": 24102.0,
+    "area": 198.0,
+    "zmax": 15.7,
+    "Z": 1532.8
+   },
+   "top_of_hand": {
+    "y": 112.0,
+    "I": 66136.9,
+    "area": 1024.9,
+    "zmax": 15.5,
+    "Z": 4266.8
+   },
+   "collar": {
+    "y": 129.0,
+    "I": 61252.4,
+    "area": 957.7,
+    "zmax": 15.4,
+    "Z": 3970.1
+   },
+   "prongs_first_10mm": {
+    "y": 139.0,
+    "I": 57256.3,
+    "area": 562.5,
+    "zmax": 15.4,
+    "Z": 3711.1
+   }
+  },
+  "bolt_sections": {
+   "144.0": {
+    "I": 42056.3,
+    "area": 444.9,
+    "zmax": 15.4,
+    "Z": 2727.8
+   },
+   "156.0": {
+    "I": 42056.3,
+    "area": 444.9,
+    "zmax": 15.4,
+    "Z": 2727.8
+   }
+  },
+  "bond_area_cm2": 30.8,
+  "prong_thickness": 9.38,
+  "bolts_alone": {
+   "bearing_length": 4.88,
+   "arm": 20.38,
+   "M_Nm": 39.8
+  },
+  "print_mass_g": 160.4,
+  "loads": {
+   "LC1": {
+    "M_top_Nm": 76.5,
+    "heel_force_N": 781,
+    "walls_below_solid": {
+     "y": 44.0,
+     "M_Nm": 23.4,
+     "stress": 15.3,
+     "rf": 1.64
+    },
+    "top_of_hand": {
+     "y": 112.0,
+     "M_Nm": 76.5,
+     "stress": 17.9,
+     "rf": 1.39
+    },
+    "collar": {
+     "y": 129.0,
+     "M_Nm": 68.0,
+     "stress": 17.1,
+     "rf": 1.46
+    },
+    "prongs_first_10mm": {
+     "y": 139.0,
+     "M_Nm": 63.0,
+     "stress": 17.0,
+     "rf": 1.47
+    },
+    "at_bolts": [
+     {
+      "y": 144.0,
+      "prong_share": 0.37,
+      "stress": 8.3,
+      "rf": 3.01,
+      "carbon_skin_at_hole": 269,
+      "rf_carbon": 2.23
+     },
+     {
+      "y": 156.0,
+      "prong_share": 0.24,
+      "stress": 4.9,
+      "rf": 5.13,
+      "carbon_skin_at_hole": 151,
+      "rf_carbon": 3.98
+     }
+    ],
+    "bond": {
+     "tau_avg": 4.13,
+     "rf": 1.94
+    },
+    "bolts_alone_rf": 0.59,
+    "carbon_at_prong_tips": {
+     "y": 175.0,
+     "M_Nm": 45.0,
+     "skin": 43,
+     "rf_skin": 11.67,
+     "core": 11.9,
+     "rf_core": 10.1
+    },
+    "blade_beyond_socket": {
+     "skin_max": 36.21138354678201,
+     "skin_at_y": 183.03169307756463,
+     "core_max": 14.234034413043242,
+     "tip_deflection": 0.9952210568824347,
+     "skin_blade_max": 34.55769354072253,
+     "skin_blade_at_y": 185.05838198498748
+    }
+   },
+   "LC2": {
+    "M_top_Nm": 116.5,
+    "heel_force_N": 1189,
+    "walls_below_solid": {
+     "y": 44.0,
+     "M_Nm": 35.7,
+     "stress": 23.3,
+     "rf": 1.07
+    },
+    "top_of_hand": {
+     "y": 112.0,
+     "M_Nm": 116.5,
+     "stress": 27.3,
+     "rf": 0.92
+    },
+    "collar": {
+     "y": 129.0,
+     "M_Nm": 108.0,
+     "stress": 27.2,
+     "rf": 0.92
+    },
+    "prongs_first_10mm": {
+     "y": 139.0,
+     "M_Nm": 103.0,
+     "stress": 27.8,
+     "rf": 0.9
+    },
+    "at_bolts": [
+     {
+      "y": 144.0,
+      "prong_share": 0.37,
+      "stress": 13.8,
+      "rf": 1.81,
+      "carbon_skin_at_hole": 446,
+      "rf_carbon": 1.34
+     },
+     {
+      "y": 156.0,
+      "prong_share": 0.24,
+      "stress": 8.5,
+      "rf": 2.96,
+      "carbon_skin_at_hole": 262,
+      "rf_carbon": 2.29
+     }
+    ],
+    "bond": {
+     "tau_avg": 6.58,
+     "rf": 1.22
+    },
+    "bolts_alone_rf": 0.37,
+    "carbon_at_prong_tips": {
+     "y": 175.0,
+     "M_Nm": 85.0,
+     "skin": 81,
+     "rf_skin": 6.18,
+     "core": 22.4,
+     "rf_core": 5.35
+    },
+    "blade_beyond_socket": {
+     "skin_max": 71.48765686702947,
+     "skin_at_y": 183.08173477898248,
+     "core_max": 28.100494051505297,
+     "tip_deflection": 2.9925692580052377,
+     "skin_blade_max": 69.1315947659125,
+     "skin_blade_at_y": 185.06672226855713
+    }
+   }
+  },
+  "materials_LC2": [
+   {
+    "case": "PETG, butt down (as specified)",
+    "allow": 25.0,
+    "rf_500N": 0.9,
+    "rf_340N": 1.32
+   },
+   {
+    "case": "PLA, butt down",
+    "allow": 25.0,
+    "rf_500N": 0.9,
+    "rf_340N": 1.32
+   },
+   {
+    "case": "PA-CF, butt down",
+    "allow": 35.0,
+    "rf_500N": 1.26,
+    "rf_340N": 1.85
+   },
+   {
+    "case": "PETG, printed on its side",
+    "allow": 45.0,
+    "rf_500N": 1.62,
+    "rf_340N": 2.38
+   }
+  ],
+  "solid_print_needed": {
+   "walls_only_top_of_hand_rf": 0.34
+  }
  }
 }

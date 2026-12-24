@@ -38,20 +38,14 @@ def model_path(o: Outline) -> str:
 
 
 def inset_polyline(o: Outline, dist: float, y_min: float) -> str:
-    """Polyline offset `dist` mm inside the outline, kept only where y > y_min (blade)."""
-    ring = o.polyline(1.0)
-    n = len(ring)
-    pts = []
-    for i in range(n):
-        (x0, y0), (x1, y1), (x2, y2) = ring[i - 1], ring[i], ring[(i + 1) % n]
-        nx1, ny1 = -(y1 - y0), x1 - x0                 # inward normal of a CCW loop
-        nx2, ny2 = -(y2 - y1), x2 - x1
-        l1, l2 = math.hypot(nx1, ny1) or 1, math.hypot(nx2, ny2) or 1
-        nx, ny = nx1 / l1 + nx2 / l2, ny1 / l1 + ny2 / l2
-        ln = math.hypot(nx, ny) or 1
-        pts.append((x1 + dist * nx / ln, y1 + dist * ny / ln))
-    # rotate so the open run starts in the handle, then keep the blade part
-    start = min(range(n), key=lambda i: (ring[i][1], ring[i][0]))
+    """Line `dist` mm inside the outline (a true offset, so the blade's narrow end at the split line does not fold
+    over), kept only where y > y_min: one open run over the blade, its ends under the handle's prongs."""
+    from shapely.geometry import Polygon
+    inner = Polygon(o.polyline(1.0)).buffer(-dist, join_style="round", quad_segs=8)
+    if inner.geom_type != "Polygon":
+        inner = max(inner.geoms, key=lambda g: g.area)
+    pts = list(inner.exterior.coords)[:-1]
+    start = min(range(len(pts)), key=lambda i: (pts[i][1], pts[i][0]))   # the run starts at the bottom: cut there
     pts = pts[start:] + pts[:start]
     keep = [p for p in pts if p[1] > y_min]
     return " ".join(f"{f(x)},{f(y)}" for x, y in keep)
@@ -112,9 +106,9 @@ def face_art(o: Outline, key: str, theme: dict) -> str:
   <rect x="{f(-a - 5)}" y="-5" width="{f(2 * a + 10)}" height="{f(L + 10)}" fill="url(#carbon-{key})"/>
   <rect x="{f(-a - 5)}" y="-5" width="{f(2 * a + 10)}" height="{f(L + 10)}" fill="url(#sheen-{key})"/>
   <g clip-path="url(#blade-{key})">
-    <polyline points="{inset_polyline(o, 11.0, t + 6)}" fill="none" stroke="{theme['accent']}" stroke-width="1.4"
+    <polyline points="{inset_polyline(o, 11.0, t + 20)}" fill="none" stroke="{theme['accent']}" stroke-width="1.4"
               stroke-linejoin="round" opacity="0.95"/>
-    <polyline points="{inset_polyline(o, 14.0, t + 9)}" fill="none" stroke="{theme['accent']}" stroke-width="0.5"
+    <polyline points="{inset_polyline(o, 14.0, t + 20)}" fill="none" stroke="{theme['accent']}" stroke-width="0.5"
               stroke-linejoin="round" opacity="0.55"/>
     <path d="{path}" fill="none" stroke="#0d0e10" stroke-width="9"/>
     <path d="{path}" fill="none" stroke="#3a3d42" stroke-width="2.2" stroke-opacity="0.9"/>
@@ -212,7 +206,7 @@ def board(outlines: list[Outline]) -> tuple[str, float, float]:
             f'<text x="70" y="78" font-family="{SANS}" font-size="38" font-weight="700" fill="#1c1d20">'
             'Pickleball paddle designs</text>',
             f'<text x="70" y="112" font-family="{SANS}" font-size="19" fill="#5d6066">'
-            'Elongated &amp; Hybrid  ·  39 cm overall  ·  26 cm blade + 13 cm handle  ·  3 cm handle  '
+            'Elongated &amp; Hybrid  ·  39 cm overall  ·  26 cm carbon blade + 13 cm printed handle  '
             f'·  {outlines[0].spec.thickness / 10:g} cm thick</text>']
     slots = [(330.0, 650.0), (1230.0, 1550.0)]
     captions = {
@@ -237,7 +231,7 @@ def board(outlines: list[Outline]) -> tuple[str, float, float]:
                     f'<text x="{f(fx + 86)}" y="{f(hb - 6)}" font-family="{SANS}" font-size="13" fill="#6b6e74">'
                     f'blade {fmt(sp.blade_length)}</text>'
                     f'<text x="{f(fx + 86)}" y="{f(hb + 17)}" font-family="{SANS}" font-size="13" fill="#6b6e74">'
-                    f'handle {fmt(sp.handle_length)} × {fmt(sp.handle_width)}</text>')
+                    f'printed handle {fmt(sp.handle_length)}</text>')
         cy = top + sp.length * s + 66
         c1, c2 = captions[key]
         body.append(
@@ -247,7 +241,8 @@ def board(outlines: list[Outline]) -> tuple[str, float, float]:
             f'<text x="{f(fx - 166)}" y="{f(cy + 28)}" font-family="{SANS}" font-size="17" fill="#45484e">'
             f'{fmt(sp.length)} × {fmt(sp.width)} × {fmt(sp.thickness)} mm  ·  {c1}</text>'
             f'<text x="{f(fx - 166)}" y="{f(cy + 52)}" font-family="{SANS}" font-size="17" fill="#45484e">'
-            f'{c2}  ·  face {o.area / 100:.0f} cm²</text>')
+            f'{c2}  ·  carbon blade {o.area / 100:.0f} cm²'
+            f'</text>')
     svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{f(W)}" height="{f(H)}" viewBox="0 0 {f(W)} {f(H)}">'
            f'<defs>{"".join(defs)}</defs>{"".join(body)}</svg>')
     return svg, W, H
