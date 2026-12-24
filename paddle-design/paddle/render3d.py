@@ -227,7 +227,7 @@ def shot_scene(shot: str, meshes: dict, cut: dict, moulds: dict | None = None) -
         from .mould import BOTTOM, MOULD, TOP
         ps = [dict(name=n, mesh=moulds[n], material="mould", offset=(0, 0, 0), smooth_angle=28)
               for n in ("mould_top", "mould_main", "mould_bottom")]
-        ps += [dict(name="rib_top", mesh=meshes[TOP]["rib_core"], material=f"core_{TOP}",
+        ps += [dict(name="rib_top", mesh=moulds["rib_top"], material=f"core_{TOP}",
                     offset=(0, 0, MOULD.face + MOULD.shift + MOULD_LIFT), smooth_angle=28),
                dict(name="rib_bottom", mesh=moulds["rib_bottom"], material=f"core_{BOTTOM}",
                     offset=(0, 0, MOULD_LIFT), smooth_angle=28)]
@@ -263,7 +263,9 @@ def render_all(outlines: list[Outline], out: Path, resolution=(1920, 1200), samp
                                 PartDef("mould_main", print_pose(main_p, "main"), "pla", (0, 0, 0)),
                                 PartDef("mould_bottom", Pos(g, 0, 0) * print_pose(bottom_p, "bottom"), "pla", (0, 0, 0)),
                                 PartDef("rib_bottom", Pos(g, 0, f + c) * place(rib_core(by_key[BOTTOM], with_hole=False),
-                                                                               False), "core", (0, 0, 0))],
+                                                                               False), "core", (0, 0, 0)),
+                                # as moulded: the bolt holes are drilled at assembly
+                                PartDef("rib_top", rib_core(by_key[TOP], with_hole=False), "core", (0, 0, 0))],
                                work / "mesh", "stack_mould")
     done = []
     for shot in shots:

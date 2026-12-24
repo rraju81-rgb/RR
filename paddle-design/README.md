@@ -637,4 +637,5 @@ and exactly the specified size, and the specified thickness matches the lay-up.
   interface drawing. The mould plates shrink to 244 × 304 mm with 14 bolts and fit a 360 mm bed; the
   CNC programs (fixturing from the plate outline), the simulation and the hand check (the printed
   handle and its joint) are updated. (An interim version of REV N had a 90 mm carbon tang inside the
-  handle instead of the socket.) 513 / 493 g.
+  handle instead of the socket.) 513 / 493 g. The renders now keep sharp edges sharp in Blender 4.1+
+  (auto smooth was dropped there, so every face had been smoothed across its edges).

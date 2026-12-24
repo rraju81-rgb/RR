@@ -153,11 +153,14 @@ def import_obj(path):
 
 
 def smooth(ob, angle):
+    """Smooth shading that keeps edges sharper than `angle` crisp (the meshes come without normals)."""
     me = ob.data
     me.polygons.foreach_set("use_smooth", [True] * len(me.polygons))
-    if hasattr(me, "use_auto_smooth"):
+    if hasattr(me, "use_auto_smooth"):               # Blender < 4.1
         me.use_auto_smooth = True
         me.auto_smooth_angle = math.radians(angle)
+    else:                                            # 4.1+ dropped auto smooth: mark the sharp edges instead
+        me.set_sharp_from_angle(angle=math.radians(angle))
     me.update()
 
 
