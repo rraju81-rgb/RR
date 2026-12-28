@@ -113,7 +113,7 @@ class PaddleSpec:
     handle_length: float = 130.0    # the printed handle, butt to the split line: the end of the straight 30 mm
                                     # section, where the carbon blade's throat starts
     handle_width: float = 30.0      # width of the blade's end at the split line, where the R15 throat fillets start
-    thickness: float = 10.6         # = Construction.thickness: 0.3 + 10 + 0.3 (checked)
+    thickness: float = 16.0         # = Construction.thickness: 3 + 10 + 3 (checked)
     body_from: float = 130.0        # the carbon body (skins + rib support) starts here: at the split line, so the
                                     # carbon is only the 26 cm blade and the handle is fully printed
     head: str = "square"            # "square" (corner radii) or "dome"
@@ -138,7 +138,7 @@ class PaddleSpec:
 @dataclass(frozen=True)
 class Construction:
     """Sandwich lay-up and wave-rib core shared by both paddles (mm)."""
-    face_t: float = 0.3          # carbon-fibre face sheet, top and bottom (identical parts)
+    face_t: float = 3.0          # carbon-fibre face sheet, top and bottom (identical parts)
     core_t: float = 10.0         # rib core height between the face sheets
     frame_w: float = 10.0        # closed perimeter frame of the rib core (covers the whole side)
     rib_pitch: float = 21.2      # wave length (crest to crest) across the width: 8 waves inside the

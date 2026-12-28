@@ -238,7 +238,7 @@ def _hand_check() -> dict | None:
     from pathlib import Path
     f = Path(__file__).resolve().parent.parent / "analysis" / "hand_check.json"
     try:
-        return json.loads(f.read_text()).get("REV_N_printed_handle")
+        return json.loads(f.read_text()).get("printed_handle")
     except (OSError, ValueError):
         return None
 

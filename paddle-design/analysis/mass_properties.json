@@ -3,15 +3,15 @@
   "design": "06_carbon_matrix",
   "name": "CARBON MATRIX",
   "material": "PETG 1.27 g/cm3, solid from y = 45, below it 1.8 mm walls + 25% gyroid",
-  "printed_g": 160.4,
-  "solid_g": 196.8,
-  "volume_cm3": 154.98
+  "printed_g": 151.2,
+  "solid_g": 187.6,
+  "volume_cm3": 147.74
  },
  "elongated": {
   "parts": {
    "face_sheet_top": {
-    "volume_cm3": 13.59,
-    "mass_g": 21.06,
+    "volume_cm3": 135.77,
+    "mass_g": 210.45,
     "watertight": true
    },
    "rib_core": {
@@ -20,8 +20,8 @@
     "watertight": true
    },
    "face_sheet_bottom": {
-    "volume_cm3": 13.59,
-    "mass_g": 21.06,
+    "volume_cm3": 135.77,
+    "mass_g": 210.45,
     "watertight": true
    },
    "screw_M4x25_DIN912": {
@@ -35,20 +35,20 @@
     "watertight": true
    },
    "handle": {
-    "volume_cm3": 155.13,
-    "mass_g": 160.56,
+    "volume_cm3": 147.98,
+    "mass_g": 151.45,
     "watertight": true
    }
   },
-  "mass_g": 512.6,
-  "balance_mm": 201.8,
-  "swing_weight_kgcm2": 115.5
+  "mass_g": 882.3,
+  "balance_mm": 232.3,
+  "swing_weight_kgcm2": 243.5
  },
  "hybrid": {
   "parts": {
    "face_sheet_top": {
-    "volume_cm3": 12.64,
-    "mass_g": 19.59,
+    "volume_cm3": 126.29,
+    "mass_g": 195.75,
     "watertight": true
    },
    "rib_core": {
@@ -57,8 +57,8 @@
     "watertight": true
    },
    "face_sheet_bottom": {
-    "volume_cm3": 12.64,
-    "mass_g": 19.59,
+    "volume_cm3": 126.29,
+    "mass_g": 195.75,
     "watertight": true
    },
    "screw_M4x25_DIN912": {
@@ -72,13 +72,13 @@
     "watertight": true
    },
    "handle": {
-    "volume_cm3": 155.13,
-    "mass_g": 160.56,
+    "volume_cm3": 147.98,
+    "mass_g": 151.45,
     "watertight": true
    }
   },
-  "mass_g": 493.4,
-  "balance_mm": 196.8,
-  "swing_weight_kgcm2": 104.3
+  "mass_g": 836.6,
+  "balance_mm": 227.2,
+  "swing_weight_kgcm2": 218.3
  }
 }

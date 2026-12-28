@@ -20,7 +20,7 @@ from .grip import SOCKET_Y
 from .pictorial import ISOMETRIC, project
 from .svgkit import Doc, View, f, fmt, frame_iso, hatch_pattern, projection_symbol_first_angle
 
-ISSUE = {"rev": "N", "date": "2026-12-24", "drawn": "Claude Code", "status": "ISSUED FOR REVIEW"}
+ISSUE = {"rev": "P", "date": "2026-12-24", "drawn": "Claude Code", "status": "ISSUED FOR REVIEW"}
 SHEETS = 3                                  # sheets per paddle drawing (mould: PB-MO-003, CNC: PB-MO-004/005)
 USAP_SUM, USAP_LEN = 609.6, 431.8          # 24 in (length + width), 17 in (length)
 GREY = "#555"
@@ -179,7 +179,7 @@ def strength_note() -> str:
     from pathlib import Path
     try:
         hc = json.loads((Path(__file__).resolve().parent.parent / "analysis" / "hand_check.json").read_text())
-        r = hc["REV_N_printed_handle"]
+        r = hc["printed_handle"]
         l2, l1 = r["loads"]["LC2"], r["loads"]["LC1"]
         w2, w1 = min(l2[k]["rf"] for k in r["sections"]), min(l1[k]["rf"] for k in r["sections"])
     except (OSError, ValueError, KeyError):

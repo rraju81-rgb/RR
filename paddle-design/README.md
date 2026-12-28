@@ -1,9 +1,9 @@
-# Pickleball paddle designs – Elongated & Hybrid (REV N)
+# Pickleball paddle designs – Elongated & Hybrid (REV P)
 
 Two 39 cm paddles traced from your hand-made templates and sketches, now split at the throat as you
 marked: a **26 cm carbon blade** and a **13 cm 3-D printed handle**. The blade is a carbon-fibre /
-wave-rib sandwich: two 0.3 mm carbon skins bonded to a 10 mm rib support, with a 10 mm frame and a
-square-wave rib, 8 waves across the blade. The rib support is moulded in carbon fibre in one piece.
+wave-rib sandwich, 16 mm thick: two 3 mm carbon skins bonded to a 10 mm rib support, with a 10 mm
+frame and a square-wave rib, 8 waves across the blade. The rib support is moulded in carbon fibre in one piece.
 The carbon ends at the split line, so there is none in the handle. The printed handle is your rev-8
 grip surface, filled solid. Its top is a socket: two prongs grip the blade's throat on both faces
 for 45 mm above the split line, bonded on and held by two M4 bolts.
@@ -25,13 +25,16 @@ teeth that interlock, with chamfered edges so the plates slide together. The rep
 ![3D render](output/render/paddles_3d_hero.png)
 
 > **Before you build: two open issues.**
-> - **Weight.** The paddle comes to 513 g with the printed handle (Elongated). Most paddles
->   weigh 210–240 g. The moulded carbon rib support is 301 g of it, and the solid printed handle
->   161 g. See [Weight](#weight).
-> - **Strength.** The carbon blade, the bond and the bolts pass the 500 N design hit. The printed
->   handle is the weak link: reserve factor 0.90 on a 500 N tip hit, from the top of the hand to
->   where the prongs leave the collar. It passes a 500 N sweet-spot hit (1.39) and a realistic
->   340 N tip hit (1.32). Printed in PA-CF it reaches 1.26 at 500 N. See [Strength](#strength).
+> - **Weight.** The paddle comes to 882 g with the printed handle (Elongated; Hybrid 837 g).
+>   Most paddles weigh 210–240 g. The two 3 mm carbon skins are 421 g of it, the moulded rib
+>   support 301 g and the solid printed handle 151 g. The swing weight is about twice a normal
+>   paddle's. See [Weight](#weight).
+> - **Strength.** The carbon blade, the bond and the bolts pass the 500 N design hit, the carbon
+>   by a wide margin. The printed handle is the weak link: its prongs are 6.7 mm thick now that the
+>   blade is 16 mm, and where they leave the collar they reach a reserve factor of 0.76 on a 500 N
+>   tip hit (0.92 at the top of the hand). The handle passes a 500 N sweet-spot hit (1.24) and a
+>   realistic 340 N tip hit (1.12). Printed in PA-CF it reaches 1.06 at 500 N. See
+>   [Strength](#strength).
 >
 > Every file here is parametric, so a different lay-up, socket or handle surface is a quick
 > rebuild.
@@ -44,12 +47,12 @@ teeth that interlock, with chamfered edges so the plates slide together. The rep
 | Blade, carbon (split line to tip) | 260 mm: skins and rib support, nothing else | same |
 | Handle, 3-D printed (butt to split line) | 130 mm, 37 × 31 mm, PETG with your rev-8 CARBON MATRIX surface (any of the ten fits). Its two prongs grip the blade's throat up to y = 175 mm, bonded and held by 2 × DIN 912 M4 × 25 with nuts. See [Printed handle](#printed-handle) | same |
 | Blade width | **200 mm** | **190 mm** |
-| Thickness | **10.6 mm: 0.3 mm carbon + 10 mm wave-rib core + 0.3 mm carbon**. The mould sets the core height | same |
+| Thickness | **16 mm: 3 mm carbon + 10 mm wave-rib core + 3 mm carbon**. The mould sets the core height | same |
 | Head shape | Square head, **R48** tip corners | Domed head, **R150** crown + **R30** shoulders (dome rise 49.1 mm) |
 | Blade → handle | R25 shoulder → 30° straight taper → R15 throat fillets, which end at the split line in the blade's 30 mm wide end | same |
 | Straight sides | y = 202.2 … 342.0 mm from the butt | y = 199.3 … 340.9 mm from the butt |
 | Carbon profile area | 453 cm² | 422 cm² |
-| Mass (3D model) | 513 g, balance point 202 mm from the butt | 493 g, 197 mm |
+| Mass (3D model) | 882 g, balance point 232 mm from the butt, swing weight 244 kg·cm² | 837 g, 227 mm, 218 kg·cm² |
 | USA Pickleball L + W ≤ 609.6 mm (24 in) | 590 mm ✔ (19.6 mm margin) | 580 mm ✔ (29.6 mm margin) |
 | USA Pickleball L ≤ 431.8 mm (17 in) | 390 mm ✔ | 390 mm ✔ |
 
@@ -67,11 +70,12 @@ towards the USA Pickleball limits, so keep it within the margins above.
   there is 30 mm wide. Below the split line the handle is all printed. The handle's socket grips the
   throat on both faces from the split line up to y = 175 mm, so the join sits on the throat, which
   widens fast, rather than on a narrow neck.
-- **Skins.** Two identical 0.3 mm woven carbon/epoxy skins, cut to the blade profile
-  (`*_profile.dxf`, template sheet 2). They are bonded to the moulded rib support:
+- **Skins.** Two identical 3 mm woven carbon/epoxy skins (cured plate), cut to the blade profile
+  (`*_profile.dxf`, template sheet 2) by CNC router or waterjet. They are bonded to the moulded
+  rib support:
   1. Abrade (P120) and degrease both faces.
   2. Bond with epoxy, pressing flat between platens or in a vacuum bag.
-  3. Trim flush with the core edge.
+  3. Sand the edges flush with the core and round the outer edges R0.8.
 - **Rib support (the core), 10 mm, carbon fibre / epoxy moulded in one piece** in the stack mould
   (sheet 3 of each drawing; mould PB-MO-003):
   - A closed 10 mm perimeter frame covers the whole side, as marked on your sketch.
@@ -278,8 +282,8 @@ holes are drilled at assembly), lying flat in its print orientation (z = 0 … 1
 It is a single closed body.
 Uses:
 - print it in PLA to check that the mould closes;
-- print it in PA-CF as a printed alternative to the moulded part. With 0.3 mm skins that is the
-  REV D build, which fails the strength check (see [Strength](#strength)).
+- print it in PA-CF as a printed alternative to the moulded part. That hasn't been checked with
+  the 3 mm skins; with 0.3 mm skins it was the REV D build, which failed the strength check.
 
 | File | Size (mm) | Mass, PA-CF (PETG / PLA) | Printer bed |
 |---|---|---|---|
@@ -298,30 +302,34 @@ layers and no supports. The checks (closed mesh, bodies, volume, bed fit) are in
 | – solid throat zone, y = 130 … 175 | 55 g |
 | – 10 mm frame | 90 g |
 | – square-wave webs, lands and ramps | 156 g |
-| Skins, 2 × 0.3 mm | 42 g |
-| Printed handle (CARBON MATRIX surface, PETG, solid from y = 45; below that 1.8 mm walls + 25 % gyroid) | 161 g |
+| Skins, 2 × 3 mm woven carbon/epoxy (1.55 g/cm³) | **421 g** |
+| Printed handle (CARBON MATRIX surface, PETG, solid from y = 45; below that 1.8 mm walls + 25 % gyroid) | 151 g |
 | 2 × M4 screws + 2 nuts | 9 g |
-| **Paddle** | **513 g** (Hybrid 493 g) |
+| **Paddle** | **882 g** (Hybrid 837 g) |
 
-Against the tang version of REV N (442 g) the carbon is 20 g lighter, since it now ends at the split
-line. The handle, though, has to print solid to carry the hit: 161 g instead of 77 g.
+Against REV N (0.3 mm skins, 513 g) the skins add 379 g; the handle is 9 g lighter, because its slot
+is wider. The extra weight is all in the blade, so the balance point moves 30 mm towards the tip
+(232 mm from the butt) and the swing weight about a pivot 100 mm from the butt doubles: 244 kg·cm²
+against 116 (Hybrid 218 against 104). A normal paddle is about 100–130 kg·cm².
 
-Most paddles weigh 210–240 g. The moulded core is heavy because its webs, lands, frame and throat
-are solid carbon, and the handle is solid plastic. Here is what each change does (Elongated, same
-hand check; strength in the next section):
+Most paddles weigh 210–240 g; the two 3 mm skins alone weigh nearly twice that. Here is what each
+change does (Elongated, same hand check; strength in the next section):
 
-| Change | Rib support | Paddle | Strength |
-|---|---|---|---|
-| As built: 0.3 skins, webs 1.6 | 301 g | 513 g | blade, bond and bolts pass; the printed handle is RF 0.90 on a 500 N tip hit |
-| 0.3 skins, webs 1.0 | 248 g | 460 g | blade passes, buckling only just (RF 1.00); handle as above |
-| 0.6 mm skins, webs 1.6 | 301 g | 555 g | carbon passes; handle as above |
-| 0.6 mm skins, webs 1.0 | 248 g | 502 g | carbon passes; handle as above |
+| Change | Thickness | Skins + rib support | Paddle | Strength at 500 N |
+|---|---|---|---|---|
+| **As built: 3 mm skins, webs 1.6** | 16 mm | 421 + 301 g | **882 g** | carbon passes by far; printed handle RF 0.76 on a tip hit |
+| 3 mm skins, webs 1.0 | 16 mm | 421 + 248 g | 829 g | the same |
+| 2 mm skins | 14 mm | 281 + 301 g | 745 g | carbon passes by far; handle RF 0.82 |
+| 1 mm skins | 12 mm | 140 + 301 g | 608 g | carbon passes (RF 14 under the ball); handle RF 0.87 |
+| 0.6 mm skins | 11.2 mm | 84 + 301 g | 553 g | carbon passes (RF 5.1 under the ball); handle RF 0.89 |
+| 0.3 mm skins (REV N) | 10.6 mm | 42 + 301 g | 513 g | blade passes (RF 1.32 under the ball); handle RF 0.90 |
 
-A 1.0 mm web is hard to fill with chopped fibre; woven fabric draped in the mould (4–5 plies) suits
-it better. Getting down to a normal paddle weight takes more than parameter changes: the frame and
-the throat zone alone weigh 145 g, and the handle 161 g. Options:
+The skins are the quickest saving, and they leave the mould as it is. A 1.0 mm web is hard to fill
+with chopped fibre; woven fabric draped in the mould (4–5 plies) suits it better, and the mould's
+tooth gaps change with it. Below that, the frame and the throat zone weigh 145 g and the handle
+151 g. Other options:
 - a narrower frame;
-- a handle printed on its side, so its layers run along it (RF 1.62 solid at 500 N). That margin
+- a handle printed on its side, so its layers run along it (RF 1.37 solid at 500 N). That margin
   could pay for some infill, but this hasn't been checked;
 - a stronger plastic for the handle (PA-CF).
 
@@ -342,24 +350,25 @@ How the handle is made from the grip:
 - its slit top is replaced by a smooth collar from y = 114 mm to the split line, y = 130 mm: the grip's
   section at y = 100 mm, slightly inset, carried straight up;
 - above the split line the collar carries on as two prongs to y = 175 mm, one on each face of the
-  blade. Each prong is 9.4 mm thick and tapers over its last 15 mm to 1.5 mm at the tip, with R8 corners;
-- the slot between the prongs is 11.0 mm: the blade (10.6 mm) plus a 0.2 mm bond line each face. In
+  blade. Each prong is 6.7 mm thick and tapers over its last 15 mm to 1.5 mm at the tip, with R8 corners;
+- the slot between the prongs is 16.4 mm: the blade (16 mm) plus a 0.2 mm bond line each face. In
   plan it follows the blade outline plus 0.2 mm, so from y = 130 to 139 mm, where the collar is wider
   than the throat, the handle also wraps the throat's edges. The slot floor is at y = 129.5 mm, which
   leaves a 0.5 mm gap under the blade's end, with R1 fillets in its corners;
 - two bolt holes at y = 144 and 156 mm: Ø4.3 through, with a Ø7.5 × 4.5 counterbore on the front face
-  for the screw head and a 7.2 AF × 4.5 hex pocket on the back face for the nut.
+  for the screw head and a 7.2 AF × 4.5 hex pocket on the back face for the nut. Each leaves 2.2 mm
+  of prong under the head or the nut.
 
 **Print it** butt down with no supports, in PETG, at 100 % infill from y = 45 mm up (a height-range
-modifier in the slicer); below that, 1.8 mm walls and 25 % gyroid are enough. That is about 161 g
-(197 g fully solid). The strength check needs the solid print: with walls only, the top of the hand
+modifier in the slicer); below that, 1.8 mm walls and 25 % gyroid are enough. That is about 151 g
+(188 g fully solid). The strength check needs the solid print: with walls only, the top of the hand
 is RF 0.34. PETG is tougher than PLA under impact; PA-CF is stronger still.
 
 | File | What it is |
 |---|---|
 | `output/handle/06_carbon_matrix_handle.stl` | the handle with the CARBON MATRIX surface, print orientation (the 3-D model uses this one) |
 | `output/handle/01_vortex_grip_handle.stl` | the same with the VORTEX GRIP surface |
-| `output/handle/fit_test_slot.stl` | three blocks on one base, each with a 12 mm deep slot through it: 10.6 mm + 0.1 / 0.2 / 0.3 mm each face (1, 2 and 3 dimples) |
+| `output/handle/fit_test_slot.stl` | three blocks on one base, each with a 12 mm deep slot through it: 16 mm + 0.1 / 0.2 / 0.3 mm each face (1, 2 and 3 dimples) |
 | `python tools/export_cad.py --all-handles` | every one of the ten surfaces (the grip branch must be fetched) |
 
 **Assembly**
@@ -372,14 +381,15 @@ is RF 0.34. PETG is tougher than PLA under impact; PA-CF is stronger still.
 4. Fit the two DIN 912 M4 × 25 screws, with the DIN 934 nuts in their hex pockets and a medium
    threadlocker, snug (about 0.6 N·m). Wipe off the squeeze-out and cure for 24 h.
 
-The old rev-8 slot problem (a 16.0 mm slot on a 10.6 mm handle) is gone: the handle is made from the
-grip's outside, so the grips don't need regenerating.
+The rev-8 grips' own slot (16.0 mm) plays no part: the handle is made from the grip's outside and
+the slot is filled, so the grips don't need regenerating.
 
 ## Strength
 
-The CalculiX model meshes the skins as solid tetrahedra, and that doesn't work for a 0.3 mm skin.
-So the thin-skin lay-ups are checked by hand (`python tools/hand_check.py` →
-`analysis/hand_check.json`). The method has three parts:
+The lay-ups since REV D are checked by hand (`python tools/hand_check.py` →
+`analysis/hand_check.json`). The CalculiX model meshes the skins as solid tetrahedra, which doesn't
+work for a 0.3 mm skin, and it models REV C's paddle, with carbon down to the butt and no printed
+handle. The method has three parts:
 1. The paddle is treated as a cantilever from the grip clamp, with skins and core section by section.
 2. The skin between two bond lands is treated as a clamped strip under the ball's contact pressure,
    including membrane stretching.
@@ -387,81 +397,85 @@ So the thin-skin lay-ups are checked by hand (`python tools/hand_check.py` →
 
 The same method run on REV C (4 / 8 / 4) is compared with REV C's FEA results. Skin stress is scaled
 by the FEA/beam ratio (×1.42) and deflection by ×1.66. Core stress is quoted as plain beam bending.
+REV C is 16 mm thick too, with 4 mm skins, so the calibration case is close to REV P.
 
 The moulded core is taken as chopped carbon/epoxy with E = 25 GPa and a 120 MPa bending
 allowable. That is conservative for a hand-packed part with some voids; pressed SMC-grade parts
 reach 35–40 GPa and about 250 MPa.
 
-| 500 N ball impact | REV C 4 / 8 / 4 (FEA) | REV G–J: sine wave λ22 | **REV M/N: square wave λ21.2, chamfered** | Allowable |
+| 500 N ball impact | REV C 4 / 8 / 4 (FEA) | REV N: 0.3 / 10 / 0.3 | **REV P: 3 / 10 / 3** | Allowable |
 |---|---|---|---|---|
-| Skin stress in the carbon handle just above the hand, tip hit (REV M; REV N has no carbon there) | 141 MPa (RF 3.6) | 556 MPa (RF 0.90) | **556 MPa (RF 0.90)** | 500 MPa (compression) |
-| Same, sweet-spot hit | – | 359 MPa (RF 1.39) | **359 MPa (RF 1.39)** | 500 MPa |
-| Core bending stress there, tip hit | 17.5 MPa (local peak) | 154 MPa (RF 0.78) | **154 MPa (RF 0.78)** | 120 MPa moulded |
-| Same, sweet-spot hit | – | 99 MPa (RF 1.21) | **99 MPa (RF 1.21)** | 120 MPa |
-| Unsupported skin between two lands | 13.8 mm | 17.0 mm | **10.2 mm** | – |
-| Skin between two lands, under the ball | ≈ 4 MPa | 674 MPa (RF 0.74) | **378 MPa (RF 1.32)** | 500 MPa |
-| Skin buckling between lands (blade), tip hit | not critical | 163 MPa vs 62 MPa critical (RF 0.38) | **136 MPa vs 170 MPa (RF 1.25)** | – |
-| Same, sweet-spot hit | – | 93 MPa (RF 0.66) | **77 MPa (RF 2.20)** | – |
-| Tip deflection, tip hit | 3.85 mm | ≈ 28 mm | **≈ 26 mm** | – |
+| Skin stress in a carbon handle just above the hand, tip hit (REV M had one; REV N and P have no carbon there) | 141 MPa (RF 3.6) | 556 MPa (RF 0.90) | **145 MPa (RF 3.44)** | 500 MPa (compression) |
+| Same, sweet-spot hit | – | 359 MPa (RF 1.39) | **94 MPa (RF 5.34)** | 500 MPa |
+| Core bending stress there, tip hit | 17.5 MPa (local peak) | 154 MPa (RF 0.78) | **27 MPa (RF 4.50)** | 120 MPa moulded |
+| Same, sweet-spot hit | – | 99 MPa (RF 1.21) | **17 MPa (RF 6.98)** | 120 MPa |
+| Unsupported skin between two lands | 13.8 mm | 10.2 mm | **10.2 mm** | – |
+| Skin between two lands, under the ball | ≈ 4 MPa | 378 MPa (RF 1.32) | **4 MPa (RF 129)** | 500 MPa |
+| Skin buckling between lands (over the flutes, y ≥ 185), tip hit | not critical | 69 MPa vs 170 MPa critical (RF 2.46) | **12 MPa vs 16 980 MPa: not critical** | – |
+| Same, sweet-spot hit | – | 35 MPa (RF 4.92) | **6 MPa: not critical** | – |
+| Tip deflection, tip hit (in brackets: with the printed handle) | 3.85 mm | ≈ 25 mm (≈ 18 mm) | **≈ 4 mm (≈ 9 mm)** | – |
 
-The blade is the `REV_K` entry of `analysis/hand_check.json` (the square wave of REV K, with the REV M
-chamfers), computed with REV M's carbon running down through the handle; the printed handle is the
-`REV_N_printed_handle` entry. REV D (printed PA-CF core), REV E (11 waves) and REV F are there too, for
-reference. All are 0.3 / 10 / 0.3 with the moulded core except REV C and D.
+The blade is the `REV_P` entry of `analysis/hand_check.json`; `REV_K` is the same square wave with
+0.3 mm skins, REV N's blade. Both are computed as if the carbon ran down through the handle, as REV M's
+did; the printed handle is the `printed_handle` entry. REV D (printed PA-CF core), REV E (11 waves),
+REV F and REV G are there too, for reference: all 0.3 / 10 / 0.3, with the moulded core except REV C
+and D. The buckling check covers the skin over the flutes, which start at y = 185 mm above the solid
+throat. (REV N's README quoted RF 1.25 there, REV M's figure from before the throat ran to 175 mm.)
 
 What this means:
 
-1. **The blade.** The square wave's lands are 21.2 mm apart and 11.0 mm wide, so 10.2 mm of
-   0.3 mm skin is unsupported (17 mm with the sine wave). The skin passes under the ball (RF 1.32)
-   and against buckling (RF 1.25 on a tip hit), and the paddle is a little stiffer. The REV M
-   chamfers take 0.5 mm off each edge of every land, which costs some margin (it was RF 1.58 and
-   1.54 with square bends) but the blade still passes.
+1. **The blade.** The square wave's lands are 21.2 mm apart and 11.0 mm wide, so the skin spans
+   10.2 mm between them (17 mm with the sine wave of REV B–J). A 3 mm skin over that span is far
+   stronger than it needs to be: RF 129 under the ball, no buckling concern, and the carbon at
+   RF 3.4 or more everywhere. The blade is also about six times as stiff in bending as REV N's.
 2. **The handle zone.** REV M's 30 mm carbon handle failed a 500 N tip hit (skin RF 0.90, core
-   RF 0.78). REV N has no carbon there: the printed handle carries the hand's moment, and the carbon
-   starts inside the socket, where the prongs share the moment with it (next section). The printed
-   handle is about 1.5 times as stiff in bending as that carbon neck (EI 1.4 against
-   0.9 × 10⁸ N·mm²), so the deflection above is on the safe side.
-3. **At a realistic 340 N peak hit** (500 N includes a 1.5 safety factor) everything passes: the
-   skin between the lands RF 1.90, buckling 1.84, the printed handle 1.32.
+   RF 0.78). REV N and P have no carbon there: the printed handle carries the hand's moment, and the
+   carbon starts inside the socket, where the prongs share the moment with it (next section). With
+   3 mm skins a carbon neck would be about four times as stiff as the printed handle (EI 5.3 against
+   1.3–1.4 × 10⁸ N·mm²), so the real tip deflection is the bracketed figure, about 9 mm.
+3. **At a realistic 340 N peak hit** (500 N includes a 1.5 safety factor) everything passes; the
+   printed handle is the lowest, at RF 1.12.
 
-### The printed handle (REV N)
+### The printed handle
 
 The hand is modelled as two reactions at the ends of the grip band (y = 14 and 112 mm, as in the
 FEA). Inside the band the moment falls from the clamp moment at the top of the hand to zero at the
 heel. Below the split line the printed handle carries it alone, as a solid section (walls only below
 y = 45 mm). The handle prints butt down, so bending pulls the layers apart: the allowable is 25 MPa
 across the layers. In the socket the prongs and the blade share the moment in proportion to their
-stiffness, and the bond passes it from one to the other.
+stiffness, and the bond passes it from one to the other. The handle's outside is the grip's, so the
+thicker the blade, the thinner the prongs: 6.7 mm each on the 16 mm blade (9.4 mm on REV N's 10.6 mm).
 
 | 500 N ball impact | Tip hit (LC2) | Sweet spot (LC1) | Allowable |
 |---|---|---|---|
 | Handle, walls only, y = 44 (1.8 mm walls) | 23.3 MPa (RF 1.07) | 15.3 MPa (RF 1.64) | 25 MPa |
 | Handle at the top of the hand, y = 112 | 27.3 MPa (RF 0.92) | 17.9 MPa (RF 1.39) | 25 MPa |
 | Collar just below the split line, y = 129 | 27.2 MPa (RF 0.92) | 17.1 MPa (RF 1.46) | 25 MPa |
-| Prongs where they leave the collar, y = 139 (they carry it all until the bond takes over) | 27.8 MPa (RF 0.90) | 17.0 MPa (RF 1.47) | 25 MPa |
-| Prongs at the bolt holes, y = 144 / 156 (37 % / 24 % of the moment) | RF 1.81 / 2.96 | RF 3.01 / 5.13 | 25 MPa |
-| Carbon skin at the bolt holes, y = 144 / 156 (net section, Kt 3) | 446 MPa (RF 1.34) / 262 MPa (RF 2.29) | RF 2.23 / 3.98 | 600 MPa (tension) |
-| Bond, 30.8 cm² on both faces of the throat, average shear | 6.58 MPa (RF 1.22) | 4.13 MPa (RF 1.94) | 8 MPa (methacrylate) |
-| Carbon at the prong tips, y = 175, skin / core | RF 6.18 / 5.35 | RF 11.7 / 10.1 | 500 / 120 MPa |
-| Carbon blade just beyond the socket, y = 183, skin (FEA factor ×1.42) | 101 MPa (RF 4.9) | 51 MPa (RF 9.7) | 500 MPa |
+| Prongs where they leave the collar, y = 139, 6.7 mm each (they carry it all until the bond takes over) | **33.0 MPa (RF 0.76)** | 20.2 MPa (RF 1.24) | 25 MPa |
+| Prongs at the bolt holes, y = 144 / 156 (8 % / 4 % of the moment: the 3 mm skins make the blade far stiffer) | RF 7.09 / 13.5 | RF 11.8 / 23.4 | 25 MPa |
+| Carbon skin at the bolt holes, y = 144 / 156 (net section, Kt 3) | 172 MPa (RF 3.49) / 86 MPa (RF 6.94) | RF 5.79 / 12.0 | 600 MPa (tension) |
+| Bond, 30.0 cm² on both faces of the throat, average shear | 4.48 MPa (RF 1.78) | 2.82 MPa (RF 2.84) | 8 MPa (methacrylate) |
+| Carbon at the prong tips, y = 175, skin / core | RF 23.7 / 30.9 | RF 44.7 / 58.4 | 500 / 120 MPa |
+| Carbon blade just beyond the socket, y = 183, skin (FEA factor ×1.42) | 18 MPa (RF 27) | 9 MPa (RF 54) | 500 MPa |
 
-- **At 500 N** a tip hit takes the printed handle just past its allowable: RF 0.90–0.92 from the
-  top of the hand to where the prongs leave the collar. A sweet-spot hit passes (RF 1.39).
-- **At 340 N** everything passes; the handle's lowest RF is 1.32.
-- **The joint is stronger than the handle.** The bond (RF 1.22), the carbon at the bolt holes (1.34)
-  and the prongs at the bolts (1.81) all pass at 500 N. The bolts sit 14 and 26 mm above the split
-  line, out of the first 10 mm, where the prongs still carry the whole moment.
-- **The bolts on their own**, if the bond let go, hold up to about a 185 N tip hit (RF 0.37 at
-  500 N): enough to keep the handle on while you notice it is loose, but the bond carries the
-  design hit.
+- **At 500 N** a tip hit takes the printed handle past its allowable: RF 0.76 where the thin prongs
+  leave the collar, 0.92 at the top of the hand and at the collar. A sweet-spot hit passes (RF 1.24).
+- **At 340 N** everything passes; the handle's lowest RF is 1.12.
+- **The joint is stronger than the handle.** The bond (RF 1.78), the carbon at the bolt holes (3.49)
+  and the prongs at the bolts (7.09) all pass at 500 N, better than on REV N: the 16 mm blade gives
+  the bond a longer lever arm and takes most of the moment off the prongs. The bolts sit 14 and 26 mm
+  above the split line, out of the first 10 mm, where the prongs still carry the whole moment.
+- **The bolts on their own**, if the bond let go, hold up to about a 95 N tip hit (RF 0.19 at
+  500 N; each bears on only 2.2 mm of prong below its counterbore or nut pocket): enough to keep
+  the handle on while you notice it is loose, but the bond carries the design hit.
 - **Material and print direction** (tip hit, the weakest section):
 
   | Handle | RF at 500 N | RF at 340 N |
   |---|---|---|
-  | **PETG, butt down (as specified)** | 0.90 | 1.32 |
-  | PLA, butt down | 0.90 | 1.32 |
-  | PA-CF, butt down | 1.26 | 1.85 |
-  | PETG, printed on its side | 1.62 | 2.38 |
+  | **PETG, butt down (as specified)** | 0.76 | 1.12 |
+  | PLA, butt down | 0.76 | 1.12 |
+  | PA-CF, butt down | 1.06 | 1.56 |
+  | PETG, printed on its side | 1.37 | 2.01 |
 
   Printed on its side, the layers run along the handle and bending no longer pulls them apart, but
   the grip surface then needs supports. PLA has about the same layer strength as PETG, but it is
@@ -469,32 +483,41 @@ stiffness, and the bond passes it from one to the other.
 - **Walls only won't do.** With 1.8 mm walls and sparse infill the top of the hand is RF 0.34, so the
   handle prints solid from y = 45 mm. Below that the moment is small enough for the walls (RF 1.07).
 
-Lay-up options at 500 N (Elongated, moulded core, square wave, the same method; blade checks):
+Lay-up options at 500 N, all from the same mould (10 mm rib support; Elongated, the same method).
+The slot between the prongs follows the blade, so the printed handle changes with the lay-up too:
 
-| Lay-up, web | Skins + rib support | Buckling RF (tip) | Skin-between-lands RF | Tip deflection | Paddle |
-|---|---|---|---|---|---|
-| 0.3 / 10 / 0.3, web 1.6 (as built) | 42 + 301 g | 1.25 | 1.32 | 26 mm | 513 g |
-| 0.3 / 10 / 0.3, web 1.0 | 42 + 248 g | 1.00 | 1.21 | 27 mm | 460 g |
-| 0.45 / 10 / 0.45, web 1.6 | 63 + 301 g | 3.43 | 2.87 | 22 mm | 534 g |
-| 0.6 / 10 / 0.6, web 1.6 | 84 + 301 g | 7.19 | 5.14 | 18 mm | 555 g |
-| 0.6 / 10 / 0.6, web 1.0 | 84 + 248 g | 5.99 | 4.58 | 19 mm | 502 g |
+| Lay-up, web | Thickness | Skin-between-lands RF | Buckling RF (tip) | Printed handle RF (tip), prongs | Bond RF | Paddle |
+|---|---|---|---|---|---|---|
+| **3 / 10 / 3, web 1.6 (as built)** | 16 mm | 129 | > 1000 | **0.76**, 6.7 mm | 1.78 | **882 g** |
+| 3 / 10 / 3, web 1.0 | 16 mm | 115 | > 1000 | 0.76, 6.7 mm | 1.78 | 829 g |
+| 2 / 10 / 2, web 1.6 | 14 mm | 57 | 408 | 0.82, 7.7 mm | 1.59 | 745 g |
+| 1 / 10 / 1, web 1.6 | 12 mm | 14.3 | 57 | 0.87, 8.7 mm | 1.37 | 608 g |
+| 0.6 / 10 / 0.6, web 1.6 | 11.2 mm | 5.14 | 14.3 | 0.89, 9.1 mm | 1.28 | 553 g |
+| 0.3 / 10 / 0.3, web 1.6 (REV N) | 10.6 mm | 1.32 | 2.46 | 0.90, 9.4 mm | 1.22 | 513 g |
 
-- **With the square wave the blade passes on 0.3 mm skins.** Thicker skins add margin to the blade
-  and to the carbon round the bolt holes, but they don't help the printed handle.
+- **Every one of these blades passes; the 3 mm skins mostly add weight.** A 1 mm skin already has a
+  reserve factor of 14 under the ball.
+- **A thicker blade makes a weaker handle.** The handle's outside is fixed by the grip, so every
+  millimetre of blade comes off the prongs: RF 0.90 at 10.6 mm, 0.76 at 16 mm. Its other sections
+  (RF 0.92 at the top of the hand and at the collar) don't change. To get the handle past 1.0 at
+  500 N, print it in PA-CF or on its side, or make the collar and prongs thicker than the grip
+  (not checked).
 - **What a change involves.** `face_t`, `core_t`, `frame_w`, `rib_profile`, `rib_pitch` and `rib_t`
   in `paddle/geometry.py` drive everything, including the mould pocket depth and the teeth. The
   socket (prong length, slot clearance, bolt positions) is in `HandleSpec`.
 
 The full FEA report, [`output/fea/paddle_stress_report.pdf`](output/fea/paddle_stress_report.pdf),
-covers the REV C 4 / 8 / 4 lay-up. It stays as the reference the hand check is calibrated against.
-To run the FEA on thin skins, the model's skins need shell or single-layer wedge elements.
+covers the REV C 4 / 8 / 4 lay-up. It stays as the reference the hand check is calibrated against,
+and it is close to REV P: the same 16 mm, with 4 mm skins on an 8 mm core. The 3 mm skins would mesh
+as solids again, but the model still has REV C's carbon handle, so checking REV P by FEA means
+modelling the printed handle and its socket first.
 
 ## Output files
 
 | File | What it is |
 |---|---|
 | [`output/paddle_drawing_set.pdf`](output/paddle_drawing_set.pdf) | All 10 drawing sheets in one PDF |
-| `output/<design>/*_sheet1_general_arrangement.(pdf/svg/png)` | **General arrangement**, A3, 1:2, first angle: front view with the printed handle and the split line, side view with the 0.3/10/0.3 lay-up, section A–A through the wave core, section B–B through the socket (the prongs on the throat), isometric view of the carbon blade, notes |
+| `output/<design>/*_sheet1_general_arrangement.(pdf/svg/png)` | **General arrangement**, A3, 1:2, first angle: front view with the printed handle and the split line, side view with the 3/10/3 lay-up, section A–A through the wave core, section B–B through the socket (the prongs on the throat), isometric view of the carbon blade, notes |
 | `output/<design>/*_sheet2_template_1to1.(pdf/svg/png)` | **Full-size skin template** (the blade), A3 portrait, 1:1: tangent points, arc centres, coordinate table, split line, bolt holes, core-frame and solid-zone reference lines, scale-check bars |
 | `output/<design>/*_sheet3_rib_core.(pdf/svg/png)` | **Rib support**: plan view 1:2 with lands, flute ramps, the split line and the bolt holes, section C–C across the wave 2:1, section D–D through the ramp 2:1, material and moulding notes |
 | `output/grip/PB-GR-002_printed_grip_interface.(pdf/svg/png)` | **Printed handle – blade interface** (both paddles): the handle on the blade's throat, section E–E across the handle, G–G across the socket and F–F along it through the M4 bolts, the slot fit-test coupon, bill of materials, notes |
@@ -511,7 +534,7 @@ To run the FEA on thin skins, the model's skins need shell or single-layer wedge
 | `output/cad/<design>_rib_core.step` / `.stl`, `output/cad/<design>_<part>.stl` | The rib support and every other part, in mm |
 | `output/render/paddles_3d_*.png` | Photoreal renders: hero, cutaway, exploded with the printed handle and bolts (each design), the handle pulled off the blade, the opened mould with the moulded rib support |
 | `output/render/paddles_2d_render.(png/svg)` | 2-D presentation render (face and 3/4 views) |
-| `analysis/hand_check.json`, `analysis/mass_properties.json` | Strength hand check (REV C calibration, REV D, E, F, G, K = the current square wave, and the REV N printed handle) and masses |
+| `analysis/hand_check.json`, `analysis/mass_properties.json` | Strength hand check (REV C calibration; REV D, E, F, G and K with 0.3 mm skins; REV P = the current 3 / 10 / 3 blade; the printed handle) and masses |
 | `output/fea/paddle_stress_report.pdf`, `output/fea/fea_*.png`, `analysis/fea/*.json` | REV C FEA report, figures and raw results (4 / 8 / 4 lay-up) |
 | `reference/grips/*.stl` | Copies of the CARBON MATRIX and VORTEX GRIP STLs from the grip branch (the handle surfaces), and the old rev-8 slot coupon |
 | [`reference/cad_outline_vs_your_templates.jpg`](reference/cad_outline_vs_your_templates.jpg) | The CAD outline overlaid on your template photos |
@@ -639,3 +662,11 @@ and exactly the specified size, and the specified thickness matches the lay-up.
   handle and its joint) are updated. (An interim version of REV N had a 90 mm carbon tang inside the
   handle instead of the socket.) 513 / 493 g. The renders now keep sharp edges sharp in Blender 4.1+
   (auto smooth was dropped there, so every face had been smoothed across its edges).
+- **P.** Lay-up 3 / 10 / 3: 3 mm carbon skins instead of 0.3 mm, so the blade is 16 mm thick. The rib
+  support, the mould and the CNC programs are unchanged. The skins are cut from cured plate, with
+  their outer edges rounded R0.8. The slot between the handle's prongs follows the blade (16.4 mm),
+  so the prongs are 6.7 mm thick instead of 9.4 mm, and the fit-test coupon's slots are 16 mm +
+  0.1 / 0.2 / 0.3. The carbon passes by a wide margin; the printed handle is RF 0.76 on a 500 N tip
+  hit (0.90 before) and passes at 340 N (1.12). The hand check gains the REV P case, and the README
+  a comparison of skin thicknesses on the same mould. 882 / 837 g. (O is not used as a revision
+  letter either.)

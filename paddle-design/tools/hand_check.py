@@ -12,13 +12,15 @@ meshed with, so the thin-skin lay-up is checked by hand instead:
   3. dimpling: compression buckling of the skin between lands, k = 4 (simply supported long plate).
 Cases: REV C (4 / 8 / 4, printed PA-CF core), REV D (0.3 / 10 / 0.3, PA-CF core), REV E (the same
 lay-up with the rib support moulded in carbon fibre), REV F (REV E with 8 waves: pitch 18 -> 23.5), REV G
-(8 waves at pitch 22 inside a 10 mm frame) and REV K (a square-wave rib: flat lands joined by webs square to
-the faces, pitch 21.2; with the REV M chamfers this is the current blade).
-REV N (printed handle): the carbon is only the 26 cm blade; the whole handle is printed and its two prongs grip
-the blade's throat, bonded and bolted.  The hand is two reactions at the ends of the grip band (fea.GRIP_Y), so
-inside it the moment falls linearly from the clamp moment to zero at the heel; above it the printed section
-carries all of it, then the prongs, which hand it to the blade over the overlap (see printed_handle).  REV C-M
-are checked on their own outline, with carbon down to the butt.
+(8 waves at pitch 22 inside a 10 mm frame), REV K (a square-wave rib: flat lands joined by webs square to
+the faces, pitch 21.2; with the REV M chamfers it is the blade of REV K-N) and REV P (the same rib support with
+3 mm carbon face sheets: 3 / 10 / 3, 16 mm overall; the current blade).
+The lay-up cases all run on the outline with carbon down to the butt (as REV C-M were built), so they compare
+like for like.  From REV N the carbon is only the 26 cm blade: the whole handle is printed and its two prongs grip
+the blade's throat, bonded and bolted (printed_handle, run on the current lay-up; the slot between the prongs
+follows the blade thickness).  The hand is two reactions at the ends of the grip band (fea.GRIP_Y), so inside it
+the moment falls linearly from the clamp moment to zero at the heel; above it the printed section carries all of
+it, then the prongs, which hand it to the blade over the overlap.
 The same method run on the REV C lay-up (4 / 8 / 4) is compared with its FEA to give calibration factors
 for the skin stress (FEA / beam = 1.4: the throat fillet and plate effects) and the deflection (1.7: shear
 and the flexible handle).  The core is quoted as the plain beam bending stress: its REV C FEA peak was a
@@ -46,15 +48,17 @@ A = fea.ALLOW
 CORES = {"PA-CF print": dict(E=fea.CORE["E"], allow=A["core_vm"]), "moulded carbon": dict(E=25000.0, allow=120.0)}
 CORE = dict(CORES["PA-CF print"])
 WAVE = ("face_t", "core_t", "rib_amp", "runout_len", "rib_pitch", "rib_phase", "frame_w", "rib_profile", "rib_draft")
-LAYUP = {k: getattr(CONSTRUCTION, k) for k in WAVE}                     # as built (REV K)
+LAYUP = {k: getattr(CONSTRUCTION, k) for k in WAVE}                     # as built (REV P: 3 / 10 / 3)
+LAYUP_K = dict(LAYUP, face_t=0.3)                                         # REV K-N: 0.3 / 10 / 0.3
 SINE = dict(rib_profile="sine")
 REV_C = dict(LAYUP, face_t=4.0, core_t=8.0, rib_amp=4.0, runout_len=8.0, rib_pitch=18.0, rib_phase=0.0,
              frame_w=6.0, **SINE)                                         # analysed by FEA
-LAYUP_E = dict(LAYUP, rib_pitch=18.0, rib_phase=0.0, frame_w=6.0, **SINE)  # REV D and E: 11 waves
-LAYUP_F = dict(LAYUP, rib_pitch=23.5, rib_phase=0.5, frame_w=6.0, **SINE)  # REV F: 8 waves, 6 mm frame
-LAYUP_G = dict(LAYUP, rib_pitch=22.0, rib_phase=0.5, frame_w=10.0, **SINE)  # REV G-J: 8 waves, 10 mm frame
+LAYUP_E = dict(LAYUP_K, rib_pitch=18.0, rib_phase=0.0, frame_w=6.0, **SINE)  # REV D and E: 11 waves
+LAYUP_F = dict(LAYUP_K, rib_pitch=23.5, rib_phase=0.5, frame_w=6.0, **SINE)  # REV F: 8 waves, 6 mm frame
+LAYUP_G = dict(LAYUP_K, rib_pitch=22.0, rib_phase=0.5, frame_w=10.0, **SINE)  # REV G-J: 8 waves, 10 mm frame
 CASES = (("REV_C", REV_C, "PA-CF print"), ("REV_D", LAYUP_E, "PA-CF print"), ("REV_E", LAYUP_E, "moulded carbon"),
-         ("REV_F", LAYUP_F, "moulded carbon"), ("REV_G", LAYUP_G, "moulded carbon"), ("REV_K", LAYUP, "moulded carbon"))
+         ("REV_F", LAYUP_F, "moulded carbon"), ("REV_G", LAYUP_G, "moulded carbon"), ("REV_K", LAYUP_K, "moulded carbon"),
+         ("REV_P", LAYUP, "moulded carbon"))
 FEA_C = dict(LC1=dict(deflection=2.25), LC2=dict(deflection=3.85, cf=141.0, core=17.5))   # elongated, REV C report
 
 
@@ -178,7 +182,7 @@ def printed_section(mesh, y: float, walls: float | None = None) -> dict:
 
 
 def printed_handle(o, cal: dict) -> dict:
-    """REV N checks of the printed handle, its socket over the blade's throat and the carbon round it.
+    """Checks of the printed handle (REV N on), its socket over the blade's throat and the carbon round it.
 
     The hand is two reactions at the ends of the grip band, so inside it the moment falls linearly from the clamp
     moment to zero at the heel.  Above the hand the whole moment passes through the printed section, then through
@@ -212,7 +216,7 @@ def printed_handle(o, cal: dict) -> dict:
     arm = H.slot(sp)[0] / 2 + prong_t / 2 + H.slot(sp)[0] / 2 + prong_t / 2     # prong centroid to prong centroid
     n_bolt = len(H.bolt_y)
     M_bolts = n_bolt * H.allow_bearing * 4.0 * t_bear * arm
-    res = dict(material=H.material, walls_mm=H.walls, infill_below=H.infill, solid_from=H.solid_from, E=H.E,
+    res = dict(blade_thickness=sp.thickness, prong_slot=round(H.slot(sp)[0], 2), material=H.material, walls_mm=H.walls, infill_below=H.infill, solid_from=H.solid_from, E=H.E,
                allow_across_layers=H.allow_layers, allow_bearing=H.allow_bearing, bond_allow=H.bond_allow,
                grip_band=[y_heel, y_top], blade_from=y_end, prong_tips=y_tip, transfer_zone_to=zone,
                sections={k: dict(y=round(y, 1), **{q: round(v, 1) for q, v in d.items()}) for k, (y, d) in secs.items()},
@@ -312,7 +316,7 @@ def main() -> None:
                                  **{f"core_{k}": v["allow"] for k, v in CORES.items()})
     lay_up(**LAYUP)
     CORE.update(CORES["moulded carbon"])
-    out["REV_N_printed_handle"] = printed_handle(build(DESIGNS[0]), cal)
+    out["printed_handle"] = printed_handle(build(DESIGNS[0]), cal)
     (ROOT / "analysis" / "hand_check.json").write_text(json.dumps(out, indent=1))
 
     print("calibration FEA / beam (REV C elongated):", out["calibration_fea_over_beam"])
@@ -329,9 +333,10 @@ def main() -> None:
         s = r["skin_between_lands"]
         print(f"  skin between lands under the ball: {s['stress']:.0f} MPa (linear {s['linear_stress']:.0f}), "
               f"deflection {s['deflection']:.3f} mm, RF {s['rf']:.2f}")
-    r = out["REV_N_printed_handle"]
-    print(f"\nREV N printed handle ({r['material']}, solid from y {r['solid_from']:g}, {r['print_mass_g']:.0f} g), blade from "
-          f"y {r['blade_from']:g}, prongs to y {r['prong_tips']:g}, bond {r['bond_area_cm2']} cm2")
+    r = out["printed_handle"]
+    print(f"\nPrinted handle on the {r['blade_thickness']:g} mm blade ({r['material']}, solid from y {r['solid_from']:g}, "
+          f"{r['print_mass_g']:.0f} g), blade from y {r['blade_from']:g}, prongs to y {r['prong_tips']:g}, "
+          f"{r['prong_thickness']:g} mm thick, bond {r['bond_area_cm2']} cm2")
     for lc, v in r["loads"].items():
         print(f"  {lc}: " + " | ".join(f"{k} {v[k]['stress']:.1f} MPa RF {v[k]['rf']:.2f}" for k in r["sections"]))
         for b in v["at_bolts"]:

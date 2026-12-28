@@ -802,7 +802,7 @@
 <text x="425" y="392.19" font-size="3.4" text-anchor="middle" font-weight="bold" fill="#eef5ff" >PB-MO-004</text>
 <rect x="451" y="385" width="16" height="10" class="thin" />
 <text x="452.2" y="387.6" font-size="1.9" text-anchor="start" font-weight="normal" fill="#a8c6ea" >REV</text>
-<text x="459" y="392.12" font-size="3.2" text-anchor="middle" font-weight="normal" fill="#eef5ff" >N</text>
+<text x="459" y="392.12" font-size="3.2" text-anchor="middle" font-weight="normal" fill="#eef5ff" >P</text>
 <rect x="467" y="385" width="22" height="10" class="thin" />
 <text x="468.2" y="387.6" font-size="1.9" text-anchor="start" font-weight="normal" fill="#a8c6ea" >SHEET</text>
 <text x="478" y="392.12" font-size="3.2" text-anchor="middle" font-weight="normal" fill="#eef5ff" >1 / 1</text>
