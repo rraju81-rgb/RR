@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Ten two-page pitch brochures, one per grip design (single-colour PLA, colour options, all ten designs shown).
+"""Seven two-page pitch brochures, one per grip design (single-colour PLA, colour options, all seven designs shown).
 
     python3 render_brochure_assets.py      # tinted hero / surface renders          -> brochure/assets/
     python3 render_design_assets.py        # rich per-design artwork                -> brochure/assets/
     python3 build_design_brochures.py      # -> brochure/designs/<id>_brochure.pdf   [--only 01 07 ...]
 
-Page 1 (dark poster): big hero, the design story, a close-up, the handle note, and the whole grip in ten PLA colours.
-Page 2 (light catalogue): two views, cutaway, paddle illustration, four surface images, the inspiration, and all ten designs.
+Page 1 (dark poster): big hero, the design story, a close-up, the grip note, and the whole grip in ten PLA colours.
+Page 2 (light catalogue): two views, cutaway, paddle illustration, four surface images, the inspiration, and all seven designs.
 Artwork is composited with PIL (brochure/art/designs/); text and shapes stay vector.
 """
 import argparse
@@ -37,8 +37,8 @@ LABEL = {n: l for n, l, _ in DESIGNS}
 FONT_B = "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf"
 HEX = dict(PALETTE)                                   # colour name -> hex
 TILE_BG = "#E9E6E1"
-CIRCLE = {"09_ergo_contour": "swatch.png"}             # smooth design: the lit relief reads better than a soft close-up
-CIRCLE_CAP = {"09_ergo_contour": "UNROLLED SURFACE  ·  RELIEF ×4"}
+CIRCLE = {"06_ergo_contour": "swatch.png"}             # smooth design: the lit relief reads better than a soft close-up
+CIRCLE_CAP = {"06_ergo_contour": "UNROLLED SURFACE  ·  RELIEF ×4"}
 
 
 # ---------------------------------------------------------------------------------------------- PIL helpers
@@ -144,10 +144,10 @@ def make_view_panel(name, kind, px=16, W_mm=43.5, H_mm=76.0):
 
 
 def make_collection(cur, px=12, W_mm=186.0, H_mm=52.0):
-    """All ten designs side by side (each in its own colour) on a soft panel."""
+    """All seven designs side by side (each in its own colour) on a soft panel."""
     W, H = int(W_mm * px), int(H_mm * px)
     canvas = gradient_bg(W, H, (236, 232, 225), (224, 219, 210))
-    pitch = W_mm / 10
+    pitch = W_mm / len(NAMES)
     for i, n in enumerate(NAMES):
         gp = fit_height(tight(rgba(ASSETS / n / "hero_a.png")), 38 * px)
         put_grip(canvas, gp, (i + 0.5) * pitch * px, 41 * px, px, shadow=0.40, shadow_rgb=(40, 34, 28))
@@ -326,8 +326,8 @@ def page_one(pg, n, cur, art):
     pg.rect(0, 0, 210, 297, fill=BG1)
     colour_strip(pg)
     spaced(pg, 12, 15.0, f"PG-{cur + 1:02d}  ·  THE GRIP COLLECTION", F_B, 7.0, "#9AA5B4", 1.4)
-    spaced(pg, 198, 15.0, "PLA  ·  ONE COLOUR  ·  13.5 CM", F_R, 6.8, "#9AA5B4", 1.0, anchor="r")
-    spaced(pg, 12, 29.0, f"DESIGN {cur + 1:02d} OF 10", F_B, 7.2, acc, 1.5)
+    spaced(pg, 198, 15.0, "PLA  ·  ONE COLOUR  ·  13 CM", F_R, 6.8, "#9AA5B4", 1.0, anchor="r")
+    spaced(pg, 12, 29.0, f"DESIGN {cur + 1:02d} OF {len(NAMES):02d}", F_B, 7.2, acc, 1.5)
     title = LABEL[n].upper()
     size = 38.0
     while sw(title, F_B, size) / MM > 160:
@@ -354,7 +354,7 @@ def page_one(pg, n, cur, art):
     pg.circle(cx, cy, cr, stroke=acc, sw_=0.7)
     pg.circle(cx, cy, cr + 1.6, stroke=acc, sw_=0.15)
     spaced(pg, cx, cy + cr + 5.2, CIRCLE_CAP.get(n, "CLOSE-UP  ·  MID BODY"), F_R, 4.8, "#8F9BAB", 0.6, anchor="c")
-    stats = [(f"{PRT[n]['weight_g']['PLA']:.1f} g", "PLA, SEALED CORE")] + list(C["stats"])
+    stats = [(f"{PRT[n]['weight_g']['PLA']:.1f} g", "PLA, HOLLOW BODY")] + list(C["stats"])
     sx = x0 + 2 * cr + 7.0
     for i, (big, small) in enumerate(stats):
         ty = cy - cr + 5.0 + i * 15.8
@@ -362,9 +362,9 @@ def page_one(pg, n, cur, art):
         pg.text(sx + 3.0, ty + 5.4, big, F_B, 11.0, WHITE)
         spaced(pg, sx + 3.0, ty + 9.6, small, F_R, 4.6, "#8F9BAB", 0.5)
     yh = cy + cr + 5.2 + gap_b
-    y = heading(pg, x0, yh, "The handle", acc, WHITE, w0, "#2A3442")
+    y = heading(pg, x0, yh, "The grip", acc, WHITE, w0, "#2A3442")
     yy = pg.para(x0, y + 1.0, HANDLE_NOTE, w0, F_R, 7.9, "#C5CDD8", leading=10.2)
-    tiles = [("135 mm", "LENGTH"), ("30 × 16 mm", "PADDLE SLOT"), ("130 mm", "SLOT DEPTH"), ("M3 low-head", "SCREW, FLUSH")]
+    tiles = [("130 mm", "LENGTH"), ("2 mm", "HOLLOW WALLS"), ("5 mm", "SOLID CAPS"), ("2 × M3", "SCREWS, ON TOP")]
     tw, gp = 19.5, 2.0
     ty = yy + 3.4
     for i, (big, small) in enumerate(tiles):
@@ -405,13 +405,13 @@ def page_two(pg, n, cur, art):
     # views
     yb = 45.0
     for x, key, label in zip(xs, ("a", "b", "cutaway", "paddle"),
-                             ("3/4 VIEW  ·  TURN 0°", "SIDE VIEW  ·  TURN 90°", "CUTAWAY  ·  HOLLOW CORE", "ON A PADDLE  ·  ILLUSTRATION")):
+                             ("3/4 VIEW  ·  TURN 0°", "SIDE VIEW  ·  TURN 90°", "CUTAWAY  ·  HOLLOW BODY", "ON A PADDLE  ·  ILLUSTRATION")):
         pg.image(art["view_" + key], x, yb, 43.5, 76.0, quality=92, round_=2.4)
         cap(x, yb + 79.6, label)
     # surfaces
     yc = 131.0
     for x, key, label in zip(xs, ("surface", "rim", "swatch", "butt"),
-                             ("CLOSE-UP  ·  MID BODY", "RIM & SLOT  ·  FROM ABOVE", "UNROLLED  ·  RELIEF ×4" if n == "09_ergo_contour" else "UNROLLED  ·  LIT RELIEF", "BUTT  ·  Ø3.5 HOLE + CBORE")):
+                             ("CLOSE-UP  ·  MID BODY", "FLAT TOP  ·  FROM ABOVE", "UNROLLED  ·  RELIEF ×4" if n == "06_ergo_contour" else "UNROLLED  ·  LIT RELIEF", "BUTT  ·  SOLID 5 MM CAP")):
         pg.image(ASSETS / n / f"{key}.png", x, yc, 43.5, 43.5, quality=90, round_=2.4)
         cap(x, yc + 47.2, label)
     # inspiration + why it grips
@@ -435,7 +435,7 @@ def page_two(pg, n, cur, art):
     heading(pg, 12, ye, "The whole collection", acc, INK, 186)
     ey = ye + 3.8
     pg.image(art["collection"], 12, ey, 186, 52.0, quality=92, round_=2.6)
-    pitch = 18.6
+    pitch = 186.0 / len(NAMES)
     for i, nn in enumerate(NAMES):
         cx_ = 12 + (i + 0.5) * pitch
         cur_ = i == cur
@@ -443,7 +443,7 @@ def page_two(pg, n, cur, art):
         pg.text(cx_, ey + 49.4, SHORT[nn], F_B if cur_ else F_R, 4.9, INK if cur_ else MUTED, anchor="c")
         if cur_:
             pg.rect(12 + i * pitch + 0.6, ey + 0.8, pitch - 1.2, 50.4, stroke=acc, sw_=0.5, r=2.0)
-    pg.text(12, 289.6, "The paddle in the illustration is generic, drawn with your 30 × 16 mm handle.   Every design prints in any of the ten PLA "
+    pg.text(12, 289.6, "The paddle in the illustration is generic; its tab stands on the flat top (tab size is a placeholder).   Every design prints in any of the ten PLA "
             "colours shown on page 1.   100 % infill  ·  0.20 mm layers  ·  upright, butt end down.", F_R, 5.4, SUBTLE)
 
 

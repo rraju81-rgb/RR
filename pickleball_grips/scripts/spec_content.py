@@ -64,44 +64,8 @@ CONTENT = {
                 ("Knob reach", "5.1 mm"), ("Groove width", "0.84 mm"), ("Groove floor", f"{BASE:.2f} mm (base wall)"),
                 ("Piece top height", f"up to {h(.70):.2f} mm above base")],
         print_note="Grooves are 0.84 mm wide, about two nozzle widths, and 1.6 mm deep."),
-    "05_neuro_tread": dict(
-        id="05", accent="#CE1820",
-        tagline="Bio-inspired raised neural network over a dimpled adaptive base.",
-        intent="A network of 48 neurons joined by curved axon ridges rises to the full 3.5 mm crest, standing proud of a field of small "
-               "bumps. The ridges guide the fingers while the bump field provides fine grip.",
-        features=["48 somas (8 x 6) joined by curved axons about 1.5 mm wide",
-                  "Bump field on a 2.66 mm hex pitch",
-                  "Network and somas reach the full 3.5 mm crest"],
-        params=[("Neurons (somas)", "48 (8 x 6)"), ("Axon ridge width", "about 1.5 mm"), ("Soma diameter", "about 4.2 mm"),
-                ("Network height", f"{CREST:.2f} mm above base"), ("Bump pitch", f"{L / 46:.2f} mm (hex)"),
-                ("Bump field height", "1.4 - 2.4 mm above base"), ("Ridge / bump colours", "red / black")],
-        print_note="Ridges and bumps are gentle slopes; the network is printed in the same material as the base."),
-    "06_carbon_matrix": dict(
-        id="06", accent="#5C6670",
-        tagline="Continuous 2/2 twill weave with selective reinforcement patches.",
-        intent="A woven-carbon look built as real geometry: every tow rises over and dives under its neighbours in a 2/2 twill. "
-               "Smooth, slightly raised patches suggest selective reinforcement where the palm loads the handle.",
-        features=["60 tows around, 2.04 mm pitch, 2/2 twill",
-                  "Weave relief about 0.4 mm; every tow is a rounded ridge",
-                  "Smooth reinforcement patches stand about 0.5 mm above the weave"],
-        params=[("Tows around", "60 (2/2 twill)"), ("Tow pitch", f"{L / 60:.2f} mm"),
-                ("Weave heights", "1.7 - 2.2 mm above base"), ("Patch heights", "2.3 - 2.7 mm above base"),
-                ("Patch coverage", "about 23% of the band"), ("Weave / patch colours", "carbon / grey"), ("Textured band", f"{HZ:.1f} mm tall")],
-        print_note="The weave is the finest texture in the set (0.4 mm relief on a 2 mm pitch)."),
-    "07_voronoi_core": dict(
-        id="07", accent="#8A54E4",
-        tagline="Voronoi rib lattice with recessed cells between rounded ribs.",
-        intent="Irregular Voronoi cells become 2.6 mm ribs with rounded crests, and the cells between the ribs are recessed about "
-               "1 mm. The lattice is relaxed for even cells but keeps a natural irregularity. Like the other nine it is filled, with a sealed hollow core in the walls.",
-        features=["54 recessed cells in the band z 27.5 - 103.5 mm",
-                  "2.6 mm ribs standing at the full 3.5 mm crest",
-                  "Cell floors 2.46 mm above base, about 1 mm below the rib crests"],
-        params=[("Cells", "54, recessed about 1 mm"), ("Rib width", "2.6 mm"), ("Rib height", f"{CREST:.2f} mm above base"),
-                ("Textured band", "z 27.5 - 103.5 mm (76 mm)"), ("Cell corner radius", "1.0 mm"),
-                ("Cell floor", "2.46 mm above base"), ("Recessed area", "about 64% of the band")],
-        print_note="Rib flanks rise at no more than 45 degrees, so no supports are needed."),
-    "08_topo_flow": dict(
-        id="08", accent="#A8744E",
+    "05_topo_flow": dict(
+        id="05", accent="#A8744E",
         tagline="Continuous undulating contours mimicking wood grain and terrain.",
         intent="The surface is a contour map of terrain with four wood-like knots. Ridges follow the contours so the lines flow around the "
                "handle like grain in a cut log, giving directional grip that is softer on the hand than sharp knurling.",
@@ -112,8 +76,8 @@ CONTENT = {
                 ("Valley floor", f"{h(.20):.2f} mm above base"), ("Relief", "about 1.4 mm"),
                 ("Textured band", f"z {ZLO} - {ZHI} mm"), ("Colourway", "3 wood tones")],
         print_note="Ridge flanks are rounded and below 45 degrees; the grain is geometry, not colour alone."),
-    "09_ergo_contour": dict(
-        id="09", accent="#4B4F5C",
+    "06_ergo_contour": dict(
+        id="06", accent="#4B4F5C",
         tagline="Palm swell, four finger flutes and a thumb rest for hand conformance.",
         intent="A smooth grip shaped for the hand rather than textured: an hourglass swell, a raised palm pad on the back, four finger "
                "flutes and a thumb dish on the front. There are no sharp edges anywhere on the surface.",
@@ -125,8 +89,8 @@ CONTENT = {
                 ("Hourglass swell", f"{h(.23):.2f} - {h(.49):.2f} mm above base"), ("Peak height", "about 2.8 mm above base"),
                 ("Surface", "smooth, no sharp edges")],
         print_note="The smoothest surface in the set; it prints with the least visible layer texture."),
-    "10_hexa_mod": dict(
-        id="10", accent="#D63A28",
+    "07_hexa_mod": dict(
+        id="07", accent="#D63A28",
         tagline="Modular hex pads on four height levels, colour-coded (red = tallest).",
         intent="A honeycomb of individual hex pads, each separated by a 1.7 mm gap and set at one of four heights. The height map is "
                "pseudo-random with a gentle swell along the handle; the tallest pads (red) reach the full 3.5 mm crest.",

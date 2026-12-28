@@ -28,9 +28,9 @@ from designs import DESIGNS  # noqa: E402
 from render_brochure_assets import PALETTE, COLOUR, ASSIGN, PLA, BG_TILE, DARK_EXP, pack_white  # noqa: E402
 
 OUT = R.ROOT / "brochure" / "assets"
-DARK = {"06_carbon_matrix"}                    # black PLA: lift the exposure a little in the renders
-SWATCH_TINT = {"06_carbon_matrix": "9AA3B0"}         # black PLA would make the unrolled picture unreadable
-SWATCH_EXAG = {"09_ergo_contour": 4.0}              # gentle relief: exaggerate the slopes (the brochure says so)
+DARK = set()                                   # designs shown in very dark PLA: lift the exposure a little (none of the seven)
+SWATCH_TINT = {}                                     # override the swatch tint where the PLA colour is too dark to read
+SWATCH_EXAG = {"06_ergo_contour": 4.0}              # gentle relief: exaggerate the slopes (the brochure says so)
 TURNS = {"a": 32, "b": 125, "c": 215, "d": 305}
 
 

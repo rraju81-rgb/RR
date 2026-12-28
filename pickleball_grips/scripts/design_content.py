@@ -1,17 +1,16 @@
-"""Copy for the ten per-design brochures.  Every number below is taken from the measured spec data (spec_content.py /
+"""Copy for the seven per-design brochures.  Every number below is taken from the measured spec data (spec_content.py /
 fitment_report.json / print_report.json) - single-colour wording only: no colour-coded parts."""
 
 # accent colour per design: (on the dark page, on the light page) - derived from the PLA colour the design is shown in
 ACCENT = {
     "01_vortex_grip": ("#A98BF5", "#6B3FCB"), "02_cellular_mod": ("#E8EAEE", "#5E6978"), "03_tessel_block": ("#F5A04A", "#D97012"),
-    "04_logic_grip": ("#6FA3F5", "#2A5FC0"), "05_neuro_tread": ("#F2636A", "#C01F27"), "06_carbon_matrix": ("#C3CBD6", "#2A2F38"),
-    "07_voronoi_core": ("#86DC5E", "#3E8E22"), "08_topo_flow": ("#F3DC55", "#9C7F00"), "09_ergo_contour": ("#A3AEBD", "#4F5866"),
-    "10_hexa_mod": ("#3FD0C2", "#14857C"),
+    "04_logic_grip": ("#6FA3F5", "#2A5FC0"), "05_topo_flow": ("#F3DC55", "#9C7F00"),
+    "06_ergo_contour": ("#A3AEBD", "#4F5866"), "07_hexa_mod": ("#3FD0C2", "#14857C"),
 }
 
-HANDLE_NOTE = ("A sleeve that slides over your paddle's flat handle: a 30.2 × 16 mm slot (the 30 mm wide handle plus 0.2 mm, 16 mm thick), "
-               "130 mm deep so the paddle seats fully, with a solid 5 mm base and a counterbored 3.5 mm hole that takes a low-head M3 cap screw flush. "
-               "The head is solid, with both short side walls of the slot slit open at the top so the flared throat of the paddle slides in smoothly; a sealed hollow core lightens the rest. The outer shape is the same on all ten designs.")
+HANDLE_NOTE = ("A closed, hollow grip, 130 mm long: 2 mm walls, a solid 5 mm butt and a flat top. The paddle's short tab stands on "
+               "the flat top and is held by two M3 screws in pilot holes in the 5 mm top cap. The sealed inside has a 45° roof, so it prints "
+               "upright without supports. The body is the same on all seven designs.")
 
 CONTENT = {
     "01_vortex_grip": dict(
@@ -54,37 +53,7 @@ CONTENT = {
         inspiration="Jigsaw puzzles and the satisfying click of the last piece. The surface looks assembled rather than "
                     "moulded, and the grooves give your fingers lanes to settle into.",
         tip="Grooves are 0.84 mm wide and about 1.6 mm deep.", motif="puzzle"),
-    "05_neuro_tread": dict(
-        tagline="A raised neural network over a dimpled adaptive base.",
-        story="A network of 48 neurons joined by curved axon ridges rises to the full 3.5 mm crest, standing proud of a field "
-              "of small bumps. The ridges guide the fingers while the bump field adds fine grip.",
-        features=["48 nodes (8 × 6) joined by curved 1.5 mm ridges", "Bump field on a 2.66 mm hex pitch, 1.4–2.4 mm high",
-                  "Network and nodes reach the full 3.5 mm crest"],
-        stats=[("48", "NODES"), ("3.50 mm", "NETWORK HEIGHT")],
-        inspiration="Neural networks and leaf veins: branching lines that meet at nodes. The ridges read like a map under "
-                    "the palm, while the fine bumps between them work like grip tape.",
-        tip="Ridges and bumps are gentle slopes, printed in one material.", motif="neuro"),
-    "06_carbon_matrix": dict(
-        tagline="A continuous 2/2 twill weave with selective reinforcement patches.",
-        story="A woven-carbon look built as real geometry: every tow rises over and dives under its neighbours in a 2/2 twill. "
-              "Smooth, slightly raised patches suggest reinforcement where the palm loads the handle.",
-        features=["60 tows around at a 2.04 mm pitch, 2/2 twill", "Weave relief about 0.4 mm, the finest texture in the set",
-                  "Smooth patches stand about 0.5 mm above the weave"],
-        stats=[("60", "TOWS"), ("2.04 mm", "TOW PITCH")],
-        inspiration="Carbon-fibre cloth, the material many paddle faces are made from. The twill is printed rather than "
-                    "woven, so it feels like a fine fabric under the hand.",
-        tip="The weave is the finest texture in the set: 0.4 mm of relief on a 2 mm pitch.", motif="twill"),
-    "07_voronoi_core": dict(
-        tagline="A Voronoi rib lattice with recessed cells.",
-        story="Irregular Voronoi cells become 2.6 mm ribs with rounded crests, and the cells between the ribs are recessed "
-              "about 1 mm. The result is a net of ridges your fingers can follow, with no sharp edge anywhere.",
-        features=["54 recessed cells in a 76 mm band", "2.6 mm ribs standing at the full 3.5 mm crest",
-                  "Cell floors sit about 1 mm below the rib crests"],
-        stats=[("54", "CELLS"), ("64 %", "RECESSED AREA")],
-        inspiration="Dragonfly wings, leaf veins and cracked earth: the same branching cells appear wherever nature needs "
-                    "strength with little material. Here the ribs give your fingers a net of ridges to hold.",
-        tip="Rib flanks rise at no more than 45°, so no supports are needed.", motif="wing"),
-    "08_topo_flow": dict(
+    "05_topo_flow": dict(
         tagline="Continuous undulating contours, like wood grain and terrain.",
         story="The surface is a contour map with four wood-like knots. Ridges follow the contours so the lines flow around "
               "the handle like grain in a cut log, giving directional grip that is softer on the hand than sharp knurling.",
@@ -94,7 +63,7 @@ CONTENT = {
         inspiration="Topographic maps and the growth rings of a sawn log. Nature draws the same flowing lines wherever a "
                     "surface is shaped gradually, and here they lead your fingers around the handle.",
         tip="Ridge flanks are rounded and below 45°; the grain is geometry, not colour.", motif="contour"),
-    "09_ergo_contour": dict(
+    "06_ergo_contour": dict(
         tagline="A palm swell, four finger flutes and a thumb rest shaped for the hand.",
         story="A smooth grip shaped for the hand rather than textured: an hourglass swell, a raised palm pad on the back, "
               "four finger flutes and a thumb dish on the front. There is no sharp edge anywhere on the surface.",
@@ -104,7 +73,7 @@ CONTENT = {
         inspiration="A pebble worn smooth by a river, and the cast of a relaxed hand. Instead of texture it offers shape: "
                     "rests where the fingers fall, and a swell where the palm sits.",
         tip="The smoothest surface in the set, so it shows the least layer texture.", motif="pebble"),
-    "10_hexa_mod": dict(
+    "07_hexa_mod": dict(
         tagline="Modular hex pads on four height levels.",
         story="A honeycomb of individual hex pads, each separated by a 1.7 mm gap and set at one of four heights. The height "
               "map is pseudo-random with a gentle swell along the handle; the tallest pads reach the full 3.5 mm crest.",

@@ -3,11 +3,11 @@
 
 For every STL:
   * MESH      closed, consistently wound, ONE outer body, no degenerate triangles; genus of the outer body
-              (1 = the screw hole through the butt joins the paddle slot to the outside); the sealed lightening cavity is
-              a separate inward-facing shell, counted as a cavity, whose wall is measured in 3D (cavity surface -> nearest
-              outer surface)
+              (0 = no through-hole: the two pilot holes in the top are blind); the hollow interior is a sealed,
+              inward-facing shell, counted as a cavity, whose wall is measured in 3D (cavity surface -> nearest outer
+              surface, must be >= 2 mm less a small voxel/smoothing tolerance)
   * WEIGHT    volume x density for PLA / PETG / TPU / ABS  (100 % infill => mass = volume x density)
-  * LAYERS    the part is sliced at the mid-plane of every 0.20 mm layer (675 layers); each layer's
+  * LAYERS    the part is sliced at the mid-plane of every 0.20 mm layer (650 layers); each layer's
               cross-section is opened with a 0.4 mm and a 0.8 mm disc.  Material that vanishes under
               the opening is thinner than one nozzle line / two perimeters, i.e. the slicer would drop
               it or print it as a lone thin line
@@ -15,6 +15,8 @@ For every STL:
               the layer below is unsupported; the widest such patch (diameter of the largest circle inside it - the
               distance a printed line must bridge) is the bridge width (must be <= 5 mm, the reliable bridging length for PLA/PETG).  Also reports the share of downward-facing
               surface steeper than 45 / 60 degrees from vertical (first mm, bed flare, excluded)
+  * ISLANDS   an unsupported patch that does not even touch supported material in its own layer would be printed in
+              mid-air (the tip of a downward spike under the roof): there must be none
 
 Writes ../print_report.json
 """
@@ -30,13 +32,12 @@ from shapely.ops import unary_union
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from designs import DESIGNS  # noqa: E402
-from lighten import HEAD_SOLID_FROM, SOLID_BOTTOM  # noqa: E402
+from lighten import HEAD_SOLID_FROM, SOLID_BOTTOM, CORE_WALL  # noqa: E402
 
 warnings.filterwarnings("ignore")
 ROOT = Path(__file__).resolve().parent.parent
 LAYER = 0.20
 DENSITY = {"PLA": 1.24, "PETG": 1.27, "TPU": 1.21, "ABS": 1.04}      # g/cm3
-LIMIT_G = 50.0
 
 
 def layer_solids(mesh, heights):
@@ -71,6 +72,23 @@ def bridge_span(cur, below, tol=0.35):
         c = polylabel(g, tolerance=0.05)
         best = max(best, 2 * g.boundary.distance(c))
     return best
+
+
+def islands(cur, below, tol=0.35, min_area=0.05):
+    """Patches of this layer with no material under them that do not touch any supported material of the layer either:
+    they would start in mid-air.  Returns (count, largest area mm2)."""
+    if cur.is_empty or below.is_empty:
+        return 0, 0.0
+    grown = below.buffer(tol)
+    uns = cur.difference(grown)
+    sup = cur.intersection(grown)
+    n, big = 0, 0.0
+    for g in (uns.geoms if hasattr(uns, "geoms") else [uns]):
+        if g.is_empty or g.area < min_area:
+            continue
+        if sup.is_empty or g.distance(sup) > 0.02:
+            n, big = n + 1, max(big, g.area)
+    return n, big
 
 
 def thin_stats(solid, r, min_piece=0.02):
@@ -128,11 +146,16 @@ def main():
         layers04 = layers08 = 0
         z_thin08 = []
         span_max, span_z, prev = 0.0, 0.0, Polygon()
+        n_isl, isl_max, isl_z = 0, 0.0, []
         for z, sol in zip(heights, layer_solids(m, heights)):
             if z > 1.0:
                 sp = bridge_span(sol, prev)
                 if sp > span_max:
                     span_max, span_z = sp, float(z)
+                ni, ai = islands(sol, prev)
+                if ni:
+                    n_isl, isl_max = n_isl + ni, max(isl_max, ai)
+                    isl_z.append(round(float(z), 1))
             prev = sol
             a = sol.area
             t04 = thin_stats(sol, 0.20)                # < 0.4 mm : one nozzle line
@@ -148,6 +171,9 @@ def main():
             worst04, worst08 = max(worst04, t04), max(worst08, t08)
         r["max_bridge_span_mm"] = round(span_max, 1)           # bridge width
         r["max_bridge_span_at_z"] = round(span_z, 1)
+        r["islands"] = n_isl
+        r["island_max_mm2"] = round(isl_max, 3)
+        r["island_z"] = isl_z[:20]
         r["layers"] = len(heights)
         r["sliced_volume_cm3"] = round(vol_total / 1000, 2)
         r["thin_lt_0.4mm_pct_of_volume"] = round(vol_t04 / vol_total * 100, 3)
@@ -155,15 +181,15 @@ def main():
         r["layers_with_thin_lt_0.4mm"] = layers04
         r["layers_with_thin_lt_0.76mm"] = layers08
         r["thin_lt_0.76mm_z_range"] = [min(z_thin08), max(z_thin08)] if z_thin08 else None
-        r["under_50g_all_materials"] = bool(max(r["weight_g"].values()) <= LIMIT_G)     # reported only: PLA lands at ~50-56 g, PETG a little above
-        r["pass"] = bool(r["bodies"] == 1 and r["watertight"] and r["winding_ok"] and r["genus"] == 1 and
-                         (not cavities or (r["cavity_wall_min_mm"] >= 1.05 and r["cavity_top_z_mm"] <= HEAD_SOLID_FROM + 0.3 and r["cavity_bottom_z_mm"] >= SOLID_BOTTOM - 0.3)) and
+        r["pass"] = bool(r["bodies"] == 1 and r["watertight"] and r["winding_ok"] and r["genus"] == 0 and len(cavities) >= 1 and
+                         r["cavity_wall_min_mm"] >= CORE_WALL - 0.15 and r["cavity_top_z_mm"] <= HEAD_SOLID_FROM + 0.3 and
+                         r["cavity_bottom_z_mm"] >= SOLID_BOTTOM - 0.3 and r["islands"] == 0 and
                          r["thin_lt_0.4mm_pct_of_volume"] < 0.05 and r["max_bridge_span_mm"] <= 5.0)
         rows.append(r)
         print(f"{name:18s} pass={r['pass']} bodies={r['bodies']} genus={r['genus']} vol={r['volume_cm3']:5.2f} "
               f"cav={r['sealed_cavities']}x{r['cavity_volume_cm3']:.1f}cm3 wall_min={r.get('cavity_wall_min_mm')} PLA={r['weight_g']['PLA']:5.1f}g PETG={r['weight_g']['PETG']:5.1f}g TPU={r['weight_g']['TPU']:5.1f}g "
               f"thin<0.4={r['thin_lt_0.4mm_pct_of_volume']:.3f}% thin<0.76={r['thin_lt_0.76mm_pct_of_volume']:.3f}% "
-              f"bridge={r['max_bridge_span_mm']:.1f}mm@z{r['max_bridge_span_at_z']:.0f} down>45={r['downfacing_gt45deg_pct_of_surface']:.2f}%", flush=True)
+              f"bridge={r['max_bridge_span_mm']:.1f}mm@z{r['max_bridge_span_at_z']:.0f} islands={r['islands']} down>45={r['downfacing_gt45deg_pct_of_surface']:.2f}%", flush=True)
     (ROOT / "print_report.json").write_text(json.dumps(rows, indent=1))
 
 

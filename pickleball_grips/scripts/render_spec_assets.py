@@ -6,7 +6,7 @@ per grip -> specs/assets/<id>/
     lineup.png    2800 x 1520   four-way turntable
     front.png / side.png / top.png   exact-scale orthographic views, 12 px per mm
     detail1.png   1700 x 1200   surface close-up (mid body)
-    detail2.png   1700 x 1200   neck / rim / bore, raised camera
+    detail2.png   1700 x 1200   neck and flat top with the pilot holes, raised camera
 and specs/assets/<id>/ortho.json with the pixel <-> mm mapping of the three orthographic views.
 
 usage: python3 render_spec_assets.py [--only 01 07 ...]
@@ -83,15 +83,15 @@ def main(only=None, views=None):
                 im.crop(box).save(d / "lineup.png")
             if want("detail"):
                 shot("mode=macro&zc=62&span=30&az=18&el=6&tx=0", 1700, 1200, d / "detail1.png")
-                shot("mode=macro&zc=119&span=34&az=25&el=38&tx=0", 1700, 1200, d / "detail2.png")
+                shot("mode=macro&zc=121&span=36&az=25&el=40&tx=0", 1700, 1200, d / "detail2.png")
             if not want("ortho"):
                 print("assets", name, "(views: %s)" % ",".join(views), flush=True)
                 continue
             ortho = {}
-            views = {"front": (ext[0], ext[2], xc, yc, lo[2] + ext[2] / 2),      # horizontal x, vertical z
-                     "side": (ext[1], ext[2], xc, yc, lo[2] + ext[2] / 2),       # horizontal y, vertical z
-                     "top": (ext[0], ext[1], xc, yc, lo[2])}                     # horizontal x, vertical y
-            for v, (wm, hm, cx, cy, cz) in views.items():
+            oviews = {"front": (ext[0], ext[2], xc, yc, lo[2] + ext[2] / 2),     # horizontal x, vertical z
+                      "side": (ext[1], ext[2], xc, yc, lo[2] + ext[2] / 2),      # horizontal y, vertical z
+                      "top": (ext[0], ext[1], xc, yc, lo[2])}                    # horizontal x, vertical y
+            for v, (wm, hm, cx, cy, cz) in oviews.items():
                 W, H = int(round((wm + 2 * PAD) * SCALE)), int(round((hm + 2 * PAD) * SCALE))
                 shot(f"mode=ortho&view={v}&scale={SCALE}&cx={cx}&cy={cy}&cz={cz}", W, H, d / f"{v}.png")
                 ortho[v] = dict(w=W, h=H, scale=SCALE, cx=cx, cy=cy, cz=cz)

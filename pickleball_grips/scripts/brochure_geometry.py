@@ -80,30 +80,32 @@ def _extrude_xz(poly, y0, y1, xm, ym):
     return V, Fc
 
 
-def make_paddle(out, width=190.0, top=402.0, tongue_w=30.0, thick=16.0):
-    """Illustrative paddle matching the measured one: a flat 16 mm slab whose handle is a 30 mm wide tongue that slides
-    into the grip slot, flaring into a rounded face.  The face widens right at the rim of the grip (as on the real paddle),
-    so the throat passes through the slits in the two end walls.  Light core edge, dark face plates on the face only."""
+def make_paddle(out, width=190.0, face_h=195.0, tab_len=18.0):
+    """Illustrative paddle for the rev 9 grip: a flat slab whose short tab (TAB_W x TAB_T, a placeholder until the real tab is
+    measured) stands on the grip's flat top, where two M3 screws hold it; above the tab the slab flares into a rounded face.
+    Light core edge, dark face plates on the face only."""
     from shapely.geometry import Polygon
+    from grip_core import TAB_W, TAB_T
     F = Frame()
     xm, ym = bore_centre(F)
-    z0 = F.z_floor                                                  # the tongue sits on the slot floor
-    zr = F.z_top                                                    # the throat starts at the rim of the grip
-    h = (width / 2 - tongue_w / 2) * 0.9                            # about 42 degrees from the horizontal
+    z0 = F.z_top                                                    # the tab stands on the flat top
+    zr = z0 + tab_len                                               # the throat starts above the tab
+    h = (width / 2 - TAB_W / 2) * 0.9                               # about 42 degrees from the horizontal
+    top = zr + h + face_h
     face = box(xm - width / 2, zr + h - 1.0, xm + width / 2, top).buffer(-46).buffer(46)      # rounded face
-    wedge = Polygon([(xm - tongue_w / 2, zr), (xm + tongue_w / 2, zr), (xm + width / 2, zr + h), (xm - width / 2, zr + h)])
-    tongue = box(xm - tongue_w / 2, z0, xm + tongue_w / 2, zr + 2.0)
-    outline = unary_union([face, wedge, tongue]).buffer(12).buffer(-12)                       # small fillet where throat meets tongue
+    wedge = Polygon([(xm - TAB_W / 2, zr), (xm + TAB_W / 2, zr), (xm + width / 2, zr + h), (xm - width / 2, zr + h)])
+    tab = box(xm - TAB_W / 2, z0, xm + TAB_W / 2, zr + 2.0)
+    outline = unary_union([face, wedge, tab]).buffer(12).buffer(-12)                          # small fillet where throat meets tab
     core_rgb, plate_rgb = (232, 229, 222), (46, 54, 66)
     parts = []
     for g in (outline.geoms if hasattr(outline, "geoms") else [outline]):
-        V, Fc = _extrude_xz(g, -thick / 2, thick / 2, xm, ym)
+        V, Fc = _extrude_xz(g, -TAB_T / 2, TAB_T / 2, xm, ym)
         parts.append((V, Fc, np.array(core_rgb, np.uint8)))
     plate = outline.buffer(-0.9).intersection(box(xm - 300, zr + 3.0, xm + 300, top + 10))      # printed face starts at the throat
     for g in (plate.geoms if hasattr(plate, "geoms") else [plate]):
         if g.is_empty or g.geom_type != "Polygon":
             continue
-        for y0, y1 in ((-thick / 2 - 0.5, -thick / 2 + 0.05), (thick / 2 - 0.05, thick / 2 + 0.5)):
+        for y0, y1 in ((-TAB_T / 2 - 0.5, -TAB_T / 2 + 0.05), (TAB_T / 2 - 0.05, TAB_T / 2 + 0.5)):
             V, Fc = _extrude_xz(g, y0, y1, xm, ym)
             parts.append((V, Fc, np.array(plate_rgb, np.uint8)))
     _pack(out, parts)

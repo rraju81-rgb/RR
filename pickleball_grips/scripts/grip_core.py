@@ -33,20 +33,13 @@ MIN_RIM = 0.8       # thinnest skin anywhere (2 x 0.4 mm); the reference tapers 
 POST_SIGMA = 0.20   # mm - rounding applied after the overhang limiter
 
 
-def _smax(a, b, k=0.12):
-    """Smooth maximum a (+) b: >= max(a, b) to within a few micrometres, no crease, and exactly `a` where b = 0 (the sides, which keep
-    the reference envelope).  The wall requirement is met and the outline stays smooth."""
-    sp = lambda x: k * np.logaddexp(0.0, x / k)
-    return a + sp(b - a) - sp(-a)
-
-
 class Frame:
     def __init__(self, ds=0.25, dense=0.05, wall=BASE_WALL, rim=MIN_RIM):
         P = json.loads((DATA / "reference_profile.json").read_text())
         self.P = P
         self.z_ref_top = P["z_top"]            # the reference sleeve's top (132.823); the taper tables end here
-        self.z_top = Z_TOP                     # this design is longer: the neck just continues straight up at the minimum rim offset
-        self.z_floor = BASE                    # slot floor: the reference's was 5.0; this design has a thinner base
+        self.z_top = Z_TOP                     # rev 9: 130 mm (the reference's last 2.8 mm of neck are left off)
+        self.z_floor = BASE                    # top of the solid bottom cap
         self.z_foot = P["z_foot_top"]
         self.crest = P["crest_offset"]
         self.wall = wall                       # base wall of the textured zone (reference: 1.5)
@@ -125,52 +118,14 @@ class Frame:
         """Ring heights.  Foot rows | pattern rows (from z=20) | taper rows."""
         foot = np.array([0, .05, .1, .2, .3, .45, .6, .8, 1.0, 1.25, 1.5, 1.8, 2.2, 3, 4.5, 7, 10, 13, 16, 18.5, 19.5])
         pat = np.arange(20.0, 118.0 + 1e-9, res)
-        tap = np.r_[np.arange(118.5, 124.0, 0.5), np.arange(124.0, 132.0, 1.0), self.z_ref_top, self.z_top]
+        tap = np.r_[np.arange(118.5, 124.0, 0.5), np.arange(124.0, 132.0, 1.0), self.z_ref_top]
+        tap = np.r_[tap[tap < self.z_top - 0.05], self.z_top]          # rev 9: 130 mm, shorter than the 132.8 mm reference
         return foot, pat, tap
 
     def zone_window(self, z, lo=ZONE_LO, hi=ZONE_HI, ramp=1.5):
         """1 inside the textured zone, 0 in the smooth collars (t=1 there)."""
         s = lambda x: np.clip(x, 0, 1) ** 2 * (3 - 2 * np.clip(x, 0, 1))
         return s((z - lo) / ramp) * (1 - s((z - hi + ramp) / ramp))
-
-    # --- minimum wall over the head ----------------------------------------------
-    def wall_req(self, T):
-        """(N,) smallest outer offset h (from the bore line, along the wall normal) that keeps the outer skin at least T mm from the
-        paddle slot.  0 where the reference envelope is already that far away (the sides)."""
-        import shapely
-        key = round(float(T), 3)
-        if not hasattr(self, "_wr"):
-            self._wr = {}
-        if key not in self._wr:
-            slot = slot_polygon(self)
-            hs = np.arange(0.0, 9.0 + 1e-9, 0.02)
-            P = self.c[:, None, :] + self.n[:, None, :] * hs[None, :, None]              # (N, K, 2)
-            d = shapely.distance(shapely.points(P.reshape(-1, 2)), slot).reshape(P.shape[:2])
-            ok = d >= key - 1e-9
-            # first h beyond which every point on the ray is clear of the slot by T
-            bad_last = np.where(~ok, np.arange(len(hs))[None, :], -1).max(1)
-            self._wr[key] = hs[np.minimum(bad_last + 1, len(hs) - 1)] * (bad_last >= 0)
-        return self._wr[key]
-
-    def wall_T(self, z):
-        """Required slot-to-outside wall at height z: 0 below HEAD_RAMP[0], smooth ramp, HEAD_WALL from HEAD_RAMP[1] up."""
-        u = np.clip((np.asarray(z, float) - HEAD_RAMP[0]) / (HEAD_RAMP[1] - HEAD_RAMP[0]), 0, 1)
-        return HEAD_WALL * u * u * (3 - 2 * u)
-
-    def h_min(self, z):
-        """(len(z), N) lower bound of the outer offset that keeps the slot wall >= wall_T(z) (interpolated between precomputed T levels)."""
-        z = np.asarray(z, float)
-        T = self.wall_T(z)
-        levels = np.linspace(0.0, HEAD_WALL, 15)
-        tab = np.array([self.wall_req(t) if t > 0 else np.zeros(self.N) for t in levels])      # (15, N)
-        out = np.zeros((len(z), self.N))
-        for j, t in enumerate(T):
-            if t <= 0:
-                continue
-            k = min(int(t / levels[1]), len(levels) - 2)
-            f = (t - levels[k]) / (levels[k + 1] - levels[k])
-            out[j] = tab[k] * (1 - f) + tab[k + 1] * f
-        return out
 
     # --- assembling the outer skin ---------------------------------------------
     def skin(self, t, res=0.25):
@@ -179,10 +134,8 @@ class Frame:
         assert t.shape == (len(pat), self.N), (t.shape, len(pat), self.N)
         w = self.zone_window(pat)[:, None]
         t = np.clip(t * w + (1 - w), 0, 1)
-        Hm = self.h_min(pat)                                      # head: the slot wall must stay >= wall_T(z); the texture relief gives way to it
-        Eu = _smax(self.E_upper(pat)[:, None], Hm)
-        B = _smax(np.minimum(self.wall, Eu), Hm)
-        B = np.minimum(B, Eu)
+        Eu = self.E_upper(pat)[:, None]
+        B = np.minimum(self.wall, Eu)
         Hp = B + (Eu - B) * t
         # 45-degree overhang limiter (first row is the flush start of the textured zone)
         dz = np.diff(pat)[:, None]
@@ -195,7 +148,7 @@ class Frame:
         Hp = gaussian_filter(Hp, (POST_SIGMA / res, POST_SIGMA / ds), mode=("nearest", "wrap"))
         Hp = np.clip(Hp, B, Eu)
         Hf = np.repeat(self.E_foot(foot)[:, None], self.N, 1)
-        Ht = _smax(self.E_upper(tap)[:, None], self.h_min(tap))
+        Ht = np.repeat(self.E_upper(tap)[:, None], self.N, 1)
         z = np.r_[foot, pat, tap]
         H = np.vstack([Hf, Hp, Ht])
         return z, H, len(foot)
@@ -236,22 +189,14 @@ def build_mesh(F, z, H):
     return V, np.vstack(faces).astype(np.int32)
 
 
-# --- solid body with the paddle slot and screw hole ------------------------------
-# Revision 3: the grip is a SOLID sleeve; the only cavities are the paddle slot and the screw hole.
-PADDLE_W, PADDLE_T = 30.0, 16.0        # mm - flat handle (tongue) of the paddle: 30 mm wide, 16 mm thick
-SLOT_CLEAR = 0.2                       # mm - total clearance added to each slot dimension (FDM holes print slightly small)
-SLOT_R = 0.3                           # mm - slot corner radius (a 0.4 mm nozzle cannot print sharper)
-HOLE_D = 3.5                           # mm - screw hole through the butt for an M3 (3 mm) screw
-HEAD_D = 6.2                           # mm - counterbore for a low-head M3 cap screw (DIN 7984: head 5.5 mm dia x 2.0 mm tall), +0.2 mm for print tolerance / depth
-HEAD_H = 2.2                           # mm - counterbore depth, so the screw head sits flush with (just below) the butt face
-BASE = 5.0                             # mm - solid base (butt) = height of the slot floor; the floor under the screw head is BASE - HEAD_H = 2.8 mm
-SLOT_DEPTH = 130.0                     # mm - paddle handle covered by the grip (13.0 cm)
-Z_TOP = BASE + SLOT_DEPTH              # mm - overall length 135.0 mm (the reference sleeve was 132.823 mm)
-HEAD_WALL = 3.5                        # mm - minimum wall between the paddle slot and the outside over the head (the slot mouth cracked at 1.1 mm)
-SLIT_DEPTH = 20.0                      # mm - both short (30 mm direction) side walls of the slot are open from the top down this far, so the flared throat of the paddle passes
-HEAD_RAMP = (90.0, 112.0)              # mm - the wall requirement grows smoothly from 0 at z = 90 to HEAD_WALL at z = 112 and stays up to the top
-MOUTH_CHAMFER = 1.0                    # mm - 45 degree lead-in at the slot mouth, to guide the paddle in
-SLOT_T = 16.0                          # mm - slot thickness, the space for the handle: 1.6 cm as marked by the user (rev 8; rev 7's 12.2 mm was too tight)
+# --- rev 9: a hollow grip with a flat top; the paddle's tab is screwed down into the top cap -----------
+Z_TOP = 130.0                          # mm - overall length
+BASE = 5.0                             # mm - solid bottom cap (the butt)
+TOP_CAP = 5.0                          # mm - solid top cap: the paddle's tab stands on the flat top and is screwed down into it
+WALL = 2.0                             # mm - side walls of the hollow body (5 lines of a 0.4 mm nozzle)
+TAB_W, TAB_T = 30.0, 16.0              # mm - PLACEHOLDER paddle tab footprint on the top face (wide axis along x)
+SCREW_SPACING = 12.0                   # mm - PLACEHOLDER: two screws on the x axis, 12 mm apart, centred
+PILOT_D, PILOT_DEPTH = 2.6, 4.5        # mm - blind pilot holes for M3 self-tapping screws (or tap M3); 0.5 mm short of the cap's underside
 
 
 def bore_centre(F):
@@ -259,11 +204,9 @@ def bore_centre(F):
     return (r[:, 0].min() + r[:, 0].max()) / 2, (r[:, 1].min() + r[:, 1].max()) / 2
 
 
-def slot_polygon(F, w=PADDLE_W + SLOT_CLEAR, t=SLOT_T, r=SLOT_R):
-    """Rounded-rectangle paddle slot, centred on the old bore: wide axis along x (the reference's wide axis)."""
-    from shapely.geometry import box
+def screw_points(F, spacing=SCREW_SPACING):
     cx, cy = bore_centre(F)
-    return box(cx - w / 2 + r, cy - t / 2 + r, cx + w / 2 - r, cy + t / 2 - r).buffer(r, 16)
+    return [(cx - spacing / 2, cy), (cx + spacing / 2, cy)]
 
 
 def build_mesh_solid(F, z, H):
@@ -292,33 +235,12 @@ def build_mesh_solid(F, z, H):
     return V, np.vstack(faces).astype(np.int32)
 
 
-def carve_cavity(F, V, Fc, hole_d=HOLE_D, head_d=HEAD_D, head_h=HEAD_H, chamfer=MOUTH_CHAMFER):
-    """Subtract the paddle slot (z_floor .. top, with a 45 degree lead-in chamfer at its mouth), the screw hole (butt .. floor),
-    the counterbore for the screw head at the butt face and the two side slits through the end walls of the slot at the head."""
+def carve_top_holes(F, V, Fc, d=PILOT_D, depth=PILOT_DEPTH):
+    """Two blind pilot holes in the flat top, for the screws that hold the paddle's tab down on it."""
     import manifold3d as m3d
-    import trimesh
-    slot = slot_polygon(F)
-    pm = trimesh.creation.extrude_polygon(slot, F.z_top + 2.0 - F.z_floor)
-    pv = np.asarray(pm.vertices).copy()
-    pv[:, 2] += F.z_floor
-    cx, cy = bore_centre(F)
     base = m3d.Manifold(m3d.Mesh(np.asarray(V, np.float32), np.asarray(Fc, np.uint32)))
-    slot_m = m3d.Manifold(m3d.Mesh(pv.astype(np.float32), np.asarray(pm.faces, np.uint32)))
-    hole = m3d.Manifold.cylinder(F.z_floor + 2.0, hole_d / 2, hole_d / 2, 48).translate((cx, cy, -1.0))
-    cbore = m3d.Manifold.cylinder(head_h + 0.5, head_d / 2, head_d / 2, 64).translate((cx, cy, -0.5))   # counterbore: flat floor at z = head_h
-    # lead-in chamfer on the top edge of the two long walls (the end walls are slit away): a 45 degree wedge along each inner face
-    sb = slot.bounds
-    wedges = []
-    for y_in, sg in ((sb[1], 1.0), (sb[3], -1.0)):                      # inner face of the wall on the -y / +y side; wall material lies at sg * (y - y_in) < 0
-        tri_yz = [(y_in + sg * 1.0, F.z_top - chamfer - 1.0), (y_in - sg * (chamfer + 0.1), F.z_top + 0.1), (y_in + sg * 1.0, F.z_top + 0.1)]
-        pts = np.array([[cx - 40.0, y, z] for y, z in tri_yz] + [[cx + 40.0, y, z] for y, z in tri_yz])
-        w = trimesh.convex.convex_hull(pts)
-        wedges.append(m3d.Manifold(m3d.Mesh(np.asarray(w.vertices, np.float32), np.asarray(w.faces, np.uint32))))
-    mouth = wedges[0] + wedges[1]
-    # side slits: the two end walls of the slot are cut away over the top SLIT_DEPTH mm, the full slot thickness wide (flush with the long walls)
-    slits = m3d.Manifold.cube((80.0, sb[3] - sb[1], SLIT_DEPTH + 2.0)).translate((cx - 40.0, sb[1], F.z_top - SLIT_DEPTH))
-    res = (base - slot_m - hole - cbore - mouth - slits)
-    res = res.simplify(0.002)
+    holes = [m3d.Manifold.cylinder(depth + 1.0, d / 2, d / 2, 40).translate((x, y, F.z_top - depth)) for x, y in screw_points(F)]
+    res = m3d.Manifold.batch_boolean([base] + holes, m3d.OpType.Subtract).simplify(0.002)
     m = res.to_mesh()
     return np.asarray(m.vert_properties[:, :3], np.float64), np.asarray(m.tri_verts, np.int32)
 

@@ -24,7 +24,9 @@ from shapely.geometry import Polygon
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from designs import DESIGNS, Ctx  # noqa: E402
-from grip_core import Frame, ZONE_LO, ZONE_HI, slot_polygon, HOLE_D  # noqa: E402
+from grip_core import (Frame, ZONE_LO, ZONE_HI, screw_points, BASE, TOP_CAP, WALL, PILOT_D, PILOT_DEPTH,  # noqa: E402
+                       SCREW_SPACING, TAB_W, TAB_T)
+from lighten import HEAD_SOLID_FROM  # noqa: E402
 from generate_grips import evaluate  # noqa: E402
 from verify_fitment import section_solid  # noqa: E402
 
@@ -85,12 +87,17 @@ def main(only=None):
                               weight_g={k: vol * v for k, v in DENSITY.items()},
                               filament_1p75_m=float(m.volume / (np.pi * (FILAMENT_D / 2) ** 2) / 1000),
                               layers_0p2=int(np.ceil((hi[2] - lo[2]) / 0.2)))
-        sl = slot_polygon(F)                                  # revision 3: the cavity is the paddle slot (key kept as "bore")
-        sb = sl.bounds
-        rec["bore"] = dict(x=float(sb[2] - sb[0]), y=float(sb[3] - sb[1]), area=float(sl.area), perimeter=float(sl.exterior.length),
-                           floor_z=float(F.z_floor), depth=float(F.z_top - F.z_floor), x_min=float(sb[0]), x_max=float(sb[2]),
-                           y_min=float(sb[1]), y_max=float(sb[3]), hole_d=float(HOLE_D),
-                           ref_x=float(F.ring[:, 0].max() - F.ring[:, 0].min()), ref_y=float(F.ring[:, 1].max() - F.ring[:, 1].min()))
+        top, _ = section_solid(m, float(hi[2]) - 0.05)            # rev 9: the flat top the paddle's tab stands on
+        tb = top.bounds
+        cavs = [c for c in m.split(only_watertight=False) if c.volume < 0]
+        rec["joint"] = dict(top_w=float(tb[2] - tb[0]), top_d=float(tb[3] - tb[1]), top_area=float(top.area),
+                            pilot_d=float(PILOT_D), pilot_depth=float(PILOT_DEPTH), spacing=float(SCREW_SPACING),
+                            pts=[[float(x), float(y)] for x, y in screw_points(F)], tab_w=float(TAB_W), tab_t=float(TAB_T),
+                            cap_bottom=float(BASE), cap_top=float(TOP_CAP), roof_z=float(HEAD_SOLID_FROM), wall=float(WALL),
+                            cavity_cm3=float(-sum(c.volume for c in cavs) / 1000),
+                            cavity_top=float(max(c.bounds[1][2] for c in cavs)) if cavs else None,
+                            cav60=[float(v) for v in (max(cavs, key=lambda c: -c.volume).section(plane_origin=[0, 0, 60.0], plane_normal=[0, 0, 1]).bounds[:, :2].ravel())] if cavs else None,
+                            ref_x=float(F.ring[:, 0].max() - F.ring[:, 0].min()), ref_y=float(F.ring[:, 1].max() - F.ring[:, 1].min()))
         # ---- per-z profile
         zs = np.round(np.arange(0.25, hi[2], 0.5), 3)
         prof = []
@@ -100,7 +107,7 @@ def main(only=None):
                 prof.append(None)
                 continue
             polys = list(solid.geoms) if hasattr(solid, "geoms") else [solid]
-            outer = max(polys, key=lambda p: (p.bounds[2] - p.bounds[0]) * (p.bounds[3] - p.bounds[1]))   # outer wall; an inner island can appear where the sealed cavity wraps the slot
+            outer = max(polys, key=lambda p: (p.bounds[2] - p.bounds[0]) * (p.bounds[3] - p.bounds[1]))   # the outer wall
             bd = outer.exterior
             dd = np.array([ring.distance(bd.interpolate(t)) for t in np.linspace(0, bd.length, 600, endpoint=False)])
             xmin, ymin, xmax, ymax = solid.bounds
@@ -121,7 +128,7 @@ def main(only=None):
         rec["sections"] = secs
         # ---- landmarks / peaks
         zone = [p for p in rec["profile"] if 23 <= p["z"] <= 110]
-        rec["zones"] = dict(floor_top=float(F.z_floor), foot_top=20.0, tex_lo=ZONE_LO, tex_hi=ZONE_HI, top=float(hi[2]),
+        rec["zones"] = dict(floor_top=float(BASE), roof=float(HEAD_SOLID_FROM), foot_top=20.0, tex_lo=ZONE_LO, tex_hi=ZONE_HI, top=float(hi[2]),
                             rim_wall=float(F.min_rim), base_wall=float(F.wall))
         rec["peaks"] = dict(peak_offset=max(p["off_max"] for p in zone), max_w=max(p["w"] for p in zone),
                             max_d=max(p["d"] for p in zone), perim_min=min(p["perim"] for p in zone),

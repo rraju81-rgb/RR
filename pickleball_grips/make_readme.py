@@ -17,12 +17,9 @@ DESC = {
     "02_cellular_mod": ("CELLULAR MOD", "10 rows x 8 staggered cells, 1.4 mm gaps; cells on 3 heights, ~22% recessed as insert pockets (red in the preview)."),
     "03_tessel_block": ("TESSEL-BLOCK", "11 rows x 24 triangles (12 up + 12 down per row, 10.2 mm base), each a faceted pyramid; up-triangles stand taller than down-triangles."),
     "04_logic_grip": ("LOGIC-GRIP", "8 x 7 interlocking jigsaw pieces with mushroom knobs (2.9 mm neck, 4.2 mm head), 0.84 mm grooves, shallow dome tops."),
-    "05_neuro_tread": ("NEURO-TREAD", "Periodic Delaunay 'neuron' graph: curved ~1.5 mm axon ridges and soma nodes at full height over a hex-packed bump base (2.7 mm pitch)."),
-    "06_carbon_matrix": ("CARBON MATRIX", "Continuous 2/2 twill weave (2 mm tow pitch, every tow a rounded ridge that rises over / dives under) with smooth raised reinforcement patches."),
-    "07_voronoi_core": ("VORONOI-CORE", "Lloyd-relaxed Voronoi rib lattice (2.6 mm ribs, rounded tops) around 54 recessed cells (about 1 mm deep); no through-windows any more - the body is solid."),
-    "08_topo_flow": ("TOPO-FLOW", "Contour ridges of a terrain / wood-knot height field - continuous undulating lines flowing around four knots."),
-    "09_ergo_contour": ("ERGO-CONTOUR", "Smooth hour-glass swell, palm pad on the back (about 1 mm proud; peak about 2.8 mm above the base line), four finger flutes and a thumb dish on the front face."),
-    "10_hexa_mod": ("HEXA-MOD", "12-column hex pads (10.2 mm across flats), 1.7 mm gaps, four height levels (red = tallest, full 3.5 mm)."),
+    "05_topo_flow": ("TOPO-FLOW", "Contour ridges of a terrain / wood-knot height field - continuous undulating lines flowing around four knots."),
+    "06_ergo_contour": ("ERGO-CONTOUR", "Smooth hour-glass swell, palm pad on the back (about 1 mm proud; peak about 2.8 mm above the base line), four finger flutes and a thumb dish on the front face."),
+    "07_hexa_mod": ("HEXA-MOD", "12-column hex pads (10.2 mm across flats), 1.7 mm gaps, four height levels (red = tallest, full 3.5 mm)."),
 }
 
 
@@ -38,15 +35,15 @@ for n, (lab, txt) in DESC.items():
     rows.append(f"| {n[:2]} | **{lab}** | `stl/{n}.stl` | {txt} | {f['peak_texture_height_above_bore_mm']:.2f} |")
     wrows.append(f"| {lab} | {p['volume_cm3']:.1f} | **{w['PLA']:.1f}** | {w['PETG']:.1f} | {w['TPU']:.1f} | {w['ABS']:.1f} |")
     prow.append(f"| {lab} | {'PASS' if p['pass'] else 'FAIL'} | {p['bodies']} | {p['genus']} | {p['sealed_cavities']} x {p['cavity_volume_cm3']:.1f} cm3 | "
-                f"{p['cavity_wall_min_mm']:.2f} / {p['cavity_wall_median_mm']:.2f} | {p['thin_lt_0.4mm_pct_of_volume']:.3f}% | "
-                f"{p['max_bridge_span_mm']:.1f} mm |")
+                f"{p['cavity_wall_min_mm']:.2f} / {p['cavity_wall_median_mm']:.2f} | {p['cavity_bottom_z_mm']:.1f} / {p['cavity_top_z_mm']:.1f} | "
+                f"{p['islands']} | {p['thin_lt_0.4mm_pct_of_volume']:.3f}% | {p['max_bridge_span_mm']:.1f} mm |")
     vrows.append(f"| {lab} | {'PASS' if f['pass'] else 'FAIL'} | {f['z_max']:.3f} | {f['max_over_reference_envelope_mm']:+.3f} | "
-                 f"{f['foot_profile_err_mm']:.3f} | {'-' if f['min_wall_textured_zone_mm'] is None else format(f['min_wall_textured_zone_mm'], '.2f')} | "
-                 f"{f['head_wall_min_mm']:.2f} | {f['slot_measured_w_mm']:.2f} x {f['slot_measured_t_mm']:.2f} | {f['slot_intrusion_mm2']:.3f} | {f['screw_hole_dia_mm']:.2f} / {f['counterbore_dia_mm']:.2f} |")
+                 f"{f['foot_profile_err_mm']:.3f} | {f['min_relief_floor_mm']:.2f} | {f['side_wall_min_mm']:.2f} | "
+                 f"{'yes' if f['bottom_cap_solid'] else 'NO'} / {'yes' if f['top_cap_solid'] else 'NO'} | {f['top_face_w_mm']:.2f} x {f['top_face_d_mm']:.2f} | "
+                 f"{f['pilot_hole_dia_mm']:.2f}, {'blind' if f['pilot_holes_blind'] else 'THROUGH'} |")
     pl = pal3mf(n)
     c3.append(f"| {lab} | `3mf/{n}.3mf` | {(ROOT / '3mf' / f'{n}.3mf').stat().st_size / 1e6:.1f} MB | {len(pl)} | " + " ".join(f"`#{h}`" for h in pl) + " |")
 
-b = P["cavity_bounds"]
 fz, fe = np.array(P["foot_table"]).T
 sizes = [(ROOT / "stl" / f"{n}.stl").stat().st_size / 1e6 for n in DESC]
 wmax = max(prt[n]["weight_g"]["PETG"] for n in DESC)
@@ -54,15 +51,21 @@ wmin = min(prt[n]["weight_g"]["PLA"] for n in DESC)
 wpmax = max(prt[n]["weight_g"]["PLA"] for n in DESC)
 cmin = min(prt[n]["cavity_volume_cm3"] for n in DESC)
 cmax = max(prt[n]["cavity_volume_cm3"] for n in DESC)
+walls = [prt[n]["cavity_wall_min_mm"] for n in DESC]
+roof = max(prt[n]["cavity_top_z_mm"] for n in DESC)
+f0 = fit[next(iter(DESC))]
 
-txt = f"""# Pickleball paddle grips - ten designs, one paddle slot
+txt = f"""# Pickleball paddle grips - seven designs, one hollow body
 
-Ten printable grip sleeves generated from the catalog image.  The outer envelope comes from `reference/PickleballGrip_1.3mf`; only the
-outer surface differs between designs.  **Revision 8:** every grip is **135 mm (13.5 cm) long** - a **solid 5 mm base** under a **130 mm deep** paddle slot
-of **30.2 x 16.0 mm** (the 30 mm wide handle + 0.2 mm, and the 1.6 cm space you marked; rev 7's 12.2 mm was too tight) - so the paddle seats fully; the
-**head (z 100 up) is solid; the wall around the slot is at least 3.5 mm thick from z 112 up** (it was 1.1 mm at the slot corners, where it cracked), and
-**both short side walls of the slot are slit open over the top 20 mm** so the flared throat of the paddle slides in smoothly, with a 1 mm lead-in chamfer at the slot mouth; the 3.5 mm screw hole in the butt has a **6.2 x 2.2 mm counterbore** so a low-head M3 cap screw (DIN 7984, 2.0 mm head)
-sits flush; the rest of the walls keep a sealed hollow core.
+Seven printable grips generated from the catalog image.  The outer envelope comes from `reference/PickleballGrip_1.3mf`; only the
+outer surface differs between designs.  **Revision 9 - a new grip body:** every grip is a **closed, hollow body 130 mm long** with a
+**flat top**.  There is no paddle slot any more: the paddle's short tab stands on the flat top and is held by **two M3 screws** driven down
+into **two pilot holes in the top cap**.  Only the **top and bottom are solid, 5 mm thick**; the rest is hollow, with **2 mm side walls**.
+NEURO-TREAD, CARBON MATRIX and VORONOI-CORE were dropped; the other seven are renumbered 01-07.
+
+**The tab and its screws are placeholders** until the real tab is measured: the tab seat is drawn as 30 x 16 mm and the two pilot holes
+(2.6 mm for M3 self-tapping screws, 4.5 mm deep) are 12 mm apart, side by side across the tab.  Change `TAB_W`, `TAB_T` and
+`SCREW_SPACING` (and `PILOT_D`, `PILOT_DEPTH`) in `scripts/grip_core.py` and regenerate.
 
 ![catalog](renders/catalog.png)
 
@@ -72,65 +75,40 @@ sits flush; the rest of the walls keep a sealed hollow core.
 |---|---|---|---|---|---|
 {chr(10).join(wrows)}
 
-All ten are **{wmin:.0f}-{wpmax:.0f} g in PLA** (up to {wmax:.0f} g in PETG; densities in g/cm3).  Slicers land within a few percent of
-(outer volume - sealed core) x density, so budget +-3 %.  History: rev 2 was 40-49 g (a bore, no paddle slot), rev 3 filled the bore down to the slot
-(88-98 g), rev 4 hollowed the walls (50-54 g) but the hollow head cracked, rev 5 made the head solid again (about 5 g heavier), rev 6 thickened the head wall, rev 7 made the bottom 5 mm solid, rev 8 sets the slot to 16.0 mm.
-The hollow core is **sealed**: nothing can be seen or reached from outside - it is just air.  Walls around it are about 1.2 mm (3 x 0.4 mm
-perimeters; measured 3D median 1.2 mm, minimum about 1.1 mm - table below).  Generate the fully solid version with
-`python3 scripts/generate_grips.py --solid` (about 90-100 g).
+All seven are **{wmin:.0f}-{wpmax:.0f} g in PLA** (up to {wmax:.0f} g in PETG; densities in g/cm3).  Slicers land within a few percent of
+(outer volume - hollow interior) x density, so budget +-3 %.  The hollow interior is {cmin:.0f}-{cmax:.0f} cm3 of sealed air.  A good share of the
+weight is the solid roof under the top cap: the inside of the top has to slope at 45 degrees (with at most a 4 mm flat strip) so the cap prints
+without supports.  Generate a fully solid version with `python3 scripts/generate_grips.py --solid`.
 
-## What is identical on all ten
+## What is identical on all seven
 
 | Feature | Value |
 |---|---|
-| Overall length | **135.0 mm = 13.5 cm**: 5.0 mm solid base + 130.0 mm slot (the reference sleeve was {P['z_top']} mm; the 2.2 mm extension continues the neck straight up) |
-| Paddle slot | **30.2 x 16.0 mm** rounded rectangle (corner radius 0.3 mm) = handle width 30 mm + 0.2 mm clearance, 16.0 mm space for its thickness; wide axis along x; floor at **z = 5.0** mm (a **solid 5 mm base**); open at the top with a **1 mm 45 degree lead-in chamfer** |
-| Screw hole | **3.5 mm** round, on the slot axis, through the solid 5 mm butt (z 0 - 5), with a **6.2 mm x 2.2 mm counterbore** at the butt face: a **low-head** M3 cap screw (DIN 7984: 5.5 mm x 2.0 mm head) sits flush, with **2.8 mm** of solid floor left under its head - use an M3 x 12-16 mm low-head screw (a standard 3.0 mm head would stand 0.8 mm proud) |
-| Head | **solid from z 100 up**; the wall between the slot and the outside grows smoothly from z 90 and is **at least 3.5 mm from z 112 up** (the neck is about 1.8 mm wider at each slot end than the reference); **both short side walls (the 30 mm-direction ends of the slot) are slit open over the top 20 mm (z 115 to 135)**, as wide as the slot is thick, so the flared throat of the paddle passes; what is left above the slits is two separate long-wall plates, about 7.7 mm thick |
-| Hollow core | a sealed cavity in the thick side walls between z 5 and z 100 - **the bottom 5 mm and the head are solid** ({cmin:.0f}-{cmax:.0f} cm3; one connected piece on most designs, a few pieces on NEURO-TREAD, VORONOI-CORE and HEXA-MOD), walls about 1.1-1.2 mm or more to every outer surface, the slot, the hole and the floor (measured in 3D, table below); roofs at <= 45 degrees (flat bridges <= 4 mm) so it prints without supports; none under the slot floor, where the screw bears; no through-windows |
-| Foot / butt flare | z 0-20: outer skin {np.interp(2.0, fz, fe):.2f} (at z = 2) -> {fe[-1]:.2f} mm from the reference bore line (at z = 20), ~2 mm bottom fillet, flat closed butt (max 42.6 x 36.6 mm) - unchanged |
-| Outer envelope | below z 90 no grip exceeds the reference's own outer envelope (crest {P['crest_offset']} mm from the reference bore line); the head above is thicker, see above |
+| Overall length | **130.0 mm**, flat butt on the bed, flat top (the reference sleeve was {P['z_top']} mm; its last 2.8 mm of neck are left off) |
+| Flat top | **{f0['top_face_w_mm']:.1f} x {f0['top_face_d_mm']:.1f} mm** (the reference bore line + the 0.8 mm minimum rim), where the paddle's tab stands |
+| Pilot holes | **2 x 2.6 mm, 4.5 mm deep, blind**, 12 mm apart on the long axis of the top - for M3 self-tapping screws (or tap them M3, or melt in M3 heat-set inserts after opening them up to the insert's size) |
+| Top cap | **5 mm solid** at the edges; under the pilot holes it keeps 2.5 mm more, and inside it sits on a 45 degree roof (cavity top at z {roof:.0f}) |
+| Bottom cap | **5 mm solid**, no hole |
+| Side walls | **2 mm** everywhere round the hollow (measured in 3D: min {min(walls):.2f} mm); under broad texture pads the wall is thicker |
+| Foot / butt flare | z 0-20: outer skin {np.interp(2.0, fz, fe):.2f} (at z = 2) -> {fe[-1]:.2f} mm from the reference bore line (at z = 20), ~2 mm bottom fillet, max 42.6 x 36.6 mm - unchanged |
+| Outer envelope | no grip exceeds the reference's own outer envelope (crest {P['crest_offset']} mm from the reference bore line); the neck keeps the 0.8 mm minimum rim |
 
-Reference bounding box 42.64 x 36.62 x 132.823 mm; all ten grips: 42.63 x 36.61 x 135.0 mm (2.2 mm longer).  "Base line" below = the reference's 32.06 x 26.04 mm
-octagonal bore outline, which is now inside the solid body and only serves as the datum the outer skin is measured from.
+Reference bounding box 42.64 x 36.62 x 132.823 mm; all seven grips: 42.63 x 36.61 x 130.0 mm.  "Base line" below = the reference's 32.06 x 26.04 mm
+octagonal bore outline, which is now inside the body and only serves as the datum the outer skin is measured from.
 
-**The slot size is a ruler measurement.**  Measure your paddle's handle with calipers; if it is not 30 x 16 mm change `PADDLE_W`, `SLOT_T`
-(and `SLOT_CLEAR`, 0.2 mm in total) in `scripts/grip_core.py` and run `generate_grips.py` again.  Printed holes come out slightly small, so
-test-print one grip before the rest.  The counterbore is sized for an M3 **cap-head** (socket-head, allen) screw; a countersunk (flat) head would also sit flush but
-not seat on the flat counterbore floor - for those, swap the counterbore for a 90 degree cone in `carve_cavity` (`scripts/grip_core.py`).  Your paddle's handle looks like
-a hollow honeycomb core (your cross-section photo), so a screw into its end face may not hold well - consider a threaded insert or epoxy.
+## What changed in revision 9
 
-## What changed in revisions 3 to 8
+* **New grip body:** no paddle slot, no side slits, no counterbore in the butt.  The grip is closed at both ends; the paddle's tab is screwed onto the
+  flat top instead of the paddle sliding into the grip.
+* **Hollow:** everything at least 2 mm inside the outer skin is hollow between the two 5 mm caps.  The hollow is sealed, prints without supports
+  (its ceiling is a 45 degree tent with a 4 mm flat strip on top) and has no floating islands.
+* **Length:** 130 mm (rev 8 was 135 mm).  **Designs:** seven of the ten - NEURO-TREAD, CARBON MATRIX and VORONOI-CORE are gone.
+* The slot fit-test coupon of rev 7-8 is removed (there is no slot to test).
 
-* **Interior:** the 32.06 x 26.04 mm octagonal bore is filled; the only cavity is the paddle slot (30.2 x 16.2 mm in rev 3-6, 12.2 mm thick in rev 7, 16.0 mm from rev 8), so the grip no longer
-  rattles on your flat paddle handle (the gaps marked on your photos).
-* **Screw hole:** one 3.5 mm hole through the butt on the slot axis, to pin the grip to the paddle with an M3 allen screw.
-* **VORONOI-CORE:** with a solid body its through-windows are gone; its 54 cells stay as recesses about 1 mm deep between the rounded ribs (floors 2.46 mm above the base line, crests 3.5 mm).
-* **Rev 3 weight:** roughly doubled (88-98 g), which rev 4 fixes.
-* **Rev 4:** a sealed hollow core in the side walls (50-54 g) and a 90 degree countersink on the screw hole.
-* **Rev 5 - length:** 135.0 mm overall (was 132.8): 5.0 mm base + 130.0 mm slot, so the paddle (13.0 cm of handle inside, 39.5 cm total with the
-  grip) seats fully on the floor.  With the old 127.8 mm slot the neck flare stopped on the rim, the grip stood about 7 mm proud of the paddle end and the flare
-  pried the thin rim open.
-* **Rev 5 - solid head:** no cavity above z 110 and a 0.5 mm 45 degree lead-in chamfer at the slot mouth; the hollow head had cracked on every print.
-* **Rev 5 - counterbore** instead of the countersink, for cap-head screws.
-* **Rev 6 - base:** 3.4 mm instead of 5.0 mm (slot depth unchanged at 130 mm, so the grip is 133.4 mm long and the assembled paddle is 1.6 mm shorter).  The
-  counterbore is 6.2 x 2.2 mm for a low-head M3 cap screw; the floor under the screw head stays 1.2 mm.
-* **Rev 6 - head wall:** the wall between the slot and the outside is at least 3.5 mm from z 112 up (was 1.1 mm at the slot corners and 1.7 mm at the slot ends in
-  rev 5, where the head cracked); it grows smoothly from z 90, the head is solid from z 100.
-* **Rev 6 - side slits:** both short side walls of the slot are slit open over the top 20 mm (`SLIT_DEPTH` in `scripts/grip_core.py`), as wide as the slot is thick, so the
-  flared throat of the paddle (where the face widens into the handle) has room and cannot pry the end walls off, as it did in your photos.
-* **Rev 7 - snug slot:** 30.2 x 12.2 mm (was 16.2): the handle is about 12 mm thick, so the old slot left about 2 mm of play per side and the paddle slipped
-  (your photos).  Each long wall is 2 mm thicker on the inside, along the whole length; the lead-in at the mouth is 1 mm to guide the paddle in.
-* **Rev 7 - solid 5 mm base:** the slot floor is back at z = 5 and the hollow core never comes below z = 5, so the butt is one solid, heavy block round the
-  screw hole (2.8 mm of floor under the screw head).  Length 135 mm.  Weight now {wmin:.0f}-{wpmax:.0f} g in PLA.
-* **Rev 8 - slot 16.0 mm:** the 12.2 mm slot of rev 7 was too tight, so the slot thickness is 16.0 mm (`SLOT_T`), the 1.6 cm you marked.  Base, slits,
-  head wall and lead-in are as rev 7.
-* **Fit test:** `stl/fit_test_slot.stl` is a small 8 mm tall coupon with three slots, 15.6 / 16.0 / 16.4 mm (one, two and three notches on the edge).  Print it
-  first (a few minutes) and push the paddle handle in: the one that slides on snugly is the `SLOT_T` to use.
+Earlier revisions: rev 1 = ten designs + colour 3MFs; rev 2 = smooth finish, <= 50 g; rev 3-8 = a sleeve with a paddle slot (16 mm in rev 8),
+a screw through the butt, a sealed core in the walls, a thickened head with slits for the paddle's throat.
 
-Earlier revisions: rev 1 = ten designs + colour 3MFs; rev 2 = smooth finish, 1.2 mm base walls, <= 50 g each.
-
-## The ten grips
+## The seven grips
 
 | # | Design | File | Concept | Peak height above base line, mm |
 |---|---|---|---|---|
@@ -141,16 +119,16 @@ hero shots: `renders/<id>_hero.png`.  Colours in the renders are **preview only*
 
 ## Specification sheets (`specs/`)
 
-One 4-page A4 sheet per grip plus a 45-page book with a comparison, the reference fitment and the notes:
+One 4-page A4 sheet per grip plus a {4 + 4 * len(DESC) + 1}-page book with a comparison, the grip body against the reference and the notes:
 
 | Page | Content |
 |---|---|
 | 1 Overview | hero render, at-a-glance dimensions, weights (PLA/PETG/TPU/ABS), colourway, print profile, verification |
-| 2 Technical drawing | third-angle top / front / side views at true 1:1 with dimensions, section marks A-A, B-B, C-C, title block |
+| 2 Technical drawing | third-angle top / front / side views at true 1:1 with dimensions, the hollow and the pilot holes as hidden lines, title block |
 | 3 Sections & profiles | dimensioned sections at z 10 / 60 / 128 mm, offset and area against height, dimension tables |
 | 4 Views & surface | four-way turntable, close-ups, unrolled height map, design parameters, print verification |
 
-`specs/01_vortex_grip_spec.pdf` ... `specs/10_hexa_mod_spec.pdf` and `specs/PickleballGrips_SpecBook.pdf` (bookmarked, clickable contents).
+`specs/01_vortex_grip_spec.pdf` ... `specs/07_hexa_mod_spec.pdf` and `specs/PickleballGrips_SpecBook.pdf` (bookmarked, clickable contents).
 Every number on the sheets is measured from the STL files (`scripts/spec_data.py`), not copied from design intent.  Page 2 of each sheet
 is true size when printed at 100 % (do not "fit to page").  Regenerate with:
 
@@ -163,9 +141,9 @@ python3 build_specs.py             # -> specs/*.pdf   (needs reportlab and the L
 
 ## Brochure (`brochure/PickleballGrips_Brochure.pdf`)
 
-A 2-page A4 pitch brochure / poster for single-colour PLA printing: page 1 is a dark poster (the ten grips as a hero, a short note on
-the handle, ten PLA colour options), page 2 is a catalogue (two views, a surface close-up and a line of design inspiration for every
-design).  All renders are one colour each (white vertex colours x one PLA tint), so they show what a one-colour print looks like.
+A 2-page A4 pitch brochure / poster for single-colour PLA printing: page 1 is a dark poster (the seven grips as a hero, a short note on
+the grip body, ten PLA colour options), page 2 is a catalogue (two views, a surface close-up and a line of design inspiration for every
+design, and a cutaway of the hollow body).  All renders are one colour each, so they show what a one-colour print looks like.
 
 ```
 cd scripts
@@ -175,38 +153,38 @@ python3 build_brochure.py           # artwork + layout -> brochure/PickleballGri
 
 ## Design brochures (`brochure/designs/`)
 
-Ten 2-page A4 brochures, one per design, for single-colour PLA printing - page 1 is a dark poster (hero, the design story, a close-up,
-the handle note, the whole grip in ten PLA colours), page 2 is a light catalogue (two views, a half-section cutaway, the grip on an
-illustrative generic paddle, four surface images, the inspiration behind the design, and all ten designs).
+Seven 2-page A4 brochures, one per design - page 1 is a dark poster (hero, the design story, a close-up, the grip note, the whole grip in
+ten PLA colours), page 2 is a light catalogue (two views, a half-section cutaway showing the hollow, the grip with an illustrative paddle
+whose tab stands on the flat top, four surface images, the inspiration behind the design, and all seven designs).
 
 ```
 cd scripts
 python3 render_brochure_assets.py   # tinted hero / close-up renders
-python3 render_design_assets.py     # cutaway, rim view, unrolled relief, colour row, paddle mock-up, four turns
+python3 render_design_assets.py     # cutaway, top view, unrolled relief, colour row, paddle mock-up, four turns
 python3 build_design_brochures.py   # -> brochure/designs/<id>_brochure.pdf
 ```
 
 ## Print readiness (`scripts/verify_print.py`, data in `print_report.json`)
 
-Each STL is sliced at the mid-plane of every 0.20 mm layer (675 layers).
+Each STL is sliced at the mid-plane of every 0.20 mm layer (650 layers).
 
-| Design | Result | Outer bodies | Genus | Sealed cavity | Wall around cavity, min / median mm | Material < 0.4 mm wide | Widest flat bridge |
-|---|---|---|---|---|---|---|---|
+| Design | Result | Outer bodies | Genus | Sealed hollow | Side wall, min / median mm | Hollow from / to z | Islands | Material < 0.4 mm wide | Widest flat bridge |
+|---|---|---|---|---|---|---|---|---|---|
 {chr(10).join(prow)}
 
-* *Outer bodies / genus* - one closed outer body each; genus 1 = the screw hole joining the slot to the outside.  *Sealed cavity* = the hollow core (volume), an inward-facing shell inside the part.
-* *Wall around cavity* - 3D distance from 40 000 points on the cavity surface to the nearest outer surface.
+* *Outer bodies / genus* - one closed outer body each; genus 0 = no through-hole (the pilot holes are blind).  *Sealed hollow* = the interior, an inward-facing shell inside the part.
+* *Side wall* - 3D distance from 60 000 points on the hollow's surface to the nearest outer surface (target 2 mm).
+* *Islands* - material in a layer with nothing under it and nothing supported next to it (it would start in mid-air): must be 0.
 * *Material < 0.4 mm wide* - share of volume that a 0.4 mm nozzle line cannot hold (opening test on every layer; corner tips under 0.02 mm2 ignored).
-* *Widest flat bridge* - the short side of the widest patch of material that sits more than 0.35 mm past the layer below, over all 675 layers
-  (cavity ceilings are limited to 45 degrees or flat strips <= 4 mm).  The textured skins are limited to 45 degrees too, and the slot is
-  vertical, so nothing needs support.
+* *Widest flat bridge* - the diameter of the largest circle inside any patch of material that sits more than 0.35 mm past the layer below (the
+  hollow's ceiling is limited to 45 degrees or a flat strip <= 4 mm).  The textured skins are limited to 45 degrees too, so nothing needs support.
 
 ## Colored 3MF (`3mf/`)
 
 Each grip is also exported as a colored 3MF, `3mf/<id>.3mf`, using the 3MF Materials extension (`<m:colorgroup>` with a colour
 on every triangle - the same mechanism your reference file uses).  Geometry is identical to the matching STL: same coordinates,
 millimetres, z up, and the same triangle count.  Colours are a small print palette (not the shaded preview colours), and the
-slot/floor/butt take the design's collar colour so no colour change is buried inside the part.  A thumbnail is embedded.
+top, butt, pilot holes and the hidden hollow take the design's collar colour.  A thumbnail is embedded.
 
 | Design | File | Size | Colours | Palette |
 |---|---|---|---|---|
@@ -214,61 +192,58 @@ slot/floor/butt take the design's collar colour so no colour change is buried in
 
 Checked with the official `lib3mf` reader (`scripts/verify_3mf.py`): parses with zero warnings, triangle and vertex counts equal the STL,
 every sampled triangle has a colour property, volume matches the STL, closed manifold.  `renders/catalog_3mf.png` is rendered from the
-3MF files themselves.  Not tested in any slicer: viewers that support the materials extension show the colours; multi-extruder slicers
-differ in how they import per-triangle colour, so expect to assign or paint filaments in the slicer.  The STLs stay single-material.
+3MF files themselves.  Not tested in any slicer.  The STLs stay single-material.
 
 ## Fitment verification (`scripts/verify_fitment.py`, full data in `fitment_report.json`)
 
-Every STL is cross-sectioned at 40+ heights against the reference profile.
+Every STL is cross-sectioned at 30+ heights against the reference profile and the rev 9 spec.
 
-| Design | Result | Height mm | Max outside ref. envelope (z < 90) mm | Foot profile err mm | Min relief floor, textured zone mm | Min slot wall, head (z 112 up) mm | Slot measured mm | Material inside slot mm2 | Screw hole / counterbore mm |
+| Design | Result | Height mm | Max outside ref. envelope mm | Foot profile err mm | Min relief floor mm | Min side wall (2D) mm | Caps solid: bottom / top | Flat top mm | Pilot holes mm |
 |---|---|---|---|---|---|---|---|---|---|
 {chr(10).join(vrows)}
 
-* *Max outside ref. envelope* - how far the outer skin ever exceeds the reference's own outer envelope below z 90 (must be ~0).  The deliberate
-  exceptions are the thickened head and the neck rim, below.
-* *Min slot wall, head* - the least distance from the slot outline to the outer surface from z 112 to the slits, and the thickness of the two long-wall plates above them (must be >= 3.5 mm).
-* Slits are also checked: nothing inside the slot + slit strip over the top 20 mm, exactly two separate plates, end wall still present just below the slit and gone just above it.
-* *Slot measured* - width x depth of the single cavity at z = 60; it must be one cavity at all 40 sampled heights and equal the slot outline.
-* *Material inside slot* - area of material within the slot shrunk by 0.05 mm, worst case over 40 heights (must be 0).
-* *Screw hole / counterbore* - mean hole diameter over z 2.5 - 4.9 (round, on the slot axis, floor solid around it) and the counterbore diameter at z 0.1 / 1.0 / 2.0 (6.2 mm, flat floor at 2.2 mm).
+* *Max outside ref. envelope* - how far the outer skin ever exceeds the reference's own outer envelope (must be ~0; the neck's 0.8 mm minimum rim is reported separately).
+* *Min side wall (2D)* - least distance from the hollow to the outer surface in horizontal sections between the caps (must be >= 2 mm less 0.15 mm tolerance).
+* *Caps* - sections at z 0.3 - 4.7 have no hole at all; no hollow above the roof.  *Flat top* - the section 0.05 mm under the top.
+* *Pilot holes* - exactly two, 2.6 mm, at the placeholder positions, present at z 125.7 - 129.9 and gone 0.3 mm under their bottom (blind).
 * *Min relief floor* - lowest the textured skin ever gets above the reference bore line (design value 1.2 mm).
 
 ![fit overlay](renders/fit_overlay.png)
 
 ## Printing notes
 
-* Print **upright, butt-end down**, 100 % infill, 0.20 mm layers (as planned).  Nothing needs supports.  The sealed core is part of the model, so the slicer prints its walls with your perimeter count: use 3 perimeters (1.2 mm) or let gap-fill close the 1.2 mm walls; more perimeters would leave no room for the core's walls.  Each grip is {min(prt[n]['weight_g']['PLA'] for n in DESC):.0f}-{wpmax:.0f} g in PLA.
-* **Deliberate deviation from your reference - the head outline.**  Your 3MF tapers to a 0.36 mm rim, thinner than one 0.4 mm line, and that rim cracked.  All ten now keep a
-  slot wall of at least **3.5 mm** from z 112 to the top (`HEAD_WALL`, `HEAD_RAMP` in `scripts/grip_core.py`), so the head is up to **{fit['01_vortex_grip']['head_added_vs_reference_mm']:.2f} mm larger** than the reference
-  (at the slot ends and corners; the long flat sides are unchanged).  If that region must match your paddle's outer shape exactly, lower `HEAD_WALL`.
+* Print **upright, butt-end down**, 100 % infill, 0.20 mm layers.  Nothing needs supports.  The hollow is part of the model, so the slicer prints its
+  2 mm walls as perimeters (5 lines of 0.4 mm) - no infill settings needed for it.
+* The two pilot holes are for M3 self-tapping screws; for a joint you will open and close often, drill them to the size of an M3 heat-set insert
+  and melt one in.  **Check the tab size and hole spacing before printing all seven** - they are placeholders.
 * Weights are volume x density; the STLs are {min(sizes):.0f}-{max(sizes):.0f} MB each ({sum(sizes):.0f} MB total).  `python3 scripts/generate_grips.py --res 0.35` makes lighter files.
 * These are geometry-verified but I have not run them through a slicer or printed them - do a preview slice before committing filament.
 
 ## Regenerating
 
 ```
-pip install numpy scipy trimesh shapely manifold3d pillow mapbox_earcut matplotlib playwright lib3mf scikit-image
+pip install numpy scipy trimesh shapely manifold3d pillow mapbox_earcut matplotlib playwright lib3mf scikit-image reportlab pymupdf
 cd scripts
 python3 extract_reference_profile.py          # reference 3MF -> data/reference_profile.json
-python3 generate_grips.py                     # -> stl/*.stl   (~30 s)
+python3 generate_grips.py                     # -> stl/*.stl   (~1 min per grip: skin, pilot holes, hollow interior)
 python3 verify_fitment.py                     # -> fitment_report.json
-python3 verify_print.py                       # -> print_report.json (slices every 0.2 mm layer, ~8 min)
+python3 verify_print.py                       # -> print_report.json (slices every 0.2 mm layer)
 npm install && python3 render_grips.py --catalog   # -> renders/*.png (headless Chromium + three.js)
 python3 export_3mf.py && python3 verify_3mf.py     # -> 3mf/*.3mf (colored), validated with lib3mf
 python3 render_grips.py --source 3mf --catalog     # -> renders/catalog_3mf.png
 python3 make_fit_overlay.py && python3 ../make_readme.py
 ```
 
-`grip_core.py` wraps a height-field skin around the reference bore line (P = bore point + h * normal + z), fills the body, carves the paddle slot and
-screw hole (`PADDLE_W/T`, `SLOT_CLEAR`, `HOLE_D`) and holds the print rules (`BASE_WALL`, `MIN_RIM`, `ZONE_LO/HI`, overhang limit); `designs.py` holds the ten texture functions - edit one and re-run to iterate on a design.
+`grip_core.py` wraps a height-field skin around the reference bore line (P = bore point + h * normal + z), closes it with a flat top and butt,
+cuts the pilot holes (`TAB_W/T`, `SCREW_SPACING`, `PILOT_D/DEPTH`) and holds the print rules (`BASE_WALL`, `MIN_RIM`, `ZONE_LO/HI`, overhang
+limit); `lighten.py` hollows the body (`WALL`, the two caps, the 45 degree roof); `designs.py` holds the seven texture functions - edit one and
+re-run to iterate on a design.
 
 ## Interpretation notes
 
 The catalog image is a concept render, and a few captions are garbled ("Seal baiking helical structures"), so each design is my
 interpretation of the picture and caption rather than a copy.  CELLULAR MOD's red pockets are printable recesses sized for
-inserts, but no separate insert parts are included.  VORONOI-CORE lost its through-windows when the body became solid; its cells are
-recessed about 1 mm between the ribs instead.
+inserts, but no separate insert parts are included.  The paddle tab's size and screw positions are placeholders until the real tab is measured.
 """
 (ROOT / "README.md").write_text(txt)
 print("README.md written,", len(txt), "chars")

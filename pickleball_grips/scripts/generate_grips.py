@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Generate the ten pickleball grip STLs: reference outer envelope, solid body, 30 x 16 mm paddle slot, 3.5 mm screw hole.
+"""Generate the seven pickleball grip STLs (rev 9): reference outer envelope, 130 mm long, flat top, hollow inside (2 mm walls,
+5 mm caps), two pilot holes in the top for the screws that hold the paddle's tab.
 
 usage:  python3 generate_grips.py [--only 01 07 ...] [--res 0.25]
 Outputs ../stl/<id>.stl and ../data/<id>_colors.npz (render-only colour map).
@@ -15,7 +16,7 @@ import trimesh
 from scipy.ndimage import gaussian_filter
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from grip_core import Frame, build_mesh_solid_reduced, carve_cavity, write_stl  # noqa: E402
+from grip_core import Frame, build_mesh_solid_reduced, carve_top_holes, write_stl  # noqa: E402
 from lighten import lighten  # noqa: E402
 from designs import DESIGNS, Ctx  # noqa: E402
 
@@ -51,11 +52,9 @@ def generate(F, name, label, fn, res, light=True):
     t0 = time.time()
     ctx, d = evaluate(F, fn, res)
     z, H, _ = F.skin(d["t"], res)
-    # Revision 3: SOLID sleeve - the only cavities are the 30 x 16 mm paddle slot and the 3.5 mm screw hole in the butt.
-    # (VORONOI-CORE's through-windows are not cut any more: its cells stay as 2.3 mm recesses between the ribs.)
     V, Fc = build_mesh_solid_reduced(F, z, H)
-    V, Fc = carve_cavity(F, V, Fc)
-    # Revision 4: a sealed lightening cavity (>= 1.2 mm of material all round) brings the weight to about 50 g; --solid skips it
+    V, Fc = carve_top_holes(F, V, Fc)
+    # Revision 9: hollow body - 2 mm walls, 5 mm caps top and bottom; --solid skips it
     info = {}
     if light:
         V, Fc, info = lighten(V, Fc)
@@ -73,7 +72,7 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--only", nargs="*", default=None)
     ap.add_argument("--res", type=float, default=0.25, help="surface sampling step in mm")
-    ap.add_argument("--solid", action="store_true", help="no lightening cavity (fully solid body, ~88-98 g in PLA)")
+    ap.add_argument("--solid", action="store_true", help="no hollow interior (fully solid body)")
     a = ap.parse_args()
     F = Frame(ds=a.res)
     print(f"crest perimeter L={F.L:.2f} mm, {F.N} columns")

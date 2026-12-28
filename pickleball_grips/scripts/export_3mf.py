@@ -4,7 +4,7 @@
 Each triangle carries a colour from the design's print palette via the 3MF Materials
 extension (<m:colorgroup> + per-triangle pid/p1 - the same mechanism the reference
 PickleballGrip_1.3mf uses).  Geometry is identical to stl/<id>.stl (same coordinates,
-millimetres, z up, slot centred near the origin).  The slot, floor, screw hole and butt take the
+millimetres, z up, centred near the origin).  The flat top, butt and pilot holes take the
 design's collar colour so no colour change is buried inside the part.
 
 usage: python3 export_3mf.py [--only 01 07 ...]
@@ -51,8 +51,8 @@ def triangle_classes(F, V, faces, d):
     c = cls[j, i].astype(int)
     in_zone = (z >= zr[0]) & (z <= zr[-1]) & (F.zone_window(np.clip(z, zr[0], zr[-1])) > 0.5)
     c = np.where(in_zone, c, collar)              # foot, collars, taper, butt
-    c = np.where(off < 0.03, collar, c)           # slot wall and floor
-    # sealed lightening cavity (inward-facing shell, negative volume): never visible, take the collar colour
+    c = np.where(off < 0.03, collar, c)           # flat top, butt and pilot holes
+    # sealed hollow interior (inward-facing shell, negative volume): never visible, take the collar colour
     import trimesh
     comp = trimesh.graph.connected_components(trimesh.Trimesh(V, faces, process=False).face_adjacency, nodes=np.arange(len(faces)))
     tri = V[faces]
@@ -71,7 +71,7 @@ def write_3mf(path, V, faces, cls, palette, title, thumb):
     hexes = [hexes[int(u)] for u in used]
     out = ['<?xml version="1.0" encoding="utf-8"?>\n<model unit="millimeter" xml:lang="en-US" ' + NS + '>\n',
            f'<metadata name="Title">{title}</metadata>\n'
-           '<metadata name="Description">Pickleball paddle grip sleeve - solid body, 30 x 16 mm paddle slot, 3.5 mm screw hole in the butt. '
+           '<metadata name="Description">Pickleball paddle grip sleeve - 130 mm, hollow (2 mm walls, 5 mm caps), flat top with two M3 pilot holes for the paddle tab. '
            'Colours are per-triangle (3MF Materials extension).</metadata>\n'
            '<metadata name="Designer">Claude Code</metadata>\n',
            '<resources>\n<m:colorgroup id="2">\n']

@@ -24,7 +24,7 @@ import trimesh
 from PIL import Image, ImageDraw, ImageFont
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from grip_core import Frame  # noqa: E402
+from grip_core import Frame, screw_points, PILOT_D  # noqa: E402
 from designs import DESIGNS  # noqa: E402
 
 warnings.filterwarnings("ignore")
@@ -38,12 +38,9 @@ LOOK = {
     "02_cellular_mod":  dict(mat=(0.55, 0.0, 0.10), collar=(150, 150, 146)),
     "03_tessel_block":  dict(mat=(0.40, 0.0, 0.25), collar=(128, 128, 126)),
     "04_logic_grip":    dict(mat=(0.45, 0.0, 0.20), collar=(150, 156, 162)),
-    "05_neuro_tread":   dict(mat=(0.62, 0.0, 0.05), collar=(28, 28, 30)),
-    "06_carbon_matrix": dict(mat=(0.30, 0.2, 0.60), collar=(38, 38, 42)),
-    "07_voronoi_core":  dict(mat=(0.40, 0.0, 0.30), collar=(138, 84, 228)),
-    "08_topo_flow":     dict(mat=(0.50, 0.0, 0.10), collar=(150, 96, 60)),
-    "09_ergo_contour":  dict(mat=(0.42, 0.0, 0.40), collar=(66, 66, 72)),
-    "10_hexa_mod":      dict(mat=(0.48, 0.0, 0.15), collar=(118, 122, 128)),
+    "05_topo_flow":     dict(mat=(0.50, 0.0, 0.10), collar=(150, 96, 60)),
+    "06_ergo_contour":  dict(mat=(0.42, 0.0, 0.40), collar=(66, 66, 72)),
+    "07_hexa_mod":      dict(mat=(0.48, 0.0, 0.15), collar=(118, 122, 128)),
 }
 INNER = np.array([46, 46, 50], np.uint8)
 
@@ -61,7 +58,9 @@ def color_vertices(F, V, name):
     outside = (z < zr[0]) | (z > zr[-1])
     w = np.where(outside, 0.0, w)
     c = c * w[:, None] + collar * (1 - w[:, None])
-    c[off < 0.03] = INNER                        # bore / floor
+    c[off < 0.03] = collar                       # flat top and butt faces (inside the old bore line)
+    for x, y in screw_points(F):                 # the two pilot holes read dark
+        c[(np.hypot(V[:, 0] - x, V[:, 1] - y) < PILOT_D / 2 + 0.05) & (V[:, 2] < F.z_top - 0.01)] = INNER
     return np.clip(c, 0, 255).astype(np.uint8)
 
 
@@ -210,29 +209,28 @@ BLURB = {
     "02_cellular_mod": "Staggered stacked cells; red cells are\nrecessed pockets for swappable inserts.",
     "03_tessel_block": "Faceted triangular pyramids in\nstaggered rows for enhanced traction.",
     "04_logic_grip": "Seamlessly interlocking jigsaw\nergonomic puzzle pieces.",
-    "05_neuro_tread": "Bio-inspired raised neural network\nover a dimpled adaptive base.",
-    "06_carbon_matrix": "2/2 twill weave with smooth\nselective reinforcement patches.",
-    "07_voronoi_core": "Voronoi rib lattice with recessed\ncells between rounded ribs.",
-    "08_topo_flow": "Continuous undulating contour ridges\nmimicking wood grain and terrain.",
-    "09_ergo_contour": "Palm swell, four finger flutes and a\nthumb rest for hand conformance.",
-    "10_hexa_mod": "Modular hex pads on four height\nlevels, colour-coded (red = tallest).",
+    "05_topo_flow": "Continuous undulating contour ridges\nmimicking wood grain and terrain.",
+    "06_ergo_contour": "Palm swell, four finger flutes and a\nthumb rest for hand conformance.",
+    "07_hexa_mod": "Modular hex pads on four height\nlevels, colour-coded (red = tallest).",
 }
 
 
 def catalog(names, suffix="hero", out_name="catalog.png", subtitle=None):
-    """Two rows of five: hero renders + captions (echoes the layout of the request image)."""
-    cw, ch = 560, 900
-    W, Hh = cw * 5, 150 + 2 * (ch + 250)
+    """Hero renders + captions, four to a row (the last row centred)."""
+    cw, ch, per = 560, 900, 4
+    rows_n = (len(names) + per - 1) // per
+    W, Hh = cw * per, 150 + rows_n * (ch + 250)
     sheet = Image.new("RGB", (W, Hh), (233, 230, 225))
     d = ImageDraw.Draw(sheet)
-    title = "PICKLEBALL PADDLE GRIPS - ONE SLOT, TEN SURFACES"
+    title = "PICKLEBALL PADDLE GRIPS - SEVEN SURFACES, ONE SHAPE"
     d.text((W // 2, 62), title, fill=(20, 20, 20), font=font(58), anchor="mm")
-    d.text((W // 2, 118), subtitle or "All ten: 30 x 16 mm paddle slot, counterbored 3.5 mm screw hole, solid 5 mm base, solid head with side slits, sealed hollow core, 135 mm long",
+    d.text((W // 2, 118), subtitle or "All seven: 130 mm long, flat top with two M3 pilot holes for the paddle's tab, hollow inside (2 mm walls, 5 mm caps)",
            fill=(70, 70, 70), font=font(26, False), anchor="mm")
     label = {n: l for n, l, _ in DESIGNS}
     for k, name in enumerate(names):
-        r, c = divmod(k, 5)
-        x0, y0 = c * cw, 150 + r * (ch + 250)
+        r, c = divmod(k, per)
+        in_row = min(per, len(names) - r * per)
+        x0, y0 = c * cw + (per - in_row) * cw // 2, 150 + r * (ch + 250)
         im = Image.open(ROOT / "renders" / f"{name}_{suffix}.png").convert("RGB")
         im.thumbnail((cw - 20, ch))
         sheet.paste(im, (x0 + (cw - im.width) // 2, y0))

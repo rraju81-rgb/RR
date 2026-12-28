@@ -37,16 +37,14 @@ COLOUR = dict(PALETTE)
 # which colour each design is shown in (chosen so the texture reads well in one colour)
 ASSIGN = {
     "01_vortex_grip": "Ultraviolet", "02_cellular_mod": "Arctic White", "03_tessel_block": "Sunset Orange",
-    "04_logic_grip": "Court Blue", "05_neuro_tread": "Signal Red", "06_carbon_matrix": "Jet Black",
-    "07_voronoi_core": "Pickle Green", "08_topo_flow": "Citrus Yellow", "09_ergo_contour": "Slate Grey",
-    "10_hexa_mod": "Teal",
+    "04_logic_grip": "Court Blue", "05_topo_flow": "Citrus Yellow", "06_ergo_contour": "Slate Grey",
+    "07_hexa_mod": "Teal",
 }
 SHOWCASE = "03_tessel_block"                         # the design used for the colour-option chips
 PLA = (0.42, 0.0, 0.22)                              # roughness, metalness, clearcoat: semi-gloss PLA
-SURF = {"09_ergo_contour": dict(zc=66, az=0, el=2, span=38, exp=1.3, look=(0.36, 0.0, 0.3)),    # smooth design: graze the light to show the flutes
-        "06_carbon_matrix": dict(zc=62, az=18, el=8, exp=1.7, look=(0.30, 0.0, 0.5))}     # black PLA: lift the exposure, glossier
+SURF = {"06_ergo_contour": dict(zc=66, az=0, el=2, span=38, exp=1.3, look=(0.36, 0.0, 0.3))}    # smooth design: graze the light to show the flutes
 BG_TILE = "E9E6E1"
-DARK_EXP = {"06_carbon_matrix": 1.4}             # black PLA: lift the exposure so the texture reads
+DARK_EXP = {}                                    # per-design exposure lift for very dark PLA (none of the seven is shown in black)
 
 
 def pack_white(name, out):
