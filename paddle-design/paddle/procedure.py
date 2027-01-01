@@ -60,6 +60,15 @@ def _mould_report() -> dict:
     return json.loads(p.read_text()) if p.exists() else {}
 
 
+def prong_width() -> float:
+    """Width of the handle's prongs in plan (mm), from the face silhouette of the printed handle: the bond area on
+    each face of the throat is this wide (the throat flares out past it)."""
+    from .grip import PADDLE_GRIP, handle_mesh, silhouettes
+    sil = silhouettes(handle_mesh(PADDLE_GRIP["elongated"]))["face"]
+    half = len(sil) // 2
+    return float(2 * np.interp(HANDLE.length + HANDLE.prong_len / 2, sil[:half, 1], sil[:half, 0]))
+
+
 def charges() -> tuple[int, int]:
     """Forged-carbon charge of each rib support (g): the part plus 10 %, from tools/export_mould.py."""
     cav = _mould_report().get("cavities")
@@ -91,6 +100,7 @@ def _steps(mass: dict) -> list[Step]:
     solid, walls, infill = HANDLE.solid_from, HANDLE.walls, HANDLE.infill
     y0, y1 = HANDLE.length, HANDLE.length + HANDLE.prong_len         # split line, prong tips (paddle y)
     tip_mark = y1 - y0               # prong tips to the blade end with the blade slot_gap off the slot floor
+    pw = prong_width()               # the bond area on each face of the throat: as wide as the prongs
     return [
         Step("A1", "Make the mould", "A1_plates",
              "The stack mould has 3 plates. The main plate has the Elongated cavity in its top face and the "
@@ -419,14 +429,16 @@ def _steps(mass: dict) -> list[Step]:
                           "wrong position.")]),
         Step("E3", "Bond the handle", "E3_glue",
              "Bond the handle to the throat with a structural methacrylate adhesive for plastics.",
-             [("zone", f"Bond zone, y = {y0:g} to {y1:g} mm, both faces"), ("beads", "Adhesive beads"),
+             [("zone", f"Bond zone: {pw:.0f} mm wide, y = {y0:g} to {y1:g} mm, both faces"),
+              ("beads", "Adhesive beads"),
               ("hole", "Bolt hole: keep it clear"), ("slot", "Slot faces")],
              ["Structural methacrylate adhesive for plastics", "Abrasive paper P120",
               "IPA, lint-free cloths", "1 M4 screw to align the handle", "Nitrile gloves, safety glasses"],
-             [f"Abrade both faces of the throat from y = {y0:g} to {y1:g} mm with P120.",
+             [f"Abrade the prong area on both faces of the throat with P120. The area is {pw:.0f} mm wide, "
+              f"y = {y0:g} to {y1:g} mm.",
               "Abrade the 2 inner faces of the slot with P120.",
               "Clean all bond faces with IPA. Let them dry.",
-              "Apply 4 beads of adhesive across each face of the throat.",
+              "Apply 4 beads of adhesive across the prong area on each face.",
               "Keep the adhesive out of the bolt holes.",
               "Slide the handle onto the throat to the dry-fit position.",
               "Put an M4 screw through a hole to align the handle.",
@@ -542,9 +554,18 @@ TOOLS = [("3-D printer, bed 360 × 360 mm or larger, for PLA", "Mould plates, tr
          ("Vacuum cleaner and dust extraction", "Dust", "All")]
 
 
+def _trial_pla_kg() -> float:
+    """PLA for the heavier trial rib support (kg), from tools/export_rib_support.py."""
+    p = ROOT / "output" / "rib_support" / "rib_support_report.json"
+    if not p.exists():
+        return 0.2
+    return max(d["mass_g"]["PLA"] for d in json.loads(p.read_text())["designs"].values()) / 1000.0
+
+
 def _consumables(mass: dict) -> list[tuple[str, str, str]]:
     ce, ch = charges()
-    return [("PLA filament", "3.5 kg or less for the mould, 0.25 kg for each trial part", "A1, A2"),
+    return [("PLA filament", f"{math.ceil(pla_kg() * 10) / 10:.1f} kg or less for the mould, "
+             f"{math.ceil(_trial_pla_kg() * 20) / 20:.2f} kg for each trial part", "A1, A2"),
             ("PETG filament", "Approximately 0.17 kg for each handle and coupon", "D1, D2"),
             ("Laminating epoxy, room-temperature cure", f"{ce // 2} g (Elongated) or {ch // 2} g (Hybrid) "
              "in the charge, 20 g for the skins, 30 g for the mould seal coat", "A3, B1, C2"),
@@ -1082,9 +1103,17 @@ def parts_page(ov: dict, mass: dict, page: int, total: int) -> str:
             f'<div class="two" style="margin-top:2mm"><div>{data}</div><div>'
             + _box("NOTE", "The masses do not include the epoxy bond lines (approximately 10 g) and the adhesive "
                            "(approximately 2 g).")
-            + _box("NOTE", "A usual pickleball paddle is 210 to 240 g. These paddles are 3.5 to 4.2 times that "
-                           "mass. Refer to the Weight section of the README.")
+            + _box("NOTE", f"A usual pickleball paddle is 210 to 240 g. These paddles are {_times(me, mh)} "
+                           "that mass. Refer to the Weight section of the README.")
             + f'</div></div>{foot}</div>')
+
+
+def _times(me: dict, mh: dict) -> str:
+    """How many times a usual paddle (210 to 240 g) these paddles weigh, as 'x to y times'."""
+    ms = [m.get("mass_g", 0) for m in (me, mh) if m.get("mass_g")]
+    if not ms:
+        return "more than 3 times"
+    return f"{min(ms) / 240:.1f} to {max(ms) / 210:.1f} times"
 
 
 def tools_page(mass: dict, page: int, total: int) -> str:

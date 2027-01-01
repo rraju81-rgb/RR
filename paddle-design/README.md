@@ -392,8 +392,9 @@ is RF 0.34. PETG is tougher than PLA under impact; PA-CF is stronger still.
    tight or loose, set `prong_clear` in `HandleSpec` (`paddle/geometry.py`) and rebuild.
 2. Dry-fit the handle on the throat, square to the face, with the blade's end 0.5 mm off the slot
    floor. Drill the blade Ø4.3 through the two printed holes.
-3. Abrade the throat and the slot faces (P120) and degrease them. Spread a structural methacrylate
-   adhesive for plastics on both faces of the throat and slide the handle back on to the same place.
+3. Abrade the throat where the prongs cover it (35 mm wide, y = 130 to 175 on both faces; the throat
+   flares out past the prongs) and the slot faces (P120), and degrease them. Spread a structural
+   methacrylate adhesive for plastics on that area and slide the handle back on to the same place.
 4. Fit the two DIN 912 M4 × 25 screws, with the DIN 934 nuts in their hex pockets and a medium
    threadlocker, snug (about 0.6 N·m). Wipe off the squeeze-out and cure for 24 h.
 

@@ -364,6 +364,16 @@ class Build:
         return self.kit.mesh("handle", lambda: handle_mesh(PADDLE_GRIP["elongated"]))
 
     @cached_property
+    def prong_area(self):
+        """The throat under the prongs, in plan (shapely, paddle x, y): the blade outline inside the handle's face
+        silhouette, from the split line to the prong tips. The bond is here only; the throat flares out past it."""
+        from shapely.geometry import Polygon, box
+        from .grip import PADDLE_GRIP, handle_mesh, silhouettes
+        plan = Polygon(silhouettes(handle_mesh(PADDLE_GRIP["elongated"]))["face"]).buffer(0)
+        band = plan & Polygon(self.el.polyline(0.5)) & box(-100, HANDLE.length, 100, HANDLE.top)
+        return band.simplify(0.05)
+
+    @cached_property
     def z_out(self) -> float:
         from .grip import handle_mesh
         return float(handle_mesh().metadata["z_out"])
@@ -572,8 +582,9 @@ def shot_A2(b: Build, res) -> Shot:
     cam = aim(corners(b.kit, grp), -62, 44, 1.3, res, margin=0.05)
     dx, dy = b.lay.dowels[0]
     return Shot("A2_trial", [grp], cam, anchors={
-        "trial": ("M", add((0, 300, 30), o)), "top": ("M", add((60, 395, 40 + lift), o)),
-        "pins": ("M", add((dx, dy, 40), o)), "parting": ("M", add((-110, 300, 30), o))},
+        # the trial part and the parting face on the near side, where the lifted plate does not hide them
+        "trial": ("M", add((_rib_mid(b.el), 210, 30), o)), "top": ("M", add((60, 395, 40 + lift), o)),
+        "pins": ("M", add((dx, dy, 40), o)), "parting": ("M", add((111, 275, 30), o))},
         arrows=[("M", add((150, 260, 40 + lift + 10), o), add((150, 260, 48), o))])
 
 
@@ -663,7 +674,8 @@ def shot_B3(b: Build, res) -> Shot:
     bx, by = b.lay.bolts[pick[1]]
     return Shot("B3_close", [grp], cam, anchors={
         "pins": ("M", add((dx, dy, 40), o)), "bottom": ("M", add((-80, 380, 40 + lift), o)),
-        "bolts": ("M", add((bx, by, 40 + lift + 75 + 6), o)), "charge": ("M", add((0, 300, 30), o))},
+        "bolts": ("M", add((bx, by, 40 + lift + 75 + 6), o)),
+        "charge": ("M", add((_rib_mid(b.hy), 200, 30), o))},     # near side, not under the lifted plate
         arrows=[("M", add((150, 230, 40 + lift + 10), o), add((150, 230, 52), o))])
 
 
@@ -687,11 +699,15 @@ def shot_B4(b: Build, res) -> Shot:
     from .mould import vent_span
     vx, vy = vent_span(b.el, b.lay.vents[2])[1]
     bx, by = b.lay.bolts[2]
-    nx_, ny_ = b.lay.notches[1][:2]
+    nx_, ny_ = b.lay.notches[0][:2]            # the notch on the near (+x) side
+    # a near-side nut: its outer face shows below the plate edge (the nut centre is hidden under the stack)
+    ux, uy = max(b.lay.bolts, key=lambda q: q[0] - abs(q[1] - 240.0))
+    k = 4.5 / math.hypot(ux, uy - Y0)
     return Shot("B4_press", [grp], cam, light_target=(0, 0, 0.06), anchors={
-        "bolt": ("M", add((bx, by, top + 7.6), o)), "nut": ("M", add((b.lay.bolts[1][0], b.lay.bolts[1][1], zb - 4), o)),
+        "bolt": ("M", add((bx, by, top + 7.6), o)),
+        "nut": ("M", add((ux + k * ux, uy + k * (uy - Y0), zb - 5.5), o)),
         "vent": ("M", add((vx, vy, zb + 40), o)), "notch": ("M", add((nx_, ny_, zb + 40 + 1.0), o)),
-        "top": ("M", add((30, 380, top), o)), "battens": ("M", (70, -150, 20))},
+        "top": ("M", add((30, 380, top), o)), "battens": ("M", (70, -182, zb))},     # batten top, beside the stack
         arrows=[("M", add((-40, 260, top + 55), o), add((-40, 260, top + 10), o)),
                 ("M", add((40, 260, top + 55), o), add((40, 260, top + 10), o))])
 
@@ -744,7 +760,9 @@ def shot_C1(b: Build, res) -> Shot:
     cam = aim(corners(b.kit, grp), -90, 40, 1.4, res, margin=0.05)
     return Shot("C1_cut", [grp], cam, anchors={
         "plate": ("P", add((0, 140, 3), o)), "skin": ("P", add((110 + 40, 300, 3 + lift), o)),
-        "outline": ("P", add((-110 - 100, 300, 3), o)), "edge": ("P", add((110 + 100, 280, 1.5 + lift), o))},
+        # the cut line on the plate along the taper, in front of the lifted skin
+        "outline": ("P", add((-110 - b.el.half_width_at(170.0) - 1.5, 170, 3), o)),
+        "edge": ("P", add((110 + 100, 280, 1.5 + lift), o))},
         arrows=[("P", add((-110, 255, 6), o), add((-110, 255, lift + 2), o))])
 
 
@@ -830,11 +848,14 @@ def shot_D1(b: Build, res) -> Shot:
     g = _paddle_group(b, "B", "finished", off=o)
     g["parts"] += [part("block", b.kit.solid("block_d1", lambda: _box(-70, 70, -60, 120, 0, zb)), "wood"),
                    part("coupon", b.coupon(), "petg", o, smooth=20)]
-    pts = [world(g, add((x, y, z), o)) for x in (-45, 45) for y in (110, 200) for z in (-40, 40)]
-    cam = aim(pts, -25, 28, 0.6, res, margin=0.05)
+    # from the side and a little from the blade end: all 3 blocks, the blade in the middle slot and the slot mouths
+    # (the dimples are on the middle block's mouth face) in view
+    pts = [world(g, add((x, y, z), o)) for x in (-20, 30) for y in (125, 168) for z in (-40, 40)]
+    cam = aim(pts, 25, 22, 0.6, res, margin=0.07)
     return Shot("D1_coupon", [g], cam, anchors={
-        "coupon": ("B", add((6, 135, 20), o)), "slot": ("B", add((6, 140, 8.6), o)),
-        "dimples": ("B", add((-2.2, 142, 10.4), o)), "throat": ("B", add((20, 165, 8), o))})
+        "coupon": ("B", add((6, 136, 36.5), o)),             # top wall of the +0.1 mm block (solid, not a slot)
+        "slot": ("B", add((6, 141, 8.6), o)),                # +x face of the middle block, at the slot mouth
+        "dimples": ("B", add((-2.2, 142, 10.4), o)), "throat": ("B", add((18, 160, 8), o))})
 
 
 def shot_D2(b: Build, res) -> Shot:
@@ -868,6 +889,11 @@ def _handle_cam(res, target_y=0.122, eye_rel=(0.150, 0.040, 0.120)):
     return dict(location=eye, target=tgt, lens=38)
 
 
+def _slot_mouth(pull: float) -> tuple:
+    """A point in the handle's slot (mid-plane), seen through its open near side with the handle pulled back."""
+    return (12.0, 160.0 + pull, 0.0)
+
+
 def shot_E1(b: Build, res) -> Shot:
     """Dry fit: the handle slides onto the throat (no holes in the blade yet)."""
     from .render3d import HANDLE_Z
@@ -877,8 +903,8 @@ def shot_E1(b: Build, res) -> Shot:
     cam = _handle_cam(res)
     zo = b.z_out
     return Shot("E1_fit", [g], cam, anchors={
-        "slot": ("H", (0, 130 + pull + 4, 0)), "throat": ("H", (0, 152, 8)), "prong": ("H", (0, 160 + pull, zo - 0.5)),
-        "split": ("H", (0, 130, 8)), "blade": ("H", (40, 230, 8))},
+        "slot": ("H", _slot_mouth(pull)), "throat": ("H", (0, 152, 8)), "prong": ("H", (0, 168 + pull, zo - 0.5)),
+        "split": ("H", (0, 130, 8)), "blade": ("H", (20, 185, 8))},
         arrows=[("H", (0, 120 + pull, zo + 5), (0, 168 + pull, zo + 5))])
 
 
@@ -905,24 +931,26 @@ def shot_E2(b: Build, res) -> Shot:
 
 
 def shot_E3(b: Build, res) -> Shot:
-    """Bonding: abraded throat (blue), methacrylate adhesive on it, the handle ready to slide back on."""
+    """Bonding: the abraded prong area of the throat (blue), methacrylate adhesive on it, the handle ready to slide
+    back on."""
     from build123d import Pos, Rot, Sphere
-    from shapely.geometry import LineString, Polygon
+    from shapely.geometry import LineString
     from .render3d import HANDLE_Z
     pull = -60.0
-    poly = Polygon(b.el.polyline(0.5))
+    area = b.prong_area                          # where the prongs touch the throat
 
     def zone():
+        from build123d import Polygon as BPolygon
         from build123d import extrude
         from .cad import bolt_holes, outline_face
-        return (extrude(outline_face(b.el, C.thickness / 2), amount=0.15) &
-                _box(-100, 100, HANDLE.length, HANDLE.top, 0, 20)) - bolt_holes()
+        prongs = extrude(BPolygon(*area.exterior.coords[:-1], align=None), amount=30, both=True)   # either winding
+        return (extrude(outline_face(b.el, C.thickness / 2), amount=0.15) & prongs) - bolt_holes()
 
     def beads():
         from build123d import Compound
         kids = []
         for y in (137.0, 150.0, 165.0, 171.0):
-            seg = poly.intersection(LineString([(-200, y), (200, y)]))
+            seg = area.intersection(LineString([(-200, y), (200, y)]))
             half = 0.38 * seg.length
             r = 1.4
             z = C.thickness / 2 + 0.15 + r * 0.8
@@ -934,7 +962,7 @@ def shot_E3(b: Build, res) -> Shot:
                    part("beads", b.kit.solid("adhesive_beads", beads), "adhesive")]
     cam = _handle_cam(res)
     return Shot("E3_glue", [g], cam, anchors={
-        "zone": ("H", (-12, 133, 8.1)), "beads": ("H", (6, 150, 9.6)), "slot": ("H", (0, 130 + pull + 4, 0)),
+        "zone": ("H", (-12, 133, 8.1)), "beads": ("H", (6, 150, 9.6)), "slot": ("H", _slot_mouth(pull)),
         "hole": ("H", (0, HANDLE.bolt_y[0], 8))},
         arrows=[("H", (0, 120 + pull, b.z_out + 5), (0, 168 + pull, b.z_out + 5))])
 
