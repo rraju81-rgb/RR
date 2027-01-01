@@ -22,7 +22,7 @@ teeth that interlock, with chamfered edges so the plates slide together. The rep
   diagram (PB-MO-005) and the G-code for a VMC and for a router, checked by simulation;
 - the 3-D model (STEP / STL / 3MF) and photoreal renders;
 - the strength checks;
-- a manufacturing and assembly booklet (PB-MA-001): every step from machining the mould to the
+- a manufacturing and assembly booklet (PB-MA-001): every step from making the mould to the
   finished paddle, with a 3-D picture for each step. See [Procedure booklet](#procedure-booklet).
 
 ![3D render](output/render/paddles_3d_hero.png)
@@ -336,14 +336,15 @@ change does (Elongated, same hand check; strength in the next section):
 | 2 mm skins | 14 mm | 281 + 240 g | 684 g | carbon passes (RF 3.4 under the ball); handle RF 0.82 |
 | 1 mm skins | 12 mm | 140 + 240 g | 547 g | carbon at its limit (RF 1.00 under the ball); handle RF 0.87 |
 | 0.6 mm skins | 11.2 mm | 84 + 240 g | 492 g | **fails**: RF 0.64 under the ball, buckling RF 0.83; handle RF 0.89 |
-| 0.3 mm skins (REV N) | 10.6 mm | 42 + 240 g | 452 g | **fails**: RF 0.45 under the ball, buckling RF 0.14; handle RF 0.90 |
+| 0.3 mm skins (REV N's skins) | 10.6 mm | 42 + 240 g | 452 g | **fails**: RF 0.45 under the ball, buckling RF 0.14; handle RF 0.90 |
 
 The skins are the quickest saving, and they leave the mould as it is, but REV Q's wide middle rib
 limits how thin they can go. Under it the bottom skin spans 41.6 mm between lands (Hybrid 31.6 mm),
 against 10.2 mm with REV P's 8 narrow ribs, so a 2 mm skin is the thinnest with a margin. With
 REV P's ribs a 1 mm skin had RF 14 there. A 1.0 mm web is hard to fill with chopped fibre; woven
 fabric draped in the mould (4–5 plies) suits it better, and the mould's tooth gaps change with it.
-Below that, the frame and the throat zone weigh 100 g and the handle 151 g. Other options:
+Beyond the skins and the webs, the frame and the throat zone weigh 100 g and the handle 151 g.
+Other options:
 - a handle printed on its side, so its layers run along it (RF 1.37 solid at 500 N). That margin
   could pay for some infill, but this hasn't been checked;
 - a stronger plastic for the handle (PA-CF).
@@ -431,8 +432,9 @@ reach 35–40 GPa and about 250 MPa.
 | Tip deflection, tip hit (in brackets: with the printed handle) | 3.85 mm | ≈ 25 mm (≈ 18 mm) | **≈ 4 mm (≈ 9 mm)** | – |
 
 The blade is the `REV_Q` entry of `analysis/hand_check.json`. `REV_P` is the same lay-up with
-REV P's 8 narrow ribs, and `REV_K` is those 8 ribs with 0.3 mm skins, REV N's blade. Both are computed as if the carbon ran down through the handle, as REV M's
-did; the printed handle is the `printed_handle` entry. REV D (printed PA-CF core), REV E (11 waves),
+REV P's 8 narrow ribs, and `REV_K` is those 8 ribs with 0.3 mm skins, REV N's blade. All three are
+computed as if the carbon ran down through the handle, as REV M's did; the printed handle is the
+`printed_handle` entry. REV D (printed PA-CF core), REV E (11 waves),
 REV F and REV G are there too, for reference: all 0.3 / 10 / 0.3, with the moulded core except REV C
 and D. The buckling check covers the skin over the flutes, which start at y = 185 mm above the solid
 throat. (REV N's README quoted RF 1.25 there, REV M's figure from before the throat ran to 175 mm.)
@@ -531,6 +533,34 @@ and it is close to REV Q: the same 16 mm, with 4 mm skins on an 8 mm core. The 3
 as solids again, but the model still has REV C's carbon handle and wave, so checking REV Q by FEA
 means modelling the printed handle, its socket and REV Q's ribs first.
 
+## Procedure booklet
+
+| | |
+|---|---|
+| ![Booklet page: step B2, fill the Hybrid cavity](output/assembly/pages/page-10.jpg) | ![Booklet page: step E3, bond the handle](output/assembly/pages/page-23.jpg) |
+
+[`PB-MA-001`](output/assembly/PB-MA-001_manufacturing_and_assembly.pdf) takes one paddle pair from
+the mould to the finished paddles in 20 steps, one step a page. Each page has a 3-D picture of the
+step with numbered callouts, the parts and tools it needs, the procedure, the checks and the
+warnings. The text is written in ASD-STE100 Simplified Technical English: commands, one action to a
+sentence, with WARNING for a risk of injury, CAUTION for a risk of damage and NOTE for information.
+[`PB-MA-001_manufacturing_and_assembly.md`](output/assembly/PB-MA-001_manufacturing_and_assembly.md)
+has the same text and pictures.
+
+| Phase | Steps |
+|---|---|
+| A. Mould preparation | A1 Make the mould · A2 Dry fit the mould · A3 Prepare the cavities |
+| B. Rib support moulding | B1 Mix the charge · B2 Fill the Hybrid cavity · B3 Close the Hybrid side · B4 Press and cure · B5 Demould the parts · B6 Remove the flash |
+| C. Blade lay-up | C1 Cut the skins · C2 Lay up the blade · C3 Press the blade · C4 Finish the edges |
+| D. Handle printing | D1 Test the slot fit · D2 Print the handle |
+| E. Final assembly | E1 Dry fit the handle · E2 Drill the bolt holes · E3 Bond the handle · E4 Install the screws · E5 Inspect the paddle |
+
+Before the steps come a cover, the safety rules, the parts list on an exploded view, the tools and
+materials, and a process flow. Four steps end with a 24 h cure (the mould's seal coat, the rib
+support, the skin bond and the handle bond), so the build takes at least 4 days. The numbers in the
+booklet (charges, masses, the handle's infill zones, slot and hole sizes) come from the same
+parameters as the drawings.
+
 ## Output files
 
 | File | What it is |
@@ -548,6 +578,7 @@ means modelling the printed handle, its socket and REV Q's ribs first.
 | `output/cnc/PB-MO-005_cnc_machining_diagram.(pdf/svg/png)` | **CNC machining diagram** (A2): process, fixture set-up, toolpaths by tool, tool list, programs, simulation check |
 | `output/cnc/iso/*.nc`, `output/cnc/generic/*/*.nc` | **G-code**: ISO programs (VMC) and generic per-tool files (router), plus `cnc_report.json` (operations, times), `toolpaths.json`, `verify_report.json` and `verify_*.png` (simulation) |
 | `output/rib_support/<design>_rib_support.stl` | **Trial rib support**, one piece, plus `rib_support_report.json` |
+| `output/assembly/PB-MA-001_manufacturing_and_assembly.(pdf/html/md)` | **Manufacturing and assembly booklet**, A4, 25 pages, plus `pages/page-NN.jpg` (page previews), `annotated/<step>.jpg` (the step pictures with their callouts) and `steps/<step>.jpg` (the plain renders) |
 | `output/cad/<design>_assembly.step` | 3-D assembly: skins, rib support, 2 screws and 2 nuts (named solids) |
 | `output/cad/<design>_assembly.3mf` | The same assembly with the printed handle (a mesh, so it is not in the STEP) |
 | `output/cad/<design>_rib_core.step` / `.stl`, `output/cad/<design>_<part>.stl` | The rib support and every other part, in mm |
