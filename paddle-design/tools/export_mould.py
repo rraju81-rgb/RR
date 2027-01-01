@@ -47,7 +47,11 @@ def main() -> None:
     top, main_plate, bottom = mould.mould_stack(o_top, o_bot)
     upper, lower = mould.main_halves(main_plate)
     lay = mould.layout((o_top, o_bot))
-    rib = (f"square-wave rib, webs and lands {C.rib_t:g} mm" if wave.is_square() else f"wave walls {C.rib_t:g} mm")
+    if wave.frame_in():
+        rib = (f"square-profile rib, {C.n_side_ribs} ribs each side of a wide middle rib, ribs and grooves "
+               f"{C.rib_pitch / 2:g} mm, webs and lands {C.rib_t:g} mm")
+    else:
+        rib = (f"square-wave rib, webs and lands {C.rib_t:g} mm" if wave.is_square() else f"wave walls {C.rib_t:g} mm")
     report = dict(note=f"stack mould for both paddles: main plate {M.main:g} mm ({mould.TOP} cavity in the top face, "
                        f"{M.web:g} mm web, {mould.BOTTOM} cavity in the bottom face) between two {M.clamp:g} mm clamp "
                        f"plates that carry the top-flute teeth. Each cavity is the {C.core_t:g} mm rib support ({rib}, "

@@ -54,6 +54,14 @@ class Chromium:
         page.pdf(path=str(out), prefer_css_page_size=True, print_background=True)
         page.close()
 
+    def html_shot(self, html: str, w_px: int, h_px: int, out: Path, scale: float = 1.0, quality: int = 90) -> None:
+        """Screenshot of an HTML snippet (w_px x h_px CSS pixels); a .jpg out is written as JPEG."""
+        page = self._browser.new_page(viewport={"width": int(w_px), "height": int(h_px)}, device_scale_factor=scale)
+        page.set_content(html, wait_until="load")
+        jpeg = out.suffix.lower() in (".jpg", ".jpeg")
+        page.screenshot(path=str(out), type="jpeg" if jpeg else "png", **({"quality": quality} if jpeg else {}))
+        page.close()
+
     def png_px(self, svg: str, w_px: int, h_px: int, out: Path, scale: float = 2.0) -> None:
         page = self._browser.new_page(viewport={"width": int(w_px), "height": int(h_px)},
                                       device_scale_factor=scale)

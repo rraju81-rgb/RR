@@ -1,3 +1,4 @@
 __pycache__/
 *.pyc
 output/render/_work/
+output/assembly/steps/_work/

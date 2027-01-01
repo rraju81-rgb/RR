@@ -391,10 +391,13 @@ def raster_pocket(p: Path, levels: list, link_max: float | None = None, finish_r
     safe: tool-centre region where the tool may come down to z_above (nothing higher under its
     footprint: stock left on walls and teeth, corners the roughing tool could not reach).  Every chain
     and every loop then starts in it: at a row end, else inside a row (out to its end and back), and a
-    loop at its point in it nearest the tool."""
+    loop at its point in it nearest the tool.  Entries keep 0.12 mm inside `safe` where they can (its edge is
+    where the tool only grazes what the last tool left), on its edge only where nothing else is left."""
     ae = p.c.ae
     link_max = 3.0 * ae if link_max is None else link_max
     S = None if safe is None or safe.is_empty else safe.buffer(1e-3)
+    S_in = None if S is None else safe.buffer(-0.12)
+    S_try = [] if S is None else ([S_in] if not S_in.is_empty else []) + [S]
     for z, R, z_above in levels:
         if R is None or R.is_empty:
             continue
@@ -407,7 +410,7 @@ def raster_pocket(p: Path, levels: list, link_max: float | None = None, finish_r
         by_row: dict[int, list[int]] = {}
         for k, (ri, _) in enumerate(segs):
             by_row.setdefault(ri, []).append(k)
-        Sp = None if S is None else prep(S)
+        Sp = None if S is None else prep(S_try[0])
         ok = [(True, True) if Sp is None else (Sp.covers(Point(s[0])), Sp.covers(Point(s[1]))) for _, s in segs]
         cur = (p.x, p.y) if p.x is not None else None
         chains = []                                             # [(x, y, feed factor)]
@@ -419,10 +422,13 @@ def raster_pocket(p: Path, levels: list, link_max: float | None = None, finish_r
                 chain = [(*a, 1.0), (*b, 1.0)]
             else:                                               # start inside a row: out to one end, back
                 inner = []
-                for k in left:
-                    g = LineString(segs[k][1]).intersection(S)
-                    for c in (c for gg in parts(g) for c in gg.coords):
-                        inner.append((_start_key(cur, c), k, c))
+                for Sx in S_try:
+                    for k in left:
+                        g = LineString(segs[k][1]).intersection(Sx)
+                        for c in (c for gg in parts(g) for c in gg.coords):
+                            inner.append((_start_key(cur, c), k, c))
+                    if inner:
+                        break
                 if not inner:
                     raise RuntimeError("raster_pocket: no safe start left for a row")
                 _, k, q = min(inner)
@@ -466,7 +472,7 @@ def raster_pocket(p: Path, levels: list, link_max: float | None = None, finish_r
             for ring in climb_rings(R):
                 cur = (p.x, p.y) if p.x is not None else None
                 if S is not None:
-                    ring = _safe_ring(ring, S, cur)
+                    ring = next((r for r in (_safe_ring(ring, Sx, cur) for Sx in S_try) if r is not None), None)
                     if ring is None:
                         raise RuntimeError("raster_pocket: a boundary loop has no safe start")
                 else:
@@ -539,12 +545,13 @@ def profile(p: Path, ring_cw: list, z_final: float, stock: float, ring_finish: l
     p.retract()
 
 
-def trace_closed(p: Path, ring: list, depths: list[float]) -> None:
-    """Tool centre along a closed ring, one lap per depth, ramping down along the ring between laps."""
+def trace_closed(p: Path, ring: list, depths: list[float], z_start: float = 0.2) -> None:
+    """Tool centre along a closed ring, one lap per depth, ramping down along the ring between laps (the first
+    ramp from z_start, the level down to which the material over the ring is already gone, + clearance)."""
     k = min(range(len(ring)), key=lambda i: math.dist((p.x, p.y), ring[i])) if p.x is not None else 0
     ring = ring_from(ring, k)
     loop = ring + [ring[0]]
-    z_prev = 0.2
+    z_prev = z_start
     for z in depths:
         p.ramp_in(ring, z_prev, z, closed=True)
         p.chain(loop[1:], z)

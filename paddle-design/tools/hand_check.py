@@ -13,8 +13,11 @@ meshed with, so the thin-skin lay-up is checked by hand instead:
 Cases: REV C (4 / 8 / 4, printed PA-CF core), REV D (0.3 / 10 / 0.3, PA-CF core), REV E (the same
 lay-up with the rib support moulded in carbon fibre), REV F (REV E with 8 waves: pitch 18 -> 23.5), REV G
 (8 waves at pitch 22 inside a 10 mm frame), REV K (a square-wave rib: flat lands joined by webs square to
-the faces, pitch 21.2; with the REV M chamfers it is the blade of REV K-N) and REV P (the same rib support with
-3 mm carbon face sheets: 3 / 10 / 3, 16 mm overall; the current blade).
+the faces, pitch 21.2; with the REV M chamfers it is the blade of REV K-N), REV P (the same rib support with
+3 mm carbon face sheets: 3 / 10 / 3, 16 mm overall) and REV Q (the REV P lay-up with a 5 mm frame and 2 ribs each side
+of a wide middle rib: 14.8 mm ribs and grooves from the frame inward, middle 42 / 32 mm; the current blade).  The
+REV Q core is integrated section by section (the layout is not periodic); the widest open flute, the one under the
+middle rib, sets the skin span between lands.
 The lay-up cases all run on the outline with carbon down to the butt (as REV C-M were built), so they compare
 like for like.  From REV N the carbon is only the 26 cm blade: the whole handle is printed and its two prongs grip
 the blade's throat, bonded and bolted (printed_handle, run on the current lay-up; the slot between the prongs
@@ -47,9 +50,11 @@ A = fea.ALLOW
 # conservatively for a hand-laid part with some voids (pressed SMC-grade parts reach 35-40 GPa, 250 MPa).
 CORES = {"PA-CF print": dict(E=fea.CORE["E"], allow=A["core_vm"]), "moulded carbon": dict(E=25000.0, allow=120.0)}
 CORE = dict(CORES["PA-CF print"])
-WAVE = ("face_t", "core_t", "rib_amp", "runout_len", "rib_pitch", "rib_phase", "frame_w", "rib_profile", "rib_draft")
-LAYUP = {k: getattr(CONSTRUCTION, k) for k in WAVE}                     # as built (REV P: 3 / 10 / 3)
-LAYUP_K = dict(LAYUP, face_t=0.3)                                         # REV K-N: 0.3 / 10 / 0.3
+WAVE = ("face_t", "core_t", "rib_amp", "runout_len", "rib_pitch", "rib_phase", "frame_w", "rib_profile", "rib_draft",
+        "rib_layout", "n_side_ribs")
+LAYUP = {k: getattr(CONSTRUCTION, k) for k in WAVE}                     # as built (REV Q: 3 / 10 / 3, 2 + 1 + 2 ribs)
+LAYUP_P = dict(LAYUP, rib_layout="periodic", rib_pitch=21.2, rib_phase=0.5, frame_w=10.0)   # REV P: 8 square waves
+LAYUP_K = dict(LAYUP_P, face_t=0.3)                                       # REV K-N: 0.3 / 10 / 0.3
 SINE = dict(rib_profile="sine")
 REV_C = dict(LAYUP, face_t=4.0, core_t=8.0, rib_amp=4.0, runout_len=8.0, rib_pitch=18.0, rib_phase=0.0,
              frame_w=6.0, **SINE)                                         # analysed by FEA
@@ -58,7 +63,7 @@ LAYUP_F = dict(LAYUP_K, rib_pitch=23.5, rib_phase=0.5, frame_w=6.0, **SINE)  # R
 LAYUP_G = dict(LAYUP_K, rib_pitch=22.0, rib_phase=0.5, frame_w=10.0, **SINE)  # REV G-J: 8 waves, 10 mm frame
 CASES = (("REV_C", REV_C, "PA-CF print"), ("REV_D", LAYUP_E, "PA-CF print"), ("REV_E", LAYUP_E, "moulded carbon"),
          ("REV_F", LAYUP_F, "moulded carbon"), ("REV_G", LAYUP_G, "moulded carbon"), ("REV_K", LAYUP_K, "moulded carbon"),
-         ("REV_P", LAYUP, "moulded carbon"))
+         ("REV_P", LAYUP_P, "moulded carbon"), ("REV_Q", LAYUP, "moulded carbon"))
 FEA_C = dict(LC1=dict(deflection=2.25), LC2=dict(deflection=3.85, cf=141.0, core=17.5))   # elongated, REV C report
 
 
@@ -83,26 +88,57 @@ def wave_I_per_width() -> float:
     return float((Z ** 2 * inside).sum() * dA / lam)
 
 
-def section(o, y: float, i_wave: float) -> tuple[float, float, float]:
-    """Width, EI (N mm^2) and the outer-skin lever arm at height y."""
+def core_inertia(o):
+    """i_core(y): second moment (mm^4) of the core about the mid-plane at height y.  Solid up to solid_to, then the
+    closed frame both sides and the rib between.  Periodic layouts: the wave's I per mm of width; frame_in (REV Q):
+    the rib integrated across the width, column by column, from the centre line to the frame's inner edge."""
+    C = CONSTRUCTION
+    h = C.core_t / 2
+    i_solid = (2 * h) ** 3 / 12                            # per mm of width
+    if wave.frame_in():
+        from shapely import contains_xy
+        from shapely.geometry import Polygon
+        a_in = wave.inner_half(o.spec)
+        g = Polygon(wave.wall_polygon(0.0, a_in, a_in=a_in)).buffer(0)
+        xs = np.linspace(0.0, a_in, int(a_in / 0.05) + 1)
+        zs = np.linspace(-h, h, 401)
+        X, Z = np.meshgrid(xs, zs)
+        col = (Z ** 2 * contains_xy(g, X, Z)).sum(axis=0) * (zs[1] - zs[0])     # I per mm of width at x
+        F = np.concatenate([[0.0], np.cumsum((col[1:] + col[:-1]) / 2 * np.diff(xs))])
+
+        def i_core(y: float) -> float:
+            w = 2 * o.half_width_at(y)
+            if y <= C.solid_to:
+                return w * i_solid
+            xi = max(w / 2 - C.frame_w, 0.0)
+            return 2 * min(C.frame_w, w / 2) * i_solid + 2 * float(np.interp(xi, xs, F))
+        return i_core
+    i_wave = wave_I_per_width()
+
+    def i_core(y: float) -> float:
+        w = 2 * o.half_width_at(y)
+        if y <= C.solid_to:
+            return w * i_solid
+        return 2 * C.frame_w * i_solid + max(w - 2 * C.frame_w, 0.0) * i_wave   # frame both sides + wave walls
+    return i_core
+
+
+def section(o, y: float, i_core) -> tuple[float, float, float]:
+    """Width, EI (N mm^2) and the outer-skin lever arm at height y (i_core from core_inertia)."""
     C = CONSTRUCTION
     w = 2 * o.half_width_at(y)
     h, t = C.core_t / 2, C.face_t
     i_skin = w * 2 * ((h + t) ** 3 - h ** 3) / 3
-    if y <= C.solid_to:
-        i_core = w * (2 * h) ** 3 / 12
-    else:                                        # closed frame both sides + wave walls in between
-        i_core = 2 * C.frame_w * (2 * h) ** 3 / 12 + max(w - 2 * C.frame_w, 0.0) * i_wave
-    return w, EF * i_skin + CORE["E"] * i_core, h + t
+    return w, EF * i_skin + CORE["E"] * i_core(y), h + t
 
 
 def beam(o, y_load: float, P: float = 500.0, y0: float | None = None) -> dict:
     """The carbon as a cantilever from y0 (default: the top of the hand) to the ball."""
     C = CONSTRUCTION
     y0 = fea.GRIP_Y[1] if y0 is None else y0
-    i_wave = wave_I_per_width()
+    i_core = core_inertia(o)
     ys = np.linspace(y0, y_load, 1200)
-    secs = [section(o, y, i_wave) for y in ys]
+    secs = [section(o, y, i_core) for y in ys]
     M = P * (y_load - ys)
     EI = np.array([s[1] for s in secs])
     z_out = np.array([s[2] for s in secs])
@@ -194,7 +230,7 @@ def printed_handle(o, cal: dict) -> dict:
     mesh = grip.handle_mesh(grip.DEFAULT)
     y_heel, y_top = fea.GRIP_Y
     y_end, y_tip = sp.handle_length, H.top                     # the blade's end, the prong tips
-    i_wave = wave_I_per_width()
+    i_core = core_inertia(o)
     h, t = C.core_t / 2, C.face_t
     zone = y_end + 10.0                                        # the prongs carry the whole moment up to here
     secs = dict(walls_below_solid=(H.solid_from - 1.0, printed_section(mesh, H.solid_from - 1.0, H.walls)),
@@ -238,7 +274,7 @@ def printed_handle(o, cal: dict) -> dict:
                         rf=round(H.allow_layers / sig, 2))
         r["at_bolts"] = []
         for yb, d in bolts.items():
-            ei_p, ei_b = H.E * d["I"], section(o, yb, i_wave)[1]
+            ei_p, ei_b = H.E * d["I"], section(o, yb, i_core)[1]
             share = ei_p / (ei_p + ei_b)
             Mb = moment(lc, yb)
             sig = share * Mb / d["Z"]
@@ -251,7 +287,7 @@ def printed_handle(o, cal: dict) -> dict:
         r["bond"] = dict(tau_avg=round(tau, 2), rf=round(H.bond_allow / tau, 2))
         r["bolts_alone_rf"] = round(M_bolts / moment(lc, y_end), 2)
         Ms = moment(lc, y_tip)                                   # bare carbon where it leaves the socket
-        EI = section(o, y_tip, i_wave)[1]
+        EI = section(o, y_tip, i_core)[1]
         skin = EF * Ms * (h + t) / EI * cal["skin"]
         core = CORE["E"] * Ms * h / EI
         r["carbon_at_prong_tips"] = dict(y=y_tip, M_Nm=round(Ms / 1000, 1), skin=round(skin), rf_skin=round(A["cf_c"] / skin, 2),
@@ -280,9 +316,14 @@ def main() -> None:
         lay_up(**kw)
         CORE.update(CORES[core])
         C = CONSTRUCTION
-        b = C.rib_pitch - wave.land_width()
+        if wave.frame_in():                       # the widest open flute: under the middle rib (bottom face)
+            spans = {sp.key: {("top" if s > 0 else "bottom"): round(v, 2)
+                              for s, v in wave.flute_spans(wave.inner_half(sp)).items()} for sp in DESIGNS}
+            b = max(v for d in spans.values() for v in d.values())
+        else:
+            spans, b = None, C.rib_pitch - wave.land_width()
         res = dict(lay_up=f"{C.face_t:g} / {C.core_t:g} / {C.face_t:g}", profile=C.rib_profile, wave_pitch=C.rib_pitch,
-                   frame=C.frame_w,
+                   layout="frame_in" if wave.frame_in() else "periodic", frame=C.frame_w, flute_spans=spans,
                    core=core, core_E=CORE["E"],
                    core_allow=CORE["allow"], span_between_lands=round(b, 2), designs={})
         for key, o in outlines.items():

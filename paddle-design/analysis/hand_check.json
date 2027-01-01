@@ -3,7 +3,9 @@
   "lay_up": "4 / 8 / 4",
   "profile": "sine",
   "wave_pitch": 18.0,
+  "layout": "periodic",
   "frame": 6.0,
+  "flute_spans": null,
   "core": "PA-CF print",
   "core_E": 4000.0,
   "core_allow": 45.0,
@@ -81,7 +83,9 @@
   "lay_up": "0.3 / 10 / 0.3",
   "profile": "sine",
   "wave_pitch": 18.0,
+  "layout": "periodic",
   "frame": 6.0,
+  "flute_spans": null,
   "core": "PA-CF print",
   "core_E": 4000.0,
   "core_allow": 45.0,
@@ -159,7 +163,9 @@
   "lay_up": "0.3 / 10 / 0.3",
   "profile": "sine",
   "wave_pitch": 18.0,
+  "layout": "periodic",
   "frame": 6.0,
+  "flute_spans": null,
   "core": "moulded carbon",
   "core_E": 25000.0,
   "core_allow": 120.0,
@@ -237,7 +243,9 @@
   "lay_up": "0.3 / 10 / 0.3",
   "profile": "sine",
   "wave_pitch": 23.5,
+  "layout": "periodic",
   "frame": 6.0,
+  "flute_spans": null,
   "core": "moulded carbon",
   "core_E": 25000.0,
   "core_allow": 120.0,
@@ -315,7 +323,9 @@
   "lay_up": "0.3 / 10 / 0.3",
   "profile": "sine",
   "wave_pitch": 22.0,
+  "layout": "periodic",
   "frame": 10.0,
+  "flute_spans": null,
   "core": "moulded carbon",
   "core_E": 25000.0,
   "core_allow": 120.0,
@@ -393,7 +403,9 @@
   "lay_up": "0.3 / 10 / 0.3",
   "profile": "square",
   "wave_pitch": 21.2,
+  "layout": "periodic",
   "frame": 10.0,
+  "flute_spans": null,
   "core": "moulded carbon",
   "core_E": 25000.0,
   "core_allow": 120.0,
@@ -404,27 +416,27 @@
      "skin_max": 252.86,
      "skin_at_y": 120.039,
      "core_max": 99.395,
-     "tip_deflection": 8.404,
-     "skin_blade_max": 34.512,
+     "tip_deflection": 8.405,
+     "skin_blade_max": 34.554,
      "skin_blade_at_y": 185.118,
      "skin_expected": 358.586,
      "rf_core": 1.207,
-     "deflection_expected": 13.929,
+     "deflection_expected": 13.931,
      "rf_skin": 1.394,
-     "rf_dimpling": 4.921
+     "rf_dimpling": 4.915
     },
     "LC2": {
      "skin_max": 392.192,
      "skin_at_y": 120.162,
      "core_max": 154.164,
-     "tip_deflection": 14.913,
-     "skin_blade_max": 69.131,
+     "tip_deflection": 14.916,
+     "skin_blade_max": 69.214,
      "skin_blade_at_y": 185.068,
      "skin_expected": 556.177,
      "rf_core": 0.778,
-     "deflection_expected": 24.718,
+     "deflection_expected": 24.724,
      "rf_skin": 0.899,
-     "rf_dimpling": 2.457
+     "rf_dimpling": 2.454
     }
    },
    "hybrid": {
@@ -432,27 +444,27 @@
      "skin_max": 252.86,
      "skin_at_y": 120.039,
      "core_max": 99.395,
-     "tip_deflection": 8.439,
-     "skin_blade_max": 35.466,
+     "tip_deflection": 8.441,
+     "skin_blade_max": 35.509,
      "skin_blade_at_y": 185.118,
      "skin_expected": 358.586,
      "rf_core": 1.207,
-     "deflection_expected": 13.988,
+     "deflection_expected": 13.99,
      "rf_skin": 1.394,
-     "rf_dimpling": 4.788
+     "rf_dimpling": 4.783
     },
     "LC2": {
      "skin_max": 392.192,
      "skin_at_y": 120.162,
      "core_max": 154.164,
-     "tip_deflection": 15.034,
-     "skin_blade_max": 71.033,
+     "tip_deflection": 15.038,
+     "skin_blade_max": 71.118,
      "skin_blade_at_y": 185.068,
      "skin_expected": 556.177,
      "rf_core": 0.778,
-     "deflection_expected": 24.919,
+     "deflection_expected": 24.925,
      "rf_skin": 0.899,
-     "rf_dimpling": 2.391
+     "rf_dimpling": 2.388
     }
    }
   },
@@ -471,7 +483,9 @@
   "lay_up": "3 / 10 / 3",
   "profile": "square",
   "wave_pitch": 21.2,
+  "layout": "periodic",
   "frame": 10.0,
+  "flute_spans": null,
   "core": "moulded carbon",
   "core_E": 25000.0,
   "core_allow": 120.0,
@@ -482,27 +496,27 @@
      "skin_max": 66.029,
      "skin_at_y": 120.039,
      "core_max": 17.195,
-     "tip_deflection": 1.4,
-     "skin_blade_max": 6.229,
+     "tip_deflection": 1.401,
+     "skin_blade_max": 6.23,
      "skin_blade_at_y": 185.118,
      "skin_expected": 93.637,
      "rf_core": 6.979,
      "deflection_expected": 2.321,
      "rf_skin": 5.34,
-     "rf_dimpling": 2726.391
+     "rf_dimpling": 2725.998
     },
     "LC2": {
      "skin_max": 102.413,
      "skin_at_y": 120.162,
      "core_max": 26.67,
      "tip_deflection": 2.419,
-     "skin_blade_max": 12.477,
+     "skin_blade_max": 12.479,
      "skin_blade_at_y": 185.068,
      "skin_expected": 145.233,
      "rf_core": 4.499,
      "deflection_expected": 4.01,
      "rf_skin": 3.443,
-     "rf_dimpling": 1361.063
+     "rf_dimpling": 1360.867
     }
    },
    "hybrid": {
@@ -511,26 +525,26 @@
      "skin_at_y": 120.039,
      "core_max": 17.195,
      "tip_deflection": 1.405,
-     "skin_blade_max": 6.412,
+     "skin_blade_max": 6.413,
      "skin_blade_at_y": 185.118,
      "skin_expected": 93.637,
      "rf_core": 6.979,
      "deflection_expected": 2.329,
      "rf_skin": 5.34,
-     "rf_dimpling": 2648.593
+     "rf_dimpling": 2648.212
     },
     "LC2": {
      "skin_max": 102.413,
      "skin_at_y": 120.162,
      "core_max": 26.67,
      "tip_deflection": 2.435,
-     "skin_blade_max": 12.842,
+     "skin_blade_max": 12.844,
      "skin_blade_at_y": 185.068,
      "skin_expected": 145.233,
      "rf_core": 4.499,
-     "deflection_expected": 4.035,
+     "deflection_expected": 4.036,
      "rf_skin": 3.443,
-     "rf_dimpling": 1322.386
+     "rf_dimpling": 1322.196
     }
    }
   },
@@ -544,6 +558,95 @@
   },
   "dimpling_stress": 16982.2,
   "land_width": 10.96
+ },
+ "REV_Q": {
+  "lay_up": "3 / 10 / 3",
+  "profile": "square",
+  "wave_pitch": 29.6,
+  "layout": "frame_in",
+  "frame": 5.0,
+  "flute_spans": {
+   "elongated": {
+    "top": 14.44,
+    "bottom": 41.64
+   },
+   "hybrid": {
+    "top": 14.44,
+    "bottom": 31.64
+   }
+  },
+  "core": "moulded carbon",
+  "core_E": 25000.0,
+  "core_allow": 120.0,
+  "span_between_lands": 41.64,
+  "designs": {
+   "elongated": {
+    "LC1": {
+     "skin_max": 66.029,
+     "skin_at_y": 120.039,
+     "core_max": 17.195,
+     "tip_deflection": 1.401,
+     "skin_blade_max": 6.28,
+     "skin_blade_at_y": 185.118,
+     "skin_expected": 93.637,
+     "rf_core": 6.979,
+     "deflection_expected": 2.323,
+     "rf_skin": 5.34,
+     "rf_dimpling": 163.56
+    },
+    "LC2": {
+     "skin_max": 102.413,
+     "skin_at_y": 120.162,
+     "core_max": 26.67,
+     "tip_deflection": 2.422,
+     "skin_blade_max": 12.58,
+     "skin_blade_at_y": 185.068,
+     "skin_expected": 145.233,
+     "rf_core": 4.499,
+     "deflection_expected": 4.015,
+     "rf_skin": 3.443,
+     "rf_dimpling": 81.652
+    }
+   },
+   "hybrid": {
+    "LC1": {
+     "skin_max": 66.029,
+     "skin_at_y": 120.039,
+     "core_max": 17.195,
+     "tip_deflection": 1.406,
+     "skin_blade_max": 6.464,
+     "skin_blade_at_y": 185.118,
+     "skin_expected": 93.637,
+     "rf_core": 6.979,
+     "deflection_expected": 2.33,
+     "rf_skin": 5.34,
+     "rf_dimpling": 158.893
+    },
+    "LC2": {
+     "skin_max": 102.413,
+     "skin_at_y": 120.162,
+     "core_max": 26.67,
+     "tip_deflection": 2.438,
+     "skin_blade_max": 12.948,
+     "skin_blade_at_y": 185.068,
+     "skin_expected": 145.233,
+     "rf_core": 4.499,
+     "deflection_expected": 4.041,
+     "rf_skin": 3.443,
+     "rf_dimpling": 79.332
+    }
+   }
+  },
+  "skin_between_lands": {
+   "pressure": 0.707,
+   "stress": 64.229,
+   "membrane": 0.142,
+   "deflection": 0.041,
+   "linear_stress": 68.138,
+   "rf": 7.785
+  },
+  "dimpling_stress": 1027.2,
+  "land_width": 15.16
  },
  "calibration_fea_over_beam": {
   "skin": 1.418,
@@ -685,11 +788,11 @@
      "rf_core": 58.41
     },
     "blade_beyond_socket": {
-     "skin_max": 6.544468687308197,
+     "skin_max": 6.597760316000134,
      "skin_at_y": 183.03169307756463,
-     "core_max": 1.7042887206531763,
-     "tip_deflection": 0.11891054231973087,
-     "skin_blade_max": 6.237221105669649,
+     "core_max": 1.7181667489583683,
+     "tip_deflection": 0.11991628822748192,
+     "skin_blade_max": 6.288492598892387,
      "skin_blade_at_y": 185.05838198498748
     }
    },
@@ -752,11 +855,11 @@
      "rf_core": 30.92
     },
     "blade_beyond_socket": {
-     "skin_max": 12.919444360356826,
+     "skin_max": 13.024675704977316,
      "skin_at_y": 183.08173477898248,
-     "core_max": 3.3644386355095897,
-     "tip_deflection": 0.3572277719964783,
-     "skin_blade_max": 12.47730765462086,
+     "core_max": 3.391842631504509,
+     "tip_deflection": 0.36024587150847875,
+     "skin_blade_max": 12.579877637354164,
      "skin_blade_at_y": 185.06672226855713
     }
    }

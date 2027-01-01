@@ -1,22 +1,22 @@
 {
- "note": "rib support = 10 mm wave-rib core (square profile), frame 10 mm, wave pitch 21.2 / wall 1.6 mm, solid to y = 175 with 45 deg run-outs, as moulded (the 2 bolt holes are drilled at assembly, through the handle); one piece, print flat, 100 % infill, no supports",
+ "note": "rib support = 10 mm rib core (square profile): 2 ribs each side of a wide middle rib, ribs and grooves 14.8 mm from the frame inward, frame 5 mm, wall 1.6 mm, solid to y = 175 with 45 deg run-outs, as moulded (the 2 bolt holes are drilled at assembly, through the handle); one piece, print flat, 100 % infill, no supports",
  "designs": {
   "elongated": {
    "file": "elongated_rib_support.stl",
-   "triangles": 2088,
+   "triangles": 1816,
    "watertight": true,
    "bodies": 1,
-   "volume_cm3": 200.99,
-   "cad_volume_cm3": 201.0,
+   "volume_cm3": 160.19,
+   "cad_volume_cm3": 160.2,
    "size_mm": [
     200.0,
     260.0,
     10.0
    ],
    "mass_g": {
-    "PA-CF": 237.2,
-    "PETG": 255.3,
-    "PLA": 249.2
+    "PA-CF": 189.0,
+    "PETG": 203.4,
+    "PLA": 198.6
    },
    "fits_bed": [
     "300 x 300",
@@ -27,20 +27,20 @@
   },
   "hybrid": {
    "file": "hybrid_rib_support.stl",
-   "triangles": 2460,
+   "triangles": 2016,
    "watertight": true,
    "bodies": 1,
-   "volume_cm3": 190.12,
-   "cad_volume_cm3": 190.14,
+   "volume_cm3": 153.02,
+   "cad_volume_cm3": 153.01,
    "size_mm": [
     190.0,
     260.0,
     10.0
    ],
    "mass_g": {
-    "PA-CF": 224.3,
-    "PETG": 241.5,
-    "PLA": 235.7
+    "PA-CF": 180.6,
+    "PETG": 194.3,
+    "PLA": 189.7
    },
    "fits_bed": [
     "300 x 300",

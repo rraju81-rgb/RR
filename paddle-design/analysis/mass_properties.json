@@ -15,8 +15,8 @@
     "watertight": true
    },
    "rib_core": {
-    "volume_cm3": 200.71,
-    "mass_g": 301.06,
+    "volume_cm3": 159.91,
+    "mass_g": 239.86,
     "watertight": true
    },
    "face_sheet_bottom": {
@@ -40,9 +40,9 @@
     "watertight": true
    }
   },
-  "mass_g": 882.3,
-  "balance_mm": 232.3,
-  "swing_weight_kgcm2": 243.5
+  "mass_g": 821.1,
+  "balance_mm": 227.9,
+  "swing_weight_kgcm2": 218.3
  },
  "hybrid": {
   "parts": {
@@ -52,8 +52,8 @@
     "watertight": true
    },
    "rib_core": {
-    "volume_cm3": 189.85,
-    "mass_g": 284.78,
+    "volume_cm3": 152.72,
+    "mass_g": 229.08,
     "watertight": true
    },
    "face_sheet_bottom": {
@@ -77,8 +77,8 @@
     "watertight": true
    }
   },
-  "mass_g": 836.6,
-  "balance_mm": 227.2,
-  "swing_weight_kgcm2": 218.3
+  "mass_g": 780.9,
+  "balance_mm": 222.8,
+  "swing_weight_kgcm2": 196.1
  }
 }

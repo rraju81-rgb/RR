@@ -140,11 +140,16 @@ class Construction:
     """Sandwich lay-up and wave-rib core shared by both paddles (mm)."""
     face_t: float = 3.0          # carbon-fibre face sheet, top and bottom (identical parts)
     core_t: float = 10.0         # rib core height between the face sheets
-    frame_w: float = 10.0        # closed perimeter frame of the rib core (covers the whole side)
-    rib_pitch: float = 21.2      # wave length (crest to crest) across the width: 8 waves inside the
-                                 # 10 mm frame of either paddle, and no tooth narrower than 4.8 mm beside it
-    rib_phase: float = 0.5       # crest offset from the centre line, in pitches: 0.5 puts a trough on the
-                                 # centre line, so the 8 crests (and the tray's 8 teeth) sit 4 each side
+    frame_w: float = 5.0         # closed perimeter frame of the rib core (covers the whole side); REV Q 5 (was 10)
+    rib_layout: str = "frame_in"  # "frame_in" (REV Q): from the frame inward a groove, then n_side_ribs times a
+                                 # rib and a groove, each rib_pitch / 2 wide at the mid-plane; the middle rib on the
+                                 # centre line takes the rest of the width (Elongated 42, Hybrid 32).
+                                 # "periodic" (REV B-P): a wave of rib_pitch with rib_phase, clipped by the frame
+    n_side_ribs: int = 2         # frame_in: ribs (top lands) each side of the middle rib
+    rib_pitch: float = 29.6      # frame_in: rib + groove at the mid-plane (14.8 + 14.8);
+                                 # periodic: wave length, crest to crest (REV K-P: 21.2, 8 waves)
+    rib_phase: float = 0.5       # periodic only: crest offset from the centre line, in pitches (0.5: a trough
+                                 # on the centre line, the crests symmetric either side)
     rib_profile: str = "square"  # "square": flat lands against each face joined by webs square to the
                                  # faces; "sine": the sinusoidal wave of REV B-J, crests cut flat into lands
     rib_t: float = 1.6           # wave-rib wall (sheet) thickness

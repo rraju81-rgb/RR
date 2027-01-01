@@ -1,4 +1,4 @@
-"""Engineering drawing sheets (26 cm carbon blade, wave-rib sandwich, in a printed handle that grips its throat).
+"""Engineering drawing sheets (26 cm carbon blade, rib-core sandwich, in a printed handle that grips its throat).
 
 Per paddle:
   Sheet 1 - A3 landscape general arrangement: front view with the printed handle, side view with the
@@ -20,7 +20,7 @@ from .grip import SOCKET_Y
 from .pictorial import ISOMETRIC, project
 from .svgkit import Doc, View, f, fmt, frame_iso, hatch_pattern, projection_symbol_first_angle
 
-ISSUE = {"rev": "P", "date": "2026-12-28", "drawn": "Claude Code", "status": "ISSUED FOR REVIEW"}
+ISSUE = {"rev": "Q", "date": "2026-12-28", "drawn": "Claude Code", "status": "ISSUED FOR REVIEW"}
 SHEETS = 3                                  # sheets per paddle drawing (mould: PB-MO-003, CNC: PB-MO-004/005)
 USAP_SUM, USAP_LEN = 609.6, 431.8          # 24 in (length + width), 17 in (length)
 GREY = "#555"
@@ -48,6 +48,11 @@ def draw_pictorial(d: Doc, o: Outline, frame, centre, scale: float, wall_fill: s
     d.poly([S(p) for p in pic.face], "", closed=True,
            extra=f'fill="{face_fill}" stroke="#000" stroke-width="{lw}" stroke-linejoin="round"')
     return S((u0, v1)) + S((u1, v0))
+
+
+def _core_name() -> str:
+    """The core as named in the lay-up notes: a rib core (REV Q layout) or a wave-rib core (REV B-P)."""
+    return "RIB CORE" if wave.frame_in() else "WAVE-RIB CORE"
 
 
 def core_inner(o: Outline):
@@ -114,16 +119,15 @@ def ga_notes(o: Outline, mass: dict | None = None) -> list[str]:
     notes = [
         "ALL DIMENSIONS IN MILLIMETRES. DO NOT SCALE THE DRAWING. UNLESS STATED: LINEAR ±0.5, ANGULAR ±0.5°.",
         "PROFILE SYMMETRICAL ABOUT THE CENTRE LINE. ALL ARCS TANGENT TO ADJOINING EDGES.",
-        f"SANDWICH: CF FACE SHEET {fmt(C.face_t)} + WAVE-RIB CORE {fmt(C.core_t)} + CF FACE SHEET {fmt(C.face_t)} = "
+        f"SANDWICH: CF FACE SHEET {fmt(C.face_t)} + {_core_name()} {fmt(C.core_t)} + CF FACE SHEET {fmt(C.face_t)} = "
         f"{fmt(sp.thickness)} ±0.2, UNIFORM OVER\nTHE BLADE. CARBON ONLY FROM THE SPLIT LINE y = {fmt(sp.body_from)} TO "
         f"THE TIP y = {fmt(sp.length)} (A {fmt(sp.length - sp.body_from)} BLADE); THE HANDLE IS FULLY PRINTED.",
         f"FACE SHEETS (2 OFF, IDENTICAL): WOVEN CARBON/EPOXY {fmt(C.face_t)} THK (CURED), CUT TO "
         f"{sp.drawing_no}_profile.dxf\n(TEMPLATE: SHEET 2)" + (", OUTER EDGES R0.8." if C.face_t > 1.6 else
                                                                    ", TRIMMED FLUSH WITH THE CORE EDGE."),
         f"RIB SUPPORT (CORE): CARBON FIBRE MOULDED IN ONE PIECE IN THE STACK MOULD PB-MO-003, CLOSED\n"
-        f"FRAME {fmt(C.frame_w)}, {wave.rib_name()} λ{fmt(C.rib_pitch)} / {'WEBS' if wave.is_square() else 'WALL'} "
-        f"{fmt(C.rib_t)} / LANDS {wave.land_width():.2f}, "
-        f"SOLID TO y = {fmt(C.solid_to)}, 45° FLUTE RAMPS – SEE SHEET 3.",
+        f"FRAME {fmt(C.frame_w)}, {wave.layout_note(sp)}\n/ {'WEBS' if wave.is_square() else 'WALL'} "
+        f"{fmt(C.rib_t)}, SOLID TO y = {fmt(C.solid_to)}, 45° FLUTE RAMPS – SEE SHEET 3.",
         "SKINS BONDED TO THE CORE: EPOXY, ABRADED + PRIMED FACES, PRESSED FLAT BETWEEN PLATENS OR IN A\n"
         "VACUUM BAG.",
         strength_note(),
@@ -294,13 +298,14 @@ def ga_sheet(o: Outline, mass: dict | None = None) -> Doc:
         x_in, x_out = sorted((sx * (aw - C.frame_w), sx * aw))
         p, q = A(x_in, hc), A(x_out, -hc)
         d.rect(p[0], p[1], q[0] - p[0], q[1] - p[1], "vis", extra=fill(H["core"]))
-    d.poly([A(x, z) for x, z in wave.wall_polygon(-(aw - C.frame_w), aw - C.frame_w)], "", closed=True,
+    d.poly([A(x, z) for x, z in wave.wall_polygon(-(aw - C.frame_w), aw - C.frame_w, a_in=wave.inner_half(sp))],
+           "", closed=True,
            extra='fill="#000" stroke="none"')
     d.dim_linear(A(-aw, T), A(aw, T), "x", ya - T * S - 8, fmt(2 * aw))
     d.dim_linear(A(aw, T), A(aw, -T), "y", xa + aw * S + 8, fmt(sp.thickness), outside=True)
     d.line((xa - aw * S - 6, ya), (xa + aw * S + 6, ya), "ctr")
     d.text((xa, ya + 12), "SECTION A–A", 3.5, weight="bold")
-    d.text((xa, ya + 16.2), f"SCALE 1:2 · CF {fmt(C.face_t)} / WAVE-RIB CORE {fmt(C.core_t)} / CF {fmt(C.face_t)} · "
+    d.text((xa, ya + 16.2), f"SCALE 1:2 · CF {fmt(C.face_t)} / {_core_name()} {fmt(C.core_t)} / CF {fmt(C.face_t)} · "
            "CORE DETAIL: SHEET 3", 2.5)
 
     # ---- section B-B (the prongs on the throat, 1:1): the real cut through the socket

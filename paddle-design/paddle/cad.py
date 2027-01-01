@@ -42,17 +42,19 @@ def outline_face(o: Outline, z: float = 0.0) -> Face:
     return Face(Wire(edges))
 
 
-def flute_channel_faces(x_half: float, y0: float, ext: float = 1.0) -> list[tuple[int, Face]]:
+def flute_channel_faces(x_half: float, y0: float, ext: float = 1.0,
+                        a_in: float | None = None) -> list[tuple[int, Face]]:
     """XZ faces of the open flutes above and below the wave rib.
 
     Each channel is bounded by the rib surface between two bond lands (where the
     rib meets the face sheet) and is closed `ext` beyond the core faces, so that
-    subtracting it from the solid core slab leaves exactly the clipped wave."""
+    subtracting it from the solid core slab leaves exactly the clipped wave.  a_in: the paddle's inner frame
+    half width, which places the REV Q (frame_in) layout."""
     zlim = C.core_t / 2
     faces = []
     if wave.is_square():                     # straight-sided flutes: faces straight from the polygons
         for s in (+1, -1):
-            for poly in wave.channel_polygons(x_half, s, ext):
+            for poly in wave.channel_polygons(x_half, s, ext, a_in=a_in):
                 pts = [Vector(*_xz(p, y0)) for p in list(poly.exterior.coords)[:-1]]
                 faces.append((s, Face(Wire.make_polygon(pts, close=True))))
         return faces
@@ -114,7 +116,8 @@ def flute_voids(o: Outline) -> dict[int, Part]:
     voids = {}
     for s in (+1, -1):
         chans = [extrude(fc, amount=y1 - y0, dir=(0, 1, 0))
-                 for side, fc in flute_channel_faces(sp.width / 2 + C.rib_pitch, y0) if side == s]
+                 for side, fc in flute_channel_faces(sp.width / 2 + C.rib_pitch, y0, a_in=wave.inner_half(sp))
+                 if side == s]
         region = prism & (_runout_region(s, C.solid_to, C.runout_len) if C.runout_len > 0 else
                           Pos(0, (C.solid_to + 400) / 2, 0) * Box(400, 400 - C.solid_to, 40))
         voids[s] = (Part() + chans) & region
@@ -131,8 +134,8 @@ def core_slab(o: Outline, height: float | None = None):
 
 
 def rib_core(o: Outline, with_hole: bool = True):
-    """Closed perimeter frame + solid throat zone + the wave rib (square or sine profile), one part; the 2 bolt holes
-    drilled through the throat."""
+    """Closed perimeter frame + solid throat zone + the rib (REV Q: 2 ribs each side of a wide middle rib), one part;
+    the 2 bolt holes drilled through the throat."""
     voids = flute_voids(o)
     core = core_slab(o) - voids[+1] - voids[-1]
     if with_hole:
@@ -140,9 +143,13 @@ def rib_core(o: Outline, with_hole: bool = True):
     return core
 
 
-def face_sheet(o: Outline, top: bool, edge_r: float = 0.8):
+def face_sheet(o: Outline, top: bool, edge_r: float = 0.8, holes: bool = True):
+    """One skin in place on the core; edge_r rounds its outer edges, holes drills the 2 bolt holes (both are done
+    after bonding: the as-cut skin has neither)."""
     z0 = C.core_t / 2 if top else -C.core_t / 2 - C.face_t
-    plate = extrude(outline_face(o, z0), amount=C.face_t) - bolt_holes()
+    plate = extrude(outline_face(o, z0), amount=C.face_t)
+    if holes:
+        plate = plate - bolt_holes()
     if edge_r and C.face_t > 2 * edge_r:               # thin skins keep a sharp, trimmed edge
         zo = z0 + C.face_t if top else z0               # exposed (outer) face
         edges = plate.edges().filter_by(lambda e: abs(e.center().Z - zo) < 1e-6 and

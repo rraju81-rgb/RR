@@ -27,7 +27,8 @@ from .svgkit import Doc, fmt, frame_iso
 
 M = MOULD
 TOOL_COLOURS = {1: "#6b6b6b", 2: "#1f6fd1", 3: "#1a9c4a", 4: "#e07b00", 5: "#d1263b", 6: "#8e3fc7", 7: "#00838f",
-                8: "#5d4037", 9: "#5d4037", 10: "#5d4037", 11: "#5d4037", 12: "#5d4037", 13: "#00b0c8", 14: "#7a9a01"}
+                8: "#5d4037", 9: "#5d4037", 10: "#5d4037", 11: "#5d4037", 12: "#5d4037", 13: "#00b0c8", 14: "#7a9a01",
+                15: "#e91e63", 16: "#111111"}
 
 
 # ------------------------------------------------------------------------------------------ blueprint colours
@@ -176,6 +177,9 @@ def blueprint_notes() -> list[str]:
         "TOLERANCES UNLESS STATED: ISO 2768-mK. CAVITY DEPTH 10.00 ±0.02, TOOTH HEIGHT 8.40 ±0.02, TOOTH WIDTHS ±0.02,\n"
         "SEAT FACE TO TOOTH TIPS 8.40 ±0.02, HOLE POSITIONS ±0.02, DOWEL HOLES Ø6 H7 (REAMED).",
         "TOOTH SIDES 1.5° DRAFT EACH SIDE (WIDER AT THE ROOT), CUT BY A 1.5°/SIDE TAPERED END MILL ABOVE THE ROOT "
+        "CHAMFERS;\nTOOTH ENDS AND SIDES CUT OFF BY THE FRAME LINE VERTICAL AS THE CAD (FLOOR END MILL; D4 END MILL IN THE "
+        f"{fmt(C.frame_w)} FRAME STRIP)."
+        if C.frame_w < 2 * CM.TOOLS[3].d else
         "CHAMFERS;\nTOOTH ENDS AND SIDES CUT OFF BY THE FRAME LINE VERTICAL AS THE CAD (FINISHED BY THE FLOOR END MILL).",
         f"ALL TEETH, BOTH FACES OF THE MAIN PLATE AND BOTH CLAMP PLATES: {fmt(C.rib_chamfer)} × 45° CHAMFER ALONG BOTH "
         f"LONG EDGES AT THE TIP\n(LEAD-IN: THE PLATES CLOSE SMOOTHLY) AND AT THE ROOT; CAVITY FLOOR-TO-WALL CORNER "
@@ -226,9 +230,13 @@ def section_main(d: Doc, H_, x0: float, y0: float, S: float, y_cut: float) -> No
     zf, zt = f - C.core_t, f - C.core_t + M.teeth
     d.dim_linear(X(a0, zf), X(b0, zf), "x", X(0, zf)[1] + 4.5, f"{b0 - a0:.2f}")
     d.dim_linear(X(a1, zt), X(b1, zt), "x", X(0, f)[1] - 4.0, f"{b1 - a1:.2f}")
-    a2, b2 = teeth[-2]
     d.dim_linear(X(a0 - 1.0, zf), X(a0 - 1.0, zt), "y", X(a0, 0)[0] - 4.0, fmt(M.teeth))
-    d.dim_linear(X((a2 + b2) / 2, zt), X((a0 + b0) / 2, zt), "x", X(0, f)[1] - 9.0, fmt(C.rib_pitch))
+    if len(teeth) > 1:                                 # periodic layouts: two teeth in the window, their pitch
+        a2, b2 = teeth[-2]
+        d.dim_linear(X((a2 + b2) / 2, zt), X((a0 + b0) / 2, zt), "x", X(0, f)[1] - 9.0, fmt(C.rib_pitch))
+    else:                                              # frame_in: the floor from the last tooth to the frame line
+        a2 = a0
+        d.dim_linear(X(b0, zf), X(xi, zf), "x", X(0, zf)[1] + 4.5, f"{xi - b0:.2f}")
     d.leader_note(X(a2 + 0.06, zf + 4.0), (X(a2, 0)[0] - 14, X(0, f)[1] - 6.0), "1.5° DRAFT EACH SIDE", 2.2)
     d.leader_note(X((info["g0"] + info["g1"]) / 2, f - M.groove_d / 2), (X(xp, 0)[0] + 4, X(0, f)[1] - 14.0),
                   f"GROOVE {fmt(M.groove_w)}×{fmt(M.groove_d)}", 2.2)
@@ -379,28 +387,33 @@ def machining_blueprint(report: dict | None = None) -> Doc:
     d.text((tx, yy + 4.0), "B: M6 STACK BOLTS (SPOT 0.4×45°). D: DOWEL PINS Ø6 h6, GROUND.", 2.0, anchor="start")
 
     # tooth table
-    rows = [("FACE", "TOOTH Y", "ROOT W", "TIP W", "X FROM (EL / HY)", "X TO (EL / HY)")]
+    rows = [("FACE", "TOOTH Y (EL / HY)", "ROOT W", "TIP W", "X FROM (EL / HY)", "X TO (EL / HY)")]
+
+    def mid(r):
+        return (r["x_base"][0] + r["x_base"][1]) / 2
+
+    def pair(va: float, vb: float, f_: str = "{:.2f}") -> str:
+        return f_.format(va) if abs(va - vb) < 0.01 else f"{f_.format(va)} / {f_.format(vb)}"
+    cut = False
     for side, faces, label in ((-1, ("main_A", "main_B"), "MAIN A / B"), (+1, ("top", "bottom"), "CLAMPS")):
-        ta, tb = G[faces[0]]["table"], G[faces[1]]["table"]
-        for ra in ta:
-            yc = (ra["x_base"][0] + ra["x_base"][1]) / 2
-            if yc < -1e-6:
-                continue
-            rb = min(tb, key=lambda r: abs((r["x_base"][0] + r["x_base"][1]) / 2 - yc))
-            ys = "0" if abs(yc) < 1e-6 else f"±{yc:.1f}"
-            wb = rb["x_base"][1] - rb["x_base"][0]
-            root = f"{ra['x_base'][1] - ra['x_base'][0]:.2f}" + ("" if abs(wb - (ra['x_base'][1] - ra['x_base'][0])) < 0.01
-                                                                    else f" / {wb:.2f}")
-            rows.append((label, ys, root, f"{ra['x_tip'][1] - ra['x_tip'][0]:.2f}",
+        ta, tb = ([r for r in sorted(G[k]["table"], key=mid) if mid(r) > -1e-6] for k in faces)
+        for ra, rb in zip(ta, tb):                     # the n-th tooth from the centre line on each face
+            ya, yb = mid(ra), mid(rb)
+            ys = "0" if abs(ya) < 1e-6 and abs(yb) < 1e-6 else "±" + pair(ya, yb, "{:.1f}")
+            star = "*" if ra["clipped"] or rb["clipped"] else ""
+            cut = cut or bool(star)
+            rows.append((label, ys + star, pair(ra["x_base"][1] - ra["x_base"][0], rb["x_base"][1] - rb["x_base"][0]),
+                         pair(ra["x_tip"][1] - ra["x_tip"][0], rb["x_tip"][1] - rb["x_tip"][0]),
                          f"{ra['y_from']:.1f} / {rb['y_from']:.1f}", f"{ra['y_to']:.1f} / {rb['y_to']:.1f}"))
             label = ""
     tx2 = 135.0
     d.text((tx2, ty - 2.5), "TOOTH TABLE (MACHINE COORDINATES)", 3.0, anchor="start", weight="bold")
-    yy2 = table(d, tx2, ty, (19, 16, 22, 14, 32, 32), rows, 4.4, 2.2)
+    yy2 = table(d, tx2, ty, (19, 27, 24, 24, 30, 30), rows, 4.4, 2.2)
     d.text((tx2, yy2 + 4.0), "ROOT W / TIP W: TOOTH BODY (SHARP), 0.5 × 45° CHAMFERS ON TOP; BOTH SIDES 1.5°. RAMP 45° AT THE",
            2.0, anchor="start")
     d.text((tx2, yy2 + 7.0), f"X-FROM END WHERE THE ROOT STARTS AT X{fmt(CM.Teeth.y_ramp(CM.Z_FLOOR))} (ELSE THE FRAME "
-           "LINE CUTS IT). HY CLAMP: OUTER TEETH CUT TO 4.83.", 2.0, anchor="start")
+           "LINE CUTS IT)." + (" *: THE FRAME LINE IS ONE SIDE OF THE TOOTH (VERTICAL)." if cut else ""), 2.0,
+           anchor="start")
 
     notes_block(d, 30.0, 336.0, blueprint_notes(), size=2.15, lead=3.05)
     title_block(d, 399.0, 359.0, None, f"ALUMINIUM MAIN PLATE {fmt(M.main)} + 2 CLAMP PLATES (BLANK 20) · "
@@ -576,19 +589,22 @@ def cnc_diagram(report: dict | None, toolpaths: dict | None, verify: dict | None
             sub += f" · ROUTER {rprogs[key]['minutes'] / 60:.1f} h"
         toolpath_plot(d, (toolpaths or {}).get(key, []), plate, cx, cy, S4, title, sub)
     lx, ly = 352.0, 239.0
-    used = [1, 2, 3, 14, 4, 13, 5, 6]
+    used = [1, 2, 3, 15, 16, 14, 4, 13, 5, 6]
     labs = []
     for n in used:
         t = CM.TOOLS[n]
         labs.append(f"T{n} " + {"taper": "TAPER 1.5°", "ball": f"BALL Ø{fmt(t.d)}", "chamfer": "CHAMFER 90°",
                                 "cflat": f"Ø{fmt(t.d)} {fmt(t.corner)}×45°"}.get(t.kind, f"FLAT Ø{fmt(t.d)}"))
-    widths = [9.0 + 1.25 * len(lab) for lab in labs]               # swatch + gap + text (2.0 mm caps ~1.25 mm/char)
-    gap = (226.0 - sum(widths)) / (len(used) - 1)
-    x = lx
-    for n, lab, w in zip(used, labs, widths):
-        d.line((x, ly), (x + 7, ly), extra=f'style="stroke:{TOOL_COLOURS[n]};stroke-width:1.2"')
-        d.text((x + 9, ly + 1.0), lab, 2.0, anchor="start")
-        x += w + gap
+    half = (len(used) + 1) // 2                                     # two rows of the legend
+    for r_, sel in enumerate((range(half), range(half, len(used)))):
+        widths = [9.0 + 1.25 * len(labs[i]) for i in sel]          # swatch + gap + text (2.0 mm caps ~1.25 mm/char)
+        gap = (226.0 - sum(widths)) / (len(widths) - 1)
+        x = lx
+        for i, w in zip(sel, widths):
+            y_ = ly + 4.5 * r_
+            d.line((x, y_), (x + 7, y_), extra=f'style="stroke:{TOOL_COLOURS[used[i]]};stroke-width:1.2"')
+            d.text((x + 9, y_ + 1.0), labs[i], 2.0, anchor="start")
+            x += w + gap
 
     # tool list
     K, R = CM.CUTS["vmc"], CM.CUTS["router"]
@@ -598,7 +614,9 @@ def cnc_diagram(report: dict | None, toolpaths: dict | None, verify: dict | None
            7: ("spot", "SPOT / CHAMFER ALL HOLES"), 8: ("drill66", f"{N_BOLTS} BOLT HOLES THRU"),
            9: ("drill58", "DOWEL PILOTS"), 10: ("ream", "DOWEL HOLES Ø6 H7"), 11: ("drill50", "FIXTURE M6 TAP DRILL"),
            12: ("drill85", "FIXTURE M10 TAP DRILL"), 13: ("chamfer", "TOOTH TIP CHAMFERS 0.5 × 45°"),
-           14: ("cflat", "ROOT CHAMFERS, CAVITY WALL + FLOOR CHAMFER")}
+           14: ("cflat", "ROOT CHAMFERS 0.5 × 45° ALONG THE TEETH"),
+           15: ("rest", "FRAME STRIP BESIDE THE TOOTH ENDS (REST)"),
+           16: ("cflat4", "CAVITY WALL + FLOOR CHAMFER 0.5 × 45°")}
     rows = [("T", "TOOL", "STICK-OUT ≥", "VMC S / F", "ROUTER S / F", "USE")]
     for n, t in CM.TOOLS.items():
         u, txt = use[n]
@@ -622,13 +640,13 @@ def cnc_diagram(report: dict | None, toolpaths: dict | None, verify: dict | None
         tot_v += p["minutes"] * (2 if "drill" in key and "clamp" in key else 1)
         tot_r += (r["minutes"] if r else 0) * (2 if "drill" in key and "clamp" in key else 1)
     rows.append(("TOTAL", "(O0210 RUNS TWICE)", "", f"{tot_v / 60:.1f} h", f"{tot_r / 60:.1f} h"))
-    py = 263.0
+    py = 272.0
     d.text((32.0, py - 2.5), "PROGRAMS (output/cnc/iso/O*.nc · output/cnc/generic/<program>/NN_Tn_*.nc)", 3.0,
            anchor="start", weight="bold")
     table(d, 32.0, py, (18, 82, 52, 18, 18), rows, 4.4, 2.1)
 
     # simulation check
-    vy = 263.0
+    vy = 272.0
     d.text((228.0, vy - 2.5), "SIMULATION CHECK (0.25 mm STOCK MODEL vs MOULD STL)", 3.0, anchor="start", weight="bold")
     rows = [("FACE", "MOVES", "EVENTS", "GOUGE", "LEFT", "BY DESIGN (LARGEST)")]
     iso = (verify or {}).get("posts", {}).get("iso", {})
@@ -661,7 +679,7 @@ def cnc_diagram(report: dict | None, toolpaths: dict | None, verify: dict | None
         d.add(f'<image x="{x_i}" y="{y_i:.2f}" width="{W}" height="{H:.2f}" href="data:image/png;base64,{b64}"/>')
         d.text((x_i, y_i - 2.5), "SIMULATED: O0110 + O0120 ON THE MAIN PLATE (FACE A)", 2.6, anchor="start", weight="bold")
 
-    notes_block(d, 32.0, 313.0, cnc_notes(report), size=2.15, lead=3.05)
+    notes_block(d, 32.0, 322.0, cnc_notes(report), size=2.15, lead=3.05)
     title_block(d, 399.0, 359.0, None, "FIXTURE · DRILL · MAIN PLATE FACES A + B · CLAMP PLATES · ISO + GENERIC "
                 "PROGRAMS · SIMULATED", "1:4, 1:2", "1 / 1", "A2", title="STACK MOULD – CNC MACHINING DIAGRAM",
                 drawing_no=CM.DIAGRAM_NO, material="AL 6061-T651 / CAST PLATE")

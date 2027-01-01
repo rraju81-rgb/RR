@@ -23,7 +23,10 @@ sc.cycles.device = "CPU"
 sc.cycles.samples = cfg.get("samples", 256)
 sc.cycles.use_adaptive_sampling = True
 sc.cycles.adaptive_threshold = cfg.get("noise_threshold", 0.01)
-sc.cycles.use_denoising = False
+sc.cycles.use_denoising = bool(cfg.get("denoise", False))     # OIDN: the step images render at fewer samples
+if sc.cycles.use_denoising:
+    sc.cycles.denoiser = "OPENIMAGEDENOISE"
+    sc.cycles.denoising_input_passes = "RGB_ALBEDO_NORMAL"
 sc.cycles.max_bounces = 8
 sc.cycles.caustics_reflective = False
 sc.cycles.caustics_refractive = False
@@ -93,6 +96,32 @@ def make_material(name, d):
     set_input(p, ["Coat Weight", "Clearcoat"], d.get("coat", 0.0))
     set_input(p, ["Coat Roughness", "Clearcoat Roughness"], d.get("coat_roughness", 0.1))
     set_input(p, ["Specular IOR Level", "Specular"], d.get("specular", 0.5))
+    if "alpha" in d:                                 # see-through film, cups
+        set_input(p, "Alpha", d["alpha"])
+    if "transmission" in d:
+        set_input(p, ["Transmission Weight", "Transmission"], d["transmission"])
+    fg = d.get("forged")
+    if fg:                                           # forged carbon: chips of tow at random angles, marbled
+        tc = nt.nodes.new("ShaderNodeTexCoord")
+        nz = nt.nodes.new("ShaderNodeTexNoise")
+        nz.inputs["Scale"].default_value = fg.get("warp_scale", 25.0)
+        nt.links.new(tc.outputs["Object"], nz.inputs["Vector"])
+        warp = nt.nodes.new("ShaderNodeVectorMath")
+        warp.operation = "MULTIPLY_ADD"
+        nt.links.new(nz.outputs["Color"], warp.inputs[0])
+        w = fg.get("warp", 0.01)
+        warp.inputs[1].default_value = (w, w, w)
+        nt.links.new(tc.outputs["Object"], warp.inputs[2])
+        vor = nt.nodes.new("ShaderNodeTexVoronoi")
+        vor.inputs["Scale"].default_value = fg.get("scale", 90.0)
+        nt.links.new(warp.outputs["Vector"], vor.inputs["Vector"])
+        ramp = nt.nodes.new("ShaderNodeValToRGB")
+        ramp.color_ramp.elements[0].color = (*fg.get("dark", (0.008, 0.008, 0.009)), 1)
+        ramp.color_ramp.elements[1].color = (*fg.get("light", (0.07, 0.07, 0.075)), 1)
+        lo, hi = fg.get("ramp", (0.0, 1.0))            # most chips dark, a few catch the light
+        ramp.color_ramp.elements[0].position, ramp.color_ramp.elements[1].position = lo, hi
+        nt.links.new(vor.outputs["Color"], ramp.inputs["Fac"])
+        nt.links.new(ramp.outputs["Color"], p.inputs["Base Color"])
     if "texture" in d:
         img = image_texture(nt, d["texture"], d["tex_map"])
         nt.links.new(img.outputs["Color"], p.inputs["Base Color"])

@@ -20,7 +20,7 @@ sys.path.insert(0, str(ROOT))
 import trimesh  # noqa: E402
 from build123d import Pos, export_stl  # noqa: E402
 
-from paddle import cad  # noqa: E402
+from paddle import cad, wave  # noqa: E402
 from paddle.geometry import CONSTRUCTION as C  # noqa: E402
 from paddle.geometry import DESIGNS, build  # noqa: E402
 
@@ -53,8 +53,14 @@ def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     for old in OUT.glob("*.stl"):                  # the REV C two-piece files must not linger
         old.unlink()
-    report = dict(note=f"rib support = {C.core_t:g} mm wave-rib core ({C.rib_profile} profile), frame {C.frame_w:g} mm, "
-                       f"wave pitch {C.rib_pitch:g} / wall {C.rib_t:g} mm, solid to y = {C.solid_to:g} "
+    if wave.frame_in():
+        rib = (f"{C.core_t:g} mm rib core ({C.rib_profile} profile): {C.n_side_ribs} ribs each side of a wide middle rib, "
+               f"ribs and grooves {C.rib_pitch / 2:g} mm from the frame inward, frame {C.frame_w:g} mm, wall "
+               f"{C.rib_t:g} mm")
+    else:
+        rib = (f"{C.core_t:g} mm wave-rib core ({C.rib_profile} profile), frame {C.frame_w:g} mm, wave pitch "
+               f"{C.rib_pitch:g} / wall {C.rib_t:g} mm")
+    report = dict(note=f"rib support = {rib}, solid to y = {C.solid_to:g} "
                        f"with 45 deg run-outs, as moulded (the 2 bolt holes are drilled at assembly, through the handle); one "
                        f"piece, print flat, 100 % infill, "
                        f"no supports", designs={})

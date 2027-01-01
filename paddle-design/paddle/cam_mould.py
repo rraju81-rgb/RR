@@ -30,7 +30,7 @@ from dataclasses import dataclass, field
 import numpy as np
 import shapely
 from shapely.affinity import rotate
-from shapely.geometry import LineString, Polygon, box
+from shapely.geometry import LineString, Point, Polygon, box
 from shapely.ops import unary_union
 
 from . import cam, wave
@@ -52,7 +52,6 @@ def _fixturing():
     the plate with 8 mm all round, the fixture 48 mm beyond the plate's ends; two toe clamps a side on the waste
     beside the handle end (clear of the profile by the clamp radius + the D10 tool + 4, and of each other) and one at
     each tip corner. The profile's cutter centre runs 5.3 outside the plate, so a clamp clears it by 3.7 or more."""
-    from shapely.geometry import Point
     from .geometry import DESIGNS, build
     plate = to_m(Polygon(union_ring([build(sp) for sp in DESIGNS], M.flange)))
     x0, y0, x1, y1 = plate.bounds
@@ -94,8 +93,12 @@ TOOLS = {t.n: t for t in (
     Tool(12, "drill", 8.5, 30.0, "D8.5 DRILL (M10 TAP DRILL) - FIXTURE", flutes=2, stickout=35.0),
     Tool(13, "chamfer", 6.0, 3.0, "D6 90 DEG CHAMFER MILL, POINTED, CARBIDE - TOOTH TIP CHAMFERS", flutes=2,
          stickout=20.0),
-    Tool(14, "cflat", 6.0, 16.0, "D6 3FL END MILL, 0.5 X 45 DEG CORNER CHAMFER - ROOT CHAMFERS, CAVITY WALL",
+    Tool(14, "cflat", 6.0, 16.0, "D6 3FL END MILL, 0.5 X 45 DEG CORNER CHAMFER - ROOT CHAMFERS",
          stickout=24.0, corner=C.rib_chamfer),
+    Tool(15, "flat", 4.0, 12.0, "D4 3FL CARBIDE END MILL, LOC 12 - FRAME STRIP BESIDE THE TOOTH ENDS (REST)",
+         stickout=20.0),
+    Tool(16, "cflat", 4.0, 12.0, "D4 3FL END MILL, 0.5 X 45 DEG CORNER CHAMFER, LOC 12 - CAVITY WALL",
+         stickout=20.0, corner=C.edge_chamfer),
 )}
 
 # cutting data per machine profile and use ("vmc": rigid vertical machining centre, flood coolant, 10k rpm;
@@ -112,6 +115,7 @@ CUTS = {
         "spot": Cut(3500, 0, 250), "drill66": Cut(4500, 0, 450, peck=3.0), "drill58": Cut(5000, 0, 450, peck=3.0),
         "ream": Cut(1200, 0, 240), "drill50": Cut(5500, 0, 450, peck=3.0), "drill85": Cut(3500, 0, 350, peck=3.0),
         "chamfer": Cut(10000, 800, 300), "cflat": Cut(10000, 900, 300),
+        "rest": Cut(10000, 600, 200, ap=1.05, ae=1.2), "cflat4": Cut(10000, 600, 200),
     },
     "router": {
         "rough_clamp": Cut(16000, 1000, 300, ap=1.0, ae=4.0), "profile": Cut(16000, 600, 300, ap=1.0),
@@ -124,6 +128,7 @@ CUTS = {
         "spot": Cut(8000, 0, 150), "drill66": Cut(6000, 0, 240, peck=2.0), "drill58": Cut(6000, 0, 240, peck=2.0),
         "ream": Cut(6000, 0, 300), "drill50": Cut(6000, 0, 240, peck=2.0), "drill85": Cut(6000, 0, 180, peck=2.0),
         "chamfer": Cut(18000, 700, 200), "cflat": Cut(18000, 800, 250),
+        "rest": Cut(20000, 500, 150, ap=0.55, ae=1.0), "cflat4": Cut(20000, 600, 200),
     },
 }
 
@@ -179,8 +184,9 @@ class Teeth:
     def __post_init__(self):
         x_half = self.o.spec.width / 2 + C.rib_pitch
         self.inner = Polygon(self.o.polyline(0.2)).buffer(-C.frame_w, join_style="round", quad_segs=32)
-        self.polys = wave.channel_polygons(x_half, self.side)
-        self.raw = wave.channel_polygons(x_half, self.side, chamfer=False)
+        a_in = wave.inner_half(self.o.spec)
+        self.polys = wave.channel_polygons(x_half, self.side, a_in=a_in)
+        self.raw = wave.channel_polygons(x_half, self.side, chamfer=False, a_in=a_in)
         self._prof: dict = {}
 
     def zrib(self, Z: float) -> float:
@@ -259,7 +265,8 @@ class Teeth:
             if fp.is_empty or fp.area < 1.0:
                 continue
             x0, y0, x1, y1 = fp.bounds
-            rows.append(dict(x_base=(round(max(a0, x0), 3), round(min(b0, x1), 3)), x_tip=(round(t[0], 3), round(t[1], 3)),
+            rows.append(dict(x_base=(round(max(a0, x0), 3), round(min(b0, x1), 3)),
+                             x_tip=(round(max(t[0], x0), 3), round(min(t[1], x1), 3)),
                              y_from=round(y0, 2), y_to=round(y1, 2), clipped=bool(a0 < x0 - 1e-3 or b0 > x1 + 1e-3)))
         return rows
 
@@ -331,24 +338,31 @@ def chamfer_paths(teeth: Teeth, feet: list[Polygon], tool: Tool, at: str, allowe
             line = LineString([pt_m(xt, ya), pt_m(xt, yb)])
             pieces = [line] if allowed is None else [g for g in cam.parts(line.intersection(allowed))
                                                     if g.geom_type == "LineString" and g.length > 1.0]
+            body = to_m(fp)
             for g in pieces:
                 pts = [(px, py, z) for px, py in g.coords]
                 # climb: material on the right of the travel; machine Y = -paddle x
                 if (side < 0) != (pts[-1][0] > pts[0][0]):
                     pts = pts[::-1]
+                if at == "root" and Point(pts[0][:2]).distance(body) < tool.r + STOCK_WALL + 0.05:
+                    # the lead past the edge end is cut off (the frame line clips the tooth): the side stock
+                    # is under the tool there, so it feeds down from over the tooth tips
+                    pts = [(pts[0][0], pts[0][1], Z_TOP + 0.5)] + pts
                 out.append(pts)
     return out
 
 
 def run_paths(p: Path, paths: list[list[tuple]]) -> None:
-    """Open 3-D paths, each entered from above in cleared space (plunge) and left by a retract."""
+    """Open 3-D paths, each entered from above in cleared space (plunge feed also for a straight drop at the
+    start of a path) and left by a retract."""
     for pts in paths:
         x0, y0, z0 = pts[0]
         p.retract()
         p.travel(x0, y0, z0 + 1.0)
         p.g1(x0, y0, z0, p.c.plunge)
         for x, y, z in pts[1:]:
-            p.g1(x, y, z)
+            down = abs(x - p.x) < 1e-6 and abs(y - p.y) < 1e-6 and z < p.z
+            p.g1(x, y, z, p.c.plunge if down else None)
     p.retract()
 
 
@@ -373,6 +387,18 @@ def levels(z_from: float, z_to: float, ap: float) -> list[tuple[float, float]]:
     n = max(1, math.ceil((z_from - z_to) / ap - 1e-9))
     zs = [z_from - (z_from - z_to) * (k + 1) / n for k in range(n)]
     return list(zip(zs, [z_from] + zs[:-1]))
+
+
+def swept_at(p: Path, z: float, r: float):
+    """Plan area that the tool of path p swept at depth z (its feed moves at that depth, grown by r): what is
+    really clear down to z, for the next tool's safe entry (a sliver of a tool-centre region that no row and no
+    loop visits is not)."""
+    lines, prev = [], None
+    for kind, x, y, zz, _ in p.moves:
+        if prev is not None and kind == "G1" and abs(zz - z) < 1e-4 and abs(prev[2] - z) < 1e-4:
+            lines.append(LineString([prev[:2], (x, y)]) if math.dist(prev[:2], (x, y)) > 1e-9 else Point(x, y))
+        prev = (x, y, zz)
+    return unary_union(lines).buffer(r, quad_segs=16) if lines else Polygon()
 
 
 def obstacles(kind: str) -> list[Obstacle]:
@@ -465,7 +491,7 @@ def cavity_face(o: Outline, prof: str, setup: Setup, outlines, lay) -> list[Op]:
         lv.append((z, cam.minus_islands(pocket.buffer(-(t2.r + STOCK_WALL)), isl, t2.r + STOCK_WALL), za))
     cam.raster_pocket(p, lv)
     ops.append(_op(f"ROUGH {o.spec.name} CAVITY TO Z{Z_FLOOR + STOCK_FLOOR:g}, TEETH +{STOCK_WALL:g}", p))
-    swept = lv[-1][1].buffer(t2.r, quad_segs=16)                   # cleared to the last level
+    swept = swept_at(p, lv[-1][0], t2.r)                           # cleared to the last level
 
     # T3: the floor, right up to the flared tooth roots (the cavity wall keeps its 0.3), the notches.
     # It comes down only where nothing above the floor stock lies under it (the roughed area).
@@ -482,10 +508,34 @@ def cavity_face(o: Outline, prof: str, setup: Setup, outlines, lay) -> list[Op]:
                               for z, za in levels(0.0, -M.notch_h, K["notch"].ap)])
     ops.append(_op(f"PRY NOTCHES {M.notch_w:g} X {M.notch_depth:g} X {M.notch_h:g} DEEP", p))
 
-    # T14: the cavity wall, full depth, with its 0.5 x 45 deg floor chamfer
-    p = _p(14, K["cflat"], setup)
-    wall = cam.climb_rings(pocket.buffer(-t14.r, join_style="mitre", mitre_limit=10.0))[0]
-    if not cam.contour(p, wall, Z_FLOOR, floor_r, lead=2.0, gap=STOCK_WALL):
+    # T15: what T2 and T3 cannot reach, mainly the frame strip between the cavity wall and the tooth ends (and
+    # the sides of the teeth the frame line cuts): frame_w wide, too narrow for them.  The tool-centre region
+    # there is a thin band, so the tool follows its boundary (a slot, then the tooth ends) level by level from
+    # the tooth tips down, then the floor, inner offsets first where a band is wider; the cavity wall keeps its 0.3.
+    t15, t16 = TOOLS[15], TOOLS[16]
+    done = floor_r.buffer(t3.r, quad_segs=16)                      # floor finished by T3 (its footprint)
+    r15 = cam.minus_islands(pocket.buffer(-(t15.r + STOCK_WALL)), feet, t15.r)
+    left_ = pocket.buffer(-STOCK_WALL).difference(feet.buffer(0.05)).difference(done)
+    rest = r15.intersection(left_.buffer(t15.r - 0.05, quad_segs=16))
+    bands = [g for g in cam.polygons(rest) if g.distance(feet) < t3.d]  # not the R3 corners at the blade end
+    rest = unary_union(bands) if bands else Polygon()
+    if bands:
+        p = _p(15, K["rest"], setup)
+        zs = [z for z, _ in levels(Z_TOP, Z_FLOOR + STOCK_FLOOR, K["rest"].ap)] + [Z_FLOOR]
+        for band in sorted(bands, key=lambda g: (g.centroid.x, g.centroid.y)):
+            loops, k = [], 0
+            while not (g := band.buffer(-k * K["rest"].ae) if k else band).is_empty:
+                loops = cam.climb_rings(g) + loops                  # innermost first
+                k += 1
+            for lp in loops:
+                cam.trace_closed(p, lp, zs, z_start=Z_TOP + 0.5)
+        ops.append(_op(f"REST: FRAME STRIP AT THE TOOTH ENDS TO Z{Z_FLOOR:g} (D4, WHERE T2 / T3 DO NOT FIT)", p))
+
+    # T16: the cavity wall, full depth, with its 0.5 x 45 deg floor chamfer (D4: it passes the tooth ends)
+    p = _p(16, K["cflat4"], setup)
+    wall = cam.climb_rings(pocket.buffer(-t16.r, join_style="mitre", mitre_limit=10.0))[0]
+    free = floor_r if rest.is_empty else floor_r.union(rest)
+    if not cam.contour(p, wall, Z_FLOOR, free, lead=2.0, gap=STOCK_WALL):
         raise RuntimeError("no lead-in found for the cavity wall")
     ops.append(_op(f"FINISH CAVITY WALL + {C.edge_chamfer:g} X 45 DEG FLOOR CHAMFER (CLIMB)", p))
 
@@ -518,7 +568,7 @@ def clamp_face(o: Outline, prof: str, setup: Setup, outlines, lay) -> list[Op]:
         lv.append((z, cam.minus_islands(plate.buffer(-t1.r), to_m(teeth.rough_islands(z)), t1.r + STOCK_WALL), za))
     cam.raster_pocket(p, lv)
     ops.append(_op(f"FACE TOOTH TIPS Z{Z_TOP:g}, CLEAR TO SEAT Z{Z_FLOOR + STOCK_FLOOR:g}", p))
-    swept = lv[-1][1].buffer(t1.r, quad_segs=16)                   # cleared to the last level
+    swept = swept_at(p, lv[-1][0], t1.r)                           # cleared to the last level
 
     feet = to_m(teeth.slices(Z_FLOOR + 1e-4))
     seat_r = cam.minus_islands(plate.buffer(-t3.r), feet, t3.r)

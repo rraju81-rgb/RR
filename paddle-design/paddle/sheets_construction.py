@@ -1,6 +1,6 @@
 """Construction drawings: the moulded rib support (core) of each paddle and the shared printed handle (REV N).
 
-  core_sheet(o)  - PB-xx-001 sheet 3: rib support (the 26 cm blade) plan view 1:2, section C-C across the wave 2:1,
+  core_sheet(o)  - PB-xx-001 sheet 3: rib support (the 26 cm blade) plan view 1:2, section C-C across the ribs,
                    section D-D along a land through the flute run-out 2:1, notes.
   grip_sheet()   - PB-GR-002: the printed handle on the blade's throat 1:1, sections E-E across the handle, G-G across
                    the socket and F-F along it through the M4 bolts 2:1, slot fit-test coupon, bill of materials, notes.
@@ -61,15 +61,22 @@ def view_label(d: Doc, x: float, y: float, title: str, sub: str = "") -> None:
 def core_notes(o: Outline, mass: dict | None) -> list[str]:
     sp = o.spec
     m = f"MASS {mass['parts']['rib_core']['mass_g']:.0f} g. " if mass else ""
+    a_in = wave.inner_half(sp)
+    if wave.frame_in():
+        rib = (f"{wave.layout_note(sp)} (WEB CENTRE LINES\nAT THE MID-PLANE, C–C), SYMMETRIC ABOUT THE "
+               f"CENTRE LINE; WEBS {fmt(C.rib_t)} ({C.rib_draft:g}° DRAFT); LANDS {wave.land_width():.2f}, MIDDLE "
+               f"{wave.middle_land_width(a_in):.2f} AT THE FACES")
+    else:
+        rib = (f"{wave.rib_name()} λ{fmt(C.rib_pitch)}, {len(wave.crests(C.frame_w - sp.width / 2, sp.width / 2 - C.frame_w))} "
+               f"WAVES SYMMETRIC ABOUT THE CENTRE LINE, " +
+               (f"WEBS {fmt(C.rib_t)} ({C.rib_draft:g}° DRAFT)" if wave.is_square() else
+                f"WALL {fmt(C.rib_t)}, AMPLITUDE {fmt(C.rib_amp)}") + f"; LANDS {wave.land_width():.2f} BOTH FACES")
     return [
         "MATERIAL: CARBON FIBRE / EPOXY, MOULDED IN ONE PIECE IN THE STACK MOULD PB-MO-003 (CHOPPED FIBRE 10–25 LONG,\n"
         "≈ 40 % BY VOLUME, ρ ≈ 1.5 g/cm³). THE PRINTED STL (NOTE 8) IS A TRIAL PIECE / PRINTED ALTERNATIVE.",
         f"THICKNESS {fmt(C.core_t)}, SET BY THE MOULD (PB-MO-003): CLAMP PLATE ON THE MAIN PLATE. BOTH FACES ARE "
         f"BOND SURFACES.",
-        f"{wave.rib_name()} λ{fmt(C.rib_pitch)}, {len(wave.crests(C.frame_w - sp.width / 2, sp.width / 2 - C.frame_w))} "
-        f"WAVES SYMMETRIC ABOUT THE CENTRE LINE, " +
-        (f"WEBS {fmt(C.rib_t)} ({C.rib_draft:g}° DRAFT)" if wave.is_square() else
-         f"WALL {fmt(C.rib_t)}, AMPLITUDE {fmt(C.rib_amp)}") + f"; LANDS {wave.land_width():.2f} BOTH FACES" +
+        rib +
         (f";\nBENDS CHAMFERED {fmt(C.rib_chamfer)} × 45° INSIDE AND OUT (THE MOULD TEETH'S TIP / ROOT CHAMFERS); "
          f"BOTTOM PERIMETER EDGE {fmt(C.edge_chamfer)} × 45°." if wave.is_square() and C.rib_chamfer > 0 else "."),
         f"FRAME {fmt(C.frame_w)}, CLOSED. SOLID TO y = {fmt(C.solid_to)}; EACH FLUTE ENDS IN A 45° RAMP, "
@@ -93,6 +100,7 @@ def core_sheet(o: Outline, mass: dict | None = None) -> Doc:
     a, L, hc = sp.width / 2, sp.length, C.core_t / 2
     y_open = C.solid_to                          # the flutes open at the face sheets from here
     inner = core_inner(o)
+    a_in = wave.inner_half(sp)
 
     # ---- plan view (top face of the core), 1:2
     S = 0.5
@@ -104,7 +112,7 @@ def core_sheet(o: Outline, mass: dict | None = None) -> Doc:
     clip = box(-400, y_open, 400, 1000)
     for seg in _segments(inner.exterior.intersection(clip)):
         d.poly([P(q) for q in seg], "vis")
-    lands = wave.land_intervals(a + C.rib_pitch, +1)
+    lands = wave.land_intervals(a + C.rib_pitch, +1, a_in)
     edges = sorted(x for iv in lands for x in iv)
     for x in edges:                               # land edges, visible from y_open to the frame
         for seg in _segments(LineString([(x, y_open), (x, 1000)]).intersection(inner)):
@@ -115,7 +123,7 @@ def core_sheet(o: Outline, mass: dict | None = None) -> Doc:
         for seg in _segments(LineString([(x0, y_open), (x1, y_open)]).intersection(inner)):
             d.poly([P(q) for q in seg], "vis")
     hc_ = C.core_t / 2                            # lower edge of each top-flute run-out (meets the flute floor)
-    for floor in wave.flute_floors(a + C.rib_pitch, +1):
+    for floor in wave.flute_floors(a + C.rib_pitch, +1, a_in=a_in):
         pts = [(xs_, C.solid_to + C.runout_len * (hc_ - zs_) / (2 * hc_)) for xs_, zs_ in floor]
         for seg in _segments(LineString(pts).intersection(inner)):
             d.poly([P(q) for q in seg], "vis")
@@ -134,13 +142,14 @@ def core_sheet(o: Outline, mass: dict | None = None) -> Doc:
     d.leader_note(P((a - C.frame_w / 2, 300)), (P((a, 0))[0] + 10, P((0, 312))[1]), f"FRAME {fmt(C.frame_w)}", 3.0)
     xr_land = sum(next(iv for iv in lands if iv[0] > C.rib_pitch / 2)) / 2
     d.leader_note(P((xr_land, 262)), (P((a, 0))[0] + 10, P((0, 256))[1]),
-                  f"LANDS {wave.land_width():.2f} @ {fmt(C.rib_pitch)}", 3.0, dot=True, arrow=False)
+                  f"LANDS {wave.land_width():.2f}" + (f", MIDDLE {wave.middle_land_width(a_in):.2f}" if wave.frame_in()
+                                                      else f" @ {fmt(C.rib_pitch)}"), 3.0, dot=True, arrow=False)
     d.leader_note(P((-0.6, HANDLE.bolt_y[0])), P((-40.0, 150.0)), f"2 × Ø{fmt(HANDLE.bolt_hole)} (AT ASSEMBLY)", 2.8)
     d.leader_note(P((hb * 0.5, sp.handle_length)), (P((0, 0))[0] + 22, P((0, sp.handle_length - 9))[1]),
                   f"SPLIT LINE y = {fmt(sp.handle_length)}: THE BLADE'S END", 3.0, dot=True, arrow=False)
     # cutting planes: C-C across the blade, D-D along the land nearest the centre line
     pv.section_line(280.0, -a - 12, a + 12, "C")
-    x_dd = min(wave.crests(-C.rib_pitch, C.rib_pitch), key=lambda x: (abs(x), -x))
+    x_dd = min(wave.crests(-C.rib_pitch, C.rib_pitch, a_in), key=lambda x: (abs(x), -x))
     ya_d, yb_d = C.solid_to - 22.0, C.solid_to + 46.0
     pa, pb = P((x_dd, yb_d)), P((x_dd, ya_d))
     for p, s in ((pa, 1), (pb, -1)):
@@ -148,47 +157,70 @@ def core_sheet(o: Outline, mass: dict | None = None) -> Doc:
         d.line((p[0], p[1] + s * 3), (p[0] - 6, p[1] + s * 3), "thin")
         d.arrow((p[0] - 7.5, p[1] + s * 3), (-1, 0), 3.0, 1.4)
         d.text((p[0] + 1.2, p[1] - (1.5 if s > 0 else -4.5)), "D", 5.0, anchor="start", weight="bold")
-    view_label(d, cx, 259, "PLAN VIEW (TOP FACE)", "SCALE 1:2 · BOTTOM LANDS OFFSET ½ PITCH")
+    view_label(d, cx, 259, "PLAN VIEW (TOP FACE)", "SCALE 1:2 · TOP LANDS (RIBS); THE BOTTOM LANDS LIE UNDER THE GROOVES"
+               if wave.frame_in() else "SCALE 1:2 · BOTTOM LANDS OFFSET ½ PITCH")
 
-    # ---- section C-C (partial, at y = 280, right-hand edge), 2:1
-    S2 = 2.0
+    # ---- section C-C (partial, at y = 280, right-hand edge): frame_in from the middle rib to the frame
     aw = o.half_width_at(280.0)
-    span = 42.0
-    while len(wave.crests(aw - span + 3, aw - C.frame_w - 3)) < 2:
-        span += 3.0
+    xi = aw - C.frame_w
+    if wave.frame_in():
+        xs = -(wave.webs(a_in)[0] + 3.0)                   # the whole middle rib
+    else:
+        span = 42.0
+        while len(wave.crests(aw - span + 3, xi - 3)) < 2:
+            span += 3.0
+        xs = aw - span
+    S2 = 2.0 if (aw - xs) * 2.0 <= 186.0 else 1.5
     xc, zc = 397.0 - aw * S2, 60.0
 
     def Cc(x: float, z: float):
         return (xc + x * S2, zc - z * S2)
 
-    xs = aw - span
-    xi = aw - C.frame_w
     for z0 in (hc, -hc - C.face_t):
         phantom_rect(d, Cc(xs, z0 + C.face_t), Cc(aw, z0))
     p, q = Cc(xi, hc), Cc(aw, -hc)
     d.rect(p[0], p[1], q[0] - p[0], q[1] - p[1], "vis", extra=fill(H["core"]))
-    d.poly([Cc(x, z) for x, z in wave.wall_polygon(xs, xi)], "vis", closed=True, extra=fill(H["core"]))
+    d.poly([Cc(x, z) for x, z in wave.wall_polygon(xs, xi, a_in=a_in)], "vis", closed=True, extra=fill(H["core"]))
     break_line(d, Cc(xs, hc + C.face_t + 1), Cc(xs, -hc - C.face_t - 1))
-    d.poly([Cc(x, z) for x, z in wave.centre_line_points(xs, xi)], "ctr")
-    crests = wave.crests(xs + 3, xi - 3)
-    c1, c2 = crests[-2:] if len(crests) > 1 else (crests[0] - C.rib_pitch, crests[0])
+    d.poly([Cc(x, z) for x, z in wave.centre_line_points(xs, xi, a_in)], "ctr")
     ztop = hc + C.face_t
-    d.dim_linear(Cc(c1, ztop), Cc(c2, ztop), "x", zc - ztop * S2 - 6, fmt(C.rib_pitch))
-    lw = wave.land_width()
-    d.dim_linear(Cc(c2 - lw / 2, hc), Cc(c2 + lw / 2, hc), "x", zc - ztop * S2 - 13, f"{lw:.2f}", outside=True)
-    d.dim_linear(Cc(xi, ztop), Cc(aw, ztop), "x", zc - ztop * S2 - 6, fmt(C.frame_w))
+    if xs < 0:                                         # the paddle's centre line
+        d.line(Cc(0, ztop + 2.5), Cc(0, -ztop - 2.5), "ctr")
+        d.text(Cc(0.8, ztop + 1.0), "℄", 3.0, anchor="start")
+    # widths at the mid-plane, between web centre lines, then the frame
+    xw = wave.crossings(xs, xi, a_in)
+    chain = xw + [xi]
+    y_ch = zc - ztop * S2 - 6
+    for x0_, x1_ in zip(chain[:-1], chain[1:]):
+        d.dim_linear(Cc(x0_, ztop), Cc(x1_, ztop), "x", y_ch, fmt(x1_ - x0_))
+    d.dim_linear(Cc(xi, ztop), Cc(aw, ztop), "x", y_ch, fmt(C.frame_w))
     d.dim_linear(Cc(aw, hc), Cc(aw, -hc), "y", xc + aw * S2 + 6, fmt(C.core_t))
-    # wall thickness and amplitude callouts
-    xm = c2 - C.rib_pitch / 4                         # wall crossing the mid-plane
+    lands_c = [iv for iv in wave.land_intervals(xi, +1, a_in) if iv[0] > xs and iv[1] < xi]
+    la, lb = lands_c[-1]                               # the outermost top land, at the face
+    d.dim_linear(Cc(la, hc), Cc(lb, hc), "x", y_ch - 7, f"{lb - la:.2f}", outside=True)
+    if wave.frame_in():                                # name the elements
+        for x0_, x1_ in zip(chain[:-1], chain[1:]):
+            xm_ = (x0_ + x1_) / 2
+            up = wave.centre_line(xm_, a_in) > 0
+            mid = abs(xm_) < 1e-6
+            d.text(Cc(x1_ / 2 if mid else xm_, -1.6 if up else 2.6),            # off the centre line
+                   ("MIDDLE RIB" if mid else "RIB") if up else "GROOVE", 2.2, fill=GREY)
+    crests = wave.crests(xs + 3, xi - 3, a_in)
+    c1 = crests[-2] if len(crests) > 1 else crests[0]
+    # wall thickness and profile callouts
+    xm = xw[-2]                                        # a web crossing the mid-plane
     zb = zc + (hc + C.face_t) * S2                    # bottom of the phantom face sheet
-    xk = Cc(xs, 0)[0] + 4
+    xa_ = (xw[-3] + xw[-2]) / 2 + 2.0
+    xk = min(Cc(xm, 0)[0], Cc(c1, 0)[0], Cc(xa_, 0)[0]) - 4.0   # shoulders end left of the tips, under the section
     d.leader_note(Cc(xm, 0.0), (xk, zb + 6), f"WEB {fmt(C.rib_t)} (SQUARE TO THE FACES)" if wave.is_square()
                   else f"WALL {fmt(C.rib_t)} (NORMAL TO THE CENTRE LINE)", 2.6)
     d.leader_note(Cc(c1, hc - wave.under_land_wall() / 2), (xk, zb + 12),
                   f"{wave.under_land_wall():.1f} UNDER EACH LAND", 2.6)
-    xa_ = c2 - C.rib_pitch / 2 + 2.0
-    d.leader_note(Cc(xa_, wave.centre_line(xa_)), (xk, zb + 18), wave.profile_note(), 2.6, arrow=False, dot=True)
-    view_label(d, xc + (xs + aw) / 2 * S2, zb + 25, "SECTION C–C (PART)", "SCALE 2:1 · FACE SHEETS SHOWN PHANTOM")
+    d.leader_note(Cc(xa_, wave.centre_line(xa_, a_in)), (xk, zb + 18), wave.profile_note(), 2.6, arrow=False,
+                  dot=True)
+    s2 = "1.5:1" if S2 == 1.5 else "2:1"
+    view_label(d, xc + (xs + aw) / 2 * S2, zb + 25, "SECTION C–C (PART)",
+               f"SCALE {s2} · FACE SHEETS SHOWN PHANTOM · WIDTHS AT THE MID-PLANE (WEB CENTRE LINES)")
 
     # ---- section D-D (along the centre land x = 0, through the flute run-out), 2:1
     yd0, yd1 = C.solid_to - 16.0, C.solid_to + C.runout_len + 24.0
@@ -218,13 +250,15 @@ def core_sheet(o: Outline, mass: dict | None = None) -> Doc:
     d.text(D((y_head + yd1) / 2, (z_top - hc) / 2 - 0.6), "BOTTOM FLUTE", 2.6, fill=GREY)
     d.text(D((yd0 + y_foot) / 2 - 1.0, -0.6), "SOLID CORE", 2.6, fill=GREY)
     view_label(d, (D(yd0, 0)[0] + D(yd1, 0)[0]) / 2, zd + (hc + C.face_t) * S2 + 15, "SECTION D–D (PART)",
-               f"SCALE 2:1 · ON {'THE CENTRE LAND' if abs(x_dd) < 1e-9 else 'A LAND'} (x = {x_dd:g}), RAMP FROM "
+               f"SCALE 2:1 · ON {('THE MIDDLE RIB' if wave.frame_in() else 'THE CENTRE LAND') if abs(x_dd) < 1e-9 else 'A LAND'}"
+               f" (x = {x_dd:g}), RAMP FROM "
                f"y = {fmt(C.solid_to)}; TOP FLUTES MIRROR IT")
 
     # ---- notes + title block
-    notes_block(d, 228.0, 188.0, core_notes(o, mass), size=2.3, lead=3.4)
+    notes_block(d, 228.0, 183.0, core_notes(o, mass), size=2.3, lead=3.4)
     title_block(d, 225.0, 236.0, sp, f"RIB SUPPORT (CORE)  ·  MOULDED CARBON, ONE PIECE  ·  {fmt(L - sp.body_from)} × "
-                f"{fmt(sp.width)} × {fmt(C.core_t)} mm", "1:2, 2:1", f"3 / {SHEETS}", "A3",
+                f"{fmt(sp.width)} × {fmt(C.core_t)} mm", "1:2, 1.5:1, 2:1" if S2 == 1.5 else "1:2, 2:1", f"3 / {SHEETS}",
+                "A3",
                 title=f"RIB SUPPORT – {sp.name}", material="CARBON / EPOXY (NOTE 1)")
     return d
 

@@ -110,8 +110,24 @@
    "d": 6.0,
    "flute": 16.0,
    "taper": 0.0,
-   "desc": "D6 3FL END MILL, 0.5 X 45 DEG CORNER CHAMFER - ROOT CHAMFERS, CAVITY WALL",
+   "desc": "D6 3FL END MILL, 0.5 X 45 DEG CORNER CHAMFER - ROOT CHAMFERS",
    "stickout": 24.0
+  },
+  "15": {
+   "kind": "flat",
+   "d": 4.0,
+   "flute": 12.0,
+   "taper": 0.0,
+   "desc": "D4 3FL CARBIDE END MILL, LOC 12 - FRAME STRIP BESIDE THE TOOTH ENDS (REST)",
+   "stickout": 20.0
+  },
+  "16": {
+   "kind": "cflat",
+   "d": 4.0,
+   "flute": 12.0,
+   "taper": 0.0,
+   "desc": "D4 3FL END MILL, 0.5 X 45 DEG CORNER CHAMFER, LOC 12 - CAVITY WALL",
+   "stickout": 20.0
   }
  },
  "cuts": {
@@ -304,6 +320,24 @@
     "ae": 0.0,
     "peck": 0.0,
     "ramp_deg": 3.0
+   },
+   "rest": {
+    "rpm": 10000,
+    "feed": 600,
+    "plunge": 200,
+    "ap": 1.05,
+    "ae": 1.2,
+    "peck": 0.0,
+    "ramp_deg": 3.0
+   },
+   "cflat4": {
+    "rpm": 10000,
+    "feed": 600,
+    "plunge": 200,
+    "ap": 0.0,
+    "ae": 0.0,
+    "peck": 0.0,
+    "ramp_deg": 3.0
    }
   },
   "router": {
@@ -491,6 +525,24 @@
     "rpm": 18000,
     "feed": 800,
     "plunge": 250,
+    "ap": 0.0,
+    "ae": 0.0,
+    "peck": 0.0,
+    "ramp_deg": 3.0
+   },
+   "rest": {
+    "rpm": 20000,
+    "feed": 500,
+    "plunge": 150,
+    "ap": 0.55,
+    "ae": 1.0,
+    "peck": 0.0,
+    "ramp_deg": 3.0
+   },
+   "cflat4": {
+    "rpm": 20000,
+    "feed": 600,
+    "plunge": 200,
     "ap": 0.0,
     "ae": 0.0,
     "peck": 0.0,
@@ -822,6 +874,8 @@
      "tools": [
       2,
       3,
+      15,
+      16,
       14,
       4,
       13,
@@ -837,9 +891,9 @@
        "plunge": 450,
        "ap": 2.05,
        "ae": 3.2,
-       "minutes": 41.58,
-       "cut_m": 55.75,
-       "rapid_m": 4.99,
+       "minutes": 35.84,
+       "cut_m": 48.76,
+       "rapid_m": 2.75,
        "stop": ""
       },
       {
@@ -850,9 +904,9 @@
        "plunge": 350,
        "ap": 0.2,
        "ae": 3.6,
-       "minutes": 9.39,
-       "cut_m": 9.15,
-       "rapid_m": 1.4,
+       "minutes": 7.99,
+       "cut_m": 7.82,
+       "rapid_m": 1.13,
        "stop": ""
       },
       {
@@ -869,15 +923,28 @@
        "stop": ""
       },
       {
-       "name": "FINISH CAVITY WALL + 0.5 X 45 DEG FLOOR CHAMFER (CLIMB)",
-       "tool": 14,
+       "name": "REST: FRAME STRIP AT THE TOOTH ENDS TO Z-10 (D4, WHERE T2 / T3 DO NOT FIT)",
+       "tool": 15,
        "rpm": 10000,
-       "feed": 900,
-       "plunge": 300,
+       "feed": 600,
+       "plunge": 200,
+       "ap": 1.05,
+       "ae": 1.2,
+       "minutes": 10.16,
+       "cut_m": 5.54,
+       "rapid_m": 0.8,
+       "stop": ""
+      },
+      {
+       "name": "FINISH CAVITY WALL + 0.5 X 45 DEG FLOOR CHAMFER (CLIMB)",
+       "tool": 16,
+       "rpm": 10000,
+       "feed": 600,
+       "plunge": 200,
        "ap": 0.0,
        "ae": 0.0,
-       "minutes": 0.88,
-       "cut_m": 0.78,
+       "minutes": 1.32,
+       "cut_m": 0.79,
        "rapid_m": 0.08,
        "stop": ""
       },
@@ -889,9 +956,9 @@
        "plunge": 300,
        "ap": 0.0,
        "ae": 0.0,
-       "minutes": 3.85,
-       "cut_m": 3.36,
-       "rapid_m": 0.61,
+       "minutes": 2.59,
+       "cut_m": 2.17,
+       "rapid_m": 0.42,
        "stop": ""
       },
       {
@@ -902,9 +969,9 @@
        "plunge": 200,
        "ap": 0.0,
        "ae": 0.0,
-       "minutes": 5.9,
-       "cut_m": 3.49,
-       "rapid_m": 0.37,
+       "minutes": 3.95,
+       "cut_m": 2.34,
+       "rapid_m": 0.29,
        "stop": ""
       },
       {
@@ -915,9 +982,9 @@
        "plunge": 300,
        "ap": 0.0,
        "ae": 0.0,
-       "minutes": 4.01,
-       "cut_m": 3.14,
-       "rapid_m": 0.36,
+       "minutes": 2.58,
+       "cut_m": 2.01,
+       "rapid_m": 0.31,
        "stop": ""
       },
       {
@@ -928,9 +995,9 @@
        "plunge": 400,
        "ap": 0.0,
        "ae": 1.0,
-       "minutes": 0.96,
-       "cut_m": 1.63,
-       "rapid_m": 0.32,
+       "minutes": 1.3,
+       "cut_m": 2.29,
+       "rapid_m": 0.2,
        "stop": ""
       },
       {
@@ -941,9 +1008,9 @@
        "plunge": 400,
        "ap": 0.0,
        "ae": 0.25,
-       "minutes": 3.69,
-       "cut_m": 5.46,
-       "rapid_m": 0.33,
+       "minutes": 5.6,
+       "cut_m": 8.35,
+       "rapid_m": 0.21,
        "stop": ""
       },
       {
@@ -973,7 +1040,7 @@
        "stop": ""
       }
      ],
-     "minutes": 82.7,
+     "minutes": 84.1,
      "files": [
       "output/cnc/iso/O0120_OP20_main_plate_face_A_elongated.nc"
      ]
@@ -988,6 +1055,8 @@
      "tools": [
       2,
       3,
+      15,
+      16,
       14,
       4,
       13,
@@ -1004,9 +1073,9 @@
        "plunge": 450,
        "ap": 2.05,
        "ae": 3.2,
-       "minutes": 40.01,
-       "cut_m": 53.61,
-       "rapid_m": 5.16,
+       "minutes": 34.82,
+       "cut_m": 47.39,
+       "rapid_m": 2.79,
        "stop": ""
       },
       {
@@ -1017,9 +1086,9 @@
        "plunge": 350,
        "ap": 0.2,
        "ae": 3.6,
-       "minutes": 8.98,
-       "cut_m": 8.75,
-       "rapid_m": 1.38,
+       "minutes": 7.82,
+       "cut_m": 7.66,
+       "rapid_m": 1.13,
        "stop": ""
       },
       {
@@ -1036,15 +1105,28 @@
        "stop": ""
       },
       {
-       "name": "FINISH CAVITY WALL + 0.5 X 45 DEG FLOOR CHAMFER (CLIMB)",
-       "tool": 14,
+       "name": "REST: FRAME STRIP AT THE TOOTH ENDS TO Z-10 (D4, WHERE T2 / T3 DO NOT FIT)",
+       "tool": 15,
        "rpm": 10000,
-       "feed": 900,
-       "plunge": 300,
+       "feed": 600,
+       "plunge": 200,
+       "ap": 1.05,
+       "ae": 1.2,
+       "minutes": 9.5,
+       "cut_m": 5.15,
+       "rapid_m": 0.73,
+       "stop": ""
+      },
+      {
+       "name": "FINISH CAVITY WALL + 0.5 X 45 DEG FLOOR CHAMFER (CLIMB)",
+       "tool": 16,
+       "rpm": 10000,
+       "feed": 600,
+       "plunge": 200,
        "ap": 0.0,
        "ae": 0.0,
-       "minutes": 0.85,
-       "cut_m": 0.75,
+       "minutes": 1.27,
+       "cut_m": 0.76,
        "rapid_m": 0.08,
        "stop": ""
       },
@@ -1056,9 +1138,9 @@
        "plunge": 300,
        "ap": 0.0,
        "ae": 0.0,
-       "minutes": 3.72,
-       "cut_m": 3.25,
-       "rapid_m": 0.61,
+       "minutes": 2.49,
+       "cut_m": 2.1,
+       "rapid_m": 0.42,
        "stop": ""
       },
       {
@@ -1069,9 +1151,9 @@
        "plunge": 200,
        "ap": 0.0,
        "ae": 0.0,
-       "minutes": 5.71,
-       "cut_m": 3.38,
-       "rapid_m": 0.37,
+       "minutes": 3.81,
+       "cut_m": 2.25,
+       "rapid_m": 0.28,
        "stop": ""
       },
       {
@@ -1082,9 +1164,9 @@
        "plunge": 300,
        "ap": 0.0,
        "ae": 0.0,
-       "minutes": 3.87,
-       "cut_m": 3.03,
-       "rapid_m": 0.36,
+       "minutes": 2.49,
+       "cut_m": 1.95,
+       "rapid_m": 0.3,
        "stop": ""
       },
       {
@@ -1095,9 +1177,9 @@
        "plunge": 400,
        "ap": 0.0,
        "ae": 1.0,
-       "minutes": 0.96,
-       "cut_m": 1.63,
-       "rapid_m": 0.32,
+       "minutes": 1.22,
+       "cut_m": 2.13,
+       "rapid_m": 0.22,
        "stop": ""
       },
       {
@@ -1108,9 +1190,9 @@
        "plunge": 400,
        "ap": 0.0,
        "ae": 0.25,
-       "minutes": 3.69,
-       "cut_m": 5.46,
-       "rapid_m": 0.33,
+       "minutes": 5.19,
+       "cut_m": 7.73,
+       "rapid_m": 0.23,
        "stop": ""
       },
       {
@@ -1153,7 +1235,7 @@
        "stop": ""
       }
      ],
-     "minutes": 94.0,
+     "minutes": 95.1,
      "files": [
       "output/cnc/iso/O0130_OP30_main_plate_face_B_hybrid.nc"
      ]
@@ -1183,9 +1265,9 @@
        "plunge": 400,
        "ap": 2.05,
        "ae": 5.0,
-       "minutes": 43.94,
-       "cut_m": 63.01,
-       "rapid_m": 5.79,
+       "minutes": 42.9,
+       "cut_m": 61.7,
+       "rapid_m": 5.44,
        "stop": ""
       },
       {
@@ -1196,9 +1278,9 @@
        "plunge": 350,
        "ap": 0.2,
        "ae": 3.6,
-       "minutes": 15.38,
-       "cut_m": 15.07,
-       "rapid_m": 1.56,
+       "minutes": 15.08,
+       "cut_m": 14.78,
+       "rapid_m": 1.9,
        "stop": ""
       },
       {
@@ -1222,9 +1304,9 @@
        "plunge": 300,
        "ap": 0.0,
        "ae": 0.0,
-       "minutes": 4.22,
-       "cut_m": 3.68,
-       "rapid_m": 0.7,
+       "minutes": 2.47,
+       "cut_m": 2.15,
+       "rapid_m": 0.45,
        "stop": ""
       },
       {
@@ -1235,9 +1317,9 @@
        "plunge": 200,
        "ap": 0.0,
        "ae": 0.0,
-       "minutes": 6.51,
-       "cut_m": 3.86,
-       "rapid_m": 0.41,
+       "minutes": 4.5,
+       "cut_m": 2.66,
+       "rapid_m": 0.35,
        "stop": ""
       },
       {
@@ -1248,9 +1330,9 @@
        "plunge": 300,
        "ap": 0.0,
        "ae": 0.0,
-       "minutes": 4.41,
-       "cut_m": 3.44,
-       "rapid_m": 0.42,
+       "minutes": 2.57,
+       "cut_m": 2.01,
+       "rapid_m": 0.31,
        "stop": ""
       },
       {
@@ -1261,9 +1343,9 @@
        "plunge": 400,
        "ap": 0.0,
        "ae": 1.0,
-       "minutes": 0.98,
-       "cut_m": 1.68,
-       "rapid_m": 0.28,
+       "minutes": 0.83,
+       "cut_m": 1.42,
+       "rapid_m": 0.29,
        "stop": ""
       },
       {
@@ -1274,9 +1356,9 @@
        "plunge": 400,
        "ap": 0.0,
        "ae": 0.25,
-       "minutes": 3.81,
-       "cut_m": 5.65,
-       "rapid_m": 0.29,
+       "minutes": 3.36,
+       "cut_m": 4.98,
+       "rapid_m": 0.28,
        "stop": ""
       },
       {
@@ -1293,7 +1375,7 @@
        "stop": "FIT THE 14 BOLTS M6 X 25 THROUGH THE FLANGE INTO THE FIXTURE (HEADS ON THE SEAT FACE), KEEP THE TOE CLAMPS ON THE WASTE, CYCLE START"
       }
      ],
-     "minutes": 91.9,
+     "minutes": 84.4,
      "files": [
       "output/cnc/iso/O0220_OP20_top_clamp_plate.nc"
      ]
@@ -1323,9 +1405,9 @@
        "plunge": 400,
        "ap": 2.05,
        "ae": 5.0,
-       "minutes": 45.64,
-       "cut_m": 65.32,
-       "rapid_m": 6.72,
+       "minutes": 43.49,
+       "cut_m": 62.46,
+       "rapid_m": 5.76,
        "stop": ""
       },
       {
@@ -1336,9 +1418,9 @@
        "plunge": 350,
        "ap": 0.2,
        "ae": 3.6,
-       "minutes": 15.93,
-       "cut_m": 15.59,
-       "rapid_m": 1.93,
+       "minutes": 15.25,
+       "cut_m": 14.97,
+       "rapid_m": 1.58,
        "stop": ""
       },
       {
@@ -1362,9 +1444,9 @@
        "plunge": 300,
        "ap": 0.0,
        "ae": 0.0,
-       "minutes": 3.72,
-       "cut_m": 3.25,
-       "rapid_m": 0.6,
+       "minutes": 2.4,
+       "cut_m": 2.09,
+       "rapid_m": 0.44,
        "stop": ""
       },
       {
@@ -1375,9 +1457,9 @@
        "plunge": 200,
        "ap": 0.0,
        "ae": 0.0,
-       "minutes": 6.27,
-       "cut_m": 3.71,
-       "rapid_m": 0.41,
+       "minutes": 4.39,
+       "cut_m": 2.59,
+       "rapid_m": 0.34,
        "stop": ""
       },
       {
@@ -1388,9 +1470,9 @@
        "plunge": 300,
        "ap": 0.0,
        "ae": 0.0,
-       "minutes": 3.87,
-       "cut_m": 3.02,
-       "rapid_m": 0.37,
+       "minutes": 2.49,
+       "cut_m": 1.94,
+       "rapid_m": 0.3,
        "stop": ""
       },
       {
@@ -1401,8 +1483,8 @@
        "plunge": 400,
        "ap": 0.0,
        "ae": 1.0,
-       "minutes": 0.98,
-       "cut_m": 1.68,
+       "minutes": 0.92,
+       "cut_m": 1.58,
        "rapid_m": 0.28,
        "stop": ""
       },
@@ -1414,9 +1496,9 @@
        "plunge": 400,
        "ap": 0.0,
        "ae": 0.25,
-       "minutes": 3.81,
-       "cut_m": 5.65,
-       "rapid_m": 0.29,
+       "minutes": 3.76,
+       "cut_m": 5.58,
+       "rapid_m": 0.27,
        "stop": ""
       },
       {
@@ -1433,13 +1515,13 @@
        "stop": "FIT THE 14 BOLTS M6 X 25 THROUGH THE FLANGE INTO THE FIXTURE (HEADS ON THE SEAT FACE), KEEP THE TOE CLAMPS ON THE WASTE, CYCLE START"
       }
      ],
-     "minutes": 92.9,
+     "minutes": 85.4,
      "files": [
       "output/cnc/iso/O0320_OP20_bottom_clamp_plate.nc"
      ]
     }
    ],
-   "total_hours": 6.2
+   "total_hours": 6.0
   },
   "router": {
    "post": "generic",
@@ -1776,6 +1858,8 @@
      "tools": [
       2,
       3,
+      15,
+      16,
       14,
       4,
       13,
@@ -1791,9 +1875,9 @@
        "plunge": 300,
        "ap": 1.0,
        "ae": 3.0,
-       "minutes": 112.1,
-       "cut_m": 118.72,
-       "rapid_m": 10.45,
+       "minutes": 93.28,
+       "cut_m": 99.65,
+       "rapid_m": 6.36,
        "stop": ""
       },
       {
@@ -1804,9 +1888,9 @@
        "plunge": 250,
        "ap": 0.2,
        "ae": 3.0,
-       "minutes": 12.09,
-       "cut_m": 10.44,
-       "rapid_m": 1.58,
+       "minutes": 9.58,
+       "cut_m": 8.35,
+       "rapid_m": 1.1,
        "stop": ""
       },
       {
@@ -1823,15 +1907,28 @@
        "stop": ""
       },
       {
+       "name": "REST: FRAME STRIP AT THE TOOTH ENDS TO Z-10 (D4, WHERE T2 / T3 DO NOT FIT)",
+       "tool": 15,
+       "rpm": 20000,
+       "feed": 500,
+       "plunge": 150,
+       "ap": 0.55,
+       "ae": 1.0,
+       "minutes": 17.17,
+       "cut_m": 7.99,
+       "rapid_m": 0.8,
+       "stop": ""
+      },
+      {
        "name": "FINISH CAVITY WALL + 0.5 X 45 DEG FLOOR CHAMFER (CLIMB)",
-       "tool": 14,
-       "rpm": 18000,
-       "feed": 800,
-       "plunge": 250,
+       "tool": 16,
+       "rpm": 20000,
+       "feed": 600,
+       "plunge": 200,
        "ap": 0.0,
        "ae": 0.0,
-       "minutes": 1.0,
-       "cut_m": 0.78,
+       "minutes": 1.33,
+       "cut_m": 0.79,
        "rapid_m": 0.08,
        "stop": ""
       },
@@ -1843,9 +1940,9 @@
        "plunge": 250,
        "ap": 0.0,
        "ae": 0.0,
-       "minutes": 4.39,
-       "cut_m": 3.36,
-       "rapid_m": 0.61,
+       "minutes": 2.96,
+       "cut_m": 2.17,
+       "rapid_m": 0.42,
        "stop": ""
       },
       {
@@ -1856,9 +1953,9 @@
        "plunge": 150,
        "ap": 0.0,
        "ae": 0.0,
-       "minutes": 7.89,
-       "cut_m": 3.49,
-       "rapid_m": 0.37,
+       "minutes": 5.29,
+       "cut_m": 2.34,
+       "rapid_m": 0.29,
        "stop": ""
       },
       {
@@ -1869,9 +1966,9 @@
        "plunge": 200,
        "ap": 0.0,
        "ae": 0.0,
-       "minutes": 4.66,
-       "cut_m": 3.14,
-       "rapid_m": 0.36,
+       "minutes": 3.0,
+       "cut_m": 2.01,
+       "rapid_m": 0.31,
        "stop": ""
       },
       {
@@ -1882,9 +1979,9 @@
        "plunge": 300,
        "ap": 0.0,
        "ae": 1.0,
-       "minutes": 1.45,
-       "cut_m": 1.63,
-       "rapid_m": 0.32,
+       "minutes": 1.97,
+       "cut_m": 2.29,
+       "rapid_m": 0.2,
        "stop": ""
       },
       {
@@ -1895,9 +1992,9 @@
        "plunge": 300,
        "ap": 0.0,
        "ae": 0.25,
-       "minutes": 5.55,
-       "cut_m": 5.46,
-       "rapid_m": 0.33,
+       "minutes": 8.41,
+       "cut_m": 8.35,
+       "rapid_m": 0.21,
        "stop": ""
       },
       {
@@ -1927,15 +2024,17 @@
        "stop": ""
       }
      ],
-     "minutes": 182.6,
+     "minutes": 181.4,
      "files": [
       "output/cnc/generic/0120_OP20_main_plate_face_A_elongated/01_T2_flat_D8.nc",
       "output/cnc/generic/0120_OP20_main_plate_face_A_elongated/02_T3_flat_D6.nc",
-      "output/cnc/generic/0120_OP20_main_plate_face_A_elongated/03_T14_cflat_D6.nc",
-      "output/cnc/generic/0120_OP20_main_plate_face_A_elongated/04_T4_taper_D3.nc",
-      "output/cnc/generic/0120_OP20_main_plate_face_A_elongated/05_T13_chamfer_D6.nc",
-      "output/cnc/generic/0120_OP20_main_plate_face_A_elongated/06_T5_ball_D6.nc",
-      "output/cnc/generic/0120_OP20_main_plate_face_A_elongated/07_T6_flat_D2.nc"
+      "output/cnc/generic/0120_OP20_main_plate_face_A_elongated/03_T15_flat_D4.nc",
+      "output/cnc/generic/0120_OP20_main_plate_face_A_elongated/04_T16_cflat_D4.nc",
+      "output/cnc/generic/0120_OP20_main_plate_face_A_elongated/05_T14_cflat_D6.nc",
+      "output/cnc/generic/0120_OP20_main_plate_face_A_elongated/06_T4_taper_D3.nc",
+      "output/cnc/generic/0120_OP20_main_plate_face_A_elongated/07_T13_chamfer_D6.nc",
+      "output/cnc/generic/0120_OP20_main_plate_face_A_elongated/08_T5_ball_D6.nc",
+      "output/cnc/generic/0120_OP20_main_plate_face_A_elongated/09_T6_flat_D2.nc"
      ]
     },
     {
@@ -1948,6 +2047,8 @@
      "tools": [
       2,
       3,
+      15,
+      16,
       14,
       4,
       13,
@@ -1964,9 +2065,9 @@
        "plunge": 300,
        "ap": 1.0,
        "ae": 3.0,
-       "minutes": 103.48,
-       "cut_m": 109.25,
-       "rapid_m": 11.16,
+       "minutes": 92.31,
+       "cut_m": 98.47,
+       "rapid_m": 6.85,
        "stop": ""
       },
       {
@@ -1977,9 +2078,9 @@
        "plunge": 250,
        "ap": 0.2,
        "ae": 3.0,
-       "minutes": 11.43,
-       "cut_m": 9.9,
-       "rapid_m": 1.4,
+       "minutes": 9.39,
+       "cut_m": 8.19,
+       "rapid_m": 1.04,
        "stop": ""
       },
       {
@@ -1996,15 +2097,28 @@
        "stop": ""
       },
       {
+       "name": "REST: FRAME STRIP AT THE TOOTH ENDS TO Z-10 (D4, WHERE T2 / T3 DO NOT FIT)",
+       "tool": 15,
+       "rpm": 20000,
+       "feed": 500,
+       "plunge": 150,
+       "ap": 0.55,
+       "ae": 1.0,
+       "minutes": 15.76,
+       "cut_m": 7.29,
+       "rapid_m": 0.73,
+       "stop": ""
+      },
+      {
        "name": "FINISH CAVITY WALL + 0.5 X 45 DEG FLOOR CHAMFER (CLIMB)",
-       "tool": 14,
-       "rpm": 18000,
-       "feed": 800,
-       "plunge": 250,
+       "tool": 16,
+       "rpm": 20000,
+       "feed": 600,
+       "plunge": 200,
        "ap": 0.0,
        "ae": 0.0,
-       "minutes": 0.96,
-       "cut_m": 0.75,
+       "minutes": 1.28,
+       "cut_m": 0.76,
        "rapid_m": 0.08,
        "stop": ""
       },
@@ -2016,9 +2130,9 @@
        "plunge": 250,
        "ap": 0.0,
        "ae": 0.0,
-       "minutes": 4.25,
-       "cut_m": 3.25,
-       "rapid_m": 0.61,
+       "minutes": 2.85,
+       "cut_m": 2.1,
+       "rapid_m": 0.42,
        "stop": ""
       },
       {
@@ -2029,9 +2143,9 @@
        "plunge": 150,
        "ap": 0.0,
        "ae": 0.0,
-       "minutes": 7.64,
-       "cut_m": 3.38,
-       "rapid_m": 0.37,
+       "minutes": 5.1,
+       "cut_m": 2.25,
+       "rapid_m": 0.28,
        "stop": ""
       },
       {
@@ -2042,9 +2156,9 @@
        "plunge": 200,
        "ap": 0.0,
        "ae": 0.0,
-       "minutes": 4.5,
-       "cut_m": 3.03,
-       "rapid_m": 0.36,
+       "minutes": 2.9,
+       "cut_m": 1.95,
+       "rapid_m": 0.3,
        "stop": ""
       },
       {
@@ -2055,9 +2169,9 @@
        "plunge": 300,
        "ap": 0.0,
        "ae": 1.0,
-       "minutes": 1.45,
-       "cut_m": 1.63,
-       "rapid_m": 0.32,
+       "minutes": 1.84,
+       "cut_m": 2.13,
+       "rapid_m": 0.22,
        "stop": ""
       },
       {
@@ -2068,9 +2182,9 @@
        "plunge": 300,
        "ap": 0.0,
        "ae": 0.25,
-       "minutes": 5.55,
-       "cut_m": 5.46,
-       "rapid_m": 0.33,
+       "minutes": 7.79,
+       "cut_m": 7.73,
+       "rapid_m": 0.23,
        "stop": ""
       },
       {
@@ -2113,16 +2227,18 @@
        "stop": ""
       }
      ],
-     "minutes": 228.1,
+     "minutes": 233.0,
      "files": [
       "output/cnc/generic/0130_OP30_main_plate_face_B_hybrid/01_T2_flat_D8.nc",
       "output/cnc/generic/0130_OP30_main_plate_face_B_hybrid/02_T3_flat_D6.nc",
-      "output/cnc/generic/0130_OP30_main_plate_face_B_hybrid/03_T14_cflat_D6.nc",
-      "output/cnc/generic/0130_OP30_main_plate_face_B_hybrid/04_T4_taper_D3.nc",
-      "output/cnc/generic/0130_OP30_main_plate_face_B_hybrid/05_T13_chamfer_D6.nc",
-      "output/cnc/generic/0130_OP30_main_plate_face_B_hybrid/06_T5_ball_D6.nc",
-      "output/cnc/generic/0130_OP30_main_plate_face_B_hybrid/07_T6_flat_D2.nc",
-      "output/cnc/generic/0130_OP30_main_plate_face_B_hybrid/08_T1_flat_D10.nc"
+      "output/cnc/generic/0130_OP30_main_plate_face_B_hybrid/03_T15_flat_D4.nc",
+      "output/cnc/generic/0130_OP30_main_plate_face_B_hybrid/04_T16_cflat_D4.nc",
+      "output/cnc/generic/0130_OP30_main_plate_face_B_hybrid/05_T14_cflat_D6.nc",
+      "output/cnc/generic/0130_OP30_main_plate_face_B_hybrid/06_T4_taper_D3.nc",
+      "output/cnc/generic/0130_OP30_main_plate_face_B_hybrid/07_T13_chamfer_D6.nc",
+      "output/cnc/generic/0130_OP30_main_plate_face_B_hybrid/08_T5_ball_D6.nc",
+      "output/cnc/generic/0130_OP30_main_plate_face_B_hybrid/09_T6_flat_D2.nc",
+      "output/cnc/generic/0130_OP30_main_plate_face_B_hybrid/10_T1_flat_D10.nc"
      ]
     },
     {
@@ -2150,9 +2266,9 @@
        "plunge": 300,
        "ap": 1.0,
        "ae": 4.0,
-       "minutes": 151.25,
-       "cut_m": 145.79,
-       "rapid_m": 13.45,
+       "minutes": 154.94,
+       "cut_m": 149.85,
+       "rapid_m": 12.03,
        "stop": ""
       },
       {
@@ -2163,9 +2279,9 @@
        "plunge": 250,
        "ap": 0.2,
        "ae": 3.0,
-       "minutes": 20.1,
-       "cut_m": 17.49,
-       "rapid_m": 2.29,
+       "minutes": 19.46,
+       "cut_m": 17.03,
+       "rapid_m": 1.87,
        "stop": ""
       },
       {
@@ -2189,9 +2305,9 @@
        "plunge": 250,
        "ap": 0.0,
        "ae": 0.0,
-       "minutes": 4.82,
-       "cut_m": 3.68,
-       "rapid_m": 0.7,
+       "minutes": 2.82,
+       "cut_m": 2.15,
+       "rapid_m": 0.45,
        "stop": ""
       },
       {
@@ -2202,9 +2318,9 @@
        "plunge": 150,
        "ap": 0.0,
        "ae": 0.0,
-       "minutes": 8.72,
-       "cut_m": 3.86,
-       "rapid_m": 0.41,
+       "minutes": 6.03,
+       "cut_m": 2.66,
+       "rapid_m": 0.35,
        "stop": ""
       },
       {
@@ -2215,9 +2331,9 @@
        "plunge": 200,
        "ap": 0.0,
        "ae": 0.0,
-       "minutes": 5.12,
-       "cut_m": 3.44,
-       "rapid_m": 0.42,
+       "minutes": 2.99,
+       "cut_m": 2.01,
+       "rapid_m": 0.31,
        "stop": ""
       },
       {
@@ -2228,9 +2344,9 @@
        "plunge": 300,
        "ap": 0.0,
        "ae": 1.0,
-       "minutes": 1.48,
-       "cut_m": 1.68,
-       "rapid_m": 0.28,
+       "minutes": 1.26,
+       "cut_m": 1.42,
+       "rapid_m": 0.29,
        "stop": ""
       },
       {
@@ -2241,9 +2357,9 @@
        "plunge": 300,
        "ap": 0.0,
        "ae": 0.25,
-       "minutes": 5.73,
-       "cut_m": 5.65,
-       "rapid_m": 0.29,
+       "minutes": 5.05,
+       "cut_m": 4.98,
+       "rapid_m": 0.28,
        "stop": ""
       },
       {
@@ -2260,7 +2376,7 @@
        "stop": "FIT THE 14 BOLTS M6 X 25 THROUGH THE FLANGE INTO THE FIXTURE (HEADS ON THE SEAT FACE), KEEP THE TOE CLAMPS ON THE WASTE, CYCLE START"
       }
      ],
-     "minutes": 252.8,
+     "minutes": 248.2,
      "files": [
       "output/cnc/generic/0220_OP20_top_clamp_plate/01_T1_flat_D10.nc",
       "output/cnc/generic/0220_OP20_top_clamp_plate/02_T3_flat_D6.nc",
@@ -2296,9 +2412,9 @@
        "plunge": 300,
        "ap": 1.0,
        "ae": 4.0,
-       "minutes": 156.74,
-       "cut_m": 150.96,
-       "rapid_m": 14.06,
+       "minutes": 152.86,
+       "cut_m": 148.16,
+       "rapid_m": 11.38,
        "stop": ""
       },
       {
@@ -2309,9 +2425,9 @@
        "plunge": 250,
        "ap": 0.2,
        "ae": 3.0,
-       "minutes": 20.66,
-       "cut_m": 18.01,
-       "rapid_m": 2.09,
+       "minutes": 19.52,
+       "cut_m": 17.06,
+       "rapid_m": 2.0,
        "stop": ""
       },
       {
@@ -2335,9 +2451,9 @@
        "plunge": 250,
        "ap": 0.0,
        "ae": 0.0,
-       "minutes": 4.25,
-       "cut_m": 3.25,
-       "rapid_m": 0.6,
+       "minutes": 2.75,
+       "cut_m": 2.09,
+       "rapid_m": 0.44,
        "stop": ""
       },
       {
@@ -2348,9 +2464,9 @@
        "plunge": 150,
        "ap": 0.0,
        "ae": 0.0,
-       "minutes": 8.39,
-       "cut_m": 3.71,
-       "rapid_m": 0.41,
+       "minutes": 5.87,
+       "cut_m": 2.59,
+       "rapid_m": 0.34,
        "stop": ""
       },
       {
@@ -2361,9 +2477,9 @@
        "plunge": 200,
        "ap": 0.0,
        "ae": 0.0,
-       "minutes": 4.49,
-       "cut_m": 3.02,
-       "rapid_m": 0.37,
+       "minutes": 2.9,
+       "cut_m": 1.94,
+       "rapid_m": 0.3,
        "stop": ""
       },
       {
@@ -2374,8 +2490,8 @@
        "plunge": 300,
        "ap": 0.0,
        "ae": 1.0,
-       "minutes": 1.48,
-       "cut_m": 1.68,
+       "minutes": 1.39,
+       "cut_m": 1.58,
        "rapid_m": 0.28,
        "stop": ""
       },
@@ -2387,9 +2503,9 @@
        "plunge": 300,
        "ap": 0.0,
        "ae": 0.25,
-       "minutes": 5.73,
-       "cut_m": 5.65,
-       "rapid_m": 0.29,
+       "minutes": 5.65,
+       "cut_m": 5.58,
+       "rapid_m": 0.27,
        "stop": ""
       },
       {
@@ -2406,7 +2522,7 @@
        "stop": "FIT THE 14 BOLTS M6 X 25 THROUGH THE FLANGE INTO THE FIXTURE (HEADS ON THE SEAT FACE), KEEP THE TOE CLAMPS ON THE WASTE, CYCLE START"
       }
      ],
-     "minutes": 257.3,
+     "minutes": 246.6,
      "files": [
       "output/cnc/generic/0320_OP20_bottom_clamp_plate/01_T1_flat_D10.nc",
       "output/cnc/generic/0320_OP20_bottom_clamp_plate/02_T3_flat_D6.nc",
@@ -2418,7 +2534,7 @@
      ]
     }
    ],
-   "total_hours": 16.3
+   "total_hours": 16.1
   }
  }
 }

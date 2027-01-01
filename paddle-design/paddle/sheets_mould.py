@@ -34,9 +34,9 @@ def _x_extent(poly: Polygon, y: float) -> float:
         max(abs(x) for g in seg.geoms for x, _ in g.coords)
 
 
-def teeth(side: int, x_half: float) -> list[tuple[float, float]]:
+def teeth(side: int, x_half: float, a_in: float | None = None) -> list[tuple[float, float]]:
     """x intervals of the mould teeth on one side (+1 clamp plate, -1 main plate): the gaps between lands."""
-    lands = wave.land_intervals(x_half, side)
+    lands = wave.land_intervals(x_half, side, a_in)
     edges = [-x_half] + [x for iv in lands for x in iv] + [x_half]
     return [(a, b) for a, b in zip(edges[0::2], edges[1::2]) if b - a > 1e-3]
 
@@ -46,7 +46,7 @@ def _flutes(o: Outline, y: float):
     h = M.h
     aw = o.half_width_at(y)
     xi = aw - C.frame_w
-    wall = Polygon(wave.wall_polygon(-xi, xi, 1600)).buffer(0)
+    wall = Polygon(wave.wall_polygon(-xi, xi, 1600, a_in=wave.inner_half(o.spec))).buffer(0)
     voids = box(-xi, -h, xi, h).difference(wall)
     pieces = list(getattr(voids, "geoms", [voids]))
     top = [p for p in pieces if p.bounds[3] > h - 1e-6 and p.bounds[1] > -h + 1e-6]
@@ -147,7 +147,7 @@ def _plan(d: Doc, o: Outline, plate: Polygon, cx: float, top_y: float, S: float,
     d.path(polygon_path(plate, T), "vis")
     d.path(pv.outline_path(o), "vis")
     inner = core_inner(o)
-    for a, b in teeth(-1, o.spec.width / 2 + C.rib_pitch):
+    for a, b in teeth(-1, o.spec.width / 2 + C.rib_pitch, wave.inner_half(o.spec)):
         for xa in (a, b):
             for seg in _segments(LineString([(xa, C.solid_to), (xa, 1000)]).intersection(inner)):
                 d.poly([P(q) for q in seg], "thin")
@@ -198,7 +198,8 @@ def mould_sheet(outlines: dict, report: dict | None = None) -> Doc:
     d.dim_linear(bv.P((x1 - 20, y0)), bv.P((x1 - 20, y1)), "y", bv.P((x1, 0))[0] + 7, fmt(y1 - y0, 1))
     ys = max(lay.bolts, key=lambda p: (p[0], -abs(p[1] - 300)))[1]          # section through a side bolt
     tv.section_line(ys, x0 - 4, x1 + 4, "X")
-    d.leader_note(tv.P((teeth(-1, o_t.spec.width / 2)[3][0] + 2, 300)), (tv.P((x1, 0))[0] + 4, tv.P((0, 340))[1]),
+    t_r = [iv for iv in teeth(-1, o_t.spec.width / 2, wave.inner_half(o_t.spec)) if iv[0] > 0]
+    d.leader_note(tv.P((t_r[0][0] + 2, 300)), (tv.P((x1, 0))[0] + 4, tv.P((0, 340))[1]),
                   "TEETH", 2.4, dot=True, arrow=False)
     view_label(d, 72.0, tv.P((0, y0))[1] + 9, "MAIN PLATE – TOP FACE",
                f"SCALE 1:3 · {o_t.spec.name} CAVITY, {fmt(C.core_t)} DEEP")
@@ -229,7 +230,9 @@ def mould_sheet(outlines: dict, report: dict | None = None) -> Doc:
     # ---- detail Y: right-hand edge of the closed stack, 2:1
     S3 = 2.0
     it = g["info"][TOP]
-    wx0, wx1 = it["xi"] - 14.0, xp + 0.5               # 14 mm of wave: at least one wall crossing
+    a_t = wave.inner_half(o_t.spec)
+    x_web = max(wave.crossings(it["xi"] - 40.0, it["xi"] - 1.0, a_t))     # the web nearest the frame
+    wx0, wx1 = min(it["xi"] - 14.0, x_web - 4.0), xp + 0.5    # at least one web crossing the mid-plane
     wz0, wz1 = -f - 2.0, f + 2.0                         # clamp plates broken off (full heights in X-X)
     win = box(wx0, wz0, wx1, wz1)
     xd0, zd0 = 262.0 - wx0 * S3, 126.0
@@ -259,7 +262,7 @@ def mould_sheet(outlines: dict, report: dict | None = None) -> Doc:
     d.dim_linear(Y(it["xi"], f), Y(it["aw"], f), "x", Y(0, wz1)[1] - 6, fmt(C.frame_w))   # top cavity's frame
     d.leader_note(Y((it["g0"] + it["g1"]) / 2, f - M.groove_d / 2), (Y(it["g1"], 0)[0] + 6, Y(0, wz1)[1] - 4),
                   f"LAND {fmt(M.land)}, GROOVE {fmt(M.groove_w)} × {fmt(M.groove_d)}", 2.3)
-    xw = min(wave.crossings(wx0 + 1.5, it["xi"] - 1), key=lambda x: abs(x - (wx0 + 6)))  # a wall at the mid-plane
+    xw = x_web                                                                          # a web at the mid-plane
     d.leader_note(Y(xw, M.shift), (Y(wx0, 0)[0] - 3, Y(0, wz0)[1] + 9),
                   f"{'WEB' if wave.is_square() else 'WALL'} {fmt(C.rib_t)} (CARBON)", 2.3)
     xl = (it["aw"] + xb_[0]) / 2 if xb_ else it["aw"] + 6
