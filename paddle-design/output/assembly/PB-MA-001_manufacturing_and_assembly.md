@@ -1,6 +1,6 @@
 # PB-MA-001 – Manufacturing and assembly procedure
 
-Carbon fibre pickleball paddles: Elongated PB-EL-001 and Hybrid PB-HY-001. Revision Q, 2026-12-28, issued for review.
+Carbon fibre pickleball paddles: Elongated PB-EL-001 and Hybrid PB-HY-001. Revision R, 2027-01-02, issued for review.
 
 The PDF of this procedure is [`PB-MA-001_manufacturing_and_assembly.pdf`](PB-MA-001_manufacturing_and_assembly.pdf). This page has the same text and pictures.
 
@@ -12,8 +12,8 @@ The PDF of this procedure is [`PB-MA-001_manufacturing_and_assembly.pdf`](PB-MA-
 - [Parts list](#parts-list)
 - [Tools and materials](#tools-and-materials)
 - [Process flow](#process-flow)
-- Phase A, Mould preparation: [A1 Make the mould](#a1-make-the-mould), [A2 Dry fit the mould](#a2-dry-fit-the-mould), [A3 Prepare the cavities](#a3-prepare-the-cavities)
-- Phase B, Rib support moulding: [B1 Mix the charge](#b1-mix-the-charge), [B2 Fill the Hybrid cavity](#b2-fill-the-hybrid-cavity), [B3 Close the Hybrid side](#b3-close-the-hybrid-side), [B4 Press and cure](#b4-press-and-cure), [B5 Demould the parts](#b5-demould-the-parts), [B6 Remove the flash](#b6-remove-the-flash)
+- Phase A, Mould preparation: [A1 Make the moulds](#a1-make-the-moulds), [A2 Dry fit the moulds](#a2-dry-fit-the-moulds), [A3 Prepare the cavities](#a3-prepare-the-cavities)
+- Phase B, Rib support moulding: [B1 Mix the charge](#b1-mix-the-charge), [B2 Fill the cavity](#b2-fill-the-cavity), [B3 Close the mould](#b3-close-the-mould), [B4 Tighten and cure](#b4-tighten-and-cure), [B5 Demould the part](#b5-demould-the-part), [B6 Remove the flash](#b6-remove-the-flash)
 - Phase C, Blade lay-up: [C1 Cut the skins](#c1-cut-the-skins), [C2 Lay up the blade](#c2-lay-up-the-blade), [C3 Press the blade](#c3-press-the-blade), [C4 Finish the edges](#c4-finish-the-edges)
 - Phase D, Handle printing: [D1 Test the slot fit](#d1-test-the-slot-fit), [D2 Print the handle](#d2-print-the-handle)
 - Phase E, Final assembly: [E1 Dry fit the handle](#e1-dry-fit-the-handle), [E2 Drill the bolt holes](#e2-drill-the-bolt-holes), [E3 Bond the handle](#e3-bond-the-handle), [E4 Install the screws](#e4-install-the-screws), [E5 Inspect the paddle](#e5-inspect-the-paddle)
@@ -63,10 +63,10 @@ The PDF of this procedure is [`PB-MA-001_manufacturing_and_assembly.pdf`](PB-MA-
 | Document or file | Contents |
 |---|---|
 | PB-EL-001, PB-HY-001 | Paddle drawings: sheet 1 general arrangement, sheet 2 1:1 template, sheet 3 rib support |
-| PB-MO-003 | Rib support stack mould |
-| PB-MO-004, PB-MO-005 | Machined aluminium mould (option) |
+| PB-MO-006 | Printed rib support moulds, one for each paddle |
+| PB-MO-003, PB-MO-004, PB-MO-005 | Machined aluminium stack mould (option) |
 | PB-GR-002 | Printed handle interface |
-| `output/mould/` | Mould plates, STL for printing, STEP for machining |
+| `output/mould/` | Printed mould plates (STL, STEP), machined stack mould (STEP) |
 | `output/rib_support/` | Trial rib supports, STL |
 | `output/handle/` | Handle and fit-test coupon, STL |
 | `output/<design>/*_profile.dxf` | Cut profile of the skins |
@@ -95,11 +95,11 @@ Balance point from the butt: Elongated 228 mm, Hybrid 223 mm.
 
 | Tool | Use | Steps |
 |---|---|---|
-| 3-D printer, bed 360 × 360 mm or larger, for PLA | Mould plates, trial parts | A1, A2 |
+| 3-D printer, bed 250 × 310 mm or larger, for PLA | Mould plates, trial parts | A1, A2 |
 | 3-D printer with a textured PEI sheet, for PETG | Handle, fit-test coupon | D1, D2 |
 | Reamer, Ø6 H7 | Dowel holes | A1 |
 | Digital scale, 0.1 g | Epoxy and fibre | B1, C2 |
-| Hex key 5 mm, spanner 10 mm | M6 mould bolts | B3 to B5 |
+| Hex key 5 mm | M6 cap screws of the moulds | A2, B3 to B5 |
 | 2 flat, stiff platens, 12 × 300 × 340 mm aluminium, or a press | Pressure | B4, C3 |
 | 6 F-clamps, 2 wooden battens | Pressure, support | B4, C3 |
 | Plastic wedge (nylon) | Demoulding | B5 |
@@ -114,9 +114,9 @@ Balance point from the butt: Elongated 228 mm, Hybrid 223 mm.
 
 | Material | Quantity | Steps |
 |---|---|---|
-| PLA filament | 3.6 kg or less for the mould, 0.20 kg for each trial part | A1, A2 |
+| PLA filament | 4.2 kg or less for the 2 moulds, 0.20 kg for each trial part | A1, A2 |
 | PETG filament | Approximately 0.17 kg for each handle and coupon | D1, D2 |
-| Laminating epoxy, room-temperature cure | 132 g (Elongated) or 126 g (Hybrid) in the charge, 20 g for the skins, 30 g for the mould seal coat | A3, B1, C2 |
+| Laminating epoxy, room-temperature cure | 132 g (Elongated) or 126 g (Hybrid) in the charge, 20 g for the skins, 30 g for the seal coat of the 2 moulds | A3, B1, C2 |
 | Chopped carbon tow, 10 to 25 mm | 132 g (Elongated) or 126 g (Hybrid) | B1 |
 | Cured woven carbon plate, 3 mm | 430 × 280 mm or larger for 2 skins | C1 |
 | Release wax and PVA release agent | 3 coats of wax, 1 coat of PVA | A3 |
@@ -127,7 +127,7 @@ Balance point from the butt: Elongated 228 mm, Hybrid 223 mm.
 | Medium-strength threadlocker |   | E4 |
 | Mixing cups, stir sticks, nitrile gloves |   | All |
 
-> **NOTE:** The quantities are for one paddle. Add 10 % for waste.
+> **NOTE:** The fibre, epoxy and PETG quantities are for one paddle. The PLA quantity is for the 2 moulds. Add 10 % for waste.
 
 ## Process flow
 
@@ -135,72 +135,76 @@ Balance point from the butt: Elongated 228 mm, Hybrid 223 mm.
 
 > **NOTE:** You can cut the skins (C1) at any time before C2. The minimum time from A3 to the end of E4 is 4 days of cure, plus the print time.
 
-## A1 Make the mould
+## A1 Make the moulds
 
 *Phase A, Mould preparation.*
 
-The stack mould has 3 plates. The main plate has the Elongated cavity in its top face and the Hybrid cavity in its bottom face.
+Each paddle has its own two-part mould. The bottom plate has the cavity. The top plate has the teeth that close the cavity. The picture shows the Elongated plates as printed and the Hybrid plates turned over.
 
-![A1 Make the mould](annotated/A1_plates.jpg)
+![A1 Make the moulds](annotated/A1_plates.jpg)
 
 **Key**
 
-1. Top clamp plate, Elongated teeth
-2. Main plate, 2 printed halves
-3. Bottom clamp plate, Hybrid teeth
-4. Dowel hole, Ø6 H7 (2)
-5. Bolt hole, M6 (14)
-6. Vent (6 for each cavity)
-7. Overflow groove, 2 × 1.5 mm
-8. Pry notch (2 for each parting face)
-9. M6 × 60 bolt, Ø6 × 50 dowel pin, M6 nut
+1. Top plate, 15 mm, teeth up
+2. Bottom plate, 15 mm, cavity up
+3. Nut in its hex pocket (14)
+4. Counterbore for the screw head (14)
+5. Name, cut into the back face
+6. Dowel hole, Ø6 H7 (2)
+7. Vent (6)
+8. Pry notch (2 on each plate)
+9. Cap screw, washer, nut, dowel pin
 
 **You need**
 
-- Mould files: `output/mould/*.stl`
-- PLA filament, 3.6 kg or less
-- 3-D printer, bed 360 × 360 mm or larger
+- Mould files: `output/mould/*_bottom.stl` and `*_top.stl`
+- PLA filament, 4.2 kg or less
+- 3-D printer, bed 250 × 310 mm or larger
 - Reamer, Ø6 H7
-- 14 M6 × 60 cap screws, nuts and washers
-- 2 ground dowel pins, Ø6 × 50
+- 28 M6 × 20 cap screws, washers and nuts
+- 4 ground dowel pins, Ø6 × 30
 
 **Procedure**
 
-1. Print the top and the bottom clamp plates with the teeth up.
-2. Print the main plate as 2 halves. Print each half with its cavity up.
-3. Use 5 walls or more, 40 % infill or more and layers of 0.12 to 0.16 mm.
-4. Remove all strings and loose material from the teeth and the cavities.
-5. Ream the 2 dowel holes in each plate to Ø6 H7.
-6. Push an M6 bolt through each of the 14 bolt holes. Make sure that each hole is clear.
-7. Mark the throat end on the edge of each plate.
+1. Print the 4 plates with the back face on the bed. Do not use supports.
+2. Use 5 walls or more, 40 % infill or more and layers of 0.12 to 0.16 mm.
+3. Remove all strings and loose material from the teeth and the cavities.
+4. Ream the 2 dowel holes in each plate to Ø6 H7.
+5. Turn each bottom plate over. Press an M6 nut into each of the 14 hex pockets.
+6. Push an M6 screw through each of the 14 holes in each top plate. Make sure that each hole is clear.
 
 **Check**
 
-- [ ] The 2 halves of the main plate touch at all points.
-- [ ] The teeth are straight and have no damage.
-- [ ] The dowel pins go through the 3 plates with light pressure.
+- [ ] Each bottom plate is 15.0 ± 0.2 mm thick.
+- [ ] Each top plate is 15.0 ± 0.2 mm thick at the edge, without the teeth.
+- [ ] Each nut is fully in its pocket.
+- [ ] The dowel pins go in with light pressure.
 
-> **NOTE:** You can also machine the mould from aluminium (PB-MO-004 and PB-MO-005). An aluminium mould permits a warm cure.
+> **NOTE:** The top plate is 23.4 mm high as printed: 15 mm of plate and 8.4 mm of teeth.
 
-## A2 Dry fit the mould
+> **NOTE:** You can also machine a stack mould for the 2 paddles from aluminium (PB-MO-003, PB-MO-004 and PB-MO-005). You can use a warm cure with the aluminium mould.
+
+## A2 Dry fit the moulds
 
 *Phase A, Mould preparation.*
 
-Do a dry fit with PLA trial parts before you mould carbon. The dry fit shows that each clamp plate closes fully.
+Do a dry fit with a PLA trial part before you mould carbon. The dry fit shows that the top plate closes fully.
 
-![A2 Dry fit the mould](annotated/A2_trial.jpg)
+![A2 Dry fit the moulds](annotated/A2_trial.jpg)
 
 **Key**
 
 1. Trial rib support, PLA
-2. Top clamp plate
-3. Dowel pins
-4. Parting face
+2. Top plate, 15 mm, teeth down
+3. Bottom plate, 15 mm
+4. Dowel pins
+5. Parting face
 
 **You need**
 
 - 2 trial rib supports: `output/rib_support/*.stl`
-- The mould and its hardware (A1)
+- The 2 moulds and their hardware (A1)
+- Hex key, 5 mm
 - Vernier caliper
 
 > **CAUTION:** If a plate does not close, do not use force. Find the tooth that touches and remove material with a file.
@@ -208,26 +212,26 @@ Do a dry fit with PLA trial parts before you mould carbon. The dry fit shows tha
 **Procedure**
 
 1. Print the 2 trial rib supports in PLA: 100 % infill, 0.2 mm layers, no supports.
-2. Put the Elongated trial part into the cavity in the top face of the main plate.
-3. Push the 2 dowel pins into the main plate.
-4. Lower the top clamp plate onto the pins. Keep the plate parallel to the main plate.
-5. Push the top clamp plate down by hand until it touches the parting face.
-6. Turn the main plate over. Do steps 2 to 5 again with the Hybrid trial part and the bottom clamp plate.
-7. Install 4 bolts in the corner holes. Tighten them by hand.
-8. Measure the thickness of the stack at the 4 corners.
-9. Remove the bolts, open the stack and remove the trial parts.
+2. Put the Elongated trial part into the cavity of the Elongated bottom plate.
+3. Push the 2 dowel pins into the bottom plate.
+4. Lower the top plate onto the pins with the teeth down. Keep the top plate parallel to the bottom plate.
+5. Push the top plate down by hand until the top plate touches the parting face.
+6. Install 4 screws with washers, 1 near each corner. Tighten the screws by hand.
+7. Measure the thickness of the mould near the 4 screws.
+8. Remove the screws, open the mould and remove the trial part.
+9. Do steps 2 to 8 again with the Hybrid mould and its trial part.
 
 **Check**
 
-- [ ] Each clamp plate touches the main plate at all points.
-- [ ] The stack is 50.0 ± 0.2 mm thick at the 4 corners.
+- [ ] The top plate touches the bottom plate at all points.
+- [ ] Each closed mould is 30.0 ± 0.2 mm thick.
 - [ ] The trial parts have no marks from the teeth.
 
 ## A3 Prepare the cavities
 
 *Phase A, Mould preparation.* **Wait 24 h: seal coat cure.**
 
-Prepare the faces of the 3 plates that touch the resin: the cavity floors and walls, the teeth and the parting faces.
+Prepare the faces of the 4 plates that touch the resin: the cavity floors and walls, the teeth and the parting faces.
 
 ![A3 Prepare the cavities](annotated/A3_prepare.jpg)
 
@@ -308,7 +312,7 @@ The charge is chopped carbon tow and epoxy, half of each by mass. Each charge is
 3. Stir slowly for 2 minutes. Scrape the wall and the bottom of the cup.
 4. Add the chopped tow in 4 or 5 portions.
 5. Stir each portion until the epoxy wets all the fibres.
-6. Make one charge for each paddle. Make the Hybrid charge first.
+6. Make one charge for each mould. Mix each charge immediately before you fill its mould.
 
 **Charge for one rib support**
 
@@ -325,13 +329,13 @@ The charge is chopped carbon tow and epoxy, half of each by mass. Each charge is
 
 > **NOTE:** This charge gives approximately 40 % fibre by volume.
 
-## B2 Fill the Hybrid cavity
+## B2 Fill the cavity
 
 *Phase B, Rib support moulding.*
 
-Fill the Hybrid cavity first. The Hybrid cavity is in the bottom face of the main plate.
+Fill the cavity of the bottom plate. The picture shows the Elongated mould. Fill the Hybrid mould with the same procedure.
 
-![B2 Fill the Hybrid cavity](annotated/B2_pack.jpg)
+![B2 Fill the cavity](annotated/B2_pack.jpg)
 
 **Key**
 
@@ -339,24 +343,24 @@ Fill the Hybrid cavity first. The Hybrid cavity is in the bottom face of the mai
 2. Teeth
 3. Frame, 5 mm: fill next
 4. Throat zone, solid: fill last
-5. Hybrid charge
+5. Charge
 
 **You need**
 
-- Hybrid charge, 252 g (B1)
+- Charge, 264 g (Elongated) or 252 g (Hybrid) (B1)
 - Wooden stick or spatula
 - Nitrile gloves
 
-> **CAUTION:** Keep the charge off the parting face. Material on the parting face stops the clamp plate from closing.
+> **CAUTION:** Keep the charge off the parting face. Material on the parting face stops the top plate from closing.
 
 **Procedure**
 
-1. Put the main plate on the bench with the Hybrid cavity up.
+1. Put the bottom plate on the bench with the cavity up.
 2. Push the charge into the gaps between the teeth first. Use a wooden stick.
 3. Fill the frame around the teeth.
 4. Fill the solid throat zone last.
 5. Push the charge down firmly to remove the air.
-6. Make the top of the charge level. Keep it below the parting face.
+6. Make the top of the charge level. Keep the charge below the parting face.
 
 **Check**
 
@@ -366,109 +370,108 @@ Fill the Hybrid cavity first. The Hybrid cavity is in the bottom face of the mai
 
 > **NOTE:** The open cavity is approximately 1.8 times the volume of the part. The teeth decrease it to the volume of the part when the mould closes.
 
-## B3 Close the Hybrid side
+## B3 Close the mould
 
 *Phase B, Rib support moulding.*
 
-Close the Hybrid side with the bottom clamp plate. Then fill the Elongated cavity on the other side of the main plate.
+Put the top plate on the bottom plate. The teeth of the top plate push into the charge.
 
-![B3 Close the Hybrid side](annotated/B3_close.jpg)
+![B3 Close the mould](annotated/B3_close.jpg)
 
 **Key**
 
 1. Dowel pins
-2. Bottom clamp plate, teeth down
-3. 4 bolts in the corner holes
-4. Hybrid charge
+2. Top plate, 15 mm, teeth down
+3. M6 × 20 cap screws with washers
+4. Bottom plate, 15 mm
+5. Charge
 
 **You need**
 
 - 2 dowel pins
-- 4 M6 × 60 bolts, nuts and washers
-- Elongated charge, 264 g (B1)
+- 14 M6 × 20 cap screws and washers
+- Hex key, 5 mm
 
 **Procedure**
 
-1. Push the 2 dowel pins through the dowel holes of the main plate.
-2. Lower the bottom clamp plate onto the pins with the teeth down.
-3. Push the plate down slowly by hand. Let the teeth go into the charge.
-4. Install 4 bolts in the corner holes. Tighten them by hand only.
-5. Hold the 2 plates together and turn them over.
-6. Fill the Elongated cavity with the procedure in B2.
-7. Lower the top clamp plate onto the pins with the teeth down.
+1. Push the 2 dowel pins into the dowel holes of the bottom plate.
+2. Lower the top plate onto the pins with the teeth down.
+3. Push the top plate down slowly by hand. Let the teeth go into the charge.
+4. Put a washer on each cap screw.
+5. Install the 14 screws through the top plate into the nuts. Tighten the screws by hand only.
 
 **Check**
 
-- [ ] The pins go fully through the 3 plates.
-- [ ] Each clamp plate is parallel to the main plate.
+- [ ] The pins go fully through the 2 plates.
+- [ ] The top plate is parallel to the bottom plate.
 
-## B4 Press and cure
+## B4 Tighten and cure
 
 *Phase B, Rib support moulding.* **Wait 24 h: charge cure.**
 
-Press the stack closed and install the bolts. The unwanted resin flows out through the overflow grooves and the vents.
+The screws pull the top plate down onto the bottom plate. The unwanted resin flows out through the overflow groove and the vents.
 
-![B4 Press and cure](annotated/B4_press.jpg)
+![B4 Tighten and cure](annotated/B4_press.jpg)
 
 **Key**
 
-1. Top clamp plate
-2. M6 bolt and washer (14)
-3. M6 nut and washer
-4. Vent: resin comes out here
-5. Pry notch
+1. Closed mould, 30 mm
+2. Vent: resin comes out here
+3. Pry notch
+4. Platen (2)
+5. F-clamp (4)
 6. Battens
 
 **You need**
 
-- 10 more M6 × 60 bolts, nuts and washers
-- 2 flat, stiff platens, or a press
-- Hex key 5 mm, spanner 10 mm
+- Hex key, 5 mm
+- 2 flat, stiff platens, larger than the mould
+- 4 F-clamps
 - 2 wooden battens
 - Cloths
 
-> **WARNING:** Keep your hands away from the platens when you apply pressure.
-
 > **CAUTION:** Do not heat the PLA mould. PLA starts to become soft at approximately 55 °C.
 
-> **CAUTION:** Do not tighten the bolts after the plates touch. More torque can break the printed plates.
+> **CAUTION:** Do not tighten the screws after the plates touch. More torque can break the printed plates.
 
 **Procedure**
 
-1. Install the other 10 bolts with washers and nuts. Tighten all the bolts by hand.
-2. Put the stack between 2 flat, stiff platens or in a press.
-3. Apply pressure slowly until both clamp plates touch the main plate.
-4. Tighten the bolts in a cross pattern, from the centre to the ends.
-5. Stop when the plates touch at all points. Do not tighten more.
-6. Remove the resin that comes out of the vents with a cloth.
-7. Put the stack on 2 battens. Let the epoxy cure for 24 h at 20 to 25 °C.
+1. Tighten each screw half a turn. Tighten the screws in a cross pattern.
+2. Wait 1 minute after each round. Let the resin flow out.
+3. Continue until the top plate touches the bottom plate at all points. Do not tighten more.
+4. Remove the resin that comes out of the vents with a cloth.
+5. Put the mould between 2 flat, stiff platens. Put the platens and the mould on 2 battens.
+6. Install 4 F-clamps. Tighten the clamps by hand until the platens touch the mould.
+7. Let the epoxy cure for 24 h at 20 to 25 °C.
 
 **Check**
 
-- [ ] There is no gap at the 2 parting lines.
+- [ ] There is no gap at the parting line.
 - [ ] Resin comes out at all vents.
+
+> **NOTE:** The screw heads and the nuts are below the back faces. The platens support the 5 mm floor of the bottom plate during the cure.
 
 > **NOTE:** If no resin comes out at a vent, the cavity can have a void near that vent. Examine that area at B6.
 
-## B5 Demould the parts
+## B5 Demould the part
 
 *Phase B, Rib support moulding.*
 
-Open the stack after the cure. Remove each rib support from its throat end.
+Open the mould after the cure. Remove the rib support from its throat end.
 
-![B5 Demould the parts](annotated/B5_demould.jpg)
+![B5 Demould the part](annotated/B5_demould.jpg)
 
 **Key**
 
-1. Top clamp plate
-2. Elongated rib support
-3. Hybrid rib support
+1. Rib support
+2. Top plate
+3. Bottom plate
 4. Plastic wedge at the throat end
 5. Pry notch
 
 **You need**
 
-- Hex key 5 mm, spanner 10 mm
+- Hex key 5 mm
 - Plastic wedge (nylon)
 
 > **CAUTION:** Do not use metal tools on the mould. Metal tools cut the PLA faces.
@@ -477,17 +480,16 @@ Open the stack after the cure. Remove each rib support from its throat end.
 
 **Procedure**
 
-1. Remove all the nuts, washers and bolts.
-2. Put the plastic wedge into a pry notch. Push the wedge in slowly to open the parting line.
-3. Lift the top clamp plate straight up along the dowel pins.
-4. Remove the dowel pins. Open the bottom clamp plate with the same procedure.
-5. Push the wedge under the throat end of the Elongated part.
+1. Remove the clamps and the platens.
+2. Remove the 14 screws and washers. The nuts stay in the bottom plate.
+3. Put the plastic wedge into a pry notch. Push the wedge in slowly to open the parting line.
+4. Lift the top plate straight up along the dowel pins. Remove the dowel pins.
+5. Push the wedge under the throat end of the rib support.
 6. Lift the part a small distance at a time. Lift from the throat end only.
-7. Remove the Hybrid part with the same procedure.
 
 **Check**
 
-- [ ] The rib supports have no cracks and no delamination.
+- [ ] The rib support has no cracks and no delamination.
 - [ ] The teeth of the mould have no damage.
 
 ## B6 Remove the flash

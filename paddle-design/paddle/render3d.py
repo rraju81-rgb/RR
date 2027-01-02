@@ -179,12 +179,14 @@ def cutaway(o: Outline):
     return top, core
 
 
-SHOTS = ("hero", "cutaway", "exploded_elongated", "exploded_hybrid", "handle", "mould")
+SHOTS = ("hero", "cutaway", "exploded_elongated", "exploded_hybrid", "handle", "mould", "mould_print")
 EXPLODE = {"face_sheet_top": (0, 0, 58), "face_sheet_bottom": (0, 0, -58), "grip": (0, -150, 0),
            SCREW: (0, -150, 48), NUT: (0, -150, -48)}
 HANDLE_EXPLODE = {"grip": (0, -55, 0), SCREW: (0, -55, 34), NUT: (0, -55, -24)}   # the handle off the throat
 HANDLE_Z = 0.040                     # m: the paddle floats high enough for the nuts to stay above the floor
 MOULD_GAP, MOULD_LIFT = 280.0, 55.0   # mm: plates side by side, parts lifted out of their cavities
+PRINT_COL, PRINT_ROW, PRINT_LIFT = 140.0, (-230.0, 215.0), (0.0, 175.0, 62.0)   # printed moulds (mm): 2
+                                      # columns, 2 rows; each rib support floats back over the gap
 
 
 def handle_view(target_y: float = 0.122, eye_rel: tuple = (0.150, 0.040, 0.120), rot_deg: float = -60.0):
@@ -233,6 +235,13 @@ def shot_scene(shot: str, meshes: dict, cut: dict, moulds: dict | None = None) -
                     offset=(0, 0, MOULD_LIFT), smooth_angle=28)]
         return ([dict(name="M", location=(0.0, 0.0, 0.0), rotation=(0, 0, 0), parts=ps)],
                 dict(location=(0.0, -0.72, 0.80), target=(0.0, 0.20, 0.02), lens=38), (0.0, 0.20, 0.03))
+    if shot == "mould_print":                     # the printed moulds open: top plates behind, bottom plates in front
+        ps = [dict(name=n, mesh=m, material="mould", offset=(0, 0, 0), smooth_angle=28)
+              for n, m in moulds.items() if n.startswith("pm_plate")]
+        ps += [dict(name=n, mesh=m, material=f"core_{n.split('_')[-1]}", offset=PRINT_LIFT, smooth_angle=28)
+               for n, m in moulds.items() if n.startswith("pm_rib")]
+        return ([dict(name="P", location=(0.0, 0.0, 0.0), rotation=(0, 0, 0), parts=ps)],
+                dict(location=(0.0, -1.02, 0.86), target=(0.0, -0.05, 0.0), lens=42), (0.0, 0.0, 0.03))
     raise ValueError(shot)
 
 
@@ -267,6 +276,20 @@ def render_all(outlines: list[Outline], out: Path, resolution=(1920, 1200), samp
                                 # as moulded: the bolt holes are drilled at assembly
                                 PartDef("rib_top", rib_core(by_key[TOP], with_hole=False), "core", (0, 0, 0))],
                                work / "mesh", "stack_mould")
+    if "mould_print" in shots:                    # one printed two-part mould for each paddle
+        from .mould import PRINT, print_pose_two_part, two_part
+        pm = []
+        for o, sx in zip(outlines, (-1, 1)):
+            key, yc = o.spec.key, (o.spec.length + o.spec.body_from) / 2
+            top_p, bottom_p, _ = two_part(o)
+            xf, (yf, yb) = sx * PRINT_COL, PRINT_ROW
+            pm += [PartDef(f"pm_plate_bottom_{key}", Pos(xf, yf - yc, 0) * print_pose_two_part(bottom_p, "bottom"),
+                           "pla", (0, 0, 0)),
+                   PartDef(f"pm_plate_top_{key}", Pos(xf, yb - yc, 0) * print_pose_two_part(top_p, "top"), "pla",
+                           (0, 0, 0)),
+                   PartDef(f"pm_rib_{key}", Pos(xf, yf - yc, PRINT.bottom - PRINT.h) * rib_core(o, with_hole=False),
+                           "core", (0, 0, 0))]
+        moulds = dict(moulds, **export_meshes(pm, work / "mesh", "print_mould"))
     done = []
     for shot in shots:
         groups, cam, target = shot_scene(shot, meshes, cut, moulds)

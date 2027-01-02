@@ -18,13 +18,22 @@ middle.  The Elongated rib fills z = face - core .. face the right way up; the H
 z = -face .. -face + core upside down (mirrored in z, which for a paddle symmetric in x is the same
 as turned over).  The top clamp plate runs z = face .. face + clamp, the bottom one
 z = -face - clamp .. -face.
+
+Printed moulds (REV R, PB-MO-006): for 3-D printing, each paddle has its own two-part mould instead of the stack.  The
+bottom plate (PrintSpec.bottom, 15 mm) holds the cavity and the bottom-flute teeth; the top plate (PrintSpec.top,
+15 mm above the parting face) carries the top-flute teeth.  Same teeth, land, groove, vents, pry notches, bolt line
+and dowel holes as the stack, laid out around the one outline.  The M6 cap screw heads sit in counterbores in the top
+plate and the nuts in hex pockets in the bottom plate: the closed mould is a flat slab.  World coordinates of a
+closed printed mould: parting face at z = 0, bottom plate z = -bottom .. 0, the rib the right way up in z = -core .. 0,
+top plate z = 0 .. top with its teeth below z = 0.  The stack (above) stays the machined mould (PB-MO-004 /
+PB-MO-005).
 """
 from __future__ import annotations
 
 import math
 from dataclasses import dataclass, field
 
-from build123d import Align, Box, Cylinder, Kind, Plane, Pos, Rot, extrude, mirror, offset
+from build123d import Align, Box, Cylinder, Kind, Plane, Pos, RegularPolygon, Rot, Text, extrude, mirror, offset
 
 from .cad import core_slab, flute_voids, outline_face
 from .geometry import CONSTRUCTION as C
@@ -254,4 +263,161 @@ def print_pose(shape, part: str, m: MouldSpec = MOULD):
         return shape
     if part == "lower":
         return Rot(0, 180, 0) * shape
+    raise ValueError(part)
+
+
+@dataclass(frozen=True)
+class PrintSpec:
+    """The 3-D printed mould (REV R): one two-part mould for each paddle, both plates 15 mm thick.
+
+    The flange features (land, groove, vents, bolt line, dowels, pry notches) are those of the stack mould."""
+    bottom: float = 15.0         # bottom plate: the cavity (core_t deep) over a solid floor
+    top: float = 15.0            # top plate above the parting face; its teeth reach `teeth` further, into the cavity
+    flange: float = MOULD.flange
+    land: float = MOULD.land
+    groove_w: float = MOULD.groove_w
+    groove_d: float = MOULD.groove_d
+    vent_w: float = MOULD.vent_w
+    vent_d: float = MOULD.vent_d
+    bolt_d: float = MOULD.bolt_d
+    dowel_d: float = MOULD.dowel_d
+    bolt_off: float = MOULD.bolt_off
+    bolt_pitch: float = MOULD.bolt_pitch
+    notch_w: float = MOULD.notch_w
+    notch_depth: float = MOULD.notch_depth
+    notch_h: float = MOULD.notch_h
+    label_d: float = 0.6         # the plate's name, cut into its back face (3 layers of 0.2 mm)
+    # Flush bolting: the cap screw heads sit in counterbores in the top plate and the nuts are held in hex pockets
+    # in the bottom plate, so nothing stands proud of the back faces and the closed mould lies flat between platens.
+    screw_len: float = 20.0      # ISO 4762 M6 x 20 socket head cap screw
+    head_d: float = 10.0
+    head_h: float = 6.0
+    washer_d: float = 12.0       # ISO 7089 washer under the head
+    washer_t: float = 1.6
+    cbore_d: float = 13.0        # counterbore for the head and its washer, in the top plate's back face
+    cbore_depth: float = 8.0
+    nut_af: float = 10.0         # ISO 4032 M6 nut
+    nut_h: float = 5.0
+    pocket_af: float = 10.1      # hex pocket in the bottom plate's back face: a light press fit on the nut
+    pocket_depth: float = 9.0
+
+    @property
+    def h(self) -> float:
+        return C.core_t / 2
+
+    @property
+    def floor(self) -> float:
+        """Solid bottom plate under the cavity."""
+        return self.bottom - C.core_t
+
+    @property
+    def teeth(self) -> float:
+        """How far the top plate's teeth reach below the parting face."""
+        from . import wave
+        return C.core_t - wave.under_land_wall()
+
+    @property
+    def height(self) -> float:
+        """The closed mould."""
+        return self.bottom + self.top
+
+    @property
+    def top_part(self) -> float:
+        """The top plate as printed: the plate and its teeth."""
+        return self.top + self.teeth
+
+    @property
+    def z_head(self) -> float:
+        """Underside of the cap screw head (world z): on its washer at the counterbore floor."""
+        return self.top - self.cbore_depth + self.washer_t
+
+    @property
+    def z_tip(self) -> float:
+        return self.z_head - self.screw_len
+
+    @property
+    def z_nut(self) -> tuple[float, float]:
+        """The nut, pulled against the floor of its pocket (world z, bottom and top)."""
+        top = -self.bottom + self.pocket_depth
+        return top - self.nut_h, top
+
+    def check_bolting(self) -> None:
+        """The head and the screw tip stay inside the back faces and the screw goes through the whole nut."""
+        head_top = self.z_head + self.head_h
+        if head_top > self.top or self.z_tip < -self.bottom:
+            raise ValueError(f"M6 x {self.screw_len:g}: head top z {head_top:g}, tip z {self.z_tip:g} stand proud of the "
+                             f"back faces (z {self.top:g}, {-self.bottom:g})")
+        if self.z_tip > self.z_nut[0]:
+            raise ValueError(f"M6 x {self.screw_len:g} ends at z {self.z_tip:g}, inside the nut (z {self.z_nut[0]:g}"
+                             f" .. {self.z_nut[1]:g})")
+
+
+PRINT = PrintSpec()
+LABEL = {"elongated": "ELONGATED", "hybrid": "HYBRID"}
+
+
+def _label(lines: list[tuple[str, float, float]], depth: float):
+    """Text solids z = 0 .. depth, reading along +x seen from +z: (text, font size, y of the line centre)."""
+    out = None
+    for txt, size, y in lines:
+        t = Pos(0, y, 0) * extrude(Text(txt, font_size=size, font="DejaVu Sans", align=(Align.CENTER, Align.CENTER)),
+                                   amount=depth)
+        out = t if out is None else out + t
+    return out
+
+
+def two_part(o: Outline, m: PrintSpec = PRINT, label: bool = True):
+    """(top plate, bottom plate, layout) of the printed mould for paddle o, closed, in world coordinates (the
+    module docstring).  The top plate seats flat on the bottom plate, so the cavity is exactly the rib support."""
+    h = m.h
+    if m.floor <= 0:
+        raise ValueError(f"bottom plate {m.bottom} mm leaves no floor under a {C.core_t} mm cavity")
+    lay = layout((o,), m)
+    plate = offset(outline_face(o, 0.0), m.flange, kind=Kind.ARC)
+    bottom = extrude(plate.moved(Pos(0, 0, -m.bottom)), amount=m.bottom)
+    top = extrude(plate, amount=m.top)
+    at = Pos(0, 0, -h)                              # paddle coordinates (rib z = -h .. h) -> the cavity
+    voids = flute_voids(o)
+    pocket = core_slab(o, 2 * h + 1.0)              # floor-to-wall corner chamfered like the part
+    groove = extrude(offset(outline_face(o, h - m.groove_d), m.land + m.groove_w, kind=Kind.ARC) -
+                     offset(outline_face(o, h - m.groove_d), m.land, kind=Kind.ARC), amount=m.groove_d + 1.0)
+    bottom = bottom - at * pocket + at * voids[-1] - at * groove          # cavity + the bottom-flute teeth
+    top = top + at * voids[+1]                                            # the top-flute teeth
+    for v in lay.vents:
+        (qx, qy), (rx, ry) = vent_span(o, v, m)
+        ln = math.hypot(rx - qx, ry - qy)
+        bottom = bottom - at * _slot((qx + rx) / 2, (qy + ry) / 2, (rx - qx) / ln, (ry - qy) / ln, ln, m.vent_w,
+                                     h - m.vent_d, h + 1.0)
+    cn = m.notch_depth / 2 - 0.5
+    for x, y, nx, ny in lay.notches:                # (x, y) on the plate edge
+        cx, cy = x - nx * cn, y - ny * cn
+        bottom = bottom - at * _slot(cx, cy, nx, ny, m.notch_depth + 1.0, m.notch_w, h - m.notch_h, h + 1.0)
+        top = top - at * _slot(cx, cy, nx, ny, m.notch_depth + 1.0, m.notch_w, h - 1.0, h + m.notch_h)
+    for (x, y), d in [(b, m.bolt_d) for b in lay.bolts] + [(p, m.dowel_d) for p in lay.dowels]:
+        hole = _cyl(x, y, d, -m.bottom - 1.0, m.top + 1.0)
+        top, bottom = top - hole, bottom - hole
+    m.check_bolting()
+    hexagon = RegularPolygon(m.pocket_af / math.sqrt(3), 6, rotation=30)      # flats square to x
+    for x, y in lay.bolts:                          # flush heads and captive nuts
+        top = top - _cyl(x, y, m.cbore_d, m.top - m.cbore_depth, m.top + 1.0)
+        bottom = bottom - Pos(x, y, -m.bottom - 1.0) * extrude(hexagon, amount=m.pocket_depth + 1.0)
+    if label:
+        name = LABEL.get(o.spec.key, o.spec.key.upper())
+        y_head = o.spec.length - 0.35 * (o.spec.length - C.solid_to)      # centre of the head, clear of the bolts
+        for part in ("top", "bottom"):
+            txt = _label([(f"{name} {part.upper()}", 9.0, y_head + 7.0), ("PB-MO-006", 6.0, y_head - 6.0),
+                          ("THROAT END", 6.0, C.solid_to - 20.0)], m.label_d + 0.5)
+            if part == "top":                       # back face up in use: reads from above
+                top = top - Pos(0, 0, m.top - m.label_d) * txt
+            else:                                   # back face down: reads when the plate is turned over about y
+                bottom = bottom - Pos(0, 0, -m.bottom - 0.5) * mirror(txt, about=Plane.YZ)
+    return top, bottom, lay
+
+
+def print_pose_two_part(shape, part: str, m: PrintSpec = PRINT):
+    """A printed-mould plate in its print orientation: back face on the bed (z = 0), cavity or teeth up."""
+    if part == "bottom":
+        return Pos(0, 0, m.bottom) * shape
+    if part == "top":
+        return Pos(0, 0, m.top) * Rot(0, 180, 0) * shape
     raise ValueError(part)

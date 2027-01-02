@@ -20,8 +20,8 @@ from .grip import SOCKET_Y
 from .pictorial import ISOMETRIC, project
 from .svgkit import Doc, View, f, fmt, frame_iso, hatch_pattern, projection_symbol_first_angle
 
-ISSUE = {"rev": "Q", "date": "2026-12-28", "drawn": "Claude Code", "status": "ISSUED FOR REVIEW"}
-SHEETS = 3                                  # sheets per paddle drawing (mould: PB-MO-003, CNC: PB-MO-004/005)
+ISSUE = {"rev": "R", "date": "2027-01-02", "drawn": "Claude Code", "status": "ISSUED FOR REVIEW"}
+SHEETS = 3                                  # sheets per paddle drawing (moulds: PB-MO-003 / -006, CNC: PB-MO-004/005)
 USAP_SUM, USAP_LEN = 609.6, 431.8          # 24 in (length + width), 17 in (length)
 GREY = "#555"
 
@@ -125,7 +125,7 @@ def ga_notes(o: Outline, mass: dict | None = None) -> list[str]:
         f"FACE SHEETS (2 OFF, IDENTICAL): WOVEN CARBON/EPOXY {fmt(C.face_t)} THK (CURED), CUT TO "
         f"{sp.drawing_no}_profile.dxf\n(TEMPLATE: SHEET 2)" + (", OUTER EDGES R0.8." if C.face_t > 1.6 else
                                                                    ", TRIMMED FLUSH WITH THE CORE EDGE."),
-        f"RIB SUPPORT (CORE): CARBON FIBRE MOULDED IN ONE PIECE IN THE STACK MOULD PB-MO-003, CLOSED\n"
+        f"RIB SUPPORT (CORE): CARBON FIBRE MOULDED IN ONE PIECE (MOULD PB-MO-006 PRINTED, PB-MO-003 MACHINED), CLOSED\n"
         f"FRAME {fmt(C.frame_w)}, {wave.layout_note(sp)}\n/ {'WEBS' if wave.is_square() else 'WALL'} "
         f"{fmt(C.rib_t)}, SOLID TO y = {fmt(C.solid_to)}, 45° FLUTE RAMPS – SEE SHEET 3.",
         "SKINS BONDED TO THE CORE: EPOXY, ABRADED + PRIMED FACES, PRESSED FLAT BETWEEN PLATENS OR IN A\n"

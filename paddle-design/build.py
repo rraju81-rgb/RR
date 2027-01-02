@@ -19,6 +19,7 @@ from paddle.sheets import ga_sheet, template_sheet
 from paddle.sheets_construction import GRIP_NO, core_sheet, grip_sheet
 from paddle.sheets_cnc import blueprint, cnc_diagram, machining_blueprint
 from paddle.sheets_mould import MOULD_NO, mould_sheet
+from paddle.sheets_print_mould import PRINT_NO, print_mould_sheet
 
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "output"
@@ -72,12 +73,13 @@ def main() -> None:
     p.write_text(doc.svg(), encoding="utf-8")
     jobs.append((p, doc))
 
-    d = OUT / "mould"                              # the stack mould is shared by both paddles
+    d = OUT / "mould"                              # printed moulds (one per paddle) and the machined stack mould
     d.mkdir(parents=True, exist_ok=True)
-    doc = mould_sheet({o.spec.key: o for o in outlines}, mould)
-    p = d / f"{MOULD_NO}_rib_support_stack_mould.svg"
-    p.write_text(doc.svg(), encoding="utf-8")
-    jobs.append((p, doc))
+    for stem, doc in ((f"{PRINT_NO}_printed_rib_support_moulds", print_mould_sheet({o.spec.key: o for o in outlines}, mould)),
+                      (f"{MOULD_NO}_rib_support_stack_mould", mould_sheet({o.spec.key: o for o in outlines}, mould))):
+        p = d / f"{stem}.svg"
+        p.write_text(doc.svg(), encoding="utf-8")
+        jobs.append((p, doc))
 
     cnc = (_json(CNC / "cnc_report.json"), _json(CNC / "toolpaths.json"), _json(CNC / "verify_report.json"))
     for stem, doc in (("PB-MO-004_machining_blueprint", Blueprint(machining_blueprint(cnc[0]))),

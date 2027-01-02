@@ -54,6 +54,18 @@ class Chromium:
         page.pdf(path=str(out), prefer_css_page_size=True, print_background=True)
         page.close()
 
+    def html_overflow(self, html_file: Path, selector: str = ".page") -> list[int]:
+        """Numbers (from 1) of the `selector` boxes whose content is taller than the box, so that printing
+        clips it; print CSS applies."""
+        page = self._browser.new_page()
+        page.goto(html_file.resolve().as_uri(), wait_until="networkidle")
+        page.emulate_media(media="print")
+        over = page.evaluate("s => [...document.querySelectorAll(s)]"
+                             ".map((e, i) => e.scrollHeight > e.clientHeight + 1 ? i + 1 : 0).filter(Boolean)",
+                             selector)
+        page.close()
+        return over
+
     def html_shot(self, html: str, w_px: int, h_px: int, out: Path, scale: float = 1.0, quality: int = 90) -> None:
         """Screenshot of an HTML snippet (w_px x h_px CSS pixels); a .jpg out is written as JPEG."""
         page = self._browser.new_page(viewport={"width": int(w_px), "height": int(h_px)}, device_scale_factor=scale)

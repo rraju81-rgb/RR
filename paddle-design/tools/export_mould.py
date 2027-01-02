@@ -1,18 +1,21 @@
 #!/usr/bin/env python3
-"""Print-ready stack mould that forms both rib supports in carbon fibre: three plates, one press.
+"""The rib support moulds: the 3-D printed two-part moulds (PB-MO-006) and the machined stack mould (PB-MO-003).
 
     python tools/export_mould.py
 
 It writes to output/mould/:
-  mould_main_plate.stl / .step     the main plate: Elongated cavity in the top face, Hybrid cavity in the
-                                   bottom face, solid web between (one piece, Elongated face up)
-  mould_main_upper_half.stl        the main plate split through the middle of the web, for printing:
-  mould_main_lower_half.stl          each half with its cavity up; the stack bolts clamp them together
-  mould_top_plate.stl / .step      top clamp plate with the Elongated top-flute teeth
-  mould_bottom_plate.stl / .step   bottom clamp plate with the Hybrid top-flute teeth
-All are in the print orientation, back face on the bed (z = 0), teeth pointing up.  The STEP files
-are for machining instead (aluminium, HDPE).  output/mould/mould_report.json holds the sizes,
-volumes, the charges, hardware, bed fit, the closed-mesh checks and the cavity checks.
+  mould_elongated_bottom.stl / .step   printed mould for the Elongated (PB-MO-006): the 15 mm bottom plate with the
+  mould_elongated_top.stl / .step        cavity, and the 15 mm top plate with the top-flute teeth
+  mould_hybrid_bottom.stl / .step      the same for the Hybrid
+  mould_hybrid_top.stl / .step
+  mould_main_plate.stl / .step         machined stack mould (PB-MO-003, CNC: PB-MO-004 / PB-MO-005): the main plate,
+                                       Elongated cavity in the top face, Hybrid cavity in the bottom face
+  mould_top_plate.stl / .step          its top clamp plate with the Elongated top-flute teeth
+  mould_bottom_plate.stl / .step       its bottom clamp plate with the Hybrid top-flute teeth
+The printed plates are in print orientation, back face on the bed (z = 0), cavity or teeth up.  The stack plates are
+in the same orientation; their STEP files are for machining (aluminium) and tools/verify_cnc.py checks the G-code
+against their STL files.  output/mould/mould_report.json holds the sizes, volumes, masses, the charges, hardware,
+bed fit, the closed-mesh checks and the cavity checks of both.
 """
 import json
 import sys
@@ -21,7 +24,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from build123d import export_step, extrude  # noqa: E402
+from build123d import Pos, export_step, extrude  # noqa: E402
 
 from paddle import cad, mould, wave  # noqa: E402
 from paddle.geometry import CONSTRUCTION as C  # noqa: E402
@@ -31,28 +34,71 @@ sys.path.insert(0, str(ROOT / "tools"))
 from export_rib_support import write  # noqa: E402
 
 OUT = ROOT / "output" / "mould"
-DENSITY = {"PLA": 1.24, "PETG": 1.27, "PA-CF": 1.18}           # g/cm3 at 100 % infill
+DENSITY = {"PLA": 1.24, "PETG": 1.27, "PA-CF": 1.18, "AL": 2.70}   # g/cm3 at 100 % infill; AL: 6061
 CARBON = 1.50                                                 # g/cm3, moulded chopped carbon/epoxy
 OVERFILL = 1.10                                               # charge = part + 10 % that leaves as flash
 M = mould.MOULD
+P = mould.PRINT
+BED_MARGIN = 3.0                                                # each side, as in fits()
+
+
+def cavity_check(o, part, slab, bottom, top) -> dict:
+    """The closed cavity against the part: symmetric difference, clashes, and the open cavity (top plate off)."""
+    cavity = slab - bottom - top
+    open_cm3 = (slab - bottom).volume / 1000
+    v = part.volume / 1000
+    return dict(part_volume_cm3=round(v, 1), part_mass_g=round(v * CARBON, 1), charge_g=round(v * CARBON * OVERFILL),
+                open_volume_cm3=round(open_cm3, 1), open_over_part=round(open_cm3 / v, 2),
+                cavity_vs_part_mm3=round((cavity - part).volume + (part - cavity).volume, 3),
+                clash_mm3=dict(bottom=round((part & bottom).volume, 3), top=round((part & top).volume, 3),
+                               plates=round((top & bottom).volume, 3)))
+
+
+def printed_moulds(outlines: dict) -> dict:
+    """The printed two-part moulds (PB-MO-006), one for each paddle: STL + STEP in print orientation, and checks."""
+    P.check_bolting()
+    rep = dict(note=f"one two-part mould for each paddle, printed: a {P.bottom:g} mm bottom plate with the {C.core_t:g} "
+                    f"mm cavity ({P.floor:g} mm floor) and the bottom-flute teeth, and a {P.top:g} mm top plate whose "
+                    f"top-flute teeth reach {P.teeth:g} mm into the cavity. Closed mould {P.height:g} mm. Fill: chopped "
+                    f"carbon fibre + epoxy.",
+               bottom_mm=P.bottom, top_mm=P.top, floor_mm=P.floor, teeth_mm=P.teeth, top_part_mm=P.top_part,
+               closed_mm=P.height, bolt=f"ISO 4762 M6 x {P.screw_len:g} socket head cap screw, ISO 7089 washer under "
+                                         f"the head (counterbore {P.cbore_d:g} x {P.cbore_depth:g} in the top plate), "
+                                         f"ISO 4032 nut held in a {P.pocket_af:g} AF x {P.pocket_depth:g} hex pocket in "
+                                         f"the bottom plate: flush with both back faces",
+               bolt_length_mm=P.screw_len, dowel=f"{P.dowel_d:g} x {P.height:g}", plates={}, cavities={}, hardware={})
+    for key, o in outlines.items():
+        top, bottom, lay = mould.two_part(o)
+        for part, shape in (("bottom", bottom), ("top", top)):
+            printed = mould.print_pose_two_part(shape, part)
+            export_step(printed, str(OUT / f"mould_{key}_{part}.step"))
+            r = write(printed, OUT / f"mould_{key}_{part}.stl", DENSITY)
+            r["min_bed_mm"] = [round(v + 2 * BED_MARGIN) for v in sorted(r["size_mm"][:2])]
+            rep["plates"][f"{key}_{part}"] = r
+        at = Pos(0, 0, -P.h)
+        rep["cavities"][key] = cavity_check(o, at * cad.rib_core(o, with_hole=False),
+                                            at * extrude(cad.outline_face(o, -P.h), amount=2 * P.h), bottom, top)
+        rep["hardware"][key] = dict(bolts=len(lay.bolts), dowels=len(lay.dowels), vents=len(lay.vents),
+                                    pry_notches_per_face=len(lay.notches))
+    return rep
 
 
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
-    for old in OUT.glob("*"):                      # the REV G per-paddle trays and lids must not linger
-        if old.suffix in (".stl", ".step", ".json"):  # (the PB-MO-003 drawing written by build.py stays)
+    for old in OUT.glob("*"):                      # old plates (REV G trays, the REV H-Q printed halves) must not
+        if old.suffix in (".stl", ".step", ".json"):  # linger; the drawings written by build.py stay
             old.unlink()
     outlines = {sp.key: build(sp) for sp in DESIGNS}
     o_top, o_bot = outlines[mould.TOP], outlines[mould.BOTTOM]
+    report = dict(printed=printed_moulds(outlines))
     top, main_plate, bottom = mould.mould_stack(o_top, o_bot)
-    upper, lower = mould.main_halves(main_plate)
     lay = mould.layout((o_top, o_bot))
     if wave.frame_in():
         rib = (f"square-profile rib, {C.n_side_ribs} ribs each side of a wide middle rib, ribs and grooves "
                f"{C.rib_pitch / 2:g} mm, webs and lands {C.rib_t:g} mm")
     else:
         rib = (f"square-wave rib, webs and lands {C.rib_t:g} mm" if wave.is_square() else f"wave walls {C.rib_t:g} mm")
-    report = dict(note=f"stack mould for both paddles: main plate {M.main:g} mm ({mould.TOP} cavity in the top face, "
+    report.update(note=f"machined stack mould for both paddles: main plate {M.main:g} mm ({mould.TOP} cavity in the top face, "
                        f"{M.web:g} mm web, {mould.BOTTOM} cavity in the bottom face) between two {M.clamp:g} mm clamp "
                        f"plates that carry the top-flute teeth. Each cavity is the {C.core_t:g} mm rib support ({rib}, "
                        f"frame {C.frame_w:g} mm, solid to y = {C.solid_to:g}); the clamp plates "
@@ -61,28 +107,25 @@ def main() -> None:
                   stack_mm=M.height, core_height_mm=C.core_t, bolts_M6=len(lay.bolts), dowels=len(lay.dowels),
                   pry_notches=len(lay.notches),
                   vents_per_face=len(lay.vents), plates={}, cavities={})
-    for name, shape, pose, step in (("main_plate", main_plate, "main", True), ("main_upper_half", upper, "upper", False),
-                                    ("main_lower_half", lower, "lower", False), ("top_plate", top, "top", True),
-                                    ("bottom_plate", bottom, "bottom", True)):
+    for name, shape, pose in (("main_plate", main_plate, "main"), ("top_plate", top, "top"),
+                              ("bottom_plate", bottom, "bottom")):
         printed = mould.print_pose(shape, pose)
-        if step:
-            export_step(printed, str(OUT / f"mould_{name}.step"))
+        export_step(printed, str(OUT / f"mould_{name}.step"))
         report["plates"][name] = write(printed, OUT / f"mould_{name}.stl", DENSITY)
     for key, up, clamp in ((mould.TOP, True, top), (mould.BOTTOM, False, bottom)):
         o = outlines[key]
-        part = mould.place(cad.rib_core(o, with_hole=False), up)
-        slab = mould.place(extrude(cad.outline_face(o, -M.h), amount=2 * M.h), up)
-        cavity = slab - main_plate - clamp
-        open_cm3 = (slab - main_plate).volume / 1000                     # room for the loose charge, clamp off
-        v = part.volume / 1000
-        report["cavities"][key] = dict(
-            face="top" if up else "bottom", part_volume_cm3=round(v, 1), part_mass_g=round(v * CARBON, 1),
-            charge_g=round(v * CARBON * OVERFILL), open_volume_cm3=round(open_cm3, 1),
-            open_over_part=round(open_cm3 / v, 2),
-            cavity_vs_part_mm3=round((cavity - part).volume + (part - cavity).volume, 3),
-            clash_mm3=dict(main=round((part & main_plate).volume, 3), clamp=round((part & clamp).volume, 3)))
+        c = cavity_check(o, mould.place(cad.rib_core(o, with_hole=False), up),
+                         mould.place(extrude(cad.outline_face(o, -M.h), amount=2 * M.h), up), main_plate, clamp)
+        c["clash_mm3"] = dict(main=c["clash_mm3"]["bottom"], clamp=c["clash_mm3"]["top"])
+        report["cavities"][key] = dict(face="top" if up else "bottom", **c)
     report["clash_mm3"] = dict(top_main=round((top & main_plate).volume, 3),
                                bottom_main=round((bottom & main_plate).volume, 3))
+    for name, v in report["printed"]["plates"].items():
+        print(f"printed {name:16s} {v['size_mm']} mm  {v['volume_cm3']} cm3 ({v['mass_g']['PLA']} g PLA solid)  "
+              f"closed={v['watertight']} bodies={v['bodies']}  min bed {v['min_bed_mm']} mm")
+    for key, r in report["printed"]["cavities"].items():
+        print(f"printed {key:9s}: cavity vs part {r['cavity_vs_part_mm3']} mm3; clashes {r['clash_mm3']}; "
+              f"open cavity {r['open_over_part']}x the part")
     for name, v in report["plates"].items():
         print(f"{name:16s} {v['size_mm']} mm  {v['volume_cm3']} cm3 ({v['mass_g']['PLA']} g PLA solid)  "
               f"closed={v['watertight']} bodies={v['bodies']}  fits: {', '.join(v['fits_bed']) or 'none listed'}")

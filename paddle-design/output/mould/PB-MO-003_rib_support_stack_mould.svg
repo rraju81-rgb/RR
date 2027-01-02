@@ -325,19 +325,19 @@
 <rect x="228" y="205" width="9" height="5" class="thin" />
 <text x="232.5" y="208.27" font-size="2.2" text-anchor="middle" font-weight="normal" fill="#000" >1</text>
 <rect x="237" y="205" width="74" height="5" class="thin" />
-<text x="239.5" y="208.27" font-size="2.2" text-anchor="start" font-weight="normal" fill="#000" >Main plate, mould_main_plate (or the 2 halves)</text>
+<text x="239.5" y="208.27" font-size="2.2" text-anchor="start" font-weight="normal" fill="#000" >Main plate, mould_main_plate.step</text>
 <rect x="311" y="205" width="10" height="5" class="thin" />
 <text x="316" y="208.27" font-size="2.2" text-anchor="middle" font-weight="normal" fill="#000" >1</text>
 <rect x="228" y="210" width="9" height="5" class="thin" />
 <text x="232.5" y="213.27" font-size="2.2" text-anchor="middle" font-weight="normal" fill="#000" >2</text>
 <rect x="237" y="210" width="74" height="5" class="thin" />
-<text x="239.5" y="213.27" font-size="2.2" text-anchor="start" font-weight="normal" fill="#000" >Top plate, mould_top_plate.stl</text>
+<text x="239.5" y="213.27" font-size="2.2" text-anchor="start" font-weight="normal" fill="#000" >Top plate, mould_top_plate.step</text>
 <rect x="311" y="210" width="10" height="5" class="thin" />
 <text x="316" y="213.27" font-size="2.2" text-anchor="middle" font-weight="normal" fill="#000" >1</text>
 <rect x="228" y="215" width="9" height="5" class="thin" />
 <text x="232.5" y="218.27" font-size="2.2" text-anchor="middle" font-weight="normal" fill="#000" >3</text>
 <rect x="237" y="215" width="74" height="5" class="thin" />
-<text x="239.5" y="218.27" font-size="2.2" text-anchor="start" font-weight="normal" fill="#000" >Bottom plate, mould_bottom_plate.stl</text>
+<text x="239.5" y="218.27" font-size="2.2" text-anchor="start" font-weight="normal" fill="#000" >Bottom plate, mould_bottom_plate.step</text>
 <rect x="311" y="215" width="10" height="5" class="thin" />
 <text x="316" y="218.27" font-size="2.2" text-anchor="middle" font-weight="normal" fill="#000" >1</text>
 <rect x="228" y="220" width="9" height="5" class="thin" />
@@ -368,10 +368,10 @@
 <text x="33" y="213.15" font-size="2.15" text-anchor="start" font-weight="normal" fill="#000" >THE TOP-FLUTE TEETH. THE CLAMP PLATES SEAT FLAT ON THE MAIN PLATE: CLOSED STACK 50, CORE HEIGHT 10, WEBS 1.6, FRAME 5. ALL TEETH 0.5 × 45° AT</text>
 <text x="33" y="216.2" font-size="2.15" text-anchor="start" font-weight="normal" fill="#000" >TIP (LEAD-IN) AND ROOT; CAVITY FLOOR-TO-WALL 0.5 × 45°.</text>
 <text x="28" y="219.65" font-size="2.15" text-anchor="start" font-weight="normal" fill="#000" >3.</text>
-<text x="33" y="219.65" font-size="2.15" text-anchor="start" font-weight="normal" fill="#000" >PRINT THE CLAMP PLATES BACK DOWN, TEETH UP, AND THE MAIN PLATE AS TWO 15 HALVES SPLIT THROUGH THE WEB</text>
-<text x="33" y="222.7" font-size="2.15" text-anchor="start" font-weight="normal" fill="#000" >(mould_main_upper_half / _lower_half.stl), EACH CAVITY UP; THE STACK BOLTS CLAMP THEM. ≥ 5 WALLS, ≥ 40 % INFILL. PLA AT 100 %: MAIN 1.7, TOP 1.0, BOTTOM 1.0 kg.</text>
+<text x="33" y="219.65" font-size="2.15" text-anchor="start" font-weight="normal" fill="#000" >MACHINE THE PLATES FROM ALUMINIUM: PB-MO-004 (BLUEPRINT) AND PB-MO-005 (CNC DIAGRAM, G-CODE). ALUMINIUM: MAIN 3.6, TOP 2.1, BOTTOM 2.1 kg.</text>
+<text x="33" y="222.7" font-size="2.15" text-anchor="start" font-weight="normal" fill="#000" >FOR A 3-D PRINTED MOULD USE PB-MO-006: ONE TWO-PART MOULD FOR EACH PADDLE, 15 mm PLATES.</text>
 <text x="28" y="226.15" font-size="2.15" text-anchor="start" font-weight="normal" fill="#000" >4.</text>
-<text x="33" y="226.15" font-size="2.15" text-anchor="start" font-weight="normal" fill="#000" >PLA SOFTENS NEAR 55 °C: ROOM-TEMPERATURE-CURE EPOXY ONLY. WARM CURE: PETG / ASA / PA-CF, OR THE ALUMINIUM PLATES OF PB-MO-004.</text>
+<text x="33" y="226.15" font-size="2.15" text-anchor="start" font-weight="normal" fill="#000" >ALUMINIUM TAKES A WARM CURE UP TO 120 °C (PB-MO-004). PRINTED PLATES (PB-MO-006): ROOM-TEMPERATURE-CURE EPOXY ONLY.</text>
 <text x="28" y="229.6" font-size="2.15" text-anchor="start" font-weight="normal" fill="#000" >5.</text>
 <text x="33" y="229.6" font-size="2.15" text-anchor="start" font-weight="normal" fill="#000" >DRY FIT FIRST WITH BOTH TRIAL RIB SUPPORT STLs PRINTED IN PLA: THE STACK MUST CLOSE FULLY. THEN SAND THE CAVITIES (P400 → P800),</text>
 <text x="33" y="232.65" font-size="2.15" text-anchor="start" font-weight="normal" fill="#000" >SEAL (EPOXY COAT), WAX ×3 + PVA.</text>
@@ -393,7 +393,7 @@
 <text x="247.5" y="259.12" font-size="3.2" text-anchor="middle" font-weight="normal" fill="#000" >Claude Code</text>
 <rect x="270" y="252" width="45" height="10" class="thin" />
 <text x="271.2" y="254.6" font-size="1.9" text-anchor="start" font-weight="normal" fill="#555" >DATE</text>
-<text x="292.5" y="259.12" font-size="3.2" text-anchor="middle" font-weight="normal" fill="#000" >2026-12-28</text>
+<text x="292.5" y="259.12" font-size="3.2" text-anchor="middle" font-weight="normal" fill="#000" >2027-01-02</text>
 <rect x="315" y="252" width="45" height="10" class="thin" />
 <text x="316.2" y="254.6" font-size="1.9" text-anchor="start" font-weight="normal" fill="#555" >CHECKED</text>
 <rect x="360" y="252" width="45" height="10" class="thin" />
@@ -403,7 +403,7 @@
 <text x="251" y="269.19" font-size="3.4" text-anchor="middle" font-weight="bold" fill="#000" >PB-MO-003</text>
 <rect x="277" y="262" width="16" height="10" class="thin" />
 <text x="278.2" y="264.6" font-size="1.9" text-anchor="start" font-weight="normal" fill="#555" >REV</text>
-<text x="285" y="269.12" font-size="3.2" text-anchor="middle" font-weight="normal" fill="#000" >Q</text>
+<text x="285" y="269.12" font-size="3.2" text-anchor="middle" font-weight="normal" fill="#000" >R</text>
 <rect x="293" y="262" width="22" height="10" class="thin" />
 <text x="294.2" y="264.6" font-size="1.9" text-anchor="start" font-weight="normal" fill="#555" >SHEET</text>
 <text x="304" y="269.12" font-size="3.2" text-anchor="middle" font-weight="normal" fill="#000" >1 / 1</text>
@@ -424,7 +424,7 @@
 <line x1="237.8" y1="278.2" x2="253.7" y2="278.2" class="ctr" />
 <rect x="271" y="272" width="64" height="10" class="thin" />
 <text x="272.2" y="274.6" font-size="1.9" text-anchor="start" font-weight="normal" fill="#555" >MATERIAL</text>
-<text x="303" y="279.05" font-size="3" text-anchor="middle" font-weight="normal" fill="#000" >PLA / PETG (NOTE 3)</text>
+<text x="303" y="279.05" font-size="3" text-anchor="middle" font-weight="normal" fill="#000" >AL 6061-T651 (NOTE 3)</text>
 <rect x="335" y="272" width="70" height="10" class="thin" />
 <text x="336.2" y="274.6" font-size="1.9" text-anchor="start" font-weight="normal" fill="#555" >STATUS</text>
 <text x="370" y="279.05" font-size="3" text-anchor="middle" font-weight="normal" fill="#000" >ISSUED FOR REVIEW</text>

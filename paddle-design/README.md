@@ -1,4 +1,4 @@
-# Pickleball paddle designs – Elongated & Hybrid (REV Q)
+# Pickleball paddle designs – Elongated & Hybrid (REV R)
 
 Two 39 cm paddles traced from your hand-made templates and sketches, now split at the throat as you
 marked: a **26 cm carbon blade** and a **13 cm 3-D printed handle**. The blade is a carbon-fibre /
@@ -9,17 +9,21 @@ The carbon ends at the split line, so there is none in the handle. The printed h
 grip surface, filled solid. Its top is a socket: two prongs grip the blade's throat on both faces
 for 45 mm above the split line, bonded on and held by two M4 bolts.
 
-One stack mould makes both paddles' rib supports at once: a 30 mm main plate with the Elongated
-cavity in its top face and the Hybrid cavity in its bottom face, between two 10 mm clamp plates
-(18.4 mm with their teeth); closed, the stack is 50 mm. The plates carry the ribs as rows of square
-teeth that interlock, with chamfered edges so the plates slide together. The repo holds:
+Each paddle's rib support is moulded in its own 3-D printed two-part mould: a 15 mm bottom plate
+with the 10 mm cavity and a 15 mm top plate whose teeth reach 8.4 mm into the cavity. Closed, the
+mould is a flat 30 mm slab: the M6 cap screws sit in counterbores and their nuts in hex pockets, so
+nothing stands proud of the back faces. The plates carry the ribs as rows of square teeth that
+interlock, with chamfered edges so the plates slide together. For a warm cure, one aluminium stack
+mould makes both rib supports at once. The repo holds:
 
 - the engineering drawings, full-size templates and DXF cut profiles;
 - the printed handle: print files with your grip surfaces, a slot fit-test coupon and the interface
   drawing;
-- the rib-support mould (STL + STEP) and a trial-print rib support;
-- the CNC machining of that mould in aluminium: a machining blueprint (PB-MO-004), a CNC machining
-  diagram (PB-MO-005) and the G-code for a VMC and for a router, checked by simulation;
+- the two printed rib-support moulds (STL + STEP, drawing PB-MO-006) and a trial-print rib
+  support;
+- the aluminium stack mould (PB-MO-003) and its CNC machining: a machining blueprint (PB-MO-004), a
+  CNC machining diagram (PB-MO-005) and the G-code for a VMC and for a router, checked by
+  simulation;
 - the 3-D model (STEP / STL / 3MF) and photoreal renders;
 - the strength checks;
 - a manufacturing and assembly booklet (PB-MA-001): every step from making the mould to the
@@ -80,8 +84,8 @@ towards the USA Pickleball limits, so keep it within the margins above.
   1. Abrade (P120) and degrease both faces.
   2. Bond with epoxy, pressing flat between platens or in a vacuum bag.
   3. Sand the edges flush with the core and round the outer edges R0.8.
-- **Rib support (the core), 10 mm, carbon fibre / epoxy moulded in one piece** in the stack mould
-  (sheet 3 of each drawing; mould PB-MO-003):
+- **Rib support (the core), 10 mm, carbon fibre / epoxy moulded in one piece** in its printed
+  mould (sheet 3 of each drawing; moulds PB-MO-006, or the aluminium stack PB-MO-003):
   - A closed 5 mm perimeter frame covers the whole side.
   - Inside it the rib runs along the paddle in a square profile: flat bond lands lying against
     each skin, joined by 1.6 mm webs square to the faces. From the frame inward each side has a
@@ -107,23 +111,84 @@ towards the USA Pickleball limits, so keep it within the margins above.
   assembly, through the handle's printed holes. The bolts clamp the bond while it cures and keep the
   handle on if the bond ever lets go.
 
-## Rib support mould
+## Printed rib support moulds
+
+| | |
+|---|---|
+| ![The two printed moulds as printed: top plates behind, bottom plates in front, each rib support floating between its two plates](output/render/paddles_3d_mould_print.png) | ![Printed moulds drawing PB-MO-006](output/mould/PB-MO-006_printed_rib_support_moulds.png) |
+
+Each paddle has its own two-part mould, printed in PLA. `python tools/export_mould.py` writes the 4
+plates to [`output/mould/`](output/mould), and drawing
+[`PB-MO-006`](output/mould/PB-MO-006_printed_rib_support_moulds.pdf) covers them: the bottom plate's
+face, the top plate's face, a section through the closed mould, a detail of the teeth and the
+bolting, the hardware, the print settings and the moulding steps.
+
+| Plate | File (`.stl` + `.step`) | Thickness | Size | PLA, solid |
+|---|---|---|---|---|
+| Elongated bottom | `mould_elongated_bottom` | 15 mm: 10 mm cavity on a 5 mm floor | 244 × 304 mm | 0.81 kg |
+| Elongated top | `mould_elongated_top` | 15 mm plate + 8.4 mm teeth = 23.4 mm | 244 × 304 mm | 1.34 kg |
+| Hybrid bottom | `mould_hybrid_bottom` | 15 mm: 10 mm cavity on a 5 mm floor | 234 × 304 mm | 0.75 kg |
+| Hybrid top | `mould_hybrid_top` | 15 mm plate + 8.4 mm teeth = 23.4 mm | 234 × 304 mm | 1.26 kg |
+
+- **How it works.** The bottom plate holds the cavity with the bottom-flute teeth standing in it.
+  The top plate's teeth go into the gaps between them. The 1.6 mm gaps between neighbouring teeth
+  form the webs, the 1.6 mm gap between each tooth's tip and the opposite floor forms a land, the
+  5 mm band round the cavity forms the frame, and the toothless throat end forms the solid zone. The
+  top plate seats flat on the parting face, so the cavity is exactly 10 mm deep, and the closed
+  mould is 30 mm (15 + 15): the teeth sit inside the cavity. The CAD check finds zero overlap
+  between the two plates and between each plate and the part, and each closed cavity matches its
+  rib support exactly.
+- **Flush bolting.** 14 ISO 4762 M6 × 20 cap screws per mould. Each head sits on an ISO 7089 washer
+  in a Ø13 × 8 counterbore in the top plate, 0.4 mm below its back face. Each ISO 4032 nut is
+  pressed into a 10.1 AF × 9 hex pocket in the bottom plate's back face. The screw goes 0.4 mm
+  past the nut, so the nut's full thread is engaged, and its tip stays 3.6 mm inside the back face.
+  Nothing stands proud of either back face, so the closed mould lies flat between two platens for
+  the cure. 2 ground Ø6 × 30 dowel pins in Ø6 H7 holes align the plates.
+- **Features:** a 2 mm land round the cavity, then a 2 × 1.5 mm resin overflow groove with 6 vents;
+  0.5 × 45° chamfers on every tooth's tip and root edges and round the cavity floor; 2 pry notches
+  at the parting face; the plate's name cut 0.6 mm into each back face.
+- **Printing.** Print each plate back face down (cavity or teeth up), with no supports. The bed
+  must be 250 × 310 mm or larger (the Elongated plates; the Hybrid plates need 240 × 310). Use a
+  0.4 mm nozzle, 0.12–0.16 mm layers for the teeth, at least 5 walls, 6 top and bottom layers and
+  40 % gyroid infill. Then ream the dowel holes to Ø6 H7 and press the 14 nuts into their pockets.
+  The 4 plates are 4.2 kg of PLA printed solid, less with infill.
+- **Moulding steps** (full list on PB-MO-006 and in the booklet):
+  1. Dry fit. Print the trial rib supports (below) in PLA and close each mould on its own: the top
+     plate must seat at all points, and the closed mould must be 30.0 ± 0.2 mm.
+  2. Sand the faces that touch the resin (P400 → P800), seal them with an epoxy coat, then apply
+     wax ×3 + PVA.
+  3. Mix the forged carbon: about 264 g for the Elongated and 252 g for the Hybrid, each half
+     chopped carbon tow (10–25 mm) and half epoxy by mass, which is about 40 % fibre by volume.
+     That is the part plus 10 %. With the top plate off, the cavity holds about 1.8 times the
+     part's volume, so pack the charge firmly.
+  4. Pack the cavity: the gaps between the teeth first, then the frame, then the solid throat zone.
+  5. Push the 2 dowel pins in, lower the top plate over them and fit the 14 screws with washers.
+     Tighten them half a turn at a time in a cross pattern until the top plate seats. Excess resin
+     leaves through the groove and the vents.
+  6. Cure for 24 h at room temperature between two flat, stiff platens, clamped: they carry the
+     5 mm floor.
+  7. Split the mould at the pry notches and ease the part out from the throat end with a plastic
+     wedge. Trim the flash. The two bolt holes are drilled at assembly, through the handle
+     (PB-GR-002).
+- **Temperature.** PLA softens near 55 °C, so use a room-temperature-cure epoxy. For a warm cure,
+  print the moulds in PETG, ASA or PA-CF, or machine the stack mould in aluminium (next sections).
+
+## Machined stack mould
 
 | | |
 |---|---|
 | ![Stack mould, opened up: top plate, main plate with the Elongated rib support lifted out, bottom plate with the Hybrid one](output/render/paddles_3d_mould.png) | ![Mould drawing](output/mould/PB-MO-003_rib_support_stack_mould.png) |
 
-One mould makes both rib supports. `python tools/export_mould.py` writes its plates to
-[`output/mould/`](output/mould), and drawing
-[`PB-MO-003`](output/mould/PB-MO-003_rib_support_stack_mould.pdf) covers it:
+One aluminium stack mould makes both rib supports at once, and takes a warm cure. Drawing
+[`PB-MO-003`](output/mould/PB-MO-003_rib_support_stack_mould.pdf) covers it, and
+`python tools/export_mould.py` writes its plates to [`output/mould/`](output/mould):
 
-- `mould_main_plate` (`.stl` + `.step`), the 30 mm main plate in one piece;
-- `mould_main_upper_half.stl` and `mould_main_lower_half.stl`, the same plate split for printing;
+- `mould_main_plate` (`.stl` + `.step`), the 30 mm main plate;
 - `mould_top_plate` and `mould_bottom_plate` (`.stl` + `.step`), the two clamp plates.
 
-The STL files are in print orientation and the STEP files are for machining. Two Ø6 H7 dowel holes
-through all three plates (on the bolt line near the head, mirror images) take 2 ground Ø6 × 50 pins
-that align the closed stack; they also locate the plates on the CNC fixture (next section).
+The STEP files are for machining (next section). Two Ø6 H7 dowel holes through all three plates
+(on the bolt line near the head, mirror images) take 2 ground Ø6 × 50 pins that align the closed
+stack; they also locate the plates on the CNC fixture.
 
 - **How it works.** The stack is three plates, 50 mm in all when closed (10 + 30 + 10):
 
@@ -159,25 +224,9 @@ that align the closed stack; they also locate the plates on the CNC fixture (nex
   face than at its floor, and the teeth pull straight out. The 45° ramps at the flute starts lean
   the same way. The CAD check finds zero overlap between the plates and the parts, and each closed
   cavity matches its rib support exactly.
-- **Sizes** (all 244 × 304 mm):
-
-  | Plate | Thickness | PLA, solid |
-  |---|---|---|
-  | Main plate | 30 mm | 1.65 kg |
-  | – upper half / lower half (for printing) | 15 mm each | 0.82 / 0.83 kg |
-  | Top clamp plate | 10 mm + 8.4 mm teeth = 18.4 mm | 0.96 kg |
-  | Bottom clamp plate | 10 mm + 8.4 mm teeth = 18.4 mm | 0.95 kg |
-
-  The teeth sit inside the cavities when the stack is closed, so only the 10 mm plates add to
-  the 50 mm.
-
-  All fit a 360 × 360 bed (Prusa XL) now, or you can machine the STEP from aluminium.
-- **Printing.**
-  - Print the clamp plates back down, teeth up.
-  - The main plate has a cavity in each face, so one face would always print upside down on
-    supports. Print it as the two 15 mm halves instead, split through the middle of the web, each
-    with its cavity facing up. The stack bolts clamp the halves together, so they need no glue.
-  - Use at least 5 walls and 40 % infill, with 0.12–0.16 mm layers for the teeth.
+- **Sizes.** All three plates are 244 × 304 mm: the main plate 30 mm, each clamp plate 10 mm plus
+  8.4 mm teeth. The teeth sit inside the cavities when the stack is closed, so only the 10 mm
+  plates add to the 50 mm.
 - **Features:**
   - around each pocket: a 2 mm land, then a 2 × 1.5 mm resin overflow groove, with 6 vents;
   - 14 × M6 bolts through all three plates (60 mm long);
@@ -186,32 +235,13 @@ that align the closed stack; they also locate the plates on the CNC fixture (nex
   - 2 pry notches at each parting face.
 
   There are no ejector holes.
-- **Moulding steps** (full list on PB-MO-003):
-  1. Dry fit. Print both trial rib supports (below) in PLA and close the stack on them: both
-     clamp plates must seat fully.
-  2. Sand the cavity faces (P400 → P800), seal them with an epoxy coat, then apply wax ×3 + PVA.
-  3. Mix the forged carbon: about 264 g for the Elongated and 252 g for the Hybrid, each half
-     chopped carbon tow (10–25 mm) and half epoxy by mass, which is about 40 % fibre by volume.
-     That is the part plus 10 %.
-  4. Fill the Hybrid side first. Lay the main plate Hybrid face up and pack its cavity: the wall
-     gaps and the frame first, then the solid throat zone. Push the 2 dowel pins through the main
-     plate, put the bottom plate on over them and fit 4 bolts.
-  5. Turn the pair over and pack the Elongated cavity the same way. Put the top plate on over the
-     pins.
-  6. Fit all bolts finger-tight. Press the stack between two flat, stiff platens, or in a press,
-     until both clamp plates seat. Then tighten the bolts. Excess resin leaves through the grooves
-     and the vents.
-  7. Cure for 24 h at room temperature. Split the stack at the pry notches and ease each part out
-     from the throat end with a plastic wedge.
-  8. Trim the flash. The two bolt holes are drilled at assembly, through the handle (PB-GR-002).
-
-  With a clamp plate off, a cavity holds about 1.8 times its part's volume (there is no loading
-  well now), so pack the charge firmly.
-- **Woven fabric option.** You can also drape woven carbon over the main plate's teeth and let the
-  clamp plate press it into the ribs; the frame and the throat zone still take chopped fill. The tooth
-  gap is `rib_t`: 1.6 mm takes about 6–7 plies of 200 g/m² fabric.
-- **Temperature.** PLA softens near 55 °C, so use a room-temperature-cure epoxy. For a warm cure,
-  print the mould in PETG, ASA or PA-CF, or machine it in aluminium (next section).
+- **Moulding.** The steps are those of the printed moulds, with both cavities filled before the
+  stack closes: the Hybrid side first, with the main plate Hybrid face up and the bottom plate
+  fitted over the pins with 4 bolts, then the Elongated side. Press the stack between two platens
+  until both clamp plates seat, then tighten the 14 M6 × 60 bolts. The full list is on PB-MO-003.
+- **Woven fabric option.** In either mould you can also drape woven carbon over the bottom teeth
+  and let the top plate press it into the ribs; the frame and the throat zone still take chopped
+  fill. The tooth gap is `rib_t`: 1.6 mm takes about 6–7 plies of 200 g/m² fabric.
 
 ## CNC-machined mould (aluminium)
 
@@ -219,8 +249,8 @@ that align the closed stack; they also locate the plates on the CNC fixture (nex
 |---|---|
 | ![Machining blueprint PB-MO-004](output/cnc/PB-MO-004_machining_blueprint.png) | ![CNC machining diagram PB-MO-005](output/cnc/PB-MO-005_cnc_machining_diagram.png) |
 
-The same stack mould, machined from aluminium plate (6061-T651, or cast tooling plate such as
-ALCA 5 / MIC-6) instead of printed. It is stiffer, keeps its size and takes a warm cure (up to
+The stack mould, machined from aluminium plate (6061-T651, or cast tooling plate such as
+ALCA 5 / MIC-6). It is stiffer than the printed moulds, keeps its size and takes a warm cure (up to
 120 °C), and its polished cavities release better.
 
 - **Drawings.** [`PB-MO-004`](output/cnc/PB-MO-004_machining_blueprint.pdf) is the machining
@@ -294,7 +324,7 @@ ALCA 5 / MIC-6) instead of printed. It is stiffer, keeps its size and takes a wa
 holes are drilled at assembly), lying flat in its print orientation (z = 0 … 10 mm), centred on x = y = 0, in mm.
 It is a single closed body.
 Uses:
-- print it in PLA to check that the mould closes;
+- print it in PLA to check that its mould closes (step A2 of the booklet);
 - print it in PA-CF as a printed alternative to the moulded part. That hasn't been checked with
   the 3 mm skins or with REV Q's ribs; with 0.3 mm skins and the sine wave it was the REV D build,
   which failed the strength check.
@@ -538,7 +568,7 @@ means modelling the printed handle, its socket and REV Q's ribs first.
 
 | | |
 |---|---|
-| ![Booklet page: step B2, fill the Hybrid cavity](output/assembly/pages/page-10.jpg) | ![Booklet page: step E3, bond the handle](output/assembly/pages/page-23.jpg) |
+| ![Booklet page: step B2, fill the cavity of the Elongated mould](output/assembly/pages/page-10.jpg) | ![Booklet page: step E3, bond the handle](output/assembly/pages/page-23.jpg) |
 
 [`PB-MA-001`](output/assembly/PB-MA-001_manufacturing_and_assembly.pdf) takes one paddle pair from
 the mould to the finished paddles in 20 steps, one step a page. Each page has a 3-D picture of the
@@ -550,8 +580,8 @@ has the same text and pictures.
 
 | Phase | Steps |
 |---|---|
-| A. Mould preparation | A1 Make the mould · A2 Dry fit the mould · A3 Prepare the cavities |
-| B. Rib support moulding | B1 Mix the charge · B2 Fill the Hybrid cavity · B3 Close the Hybrid side · B4 Press and cure · B5 Demould the parts · B6 Remove the flash |
+| A. Mould preparation | A1 Make the moulds · A2 Dry fit the moulds · A3 Prepare the cavities |
+| B. Rib support moulding | B1 Mix the charge · B2 Fill the cavity · B3 Close the mould · B4 Tighten and cure · B5 Demould the part · B6 Remove the flash |
 | C. Blade lay-up | C1 Cut the skins · C2 Lay up the blade · C3 Press the blade · C4 Finish the edges |
 | D. Handle printing | D1 Test the slot fit · D2 Print the handle |
 | E. Final assembly | E1 Dry fit the handle · E2 Drill the bolt holes · E3 Bond the handle · E4 Install the screws · E5 Inspect the paddle |
@@ -566,15 +596,17 @@ parameters as the drawings.
 
 | File | What it is |
 |---|---|
-| [`output/paddle_drawing_set.pdf`](output/paddle_drawing_set.pdf) | All 10 drawing sheets in one PDF |
+| [`output/paddle_drawing_set.pdf`](output/paddle_drawing_set.pdf) | All 11 drawing sheets in one PDF |
 | `output/<design>/*_sheet1_general_arrangement.(pdf/svg/png)` | **General arrangement**, A3, 1:2, first angle: front view with the printed handle and the split line, side view with the 3/10/3 lay-up, section A–A through the rib core, section B–B through the socket (the prongs on the throat), isometric view of the carbon blade, notes |
 | `output/<design>/*_sheet2_template_1to1.(pdf/svg/png)` | **Full-size skin template** (the blade), A3 portrait, 1:1: tangent points, arc centres, coordinate table, split line, bolt holes, core-frame and solid-zone reference lines, scale-check bars |
 | `output/<design>/*_sheet3_rib_core.(pdf/svg/png)` | **Rib support**: plan view 1:2 with lands, flute ramps, the split line and the bolt holes, section C–C across the ribs 1.5:1, section D–D through the ramp 2:1, material and moulding notes |
 | `output/grip/PB-GR-002_printed_grip_interface.(pdf/svg/png)` | **Printed handle – blade interface** (both paddles): the handle on the blade's throat, section E–E across the handle, G–G across the socket and F–F along it through the M4 bolts, the slot fit-test coupon, bill of materials, notes |
 | `output/handle/<grip>_handle.stl`, `output/handle/fit_test_slot.stl` | **Printed handle** print files (butt down) and the slot fit-test coupon |
 | `output/<design>/*_profile.dxf` | 1:1 cut profile of the skins (the blade, mm) for CNC / laser: closed polyline with true arcs |
+| `output/mould/PB-MO-006_printed_rib_support_moulds.(pdf/svg/png)` | **Printed rib support moulds** (one per paddle): the bottom and top plate faces 1:3, section X–X through the closed mould, detail Y of the teeth and the flush bolting, the plates as printed, hardware, print settings, moulding steps |
+| `output/mould/mould_elongated_bottom.stl` / `_top.stl`, `mould_hybrid_bottom.stl` / `_top.stl` (+ `.step`) | **Printed mould plates**, in print orientation (back face on the bed) |
 | `output/mould/PB-MO-003_rib_support_stack_mould.(pdf/svg/png)` | **Rib support stack mould** (both paddles): main plate top and bottom faces 1:3, section X–X through the closed stack 1:2, detail Y 2:1, hardware, moulding steps |
-| `output/mould/mould_main_plate.stl` (+ `.step`), `mould_main_upper_half.stl`, `mould_main_lower_half.stl`, `mould_top_plate.stl` / `mould_bottom_plate.stl` (+ `.step`) | **Stack mould plates**, in print orientation, plus `mould_report.json` (sizes, charges, cavity checks) |
+| `output/mould/mould_main_plate.stl`, `mould_top_plate.stl` / `mould_bottom_plate.stl` (+ `.step`) | **Stack mould plates** (aluminium, machined), plus `mould_report.json` (sizes, charges, cavity checks for both kinds of mould) |
 | `output/cnc/PB-MO-004_machining_blueprint.(pdf/svg/png)` | **Machining blueprint** (A2, blueprint colours): the four machined faces 1:3 with G54, sections A–A, B–B, C–C 2:1, hole table, tooth table, tolerances, finish |
 | `output/cnc/PB-MO-005_cnc_machining_diagram.(pdf/svg/png)` | **CNC machining diagram** (A2): process, fixture set-up, toolpaths by tool, tool list, programs, simulation check |
 | `output/cnc/iso/*.nc`, `output/cnc/generic/*/*.nc` | **G-code**: ISO programs (VMC) and generic per-tool files (router), plus `cnc_report.json` (operations, times), `toolpaths.json`, `verify_report.json` and `verify_*.png` (simulation) |
@@ -583,7 +615,7 @@ parameters as the drawings.
 | `output/cad/<design>_assembly.step` | 3-D assembly: skins, rib support, 2 screws and 2 nuts (named solids) |
 | `output/cad/<design>_assembly.3mf` | The same assembly with the printed handle (a mesh, so it is not in the STEP) |
 | `output/cad/<design>_rib_core.step` / `.stl`, `output/cad/<design>_<part>.stl` | The rib support and every other part, in mm |
-| `output/render/paddles_3d_*.png` | Photoreal renders: hero, cutaway, exploded with the printed handle and bolts (each design), the handle pulled off the blade, the opened mould with the moulded rib support |
+| `output/render/paddles_3d_*.png` | Photoreal renders: hero, cutaway, exploded with the printed handle and bolts (each design), the handle pulled off the blade, the opened stack mould with the moulded rib support, the two printed moulds as printed |
 | `output/render/paddles_2d_render.(png/svg)` | 2-D presentation render (face and 3/4 views) |
 | `analysis/hand_check.json`, `analysis/mass_properties.json` | Strength hand check (REV C calibration; REV D, E, F, G and K with 0.3 mm skins; REV P with 8 narrow ribs; REV Q = the current 3 / 10 / 3 blade; the printed handle) and masses |
 | `output/fea/paddle_stress_report.pdf`, `output/fea/fea_*.png`, `analysis/fea/*.json` | REV C FEA report, figures and raw results (4 / 8 / 4 lay-up) |
@@ -623,11 +655,11 @@ pip install -r requirements.txt
 python -m playwright install chromium     # one-off, for PDF/PNG export
 python tools/export_cad.py                # STEP / STL / 3MF, handle print files + analysis/mass_properties.json
 python tools/export_rib_support.py        # trial rib support, one piece
-python tools/export_mould.py              # rib support stack mould: 3 plates (STL + STEP)
+python tools/export_mould.py              # printed moulds: 4 plates; stack mould: 3 plates (STL + STEP)
 python tools/hand_check.py                # strength hand check -> analysis/hand_check.json
 python tools/export_cnc.py                # G-code for the aluminium mould (output/cnc, VMC + router)
 python tools/verify_cnc.py --generic      # stock-removal simulation of all the programs vs the mould STLs
-python build.py                           # drawings (incl. PB-MO-003/004/005), templates, DXF, 2-D render
+python build.py                           # drawings (incl. PB-MO-003/004/005/006), templates, DXF, 2-D render
 python tools/render_3d.py                 # photoreal renders (Blender 4.x with Cycles on PATH)
 python tools/render_steps.py              # step pictures for the procedure booklet (Blender, about 1 h)
 python tools/build_procedure.py           # booklet PB-MA-001: HTML, PDF, page previews, Markdown copy
@@ -655,6 +687,10 @@ The inputs live in `paddle/geometry.py` and `paddle/mould.py`:
   land, groove, vents, bolts, dowels and notches. Machining (blanks, fixture, clamps, tools, cutting
   data) is in `paddle/cam_mould.py`. The pocket depth and the teeth follow the core height and
   the rib layout; the web is what the main plate leaves between its two pockets.
+- **`PrintSpec`**: the printed moulds: bottom and top plate thickness (15 + 15 mm), the cap screws,
+  washers and nuts, the counterbores and hex pockets, the dowel pins and the name cut into each
+  back face. `check_bolting()` fails the build if a screw head or tip would stand proud of a back
+  face or the screw would not reach through its nut.
 
 Every drawing, the 3-D model, the print files, the mould and the renders are recomputed from those
 inputs. `geometry.check()` asserts three things: each outline is closed, it is tangent-continuous
@@ -735,3 +771,12 @@ and exactly the specified size, and the specified thickness matches the lay-up.
   ends and the pocket wall, and a corner-chamfer end mill (T16) for the pocket wall and its floor
   chamfer, which a Ø6 cannot reach without cutting the teeth (16 tools, VMC 6.1 h). New
   manufacturing and assembly booklet PB-MA-001, with 3-D step pictures. 821 / 781 g.
+- **R.** 3-D printed moulds: one two-part mould for each paddle (drawing PB-MO-006), both plates
+  15 mm thick. The bottom plate has the 10 mm cavity on a 5 mm floor; the top plate's teeth reach
+  8.4 mm into the cavity, so it prints 23.4 mm high and the closed mould is 30 mm. Flush bolting:
+  14 M6 × 20 cap screws on washers in Ø13 × 8 counterbores, with the nuts pressed into 10.1 AF × 9
+  hex pockets, so the closed mould lies flat between the curing platens. 2 Ø6 × 30 dowel pins, the
+  stack mould's land, groove, vents and pry notches, and the plate's name cut into each back face.
+  The 4 plates fit a 250 × 310 mm bed and are 4.2 kg of PLA printed solid. The stack mould stays as
+  the machined aluminium mould (PB-MO-003, PB-MO-004, PB-MO-005), and its printed halves are gone.
+  The booklet's phases A and B now use the printed moulds. The paddles are unchanged (821 / 781 g).

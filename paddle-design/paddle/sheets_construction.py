@@ -72,9 +72,10 @@ def core_notes(o: Outline, mass: dict | None) -> list[str]:
                (f"WEBS {fmt(C.rib_t)} ({C.rib_draft:g}° DRAFT)" if wave.is_square() else
                 f"WALL {fmt(C.rib_t)}, AMPLITUDE {fmt(C.rib_amp)}") + f"; LANDS {wave.land_width():.2f} BOTH FACES")
     return [
-        "MATERIAL: CARBON FIBRE / EPOXY, MOULDED IN ONE PIECE IN THE STACK MOULD PB-MO-003 (CHOPPED FIBRE 10–25 LONG,\n"
-        "≈ 40 % BY VOLUME, ρ ≈ 1.5 g/cm³). THE PRINTED STL (NOTE 8) IS A TRIAL PIECE / PRINTED ALTERNATIVE.",
-        f"THICKNESS {fmt(C.core_t)}, SET BY THE MOULD (PB-MO-003): CLAMP PLATE ON THE MAIN PLATE. BOTH FACES ARE "
+        "MATERIAL: CARBON FIBRE / EPOXY, MOULDED IN ONE PIECE IN THE PRINTED MOULD PB-MO-006 OR THE MACHINED STACK "
+        "MOULD PB-MO-003\n(CHOPPED FIBRE 10–25 LONG, ≈ 40 % BY VOLUME, ρ ≈ 1.5 g/cm³). THE PRINTED STL (NOTE 8) IS A "
+        "TRIAL PIECE / PRINTED ALTERNATIVE.",
+        f"THICKNESS {fmt(C.core_t)}, SET BY THE MOULD: THE TOP PLATE SEATS FLAT ON THE CAVITY PLATE. BOTH FACES ARE "
         f"BOND SURFACES.",
         rib +
         (f";\nBENDS CHAMFERED {fmt(C.rib_chamfer)} × 45° INSIDE AND OUT (THE MOULD TEETH'S TIP / ROOT CHAMFERS); "
