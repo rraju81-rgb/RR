@@ -5,7 +5,7 @@
 
 It writes to output/mould/:
   mould_elongated_bottom.stl / .step   printed mould for the Elongated (PB-MO-006): the 15 mm bottom plate with the
-  mould_elongated_top.stl / .step        cavity, and the 15 mm top plate with the top-flute teeth
+  mould_elongated_top.stl / .step        cavity, and the 15 mm top part (6.6 mm plate + the top-flute teeth)
   mould_hybrid_bottom.stl / .step      the same for the Hybrid
   mould_hybrid_top.stl / .step
   mould_main_plate.stl / .step         machined stack mould (PB-MO-003, CNC: PB-MO-004 / PB-MO-005): the main plate,
@@ -56,17 +56,21 @@ def cavity_check(o, part, slab, bottom, top) -> dict:
 
 def printed_moulds(outlines: dict) -> dict:
     """The printed two-part moulds (PB-MO-006), one for each paddle: STL + STEP in print orientation, and checks."""
-    P.check_bolting()
-    rep = dict(note=f"one two-part mould for each paddle, printed: a {P.bottom:g} mm bottom plate with the {C.core_t:g} "
-                    f"mm cavity ({P.floor:g} mm floor) and the bottom-flute teeth, and a {P.top:g} mm top plate whose "
-                    f"top-flute teeth reach {P.teeth:g} mm into the cavity. Closed mould {P.height:g} mm. Fill: chopped "
-                    f"carbon fibre + epoxy.",
-               bottom_mm=P.bottom, top_mm=P.top, floor_mm=P.floor, teeth_mm=P.teeth, top_part_mm=P.top_part,
-               closed_mm=P.height, bolt=f"ISO 4762 M6 x {P.screw_len:g} socket head cap screw, ISO 7089 washer under "
-                                         f"the head (counterbore {P.cbore_d:g} x {P.cbore_depth:g} in the top plate), "
-                                         f"ISO 4032 nut held in a {P.pocket_af:g} AF x {P.pocket_depth:g} hex pocket in "
-                                         f"the bottom plate: flush with both back faces",
-               bolt_length_mm=P.screw_len, dowel=f"{P.dowel_d:g} x {P.height:g}", plates={}, cavities={}, hardware={})
+    P.check()
+    rep = dict(note=f"one two-part mould for each paddle, printed, each part {P.bottom:g} mm overall: the bottom plate "
+                    f"with the {C.core_t:g} mm cavity ({P.floor:g} mm floor) and the bottom-flute teeth, and the top "
+                    f"part: a {P.top:g} mm plate whose top-flute teeth reach {P.teeth:g} mm into the cavity. Closed "
+                    f"mould {P.height:g} mm. No bolts: 2 flat platens between 3 pairs of stiff steel bars, with "
+                    f"an F-clamp at each bar end (or a press), close the mould and hold it for the cure. Fill: "
+                    f"chopped carbon fibre + epoxy.",
+               bottom_mm=P.bottom, top_part_mm=P.top_part, top_plate_mm=round(P.top, 3), floor_mm=P.floor,
+               teeth_mm=P.teeth, closed_mm=round(P.height, 3),
+               closing="no bolts: 2 flat platens (12 mm aluminium) between 3 pairs of 50 x 50 x 4 steel box bars, "
+                       "6 F-clamps at the bar ends, or a press",
+               dowel=f"ISO 2338 parallel pin {P.dowel_d:g} h8 x {P.pin_len:g}, 2 per mould, bonded flush into the top "
+                     f"plate's back face: they stand {P.pin_out:.1f} mm out of its parting face and enter the bottom "
+                     f"plate before the teeth meet ({P.interleave:.1f} mm lift)",
+               plates={}, cavities={}, hardware={})
     for key, o in outlines.items():
         top, bottom, lay = mould.two_part(o)
         for part, shape in (("bottom", bottom), ("top", top)):
@@ -78,8 +82,7 @@ def printed_moulds(outlines: dict) -> dict:
         at = Pos(0, 0, -P.h)
         rep["cavities"][key] = cavity_check(o, at * cad.rib_core(o, with_hole=False),
                                             at * extrude(cad.outline_face(o, -P.h), amount=2 * P.h), bottom, top)
-        rep["hardware"][key] = dict(bolts=len(lay.bolts), dowels=len(lay.dowels), vents=len(lay.vents),
-                                    pry_notches_per_face=len(lay.notches))
+        rep["hardware"][key] = dict(dowels=len(lay.dowels), vents=len(lay.vents), pry_notches_per_face=len(lay.notches))
     return rep
 
 

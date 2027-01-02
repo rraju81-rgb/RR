@@ -1,11 +1,13 @@
-"""PB-MO-006 (REV R): the 3-D printed rib support moulds, one two-part mould for each paddle.
+"""PB-MO-006 (REV S): the 3-D printed rib support moulds, one two-part mould for each paddle, each plate 15 mm overall.
 
-Plans of both bottom plates 1:3 (cavity, teeth, land, groove, vents, bolts, dowels, pry notches), section X-X through
-the closed Elongated mould 1:2, detail Y of its edge 2:1, its two plates as printed 1:3, the hardware, the print
-settings and the moulding notes.  Geometry: paddle.mould.two_part (parting face z = 0).
+Plans of both bottom plates 1:3 (cavity, teeth, land, groove, vents, dowel holes, pry notches), section X-X through
+the closed Elongated mould and its dowel pins 1:2, detail Y of its edge 2:1, its two plates as printed 1:3, the
+hardware, the print settings and the moulding notes.  Geometry: paddle.mould.two_part (parting face z = 0).  No bolts:
+the platens close the mould (PrintSpec).
 """
 from __future__ import annotations
 
+from dataclasses import replace
 
 from shapely.affinity import scale as sh_scale
 from shapely.affinity import translate
@@ -23,7 +25,8 @@ from .svgkit import Doc, fmt, frame_iso
 
 PRINT_NO = "PB-MO-006"
 P = PRINT
-BOLT_LEN = P.screw_len                  # flush bolting: cap screw in a counterbore, nut in a hex pocket
+BARS = "50 × 50 × 4"                    # steel box section: 3 pairs of steel bars along the mould stiffen the platens (note 4)
+PLATEN = "12 × 300 × 340"               # aluminium platens, as for the blade press (PB-MA-001 C3)
 
 
 def section_geometry(o: Outline, y: float) -> dict:
@@ -45,19 +48,13 @@ def section_geometry(o: Outline, y: float) -> dict:
     bottom = bottom.difference(at(cut)).union(at(bf))
     top = top.union(at(tf))
     part = at(part.difference(corners))
-    bolts = [x for x, yb in layout((o,), P).bolts if abs(yb - y) < 0.5]
-    for xb in bolts:                    # through hole, counterbore (top plate), hex pocket across flats (bottom plate)
-        hole = box(xb - P.bolt_d / 2, -P.bottom - 1, xb + P.bolt_d / 2, P.top + 1)
-        cbore = box(xb - P.cbore_d / 2, P.top - P.cbore_depth, xb + P.cbore_d / 2, P.top + 1)
-        pocket = box(xb - P.pocket_af / 2, -P.bottom - 1, xb + P.pocket_af / 2, -P.bottom + P.pocket_depth)
-        bottom, top = bottom.difference(hole).difference(pocket), top.difference(hole).difference(cbore)
+    pins = [x for x, yd in layout((o,), P).dowels if abs(yd - y) < 0.5]
     steel = []
-    for xb in bolts:
-        steel += [box(xb - 3.0, P.z_tip, xb + 3.0, P.z_head),
-                  box(xb - P.head_d / 2, P.z_head, xb + P.head_d / 2, P.z_head + P.head_h),
-                  box(xb - P.washer_d / 2, P.z_head - P.washer_t, xb + P.washer_d / 2, P.z_head),
-                  box(xb - P.nut_af / 2, P.z_nut[0], xb + P.nut_af / 2, P.z_nut[1])]
-    return dict(top=top, bottom=bottom, part=part, aw=aw, xi=xi, g0=g0, g1=g1, x_plate=x_plate, bolts=bolts,
+    for xd in pins:                     # dowel hole through both plates; the pin flush with the top plate's back face
+        hole = box(xd - P.dowel_d / 2, -P.bottom - 1, xd + P.dowel_d / 2, P.top + 1)
+        bottom, top = bottom.difference(hole), top.difference(hole)
+        steel.append(box(xd - P.dowel_d / 2, P.top - P.pin_len, xd + P.dowel_d / 2, P.top))
+    return dict(top=top, bottom=bottom, part=part, aw=aw, xi=xi, g0=g0, g1=g1, x_plate=x_plate, pins=pins,
                 steel=unary_union(steel) if steel else None)
 
 
@@ -78,30 +75,32 @@ def print_notes(outlines: dict, rep: dict | None) -> list[str]:
     return [
         "FILES: output/mould/mould_elongated_bottom / _top AND mould_hybrid_bottom / _top (.stl IN PRINT ORIENTATION, "
         ".step).\nONE MOULD FOR EACH PADDLE: BOTTOM PLATE (1) WITH THE CAVITY, TOP PLATE (2) WITH THE TOP-FLUTE TEETH.",
-        f"BOTTOM PLATE {fmt(P.bottom)}: THE CAVITY IS THE {fmt(C.core_t)} RIB SUPPORT (SHEET 3 OF PB-EL-001 / PB-HY-001) "
-        f"ON A {fmt(P.floor)} FLOOR, WITH THE BOTTOM-FLUTE\nTEETH. TOP PLATE {fmt(P.top)} ABOVE THE PARTING FACE, ITS "
-        f"TEETH {P.teeth:.1f} BELOW IT ({P.top_part:.1f} AS PRINTED). THE TOP PLATE SEATS FLAT: CLOSED MOULD {fmt(P.height)}.",
+        f"EACH PLATE {fmt(P.bottom)} OVERALL. (1): THE CAVITY IS THE {fmt(C.core_t)} RIB SUPPORT (SHEET 3 OF PB-EL-001 / "
+        f"PB-HY-001) ON A {fmt(P.floor)} FLOOR, WITH\nTHE BOTTOM-FLUTE TEETH. (2): A {fmt(P.top)} PLATE ABOVE THE PARTING "
+        f"FACE, ITS TEETH {fmt(P.teeth)} BELOW IT. (2) SEATS FLAT: CLOSED MOULD {fmt(P.height)}.",
         (f"ALL TEETH {fmt(C.rib_chamfer)} × 45° AT TIP AND ROOT, CAVITY FLOOR-TO-WALL {fmt(C.edge_chamfer)} × 45°. "
          if C.rib_chamfer > 0 else "") +
         f"{'WEBS' if wave.is_square() else 'WALLS'} {fmt(C.rib_t)}, LEAN 1.5°: THE TEETH PULL\nSTRAIGHT OUT. LAND "
         f"{fmt(P.land)}, OVERFLOW GROOVE {fmt(P.groove_w)} × {fmt(P.groove_d)}, 6 VENTS {fmt(P.vent_w)} × {fmt(P.vent_d)}, "
         f"2 PRY NOTCHES AT THE PARTING FACE OF EACH PLATE.",
-        f"FLUSH BOLTING: M6 × {fmt(P.screw_len)} CAP SCREW (3) ON A WASHER IN A Ø{fmt(P.cbore_d)} × {fmt(P.cbore_depth)} "
-        f"COUNTERBORE IN (2), NUT PRESSED INTO A {P.pocket_af:g} AF ×\n{fmt(P.pocket_depth)} HEX POCKET IN (1). "
-        "NOTHING STANDS PROUD OF THE BACK FACES: THE CLOSED MOULD LIES FLAT BETWEEN THE PLATENS.",
+        f"NO BOLTS: THE {fmt(P.top)} PLATE OF (2) WOULD BOW BETWEEN BOLTS. 2 FLAT PLATENS (4) BETWEEN 3 PAIRS OF STEEL "
+        "BARS (5) AND\n6 F-CLAMPS, OR A PRESS, PUSH ON THE WHOLE BACK FACES UNTIL (2) SEATS, AND HOLD THE MOULD FOR THE "
+        "CURE.",
         f"PRINT EACH PLATE BACK FACE DOWN, NO SUPPORTS: BOTTOM PLATE CAVITY UP, TOP PLATE TEETH UP. BED ≥ {beds}. THE "
         f"NAME IS CUT\n{fmt(P.label_d)} DEEP INTO EACH BACK FACE.{mass}",
         "PLA SOFTENS NEAR 55 °C: ROOM-TEMPERATURE-CURE EPOXY ONLY. WARM CURE: PRINT IN PETG / ASA / PA-CF, OR MACHINE "
         "THE STACK MOULD\n(PB-MO-003, PB-MO-004, PB-MO-005).",
-        f"REAM THE 2 DOWEL HOLES Ø{fmt(P.dowel_d)} H7, PRESS THE NUTS IN. DRY FIT ON THE PLA TRIAL RIB SUPPORT: THE TOP "
-        f"PLATE SEATS FULLY, "
-        f"MOULD {P.height:.1f} ± 0.2. SAND THE\nCAVITY FACES (P400 → P800), SEAL (EPOXY COAT), WAX ×3 + PVA.",
+        f"REAM THE 2 DOWEL HOLES Ø{fmt(P.dowel_d)} H7. BOND THE 2 PINS (3) FLUSH INTO THE BACK FACE OF (2) "
+        f"(CYANOACRYLATE): THEY STAND {fmt(P.pin_out)} OUT\nAND SLIDE INTO (1) {fmt(P.pin_out - P.interleave)} BEFORE "
+        f"THE TEETH MEET. DRY FIT ON THE PLA TRIAL RIB SUPPORT: MOULD {P.height:.1f} ± 0.2. SAND THE CAVITY FACES\n"
+        "(P400 → P800), SEAL (EPOXY COAT), WAX ×3 + PVA.",
         f"FILL (FORGED CARBON){charge} HALF CHOPPED CARBON TOW (10–25 mm), HALF EPOXY BY MASS: THE GAPS BETWEEN THE "
         "TEETH\nFIRST, THEN THE FRAME, THEN THE THROAT ZONE. KEEP THE PARTING FACE CLEAN.",
-        "CLOSE: 2 DOWEL PINS (4) IN THE BOTTOM PLATE, TOP PLATE ON, ALL CAP SCREWS (3) IN. TIGHTEN THEM HALF A TURN AT A "
-        "TIME, CROSS\nPATTERN, UNTIL THE TOP PLATE SEATS. EXCESS RESIN LEAVES BY THE GROOVE AND THE VENTS.",
-        f"CURE 24 h AT ROOM TEMPERATURE BETWEEN 2 FLAT, STIFF PLATENS, CLAMPED (THEY CARRY THE {fmt(P.floor)} FLOOR). "
-        "SPLIT AT THE PRY\nNOTCHES, EASE THE PART OUT FROM THE THROAT END WITH A PLASTIC WEDGE. TRIM THE FLASH.",
+        "CLOSE: (2) ON, ITS PINS INTO (1). STACK: 2 BATTENS, 3 BARS, PLATEN, MOULD, PLATEN, 3 BARS; A CLAMP AT EACH BAR "
+        "END. TIGHTEN\nTHE CLAMPS A LITTLE AT A TIME, CROSS PATTERN, UNTIL (2) SEATS. EXCESS RESIN LEAVES BY THE GROOVE "
+        "AND THE VENTS.",
+        f"CURE 24 h AT ROOM TEMPERATURE UNDER THE CLAMPS (THE PLATENS ALSO CARRY THE {fmt(P.floor)} FLOOR). SPLIT AT THE "
+        "PRY NOTCHES, EASE\nTHE PART OUT FROM THE THROAT END WITH A PLASTIC WEDGE. THE PINS STAY IN (2). TRIM THE FLASH.",
     ]
 
 
@@ -111,7 +110,7 @@ def print_mould_sheet(outlines: dict, report: dict | None = None) -> Doc:
     d = Doc(420, 297, f"{PRINT_NO} printed rib support moulds")
     H_ = hatches(d)
     frame_iso(d)
-    lay_e, lay_h = layout((o_e,), P), layout((o_h,), P)
+    lay_e, lay_h = (replace(layout((o,), P), bolts=[]) for o in (o_e, o_h))      # no bolts: dowel holes only
     plate_e, plate_h = Polygon(ring(o_e, P.flange)), Polygon(ring(o_h, P.flange))
     ex0, ey0, ex1, ey1 = plate_e.bounds
     hx0, hy0, hx1, hy1 = plate_h.bounds
@@ -124,14 +123,14 @@ def print_mould_sheet(outlines: dict, report: dict | None = None) -> Doc:
     d.dim_linear(ev.P((ex0, ey1 - 30)), ev.P((ex1, ey1 - 30)), "x", top_y - 7, fmt(ex1 - ex0, 1))
     d.dim_linear(hv.P((hx0, hy1 - 30)), hv.P((hx1, hy1 - 30)), "x", top_y - 7, fmt(hx1 - hx0, 1))
     d.dim_linear(hv.P((hx1 - 20, hy0)), hv.P((hx1 - 20, hy1)), "y", hv.P((hx1, 0))[0] + 7, fmt(hy1 - hy0, 1))
-    ys = max(lay_e.bolts, key=lambda p: (p[0], -abs(p[1] - 300)))[1]          # section through a side bolt
+    ys = lay_e.dowels[0][1]                         # section through the 2 dowel pins (mirror images)
     ev.section_line(ys, ex0 - 4, ex1 + 4, "X")
     d.leader_note(ev.P(lay_e.dowels[0]), (ev.P((ex1, 0))[0] + 1.0, ev.P((0, ey1 - 62))[1]),
-                  f"DOWEL Ø{fmt(P.dowel_d)} H7", 2.2, dot=True, arrow=False)
+                  f"DOWEL HOLE Ø{fmt(P.dowel_d)} H7", 2.2, dot=True, arrow=False)
     view_label(d, 72.0, ev.P((0, ey0))[1] + 9, f"BOTTOM PLATE – {o_e.spec.name}",
-               f"SCALE 1:3 · CAVITY {fmt(C.core_t)} DEEP · {len(lay_e.bolts)} × M6")
+               f"SCALE 1:3 · CAVITY {fmt(C.core_t)} DEEP · {len(lay_e.dowels)} DOWEL HOLES")
     view_label(d, 172.0, ev.P((0, ey0))[1] + 9, f"BOTTOM PLATE – {o_h.spec.name}",
-               f"SCALE 1:3 · CAVITY {fmt(C.core_t)} DEEP · {len(lay_h.bolts)} × M6")
+               f"SCALE 1:3 · CAVITY {fmt(C.core_t)} DEEP · {len(lay_h.dowels)} DOWEL HOLES")
 
     # ---- section X-X through the closed Elongated mould, 1:2
     g = section_geometry(o_e, ys)
@@ -149,12 +148,14 @@ def print_mould_sheet(outlines: dict, report: dict | None = None) -> Doc:
     d.line((xs_c - xp * S2 - 4, zs_c), (xs_c + xp * S2 + 4, zs_c), "ctr")
     d.dim_linear(X(xp, -P.bottom), X(xp, P.top), "y", xs_c + xp * S2 + 16, fmt(P.height))
     for z0, z1, txt in ((0.0, P.top, P.top), (-P.bottom, 0.0, P.bottom)):
-        d.dim_linear(X(xp, z0), X(xp, z1), "y", xs_c + xp * S2 + 8, fmt(txt))
+        short = (z1 - z0) * S2 < 6.0                # too short for its label: arrows outside, label beyond the end
+        d.dim_linear(X(xp, z0), X(xp, z1), "y", xs_c + xp * S2 + 8, fmt(txt), outside=short,
+                     shift=-((z1 - z0) * S2 / 2 + 4.5) if short else 0.0)
     d.text((xs_c - xp * S2 - 3, zs_c - P.top * S2 / 2 + 1), "2", 2.6, anchor="end", weight="bold")
     d.text((xs_c - xp * S2 - 3, zs_c + P.bottom * S2 / 2 + 1), "1", 2.6, anchor="end", weight="bold")
     view_label(d, xs_c, zs_c + P.bottom * S2 + 16, "SECTION X–X",
-               f"SCALE 1:2 · CLOSED {o_e.spec.name} MOULD: TOP PLATE (2), BOTTOM PLATE (1), PART BLACK, M6 × {BOLT_LEN:.0f} "
-               "FLUSH (NOTE 4)")
+               f"SCALE 1:2 · CLOSED {o_e.spec.name} MOULD: TOP PLATE (2), BOTTOM PLATE (1), PART BLACK, DOWEL PINS (3) "
+               "IN (2)")
 
     # ---- detail Y: right-hand edge of the closed mould, 2:1
     S3 = 2.0
@@ -174,12 +175,12 @@ def print_mould_sheet(outlines: dict, report: dict | None = None) -> Doc:
     geom = g["part"].intersection(win)
     if not geom.is_empty:
         d.path(polygon_path(geom, Y), "vis", extra=fill(H_["cf"]) + ' fill-rule="evenodd"')
-    if g["steel"] is not None:                  # cap screw, washer and nut, flush with the back faces (note 4)
+    if g["steel"] is not None:                  # the dowel pin, flush with the back face of (2) (note 7)
         geom = g["steel"].intersection(win)
         if not geom.is_empty:
             d.path(polygon_path(geom, Y), "vis", extra=fill(H_["metal"]))
     break_line(d, Y(wx0, wz0), Y(wx0, wz1), 1.0)
-    xb_ = [x for x in g["bolts"] if x > 0]
+    xb_ = [x for x in g["pins"] if x > 0]
     for xb in xb_:
         d.line(Y(xb, wz0 - 1.0), Y(xb, wz1 + 1.0), "ctr")
     xr = xp
@@ -199,10 +200,11 @@ def print_mould_sheet(outlines: dict, report: dict | None = None) -> Doc:
                   f"LAND {fmt(P.land)}, GROOVE {fmt(P.groove_w)} × {fmt(P.groove_d)}", 2.3)
     d.leader_note(Y(x_web, -P.h), (Y(wx0, 0)[0] - 3, Y(0, wz0)[1] + 9),
                   f"{'WEB' if wave.is_square() else 'WALL'} {fmt(C.rib_t)} (CARBON)", 2.3)
-    d.text(Y((wx0 + g["xi"]) / 2, P.top / 2), "TOP PLATE (2)", 2.2, fill=GREY)          # clear of the bolt
+    d.text(Y((wx0 + g["xi"]) / 2, P.top / 2 - 0.6), "TOP PLATE (2)", 2.2, fill=GREY)
     d.text(Y((wx0 + g["aw"]) / 2, -(C.core_t + P.bottom) / 2 - 0.6), "BOTTOM PLATE (1)", 2.2, fill=GREY)
     view_label(d, (Y(wx0, 0)[0] + Y(xr, 0)[0]) / 2, Y(0, wz0)[1] + 21, "DETAIL Y",
-               f"SCALE 2:1 · PARTING FACE AT THE RIB'S TOP FACE · TEETH OF (2) REACH {P.teeth:.1f} INTO THE CAVITY")
+               f"SCALE 2:1 · PARTING FACE AT THE RIB'S TOP FACE · TEETH OF (2) REACH {P.teeth:.1f} INTO THE CAVITY · "
+               f"PIN (3) {fmt(P.pin_out)} INTO (1)")
 
     # ---- the two plates of the Elongated mould as printed, 1:3
     bed_y = 184.0
@@ -218,7 +220,8 @@ def print_mould_sheet(outlines: dict, report: dict | None = None) -> Doc:
         for k in range(14):
             x0_ = cx - xp * S - 6 + k * (2 * xp * S + 12) / 14
             d.line((x0_, bed_y), (x0_ - 1.5, bed_y + 1.5), "thin")
-        d.dim_linear(T(xp, 0.0), T(xp, hgt), "y", cx + xp * S + 6, f"{hgt:.1f}".rstrip("0").rstrip("."))
+        d.dim_linear(T(xp, 0.0), T(xp, hgt), "y", cx + xp * S + 6, fmt(hgt), outside=hgt * S < 6.0,
+                     shift=-(hgt * S / 2 + 4.5) if hgt * S < 6.0 else 0.0)
         d.text((cx - xp * S - 4, bed_y - 2.0), item, 2.6, anchor="end", weight="bold")
     d.text((72.0, bed_y + 5.2), "BOTTOM PLATE (1): BACK FACE ON THE BED, CAVITY UP", 2.3)
     d.text((172.0, bed_y + 5.2), "TOP PLATE (2): BACK FACE ON THE BED, TEETH UP", 2.3)
@@ -230,9 +233,9 @@ def print_mould_sheet(outlines: dict, report: dict | None = None) -> Doc:
     rows = [("ITEM", "PART (QUANTITIES FOR ONE MOULD)", "QTY"),
             ("1", "Bottom plate, mould_<paddle>_bottom.stl", "1"),
             ("2", "Top plate, mould_<paddle>_top.stl", "1"),
-            ("3", f"Cap screw M6 × {BOLT_LEN:.0f} (ISO 4762), washer, nut", str(len(lay_e.bolts))),
-            ("4", f"Dowel pin Ø{fmt(P.dowel_d)} h6 × {fmt(P.height)}, ground", str(len(lay_e.dowels))),
-            ("5", "Release wax + PVA; 2 flat platens + clamps", "a/r")]
+            ("3", f"Parallel pin Ø{fmt(P.dowel_d)} h8 × {fmt(P.pin_len)} (ISO 2338), bonded in (2)", str(len(lay_e.dowels))),
+            ("4", f"Platen, aluminium, {PLATEN} (both moulds)", "2"),
+            ("5", f"Steel box bar {BARS} × 400, with an F-clamp", "6")]
     yy = ty
     for i, row in enumerate(rows):
         xx = tx
@@ -262,8 +265,8 @@ def print_mould_sheet(outlines: dict, report: dict | None = None) -> Doc:
 
     # ---- notes + title block
     notes_block(d, 28.0, 198.0, print_notes(outlines, report), size=2.05, lead=2.95)
-    title_block(d, 225.0, 236.0, o_e.spec, f"ONE TWO-PART MOULD FOR EACH PADDLE · BOTTOM {fmt(P.bottom)} + TOP "
-                f"{fmt(P.top)} (+ {P.teeth:.1f} TEETH) · CLOSED {fmt(P.height)} · {fmt(ex1 - ex0, 1)} / {fmt(hx1 - hx0, 1)} × "
-                f"{fmt(ey1 - ey0, 1)} mm", "1:3, 1:2, 2:1", "1 / 1", "A3",
+    title_block(d, 225.0, 236.0, o_e.spec, f"ONE TWO-PART MOULD FOR EACH PADDLE · EACH PLATE {fmt(P.bottom)} OVERALL "
+                f"· CLOSED {fmt(P.height)} · {fmt(ex1 - ex0, 1)} / {fmt(hx1 - hx0, 1)} × {fmt(ey1 - ey0, 1)} mm",
+                "1:3, 1:2, 2:1", "1 / 1", "A3",
                 title="RIB SUPPORT MOULDS – 3-D PRINTED", drawing_no=PRINT_NO, material="PLA / PETG (NOTE 6)")
     return d

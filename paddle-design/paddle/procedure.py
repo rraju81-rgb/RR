@@ -98,13 +98,13 @@ def pla_kg() -> float:
     return sum(v["mass_g"]["PLA"] for v in pl.values()) / 1000.0
 
 
-def mould_counts() -> tuple[int, int]:
-    """M6 screws and dowel pins of one printed mould (the 2 moulds have the same numbers)."""
+def mould_dowels() -> int:
+    """Dowel pins of one printed mould (the 2 moulds have the same number)."""
     from .geometry import build
     from .mould import layout
-    counts = {(len(lay.bolts), len(lay.dowels)) for lay in (layout((build(sp),), P) for sp in (ELONGATED, HYBRID))}
+    counts = {len(layout((build(sp),), P).dowels) for sp in (ELONGATED, HYBRID)}
     if len(counts) != 1:
-        raise ValueError(f"the 2 printed moulds have different screw or dowel counts: {counts}")
+        raise ValueError(f"the 2 printed moulds have different dowel counts: {counts}")
     return counts.pop()
 
 
@@ -126,52 +126,51 @@ def _steps(mass: dict) -> list[Step]:
     y0, y1 = HANDLE.length, HANDLE.length + HANDLE.prong_len         # split line, prong tips (paddle y)
     tip_mark = y1 - y0               # prong tips to the blade end with the blade slot_gap off the slot floor
     pw = prong_width()               # the bond area on each face of the throat: as wide as the prongs
-    nb, nd = mould_counts()          # M6 screws and dowel pins of one printed mould
+    nd = mould_dowels()              # dowel pins of one printed mould
     return [
         Step("A1", "Make the moulds", "A1_plates",
              "Each paddle has its own two-part mould. The bottom plate has the cavity. The top plate has the teeth "
              "that close the cavity. The picture shows the Elongated plates as printed and the Hybrid plates turned "
              "over.",
-             [("top", f"Top plate, {P.top:g} mm, teeth up"), ("bottom", f"Bottom plate, {P.bottom:g} mm, cavity up"),
-              ("pocket", f"Nut in its hex pocket ({nb})"), ("cbore", f"Counterbore for the screw head ({nb})"),
+             [("top", f"Top plate, {P.top_part:g} mm, teeth up"), ("bottom", f"Bottom plate, {P.bottom:g} mm, cavity up"),
               ("label", "Name, cut into the back face"), ("dowel", f"Dowel hole, Ø{P.dowel_d:g} H7 ({nd})"),
               ("vent", "Vent (6)"), ("notch", "Pry notch (2 on each plate)"),
-              ("hardware", "Cap screw, washer, nut, dowel pin")],
+              ("hardware", f"Dowel pins, Ø{P.dowel_d:g} × {P.pin_len:g}, {nd} for each mould")],
              ["Mould files: output/mould/*_bottom.stl and *_top.stl",
               f"PLA filament, {math.ceil(pla_kg() * 10) / 10:.1f} kg or less",
               f"3-D printer, bed {bed_mm()} mm or larger", f"Reamer, Ø{P.dowel_d:g} H7",
-              f"{2 * nb} M6 × {P.screw_len:g} cap screws, washers and nuts",
-              f"{2 * nd} ground dowel pins, Ø{P.dowel_d:g} × {P.height:g}"],
+              f"{2 * nd} dowel pins, Ø{P.dowel_d:g} h8 × {P.pin_len:g} (ISO 2338)", "Cyanoacrylate adhesive"],
              ["Print the 4 plates with the back face on the bed. Do not use supports.",
               "Use 5 walls or more, 40 % infill or more and layers of 0.12 to 0.16 mm.",
               "Remove all strings and loose material from the teeth and the cavities.",
               f"Ream the 2 dowel holes in each plate to Ø{P.dowel_d:g} H7.",
-              f"Turn each bottom plate over. Press an M6 nut into each of the {nb} hex pockets.",
-              f"Push an M6 screw through each of the {nb} holes in each top plate. Make sure that each hole is clear."],
+              "Put a drop of cyanoacrylate adhesive into each dowel hole of the 2 top plates.",
+              "Push a dowel pin into each of these holes from the back face. Make the pins flush with the back face.",
+              "Remove the unwanted adhesive from the pins and the parting faces."],
              [f"Each bottom plate is {P.bottom:.1f} ± 0.2 mm thick.",
               f"Each top plate is {P.top:.1f} ± 0.2 mm thick at the edge, without the teeth.",
-              "Each nut is fully in its pocket.",
-              "The dowel pins go in with light pressure."],
-             [("NOTE", f"The top plate is {P.top_part:.1f} mm high as printed: {P.top:g} mm of plate and "
-                       f"{P.teeth:.1f} mm of teeth."),
+              f"The pins stand {P.pin_out:.1f} mm out of the parting face of each top plate.",
+              "The pins slide into the dowel holes of the bottom plate by hand."],
+             [("WARNING", "Cyanoacrylate adhesive bonds skin in seconds. Wear nitrile gloves and safety glasses."),
+              ("NOTE", f"The top plate is {P.top_part:g} mm high as printed: {P.top:g} mm of plate and "
+                       f"{P.teeth:g} mm of teeth."),
               ("NOTE", "You can also machine a stack mould for the 2 paddles from aluminium (PB-MO-003, PB-MO-004 "
                        "and PB-MO-005). You can use a warm cure with the aluminium mould.")]),
         Step("A2", "Dry fit the moulds", "A2_trial",
              "Do a dry fit with a PLA trial part before you mould carbon. The dry fit shows that the top plate "
              "closes fully.",
-             [("trial", "Trial rib support, PLA"), ("top", f"Top plate, {P.top:g} mm, teeth down"),
-              ("bottom", f"Bottom plate, {P.bottom:g} mm"), ("pins", "Dowel pins"), ("parting", "Parting face")],
-             ["2 trial rib supports: output/rib_support/*.stl", "The 2 moulds and their hardware (A1)",
-              "Hex key, 5 mm", "Vernier caliper"],
+             [("trial", "Trial rib support, PLA"), ("top", "Top plate with its dowel pins, teeth down"),
+              ("bottom", f"Bottom plate, {P.bottom:g} mm"), ("holes", "Dowel hole (2)"), ("parting", "Parting face")],
+             ["2 trial rib supports: output/rib_support/*.stl", "The 2 moulds with their dowel pins (A1)",
+              "Vernier caliper"],
              ["Print the 2 trial rib supports in PLA: 100 % infill, 0.2 mm layers, no supports.",
               "Put the Elongated trial part into the cavity of the Elongated bottom plate.",
-              "Push the 2 dowel pins into the bottom plate.",
-              "Lower the top plate onto the pins with the teeth down. Keep the top plate parallel to the bottom plate.",
+              "Hold the top plate above the bottom plate with the teeth down.",
+              "Put the 2 pins into the dowel holes. Keep the top plate parallel to the bottom plate.",
               "Push the top plate down by hand until the top plate touches the parting face.",
-              "Install 4 screws with washers, 1 near each corner. Tighten the screws by hand.",
-              "Measure the thickness of the mould near the 4 screws.",
-              "Remove the screws, open the mould and remove the trial part.",
-              "Do steps 2 to 8 again with the Hybrid mould and its trial part."],
+              "Measure the thickness of the mould at the 4 corners.",
+              "Lift the top plate off. Remove the trial part.",
+              "Do steps 2 to 7 again with the Hybrid mould and its trial part."],
              ["The top plate touches the bottom plate at all points.",
               f"Each closed mould is {P.height:.1f} ± 0.2 mm thick.",
               "The trial parts have no marks from the teeth."],
@@ -247,49 +246,52 @@ def _steps(mass: dict) -> list[Step]:
               ("NOTE", f"The open cavity is approximately {open_over_part():.1f} times the volume of the part. "
                        "The teeth decrease it to the volume of the part when the mould closes.")]),
         Step("B3", "Close the mould", "B3_close",
-             "Put the top plate on the bottom plate. The teeth of the top plate push into the charge.",
-             [("pins", "Dowel pins"), ("top", f"Top plate, {P.top:g} mm, teeth down"),
-              ("screws", f"M6 × {P.screw_len:g} cap screws with washers"), ("bottom", f"Bottom plate, {P.bottom:g} mm"),
-              ("charge", "Charge")],
-             ["2 dowel pins", f"{nb} M6 × {P.screw_len:g} cap screws and washers", "Hex key, 5 mm"],
-             ["Push the 2 dowel pins into the dowel holes of the bottom plate.",
-              "Lower the top plate onto the pins with the teeth down.",
-              "Push the top plate down slowly by hand. Let the teeth go into the charge.",
-              "Put a washer on each cap screw.",
-              f"Install the {nb} screws through the top plate into the nuts. Tighten the screws by hand only."],
-             ["The pins go fully through the 2 plates.", "The top plate is parallel to the bottom plate."]),
-        Step("B4", "Tighten and cure", "B4_press",
-             "The screws pull the top plate down onto the bottom plate. The unwanted resin flows out through the "
+             "Put the top plate on the bottom plate. The dowel pins go into their holes before the teeth touch "
+             "the charge.",
+             [("holes", "Dowel hole: a pin goes in here"), ("top", "Top plate with its dowel pins, teeth down"),
+              ("bottom", f"Bottom plate, {P.bottom:g} mm"), ("charge", "Charge")],
+             ["Top plate with its 2 dowel pins (A1)", "Nitrile gloves"],
+             ["Make sure that the 2 pins are flush with the back face of the top plate.",
+              "Hold the top plate above the bottom plate with the teeth down.",
+              "Put the 2 pins into the dowel holes of the bottom plate.",
+              "Lower the top plate slowly. Keep the top plate parallel to the bottom plate.",
+              "Push the top plate down by hand. Let the teeth go into the charge."],
+             ["The 2 pins are in the dowel holes.", "The top plate is parallel to the bottom plate."],
+             [("CAUTION", "Do not close the mould without the dowel pins. The teeth of the 2 plates can hit each "
+                          "other.")]),
+        Step("B4", "Press and cure", "B4_press",
+             "The platens push the top plate down onto the bottom plate. The unwanted resin flows out through the "
              "overflow groove and the vents.",
              [("mould", f"Closed mould, {P.height:g} mm"), ("vent", "Vent: resin comes out here"),
-              ("notch", "Pry notch"), ("platen", "Platen (2)"), ("clamp", "F-clamp (4)"), ("battens", "Battens")],
-             ["Hex key, 5 mm", "2 flat, stiff platens, larger than the mould", "4 F-clamps", "2 wooden battens",
-              "Cloths"],
-             ["Tighten each screw half a turn. Tighten the screws in a cross pattern.",
+              ("notch", "Pry notch"), ("platen", "Platen (2)"), ("bars", "Steel bar (6)"),
+              ("clamp", "F-clamp (6)"), ("battens", "Battens")],
+             ["2 flat platens, larger than the mould", "6 steel bars, box section 50 × 50 × 4, 400 mm long",
+              "6 F-clamps, opening 200 mm or more", "2 wooden battens", "Cloths"],
+             ["Put 2 battens on the bench. Put 3 steel bars across the battens.",
+              "Put a platen on the bars. Put the mould on the centre of the platen.",
+              "Put the second platen on the mould. Put 3 steel bars on it, above the lower bars.",
+              "Install an F-clamp on each end of each pair of bars.",
+              "Tighten each clamp a small quantity. Tighten the clamps in a cross pattern.",
               "Wait 1 minute after each round. Let the resin flow out.",
               "Continue until the top plate touches the bottom plate at all points. Do not tighten more.",
               "Remove the resin that comes out of the vents with a cloth.",
-              "Put the mould between 2 flat, stiff platens. Put the platens and the mould on 2 battens.",
-              "Install 4 F-clamps. Tighten the clamps by hand until the platens touch the mould.",
               "Let the epoxy cure for 24 h at 20 to 25 °C."],
-             ["There is no gap at the parting line.", "Resin comes out at all vents."],
+             ["There is no gap at the parting line.", "Resin comes out at all vents.", "The platens are parallel."],
              [("CAUTION", "Do not heat the PLA mould. PLA starts to become soft at approximately 55 °C."),
-              ("CAUTION", "Do not tighten the screws after the plates touch. More torque can break the printed "
-                          "plates."),
-              ("NOTE", f"The screw heads and the nuts are below the back faces. The platens support the "
-                       f"{P.floor:g} mm floor of the bottom plate during the cure."),
+              ("CAUTION", "Tighten the clamps equally. Unequal pressure tilts the top plate on the dowel pins."),
+              ("NOTE", "You can use a press in place of the bars and the clamps. Keep the pressure on for the "
+                       "full cure."),
               ("NOTE", "If no resin comes out at a vent, the cavity can have a void near that vent. "
                        "Examine that area at B6.")],
              wait="24 h", wait_for="charge cure"),
         Step("B5", "Demould the part", "B5_demould",
              "Open the mould after the cure. Remove the rib support from its throat end.",
-             [("el", "Rib support"), ("top", "Top plate"), ("bottom", "Bottom plate"),
+             [("el", "Rib support"), ("top", "Top plate, dowel pins in it"), ("bottom", "Bottom plate"),
               ("wedge", "Plastic wedge at the throat end"), ("notch", "Pry notch")],
-             ["Hex key 5 mm", "Plastic wedge (nylon)"],
-             ["Remove the clamps and the platens.",
-              f"Remove the {nb} screws and washers. The nuts stay in the bottom plate.",
+             ["Plastic wedge (nylon)"],
+             ["Remove the clamps, the steel bars and the platens.",
               "Put the plastic wedge into a pry notch. Push the wedge in slowly to open the parting line.",
-              "Lift the top plate straight up along the dowel pins. Remove the dowel pins.",
+              "Lift the top plate straight up. The dowel pins stay in the top plate.",
               "Push the wedge under the throat end of the rib support.",
               "Lift the part a small distance at a time. Lift from the throat end only."],
              ["The rib support has no cracks and no delamination.", "The teeth of the mould have no damage."],
@@ -571,9 +573,9 @@ TOOLS = [("3-D printer, bed 250 × 310 mm or larger, for PLA", "Mould plates, tr
          ("3-D printer with a textured PEI sheet, for PETG", "Handle, fit-test coupon", "D1, D2"),
          ("Reamer, Ø6 H7", "Dowel holes", "A1"),
          ("Digital scale, 0.1 g", "Epoxy and fibre", "B1, C2"),
-         ("Hex key 5 mm", "M6 cap screws of the moulds", "A2, B3 to B5"),
          ("2 flat, stiff platens, 12 × 300 × 340 mm aluminium, or a press", "Pressure", "B4, C3"),
-         ("6 F-clamps, 2 wooden battens", "Pressure, support", "B4, C3"),
+         ("6 steel bars, box section 50 × 50 × 4, 400 mm", "Platen support", "B4"),
+         ("6 F-clamps, opening 200 mm or more, 2 wooden battens", "Pressure, support", "B4, C3"),
          ("Plastic wedge (nylon)", "Demoulding", "B5"),
          ("Sharp knife, sanding block", "Flash, edges", "B6, C4"),
          ("CNC router or waterjet", "Skins", "C1"),
@@ -604,6 +606,7 @@ def _consumables(mass: dict) -> list[tuple[str, str, str]]:
             ("Abrasive paper P120, P240, P400, P800", "", "A3, B6, C1, C4, E3"),
             ("Isopropyl alcohol (IPA), lint-free cloths", "", "C1, C2, E3"),
             ("Release film", "2 sheets, 320 × 360 mm", "C3"),
+            ("Cyanoacrylate adhesive, medium viscosity", "4 drops", "A1"),
             ("Structural methacrylate adhesive for plastics", "Approximately 5 g", "E3"),
             ("Medium-strength threadlocker", "", "E4"),
             ("Mixing cups, stir sticks, nitrile gloves", "", "All")]
@@ -1165,8 +1168,8 @@ def flow_page(steps: list[Step], page: int, total: int) -> str:
             + _box("NOTE", "You can cut the skins (C1) at any time before C2. C1 does not need the rib support.")
             + _box("NOTE", "The minimum time from A3 to the end of E4 is 4 days of cure. The print time of the "
                            "moulds, the trial parts and the handle adds to the 4 days.")
-            + _box("NOTE", "Each paddle has its own mould. If you have 2 sets of platens and clamps, you can "
-                           "mould the 2 rib supports at the same time.")
+            + _box("NOTE", "Each paddle has its own mould. If you have 2 sets of platens, bars and clamps, you "
+                           "can mould the 2 rib supports at the same time.")
             + f'</div></div>{foot}</div>')
 
 

@@ -112,20 +112,6 @@
 <line x1="78.05" y1="125.887" x2="84.554" y2="127.35" class="thin" />
 <line x1="65.95" y1="125.887" x2="59.446" y2="127.35" class="thin" />
 <line x1="66.096" y1="126.537" x2="59.592" y2="128.001" class="thin" />
-<circle cx="72" cy="35.333" r="1.1" class="vis" />
-<circle cx="92.786" cy="35.634" r="1.1" class="vis" />
-<circle cx="51.214" cy="35.634" r="1.1" class="vis" />
-<circle cx="108.071" cy="48.342" r="1.1" class="vis" />
-<circle cx="35.929" cy="48.342" r="1.1" class="vis" />
-<circle cx="109.333" cy="68.994" r="1.1" class="vis" />
-<circle cx="34.667" cy="68.994" r="1.1" class="vis" />
-<circle cx="109.333" cy="89.797" r="1.1" class="vis" />
-<circle cx="34.667" cy="89.797" r="1.1" class="vis" />
-<circle cx="106.418" cy="109.907" r="1.1" class="vis" />
-<circle cx="37.582" cy="109.907" r="1.1" class="vis" />
-<circle cx="88.838" cy="120.897" r="1.1" class="vis" />
-<circle cx="55.162" cy="120.897" r="1.1" class="vis" />
-<circle cx="72" cy="130" r="1.1" class="vis" />
 <circle cx="102.119" cy="39.954" r="1" class="vis" />
 <line x1="99.919" y1="39.954" x2="104.319" y2="39.954" class="thin" />
 <line x1="102.119" y1="37.754" x2="102.119" y2="42.154" class="thin" />
@@ -173,20 +159,6 @@
 <line x1="178.054" y1="125.99" x2="184.396" y2="128.045" class="thin" />
 <line x1="165.946" y1="125.99" x2="159.604" y2="128.045" class="thin" />
 <line x1="166.151" y1="126.624" x2="159.809" y2="128.679" class="thin" />
-<circle cx="172" cy="35.333" r="1.1" class="vis" />
-<circle cx="191.602" cy="39.017" r="1.1" class="vis" />
-<circle cx="152.398" cy="39.017" r="1.1" class="vis" />
-<circle cx="206.863" cy="51.034" r="1.1" class="vis" />
-<circle cx="137.137" cy="51.034" r="1.1" class="vis" />
-<circle cx="207.667" cy="71.003" r="1.1" class="vis" />
-<circle cx="136.333" cy="71.003" r="1.1" class="vis" />
-<circle cx="207.667" cy="91.064" r="1.1" class="vis" />
-<circle cx="136.333" cy="91.064" r="1.1" class="vis" />
-<circle cx="205.028" cy="110.529" r="1.1" class="vis" />
-<circle cx="138.972" cy="110.529" r="1.1" class="vis" />
-<circle cx="188.195" cy="121.269" r="1.1" class="vis" />
-<circle cx="155.805" cy="121.269" r="1.1" class="vis" />
-<circle cx="172" cy="130" r="1.1" class="vis" />
 <circle cx="200.557" cy="43.502" r="1" class="vis" />
 <line x1="198.357" y1="43.502" x2="202.757" y2="43.502" class="thin" />
 <line x1="200.557" y1="41.302" x2="200.557" y2="45.702" class="thin" />
@@ -214,162 +186,162 @@
 <polygon points="218,32 218.5,35 217.5,35" class="arrow" />
 <polygon points="218,133.333 217.5,130.333 218.5,130.333" class="arrow" />
 <text x="217" y="82.667" font-size="3.5" text-anchor="middle" font-weight="normal" fill="#000" transform="rotate(-90 217 82.667)" >304</text>
-<line x1="30" y1="68.994" x2="114" y2="68.994" class="ctr" />
-<line x1="30" y1="68.994" x2="36" y2="68.994" class="cut" />
-<line x1="33" y1="68.994" x2="33" y2="74.994" class="thin" />
-<polygon points="33,76.494 32.3,73.494 33.7,73.494" class="arrow" />
-<text x="29" y="67.494" font-size="5" text-anchor="end" font-weight="bold" fill="#000" >X</text>
-<line x1="114" y1="68.994" x2="108" y2="68.994" class="cut" />
-<line x1="111" y1="68.994" x2="111" y2="74.994" class="thin" />
-<polygon points="111,76.494 110.3,73.494 111.7,73.494" class="arrow" />
-<text x="115" y="67.494" font-size="5" text-anchor="start" font-weight="bold" fill="#000" >X</text>
+<line x1="30" y1="39.954" x2="114" y2="39.954" class="ctr" />
+<line x1="30" y1="39.954" x2="36" y2="39.954" class="cut" />
+<line x1="33" y1="39.954" x2="33" y2="45.954" class="thin" />
+<polygon points="33,47.454 32.3,44.454 33.7,44.454" class="arrow" />
+<text x="29" y="38.454" font-size="5" text-anchor="end" font-weight="bold" fill="#000" >X</text>
+<line x1="114" y1="39.954" x2="108" y2="39.954" class="cut" />
+<line x1="111" y1="39.954" x2="111" y2="45.954" class="thin" />
+<polygon points="111,47.454 110.3,44.454 111.7,44.454" class="arrow" />
+<text x="115" y="38.454" font-size="5" text-anchor="start" font-weight="bold" fill="#000" >X</text>
 <line x1="102.119" y1="39.954" x2="113.667" y2="52.667" class="thin" />
 <circle cx="102.119" cy="39.954" r="0.5" class="arrow" />
-<line x1="113.667" y1="52.667" x2="129.687" y2="52.667" class="thin" />
-<text x="121.677" y="51.767" font-size="2.2" text-anchor="middle" font-weight="normal" fill="#000" >DOWEL Ø6 H7</text>
+<line x1="113.667" y1="52.667" x2="136.287" y2="52.667" class="thin" />
+<text x="124.977" y="51.767" font-size="2.2" text-anchor="middle" font-weight="normal" fill="#000" >DOWEL HOLE Ø6 H7</text>
 <text x="72" y="142.333" font-size="3.5" text-anchor="middle" font-weight="bold" fill="#000" >BOTTOM PLATE – ELONGATED</text>
-<text x="72" y="146.633" font-size="2.6" text-anchor="middle" font-weight="normal" fill="#000" >SCALE 1:3 · CAVITY 10 DEEP · 14 × M6</text>
+<text x="72" y="146.633" font-size="2.6" text-anchor="middle" font-weight="normal" fill="#000" >SCALE 1:3 · CAVITY 10 DEEP · 2 DOWEL HOLES</text>
 <text x="172" y="142.333" font-size="3.5" text-anchor="middle" font-weight="bold" fill="#000" >BOTTOM PLATE – HYBRID</text>
-<text x="172" y="146.633" font-size="2.6" text-anchor="middle" font-weight="normal" fill="#000" >SCALE 1:3 · CAVITY 10 DEEP · 14 × M6</text>
-<path d="M377,55.5 L374.525,55.5 L374.525,51 L373.65,51 L373.65,48 L377,48 Z M258.35,51 L257.475,51 L257.475,55.5 L255,55.5 L255,48 L258.35,48 Z M264,48.75 L265,48.75 L265,48 L266,48 L266,52.75 L266.25,53 L275.985,53 L276.241,52.75 L276.338,49.05 L276.595,48.8 L282.605,48.8 L282.862,49.05 L282.959,52.75 L283.215,53 L290.785,53 L291.041,52.75 L291.138,49.05 L291.395,48.8 L297.405,48.8 L297.662,49.05 L297.759,52.75 L298.015,53 L305.585,53 L305.841,52.75 L305.938,49.05 L306.195,48.8 L325.805,48.8 L326.062,49.05 L326.159,52.75 L326.415,53 L333.985,53 L334.241,52.75 L334.338,49.05 L334.595,48.8 L340.605,48.8 L340.862,49.05 L340.959,52.75 L341.215,53 L348.785,53 L349.041,52.75 L349.138,49.05 L349.395,48.8 L355.405,48.8 L355.662,49.05 L355.759,52.75 L356.015,53 L365.75,53 L366,52.75 L366,48 L367,48 L367,48.75 L368,48.75 L368,48 L370.35,48 L370.35,51 L369.475,51 L369.475,55.5 L262.525,55.5 L262.525,51 L261.65,51 L261.65,48 L264,48 Z" class="vis" style="fill:url(#h_cap)" fill-rule="evenodd"/>
-<path d="M370.35,44.5 L370.35,48 L363.5,48 L363.5,52.2 L356.795,52.2 L356.538,51.95 L356.441,48.25 L356.185,48 L348.615,48 L348.359,48.25 L348.262,51.95 L348.005,52.2 L341.995,52.2 L341.738,51.95 L341.641,48.25 L341.385,48 L333.815,48 L333.559,48.25 L333.462,51.95 L333.205,52.2 L327.195,52.2 L326.938,51.95 L326.841,48.25 L326.585,48 L305.415,48 L305.159,48.25 L305.062,51.95 L304.805,52.2 L298.795,52.2 L298.538,51.95 L298.441,48.25 L298.185,48 L290.615,48 L290.359,48.25 L290.262,51.95 L290.005,52.2 L283.995,52.2 L283.738,51.95 L283.641,48.25 L283.385,48 L275.815,48 L275.559,48.25 L275.462,51.95 L275.205,52.2 L268.5,52.2 L268.5,48 L261.65,48 L261.65,44.5 L263.25,44.5 L263.25,40.5 L368.75,40.5 L368.75,44.5 Z M255,40.5 L256.75,40.5 L256.75,44.5 L258.35,44.5 L258.35,48 L255,48 Z M373.65,44.5 L375.25,44.5 L375.25,40.5 L377,40.5 L377,48 L373.65,48 Z" class="vis" style="fill:url(#h_grip)" fill-rule="evenodd"/>
-<path d="M266,48 L268.5,48 L268.5,52.2 L275.205,52.2 L275.462,51.95 L275.559,48.25 L275.815,48 L283.385,48 L283.641,48.25 L283.738,51.95 L283.995,52.2 L290.005,52.2 L290.262,51.95 L290.359,48.25 L290.615,48 L298.185,48 L298.441,48.25 L298.538,51.95 L298.795,52.2 L304.805,52.2 L305.062,51.95 L305.159,48.25 L305.415,48 L326.585,48 L326.841,48.25 L326.938,51.95 L327.195,52.2 L333.205,52.2 L333.462,51.95 L333.559,48.25 L333.815,48 L341.385,48 L341.641,48.25 L341.738,51.95 L341.995,52.2 L348.005,52.2 L348.262,51.95 L348.359,48.25 L348.615,48 L356.185,48 L356.441,48.25 L356.538,51.95 L356.795,52.2 L363.5,52.2 L363.5,48 L366,48 L366,52.75 L365.75,53 L363.5,53 L356.015,53 L355.759,52.75 L355.662,49.05 L355.405,48.8 L349.395,48.8 L349.138,49.05 L349.041,52.75 L348.785,53 L341.215,53 L340.959,52.75 L340.862,49.05 L340.605,48.8 L334.595,48.8 L334.338,49.05 L334.241,52.75 L333.985,53 L326.415,53 L326.159,52.75 L326.062,49.05 L325.805,48.8 L306.195,48.8 L305.938,49.05 L305.841,52.75 L305.585,53 L298.015,53 L297.759,52.75 L297.662,49.05 L297.405,48.8 L291.395,48.8 L291.138,49.05 L291.041,52.75 L290.785,53 L283.215,53 L282.959,52.75 L282.862,49.05 L282.605,48.8 L276.595,48.8 L276.338,49.05 L276.241,52.75 L275.985,53 L268.5,53 L266.25,53 L266,52.75 Z" class="thin" style="fill:#000"/>
-<path d="M258.5,51 L258.5,44.5 L257,44.5 L257,43.7 L257.5,43.7 L257.5,40.7 L262.5,40.7 L262.5,43.7 L263,43.7 L263,44.5 L261.5,44.5 L261.5,51 L262.5,51 L262.5,53.5 L261.5,53.5 L261.5,53.7 L258.5,53.7 L258.5,53.5 L257.5,53.5 L257.5,51 Z M370.5,51 L370.5,44.5 L369,44.5 L369,43.7 L369.5,43.7 L369.5,40.7 L374.5,40.7 L374.5,43.7 L375,43.7 L375,44.5 L373.5,44.5 L373.5,51 L374.5,51 L374.5,53.5 L373.5,53.5 L373.5,53.7 L370.5,53.7 L370.5,53.5 L369.5,53.5 L369.5,51 Z" class="vis" style="fill:url(#h_metal)"/>
-<line x1="251" y1="48" x2="381" y2="48" class="ctr" />
-<line x1="378" y1="55.5" x2="395" y2="55.5" class="thin" />
-<line x1="378" y1="40.5" x2="395" y2="40.5" class="thin" />
-<line x1="393" y1="40.5" x2="393" y2="55.5" class="thin" />
-<polygon points="393,40.5 393.5,43.5 392.5,43.5" class="arrow" />
-<polygon points="393,55.5 392.5,52.5 393.5,52.5" class="arrow" />
-<text x="392" y="48" font-size="3.5" text-anchor="middle" font-weight="normal" fill="#000" transform="rotate(-90 392 48)" >30</text>
-<line x1="378" y1="48" x2="387" y2="48" class="thin" />
-<line x1="378" y1="40.5" x2="387" y2="40.5" class="thin" />
-<line x1="385" y1="40.5" x2="385" y2="48" class="thin" />
-<polygon points="385,40.5 385.5,43.5 384.5,43.5" class="arrow" />
-<polygon points="385,48 384.5,45 385.5,45" class="arrow" />
-<text x="384" y="44.25" font-size="3.5" text-anchor="middle" font-weight="normal" fill="#000" transform="rotate(-90 384 44.25)" >15</text>
-<line x1="378" y1="55.5" x2="387" y2="55.5" class="thin" />
-<line x1="378" y1="48" x2="387" y2="48" class="thin" />
-<line x1="385" y1="48" x2="385" y2="55.5" class="thin" />
-<polygon points="385,48 385.5,51 384.5,51" class="arrow" />
-<polygon points="385,55.5 384.5,52.5 385.5,52.5" class="arrow" />
-<text x="384" y="51.75" font-size="3.5" text-anchor="middle" font-weight="normal" fill="#000" transform="rotate(-90 384 51.75)" >15</text>
-<text x="252" y="45.25" font-size="2.6" text-anchor="end" font-weight="bold" fill="#000" >2</text>
-<text x="252" y="52.75" font-size="2.6" text-anchor="end" font-weight="bold" fill="#000" >1</text>
+<text x="172" y="146.633" font-size="2.6" text-anchor="middle" font-weight="normal" fill="#000" >SCALE 1:3 · CAVITY 10 DEEP · 2 DOWEL HOLES</text>
+<path d="M362.679,48 L368.322,48 L368.322,55.5 L362.679,55.5 Z M263.678,48 L269.321,48 L269.321,55.5 L263.678,55.5 Z M281.379,48 L281.379,48.75 L282.379,48.75 L282.379,48 L283.379,48 L283.379,52.75 L283.629,53 L290.785,53 L291.041,52.75 L291.138,49.05 L291.395,48.8 L297.405,48.8 L297.662,49.05 L297.759,52.75 L298.015,53 L305.585,53 L305.841,52.75 L305.938,49.05 L306.195,48.8 L325.805,48.8 L326.062,49.05 L326.159,52.75 L326.415,53 L333.985,53 L334.241,52.75 L334.338,49.05 L334.595,48.8 L340.605,48.8 L340.862,49.05 L340.959,52.75 L341.215,53 L348.371,53 L348.621,52.75 L348.621,48 L349.621,48 L349.621,48.75 L350.621,48.75 L350.621,48 L359.679,48 L359.679,55.5 L272.321,55.5 L272.321,48 Z" class="vis" style="fill:url(#h_cap)" fill-rule="evenodd"/>
+<path d="M269.321,44.7 L269.321,48 L263.678,48 L263.678,44.7 Z M359.679,44.7 L359.679,48 L346.121,48 L346.121,52.2 L341.995,52.2 L341.738,51.95 L341.641,48.25 L341.385,48 L333.815,48 L333.559,48.25 L333.462,51.95 L333.205,52.2 L327.195,52.2 L326.938,51.95 L326.841,48.25 L326.585,48 L305.415,48 L305.159,48.25 L305.062,51.95 L304.805,52.2 L298.795,52.2 L298.538,51.95 L298.441,48.25 L298.185,48 L290.615,48 L290.359,48.25 L290.262,51.95 L290.005,52.2 L285.879,52.2 L285.879,48 L272.321,48 L272.321,44.7 Z M368.322,48 L362.679,48 L362.679,44.7 L368.322,44.7 Z" class="vis" style="fill:url(#h_grip)" fill-rule="evenodd"/>
+<path d="M283.379,48 L285.879,48 L285.879,52.2 L290.005,52.2 L290.262,51.95 L290.359,48.25 L290.615,48 L298.185,48 L298.441,48.25 L298.538,51.95 L298.795,52.2 L304.805,52.2 L305.062,51.95 L305.159,48.25 L305.415,48 L326.585,48 L326.841,48.25 L326.938,51.95 L327.195,52.2 L333.205,52.2 L333.462,51.95 L333.559,48.25 L333.815,48 L341.385,48 L341.641,48.25 L341.738,51.95 L341.995,52.2 L346.121,52.2 L346.121,48 L348.621,48 L348.621,52.75 L348.371,53 L346.121,53 L341.215,53 L340.959,52.75 L340.862,49.05 L340.605,48.8 L334.595,48.8 L334.338,49.05 L334.241,52.75 L333.985,53 L326.415,53 L326.159,52.75 L326.062,49.05 L325.805,48.8 L306.195,48.8 L305.938,49.05 L305.841,52.75 L305.585,53 L298.015,53 L297.759,52.75 L297.662,49.05 L297.405,48.8 L291.395,48.8 L291.138,49.05 L291.041,52.75 L290.785,53 L285.879,53 L283.629,53 L283.379,52.75 Z" class="thin" style="fill:#000"/>
+<path d="M269.321,54.7 L269.321,44.7 L272.321,44.7 L272.321,54.7 Z M359.679,54.7 L359.679,44.7 L362.679,44.7 L362.679,54.7 Z" class="vis" style="fill:url(#h_metal)"/>
+<line x1="259.678" y1="48" x2="372.322" y2="48" class="ctr" />
+<line x1="369.322" y1="55.5" x2="386.322" y2="55.5" class="thin" />
+<line x1="369.322" y1="44.7" x2="386.322" y2="44.7" class="thin" />
+<line x1="384.322" y1="44.7" x2="384.322" y2="55.5" class="thin" />
+<polygon points="384.322,44.7 384.822,47.7 383.822,47.7" class="arrow" />
+<polygon points="384.322,55.5 383.822,52.5 384.822,52.5" class="arrow" />
+<text x="383.322" y="50.1" font-size="3.5" text-anchor="middle" font-weight="normal" fill="#000" transform="rotate(-90 383.322 50.1)" >21.6</text>
+<line x1="369.322" y1="48" x2="378.322" y2="48" class="thin" />
+<line x1="369.322" y1="44.7" x2="378.322" y2="44.7" class="thin" />
+<line x1="376.322" y1="37.7" x2="376.322" y2="55" class="thin" />
+<polygon points="376.322,44.7 375.822,41.7 376.822,41.7" class="arrow" />
+<polygon points="376.322,48 376.822,51 375.822,51" class="arrow" />
+<text x="375.322" y="40.2" font-size="3.5" text-anchor="middle" font-weight="normal" fill="#000" transform="rotate(-90 375.322 40.2)" >6.6</text>
+<line x1="369.322" y1="55.5" x2="378.322" y2="55.5" class="thin" />
+<line x1="369.322" y1="48" x2="378.322" y2="48" class="thin" />
+<line x1="376.322" y1="48" x2="376.322" y2="55.5" class="thin" />
+<polygon points="376.322,48 376.822,51 375.822,51" class="arrow" />
+<polygon points="376.322,55.5 375.822,52.5 376.822,52.5" class="arrow" />
+<text x="375.322" y="51.75" font-size="3.5" text-anchor="middle" font-weight="normal" fill="#000" transform="rotate(-90 375.322 51.75)" >15</text>
+<text x="260.678" y="47.35" font-size="2.6" text-anchor="end" font-weight="bold" fill="#000" >2</text>
+<text x="260.678" y="52.75" font-size="2.6" text-anchor="end" font-weight="bold" fill="#000" >1</text>
 <text x="316" y="71.5" font-size="3.5" text-anchor="middle" font-weight="bold" fill="#000" >SECTION X–X</text>
-<text x="316" y="75.8" font-size="2.6" text-anchor="middle" font-weight="normal" fill="#000" >SCALE 1:2 · CLOSED ELONGATED MOULD: TOP PLATE (2), BOTTOM PLATE (1), PART BLACK, M6 × 20 FLUSH (NOTE 4)</text>
-<path d="M345.7,158 L345.7,140 L342.2,140 L342.2,128 L355.6,128 L355.6,158 Z M269.221,131.2 L270.248,132.2 L270.635,147 L271.661,148 L310.6,148 L311.6,147 L311.6,128 L315.6,128 L315.6,131 L319.6,131 L319.6,128 L329,128 L329,140 L325.5,140 L325.5,158 L264,158 L264,131.2 Z" class="vis" style="fill:url(#h_cap)" fill-rule="evenodd"/>
-<path d="M329,128 L301.6,128 L301.6,144.8 L274.779,144.8 L273.752,143.8 L273.365,129 L272.339,128 L264,128 L264,98 L322.6,98 L322.6,114 L329,114 Z M348.6,114 L348.6,98 L355.6,98 L355.6,128 L342.2,128 L342.2,114 Z" class="vis" style="fill:url(#h_grip)" fill-rule="evenodd"/>
-<path d="M272.339,128 L273.365,129 L273.752,143.8 L274.779,144.8 L301.6,144.8 L301.6,128 L311.6,128 L311.6,147 L310.6,148 L301.6,148 L271.661,148 L270.635,147 L270.248,132.2 L269.221,131.2 L264,131.2 L264,128 Z" class="vis" style="fill:url(#h_cf)" fill-rule="evenodd"/>
-<path d="M329.6,114 L323.6,114 L323.6,110.8 L325.6,110.8 L325.6,98.8 L345.6,98.8 L345.6,110.8 L347.6,110.8 L347.6,114 L341.6,114 L341.6,140 L345.6,140 L345.6,150 L341.6,150 L341.6,150.8 L329.6,150.8 L329.6,150 L325.6,150 L325.6,140 L329.6,140 Z" class="vis" style="fill:url(#h_metal)"/>
-<polyline points="264,161 265,152.75 263,144.5 265,136.25 263,128 265,119.75 263,111.5 265,103.25 264,95" class="thin" />
-<line x1="335.6" y1="163" x2="335.6" y2="93" class="ctr" />
-<line x1="356.6" y1="148" x2="362.6" y2="148" class="thin" />
-<line x1="356.6" y1="128" x2="362.6" y2="128" class="thin" />
-<line x1="360.6" y1="128" x2="360.6" y2="148" class="thin" />
-<polygon points="360.6,128 361.1,131 360.1,131" class="arrow" />
-<polygon points="360.6,148 360.1,145 361.1,145" class="arrow" />
-<text x="359.6" y="138" font-size="3.5" text-anchor="middle" font-weight="normal" fill="#000" transform="rotate(-90 359.6 138)" >10</text>
-<line x1="356.6" y1="158" x2="362.6" y2="158" class="thin" />
-<line x1="356.6" y1="148" x2="362.6" y2="148" class="thin" />
-<line x1="360.6" y1="148" x2="360.6" y2="158" class="thin" />
-<polygon points="360.6,148 361.1,151 360.1,151" class="arrow" />
-<polygon points="360.6,158 360.1,155 361.1,155" class="arrow" />
-<text x="359.6" y="153" font-size="3.5" text-anchor="middle" font-weight="normal" fill="#000" transform="rotate(-90 359.6 153)" >5</text>
-<line x1="356.6" y1="128" x2="369.6" y2="128" class="thin" />
-<line x1="356.6" y1="98" x2="369.6" y2="98" class="thin" />
-<line x1="367.6" y1="98" x2="367.6" y2="128" class="thin" />
-<polygon points="367.6,98 368.1,101 367.1,101" class="arrow" />
-<polygon points="367.6,128 367.1,125 368.1,125" class="arrow" />
-<text x="366.6" y="113" font-size="3.5" text-anchor="middle" font-weight="normal" fill="#000" transform="rotate(-90 366.6 113)" >15</text>
-<line x1="356.6" y1="158" x2="369.6" y2="158" class="thin" />
-<line x1="356.6" y1="128" x2="369.6" y2="128" class="thin" />
-<line x1="367.6" y1="128" x2="367.6" y2="158" class="thin" />
-<polygon points="367.6,128 368.1,131 367.1,131" class="arrow" />
-<polygon points="367.6,158 367.1,155 368.1,155" class="arrow" />
-<text x="366.6" y="143" font-size="3.5" text-anchor="middle" font-weight="normal" fill="#000" transform="rotate(-90 366.6 143)" >15</text>
-<line x1="311.6" y1="129" x2="311.6" y2="169" class="thin" />
-<line x1="335.6" y1="129" x2="335.6" y2="169" class="thin" />
-<line x1="311.6" y1="167" x2="335.6" y2="167" class="thin" />
-<polygon points="311.6,167 314.6,166.5 314.6,167.5" class="arrow" />
-<polygon points="335.6,167 332.6,167.5 332.6,166.5" class="arrow" />
-<text x="323.6" y="166" font-size="3.5" text-anchor="middle" font-weight="normal" fill="#000" >12</text>
-<line x1="311.6" y1="129" x2="311.6" y2="175" class="thin" />
-<line x1="355.6" y1="129" x2="355.6" y2="175" class="thin" />
-<line x1="311.6" y1="173" x2="355.6" y2="173" class="thin" />
-<polygon points="311.6,173 314.6,172.5 314.6,173.5" class="arrow" />
-<polygon points="355.6,173 352.6,173.5 352.6,172.5" class="arrow" />
-<text x="333.6" y="172" font-size="3.5" text-anchor="middle" font-weight="normal" fill="#000" >22</text>
-<line x1="301.6" y1="127" x2="301.6" y2="87" class="thin" />
-<line x1="311.6" y1="127" x2="311.6" y2="87" class="thin" />
-<line x1="301.6" y1="89" x2="311.6" y2="89" class="thin" />
-<polygon points="301.6,89 304.6,88.5 304.6,89.5" class="arrow" />
-<polygon points="311.6,89 308.6,89.5 308.6,88.5" class="arrow" />
-<text x="306.6" y="88" font-size="3.5" text-anchor="middle" font-weight="normal" fill="#000" >5</text>
-<line x1="300.6" y1="144.8" x2="258" y2="144.8" class="thin" />
-<line x1="300.6" y1="128" x2="258" y2="128" class="thin" />
+<text x="316" y="75.8" font-size="2.6" text-anchor="middle" font-weight="normal" fill="#000" >SCALE 1:2 · CLOSED ELONGATED MOULD: TOP PLATE (2), BOTTOM PLATE (1), PART BLACK, DOWEL PINS (3) IN (2)</text>
+<path d="M380.802,128 L380.802,158 L358.231,158 L358.231,128 Z M269.937,131.2 L270.963,132.2 L271.351,147 L272.377,148 L301,148 L302,147 L302,128 L306,128 L306,131 L310,131 L310,128 L346.231,128 L346.231,158 L264,158 L264,131.2 Z" class="vis" style="fill:url(#h_cap)" fill-rule="evenodd"/>
+<path d="M346.231,128 L292,128 L292,144.8 L275.494,144.8 L274.468,143.8 L274.081,129 L273.054,128 L264,128 L264,114.8 L346.231,114.8 Z M358.231,128 L358.231,114.8 L380.802,114.8 L380.802,128 Z" class="vis" style="fill:url(#h_grip)" fill-rule="evenodd"/>
+<path d="M273.054,128 L274.081,129 L274.468,143.8 L275.494,144.8 L292,144.8 L292,128 L302,128 L302,147 L301,148 L292,148 L272.377,148 L271.351,147 L270.963,132.2 L269.937,131.2 L264,131.2 L264,128 Z" class="vis" style="fill:url(#h_cf)" fill-rule="evenodd"/>
+<path d="M346.231,114.8 L358.231,114.8 L358.231,154.8 L346.231,154.8 Z" class="vis" style="fill:url(#h_metal)"/>
+<polyline points="264,161 265,154.85 263,148.7 265,142.55 263,136.4 265,130.25 263,124.1 265,117.95 264,111.8" class="thin" />
+<line x1="352.231" y1="163" x2="352.231" y2="109.8" class="ctr" />
+<line x1="381.802" y1="148" x2="387.802" y2="148" class="thin" />
+<line x1="381.802" y1="128" x2="387.802" y2="128" class="thin" />
+<line x1="385.802" y1="128" x2="385.802" y2="148" class="thin" />
+<polygon points="385.802,128 386.302,131 385.302,131" class="arrow" />
+<polygon points="385.802,148 385.302,145 386.302,145" class="arrow" />
+<text x="384.802" y="138" font-size="3.5" text-anchor="middle" font-weight="normal" fill="#000" transform="rotate(-90 384.802 138)" >10</text>
+<line x1="381.802" y1="158" x2="387.802" y2="158" class="thin" />
+<line x1="381.802" y1="148" x2="387.802" y2="148" class="thin" />
+<line x1="385.802" y1="148" x2="385.802" y2="158" class="thin" />
+<polygon points="385.802,148 386.302,151 385.302,151" class="arrow" />
+<polygon points="385.802,158 385.302,155 386.302,155" class="arrow" />
+<text x="384.802" y="153" font-size="3.5" text-anchor="middle" font-weight="normal" fill="#000" transform="rotate(-90 384.802 153)" >5</text>
+<line x1="381.802" y1="128" x2="394.802" y2="128" class="thin" />
+<line x1="381.802" y1="114.8" x2="394.802" y2="114.8" class="thin" />
+<line x1="392.802" y1="114.8" x2="392.802" y2="128" class="thin" />
+<polygon points="392.802,114.8 393.302,117.8 392.302,117.8" class="arrow" />
+<polygon points="392.802,128 392.302,125 393.302,125" class="arrow" />
+<text x="391.802" y="121.4" font-size="3.5" text-anchor="middle" font-weight="normal" fill="#000" transform="rotate(-90 391.802 121.4)" >6.6</text>
+<line x1="381.802" y1="158" x2="394.802" y2="158" class="thin" />
+<line x1="381.802" y1="128" x2="394.802" y2="128" class="thin" />
+<line x1="392.802" y1="128" x2="392.802" y2="158" class="thin" />
+<polygon points="392.802,128 393.302,131 392.302,131" class="arrow" />
+<polygon points="392.802,158 392.302,155 393.302,155" class="arrow" />
+<text x="391.802" y="143" font-size="3.5" text-anchor="middle" font-weight="normal" fill="#000" transform="rotate(-90 391.802 143)" >15</text>
+<line x1="302" y1="129" x2="302" y2="169" class="thin" />
+<line x1="352.231" y1="129" x2="352.231" y2="169" class="thin" />
+<line x1="302" y1="167" x2="352.231" y2="167" class="thin" />
+<polygon points="302,167 305,166.5 305,167.5" class="arrow" />
+<polygon points="352.231,167 349.231,167.5 349.231,166.5" class="arrow" />
+<text x="327.115" y="166" font-size="3.5" text-anchor="middle" font-weight="normal" fill="#000" >12</text>
+<line x1="302" y1="129" x2="302" y2="175" class="thin" />
+<line x1="380.802" y1="129" x2="380.802" y2="175" class="thin" />
+<line x1="302" y1="173" x2="380.802" y2="173" class="thin" />
+<polygon points="302,173 305,172.5 305,173.5" class="arrow" />
+<polygon points="380.802,173 377.802,173.5 377.802,172.5" class="arrow" />
+<text x="341.401" y="172" font-size="3.5" text-anchor="middle" font-weight="normal" fill="#000" >22</text>
+<line x1="292" y1="127" x2="292" y2="103.8" class="thin" />
+<line x1="302" y1="127" x2="302" y2="103.8" class="thin" />
+<line x1="292" y1="105.8" x2="302" y2="105.8" class="thin" />
+<polygon points="292,105.8 295,105.3 295,106.3" class="arrow" />
+<polygon points="302,105.8 299,106.3 299,105.3" class="arrow" />
+<text x="297" y="104.8" font-size="3.5" text-anchor="middle" font-weight="normal" fill="#000" >5</text>
+<line x1="291" y1="144.8" x2="258" y2="144.8" class="thin" />
+<line x1="291" y1="128" x2="258" y2="128" class="thin" />
 <line x1="260" y1="128" x2="260" y2="144.8" class="thin" />
 <polygon points="260,128 260.5,131 259.5,131" class="arrow" />
 <polygon points="260,144.8 259.5,141.8 260.5,141.8" class="arrow" />
 <text x="259" y="136.4" font-size="3.5" text-anchor="middle" font-weight="normal" fill="#000" transform="rotate(-90 259 136.4)" >8.4</text>
-<line x1="317.6" y1="129.5" x2="325.6" y2="91" class="thin" />
-<polygon points="317.6,129.5 317.721,126.461 318.7,126.664" class="arrow" />
-<line x1="325.6" y1="91" x2="357.46" y2="91" class="thin" />
-<text x="341.53" y="90.1" font-size="2.3" text-anchor="middle" font-weight="normal" fill="#000" >LAND 2, GROOVE 2 × 1.5</text>
-<line x1="272" y1="138" x2="261" y2="170" class="thin" />
-<polygon points="272,138 271.498,141 270.552,140.675" class="arrow" />
+<line x1="308" y1="129.5" x2="316" y2="107.8" class="thin" />
+<polygon points="308,129.5 308.569,126.512 309.507,126.858" class="arrow" />
+<line x1="316" y1="107.8" x2="347.86" y2="107.8" class="thin" />
+<text x="331.93" y="106.9" font-size="2.3" text-anchor="middle" font-weight="normal" fill="#000" >LAND 2, GROOVE 2 × 1.5</text>
+<line x1="272.716" y1="138" x2="261" y2="170" class="thin" />
+<polygon points="272.716,138 272.154,140.989 271.215,140.645" class="arrow" />
 <line x1="261" y1="170" x2="237.42" y2="170" class="thin" />
 <text x="249.21" y="169.1" font-size="2.3" text-anchor="middle" font-weight="normal" fill="#000" >WEB 1.6 (CARBON)</text>
-<text x="282.8" y="113" font-size="2.2" text-anchor="middle" font-weight="normal" fill="#555" >TOP PLATE (2)</text>
-<text x="287.8" y="154.2" font-size="2.2" text-anchor="middle" font-weight="normal" fill="#555" >BOTTOM PLATE (1)</text>
-<text x="309.8" y="182" font-size="3.5" text-anchor="middle" font-weight="bold" fill="#000" >DETAIL Y</text>
-<text x="309.8" y="186.3" font-size="2.6" text-anchor="middle" font-weight="normal" fill="#000" >SCALE 2:1 · PARTING FACE AT THE RIB'S TOP FACE · TEETH OF (2) REACH 8.4 INTO THE CAVITY</text>
-<path d="M112.667,184 L111.017,184 L111.017,181 L110.433,181 L110.433,179 L112.667,179 Z M33.567,181 L32.983,181 L32.983,184 L31.333,184 L31.333,179 L33.567,179 Z M37.333,179.5 L38,179.5 L38,179 L38.667,179 L38.667,182.167 L38.833,182.333 L45.323,182.333 L45.494,182.167 L45.559,179.7 L45.73,179.533 L49.737,179.533 L49.908,179.7 L49.973,182.167 L50.144,182.333 L55.19,182.333 L55.361,182.167 L55.425,179.7 L55.596,179.533 L59.604,179.533 L59.775,179.7 L59.839,182.167 L60.01,182.333 L65.056,182.333 L65.227,182.167 L65.292,179.7 L65.463,179.533 L78.537,179.533 L78.708,179.7 L78.773,182.167 L78.944,182.333 L83.99,182.333 L84.161,182.167 L84.225,179.7 L84.396,179.533 L88.404,179.533 L88.575,179.7 L88.639,182.167 L88.81,182.333 L93.856,182.333 L94.027,182.167 L94.092,179.7 L94.263,179.533 L98.27,179.533 L98.441,179.7 L98.506,182.167 L98.677,182.333 L105.167,182.333 L105.333,182.167 L105.333,179 L106,179 L106,179.5 L106.667,179.5 L106.667,179 L108.233,179 L108.233,181 L107.65,181 L107.65,184 L36.35,184 L36.35,181 L35.767,181 L35.767,179 L37.333,179 Z" class="vis" style="fill:url(#h_cap)" fill-rule="evenodd"/>
-<line x1="25.333" y1="184" x2="118.667" y2="184" class="vis" />
-<line x1="25.333" y1="184" x2="23.833" y2="185.5" class="thin" />
-<line x1="32" y1="184" x2="30.5" y2="185.5" class="thin" />
-<line x1="38.667" y1="184" x2="37.167" y2="185.5" class="thin" />
-<line x1="45.333" y1="184" x2="43.833" y2="185.5" class="thin" />
-<line x1="52" y1="184" x2="50.5" y2="185.5" class="thin" />
-<line x1="58.667" y1="184" x2="57.167" y2="185.5" class="thin" />
-<line x1="65.333" y1="184" x2="63.833" y2="185.5" class="thin" />
+<text x="278" y="122.6" font-size="2.2" text-anchor="middle" font-weight="normal" fill="#555" >TOP PLATE (2)</text>
+<text x="283" y="154.2" font-size="2.2" text-anchor="middle" font-weight="normal" fill="#555" >BOTTOM PLATE (1)</text>
+<text x="322.401" y="182" font-size="3.5" text-anchor="middle" font-weight="bold" fill="#000" >DETAIL Y</text>
+<text x="322.401" y="186.3" font-size="2.6" text-anchor="middle" font-weight="normal" fill="#000" >SCALE 2:1 · PARTING FACE AT THE RIB'S TOP FACE · TEETH OF (2) REACH 8.4 INTO THE CAVITY · PIN (3) 13.4 INTO (1)</text>
+<path d="M103.119,179 L106.881,179 L106.881,184 L103.119,184 Z M37.119,179 L40.881,179 L40.881,184 L37.119,184 Z M48.919,179 L48.919,179.5 L49.586,179.5 L49.586,179 L50.253,179 L50.253,182.167 L50.419,182.333 L55.19,182.333 L55.361,182.167 L55.425,179.7 L55.596,179.533 L59.604,179.533 L59.775,179.7 L59.839,182.167 L60.01,182.333 L65.056,182.333 L65.227,182.167 L65.292,179.7 L65.463,179.533 L78.537,179.533 L78.708,179.7 L78.773,182.167 L78.944,182.333 L83.99,182.333 L84.161,182.167 L84.225,179.7 L84.396,179.533 L88.404,179.533 L88.575,179.7 L88.639,182.167 L88.81,182.333 L93.581,182.333 L93.747,182.167 L93.747,179 L94.414,179 L94.414,179.5 L95.081,179.5 L95.081,179 L101.119,179 L101.119,184 L42.881,184 L42.881,179 Z" class="vis" style="fill:url(#h_cap)" fill-rule="evenodd"/>
+<line x1="31.119" y1="184" x2="112.881" y2="184" class="vis" />
+<line x1="31.119" y1="184" x2="29.619" y2="185.5" class="thin" />
+<line x1="36.959" y1="184" x2="35.459" y2="185.5" class="thin" />
+<line x1="42.799" y1="184" x2="41.299" y2="185.5" class="thin" />
+<line x1="48.639" y1="184" x2="47.139" y2="185.5" class="thin" />
+<line x1="54.48" y1="184" x2="52.98" y2="185.5" class="thin" />
+<line x1="60.32" y1="184" x2="58.82" y2="185.5" class="thin" />
+<line x1="66.16" y1="184" x2="64.66" y2="185.5" class="thin" />
 <line x1="72" y1="184" x2="70.5" y2="185.5" class="thin" />
-<line x1="78.667" y1="184" x2="77.167" y2="185.5" class="thin" />
-<line x1="85.333" y1="184" x2="83.833" y2="185.5" class="thin" />
-<line x1="92" y1="184" x2="90.5" y2="185.5" class="thin" />
-<line x1="98.667" y1="184" x2="97.167" y2="185.5" class="thin" />
-<line x1="105.333" y1="184" x2="103.833" y2="185.5" class="thin" />
-<line x1="112" y1="184" x2="110.5" y2="185.5" class="thin" />
-<line x1="113.667" y1="184" x2="120.667" y2="184" class="thin" />
-<line x1="113.667" y1="179" x2="120.667" y2="179" class="thin" />
-<line x1="118.667" y1="179" x2="118.667" y2="184" class="thin" />
-<polygon points="118.667,179 119.167,182 118.167,182" class="arrow" />
-<polygon points="118.667,184 118.167,181 119.167,181" class="arrow" />
-<text x="117.667" y="181.5" font-size="3.5" text-anchor="middle" font-weight="normal" fill="#000" transform="rotate(-90 117.667 181.5)" >15</text>
-<text x="27.333" y="182" font-size="2.6" text-anchor="end" font-weight="bold" fill="#000" >1</text>
-<path d="M208.233,181.333 L208.233,179 L203.667,179 L203.667,176.2 L199.196,176.2 L199.025,176.367 L198.961,178.833 L198.79,179 L193.744,179 L193.573,178.833 L193.508,176.367 L193.337,176.2 L189.33,176.2 L189.159,176.367 L189.094,178.833 L188.923,179 L183.877,179 L183.706,178.833 L183.641,176.367 L183.47,176.2 L179.463,176.2 L179.292,176.367 L179.227,178.833 L179.056,179 L164.944,179 L164.773,178.833 L164.708,176.367 L164.537,176.2 L160.53,176.2 L160.359,176.367 L160.294,178.833 L160.123,179 L155.077,179 L154.906,178.833 L154.841,176.367 L154.67,176.2 L150.663,176.2 L150.492,176.367 L150.427,178.833 L150.256,179 L145.21,179 L145.039,178.833 L144.975,176.367 L144.804,176.2 L140.333,176.2 L140.333,179 L135.767,179 L135.767,181.333 L136.833,181.333 L136.833,184 L207.167,184 L207.167,181.333 Z M131.333,184 L132.5,184 L132.5,181.333 L133.567,181.333 L133.567,179 L131.333,179 Z M210.433,181.333 L211.5,181.333 L211.5,184 L212.667,184 L212.667,179 L210.433,179 Z" class="vis" style="fill:url(#h_grip)" fill-rule="evenodd"/>
-<line x1="125.333" y1="184" x2="218.667" y2="184" class="vis" />
-<line x1="125.333" y1="184" x2="123.833" y2="185.5" class="thin" />
-<line x1="132" y1="184" x2="130.5" y2="185.5" class="thin" />
-<line x1="138.667" y1="184" x2="137.167" y2="185.5" class="thin" />
-<line x1="145.333" y1="184" x2="143.833" y2="185.5" class="thin" />
-<line x1="152" y1="184" x2="150.5" y2="185.5" class="thin" />
-<line x1="158.667" y1="184" x2="157.167" y2="185.5" class="thin" />
-<line x1="165.333" y1="184" x2="163.833" y2="185.5" class="thin" />
+<line x1="77.84" y1="184" x2="76.34" y2="185.5" class="thin" />
+<line x1="83.68" y1="184" x2="82.18" y2="185.5" class="thin" />
+<line x1="89.52" y1="184" x2="88.02" y2="185.5" class="thin" />
+<line x1="95.361" y1="184" x2="93.861" y2="185.5" class="thin" />
+<line x1="101.201" y1="184" x2="99.701" y2="185.5" class="thin" />
+<line x1="107.041" y1="184" x2="105.541" y2="185.5" class="thin" />
+<line x1="107.881" y1="184" x2="114.881" y2="184" class="thin" />
+<line x1="107.881" y1="179" x2="114.881" y2="179" class="thin" />
+<line x1="112.881" y1="172" x2="112.881" y2="191" class="thin" />
+<polygon points="112.881,179 112.381,176 113.381,176" class="arrow" />
+<polygon points="112.881,184 113.381,187 112.381,187" class="arrow" />
+<text x="111.881" y="174.5" font-size="3.5" text-anchor="middle" font-weight="normal" fill="#000" transform="rotate(-90 111.881 174.5)" >15</text>
+<text x="33.119" y="182" font-size="2.6" text-anchor="end" font-weight="bold" fill="#000" >1</text>
+<path d="M140.881,184 L140.881,181.8 L137.119,181.8 L137.119,184 Z M201.119,184 L201.119,181.8 L192.081,181.8 L192.081,179 L189.33,179 L189.159,179.167 L189.094,181.633 L188.923,181.8 L183.877,181.8 L183.706,181.633 L183.641,179.167 L183.47,179 L179.463,179 L179.292,179.167 L179.227,181.633 L179.056,181.8 L164.944,181.8 L164.773,181.633 L164.708,179.167 L164.537,179 L160.53,179 L160.359,179.167 L160.294,181.633 L160.123,181.8 L155.077,181.8 L154.906,181.633 L154.841,179.167 L154.67,179 L151.919,179 L151.919,181.8 L142.881,181.8 L142.881,184 Z M206.881,181.8 L203.119,181.8 L203.119,184 L206.881,184 Z" class="vis" style="fill:url(#h_grip)" fill-rule="evenodd"/>
+<line x1="131.119" y1="184" x2="212.881" y2="184" class="vis" />
+<line x1="131.119" y1="184" x2="129.619" y2="185.5" class="thin" />
+<line x1="136.959" y1="184" x2="135.459" y2="185.5" class="thin" />
+<line x1="142.799" y1="184" x2="141.299" y2="185.5" class="thin" />
+<line x1="148.639" y1="184" x2="147.139" y2="185.5" class="thin" />
+<line x1="154.48" y1="184" x2="152.98" y2="185.5" class="thin" />
+<line x1="160.32" y1="184" x2="158.82" y2="185.5" class="thin" />
+<line x1="166.16" y1="184" x2="164.66" y2="185.5" class="thin" />
 <line x1="172" y1="184" x2="170.5" y2="185.5" class="thin" />
-<line x1="178.667" y1="184" x2="177.167" y2="185.5" class="thin" />
-<line x1="185.333" y1="184" x2="183.833" y2="185.5" class="thin" />
-<line x1="192" y1="184" x2="190.5" y2="185.5" class="thin" />
-<line x1="198.667" y1="184" x2="197.167" y2="185.5" class="thin" />
-<line x1="205.333" y1="184" x2="203.833" y2="185.5" class="thin" />
-<line x1="212" y1="184" x2="210.5" y2="185.5" class="thin" />
-<line x1="213.667" y1="184" x2="220.667" y2="184" class="thin" />
-<line x1="213.667" y1="176.2" x2="220.667" y2="176.2" class="thin" />
-<line x1="218.667" y1="176.2" x2="218.667" y2="184" class="thin" />
-<polygon points="218.667,176.2 219.167,179.2 218.167,179.2" class="arrow" />
-<polygon points="218.667,184 218.167,181 219.167,181" class="arrow" />
-<text x="217.667" y="180.1" font-size="3.5" text-anchor="middle" font-weight="normal" fill="#000" transform="rotate(-90 217.667 180.1)" >23.4</text>
-<text x="127.333" y="182" font-size="2.6" text-anchor="end" font-weight="bold" fill="#000" >2</text>
+<line x1="177.84" y1="184" x2="176.34" y2="185.5" class="thin" />
+<line x1="183.68" y1="184" x2="182.18" y2="185.5" class="thin" />
+<line x1="189.52" y1="184" x2="188.02" y2="185.5" class="thin" />
+<line x1="195.361" y1="184" x2="193.861" y2="185.5" class="thin" />
+<line x1="201.201" y1="184" x2="199.701" y2="185.5" class="thin" />
+<line x1="207.041" y1="184" x2="205.541" y2="185.5" class="thin" />
+<line x1="207.881" y1="184" x2="214.881" y2="184" class="thin" />
+<line x1="207.881" y1="179" x2="214.881" y2="179" class="thin" />
+<line x1="212.881" y1="172" x2="212.881" y2="191" class="thin" />
+<polygon points="212.881,179 212.381,176 213.381,176" class="arrow" />
+<polygon points="212.881,184 213.381,187 212.381,187" class="arrow" />
+<text x="211.881" y="174.5" font-size="3.5" text-anchor="middle" font-weight="normal" fill="#000" transform="rotate(-90 211.881 174.5)" >15</text>
+<text x="133.119" y="182" font-size="2.6" text-anchor="end" font-weight="bold" fill="#000" >2</text>
 <text x="72" y="189.2" font-size="2.3" text-anchor="middle" font-weight="normal" fill="#000" >BOTTOM PLATE (1): BACK FACE ON THE BED, CAVITY UP</text>
 <text x="172" y="189.2" font-size="2.3" text-anchor="middle" font-weight="normal" fill="#000" >TOP PLATE (2): BACK FACE ON THE BED, TEETH UP</text>
 <text x="122" y="163" font-size="3.5" text-anchor="middle" font-weight="bold" fill="#000" >AS PRINTED</text>
@@ -395,21 +367,21 @@
 <rect x="225" y="213" width="9" height="5" class="thin" />
 <text x="229.5" y="216.235" font-size="2.1" text-anchor="middle" font-weight="normal" fill="#000" >3</text>
 <rect x="234" y="213" width="76" height="5" class="thin" />
-<text x="236.5" y="216.235" font-size="2.1" text-anchor="start" font-weight="normal" fill="#000" >Cap screw M6 × 20 (ISO 4762), washer, nut</text>
+<text x="236.5" y="216.235" font-size="2.1" text-anchor="start" font-weight="normal" fill="#000" >Parallel pin Ø6 h8 × 20 (ISO 2338), bonded in (2)</text>
 <rect x="310" y="213" width="10" height="5" class="thin" />
-<text x="315" y="216.235" font-size="2.1" text-anchor="middle" font-weight="normal" fill="#000" >14</text>
+<text x="315" y="216.235" font-size="2.1" text-anchor="middle" font-weight="normal" fill="#000" >2</text>
 <rect x="225" y="218" width="9" height="5" class="thin" />
 <text x="229.5" y="221.235" font-size="2.1" text-anchor="middle" font-weight="normal" fill="#000" >4</text>
 <rect x="234" y="218" width="76" height="5" class="thin" />
-<text x="236.5" y="221.235" font-size="2.1" text-anchor="start" font-weight="normal" fill="#000" >Dowel pin Ø6 h6 × 30, ground</text>
+<text x="236.5" y="221.235" font-size="2.1" text-anchor="start" font-weight="normal" fill="#000" >Platen, aluminium, 12 × 300 × 340 (both moulds)</text>
 <rect x="310" y="218" width="10" height="5" class="thin" />
 <text x="315" y="221.235" font-size="2.1" text-anchor="middle" font-weight="normal" fill="#000" >2</text>
 <rect x="225" y="223" width="9" height="5" class="thin" />
 <text x="229.5" y="226.235" font-size="2.1" text-anchor="middle" font-weight="normal" fill="#000" >5</text>
 <rect x="234" y="223" width="76" height="5" class="thin" />
-<text x="236.5" y="226.235" font-size="2.1" text-anchor="start" font-weight="normal" fill="#000" >Release wax + PVA; 2 flat platens + clamps</text>
+<text x="236.5" y="226.235" font-size="2.1" text-anchor="start" font-weight="normal" fill="#000" >Steel box bar 50 × 50 × 4 × 400, with an F-clamp</text>
 <rect x="310" y="223" width="10" height="5" class="thin" />
-<text x="315" y="226.235" font-size="2.1" text-anchor="middle" font-weight="normal" fill="#000" >a/r</text>
+<text x="315" y="226.235" font-size="2.1" text-anchor="middle" font-weight="normal" fill="#000" >6</text>
 <text x="225" y="195.5" font-size="3" text-anchor="start" font-weight="bold" fill="#000" >MOULD HARDWARE</text>
 <rect x="323" y="198" width="30" height="5" class="thin" />
 <text x="325.5" y="201.235" font-size="2.1" text-anchor="start" font-weight="bold" fill="#000" >SETTING</text>
@@ -441,36 +413,37 @@
 <text x="33" y="203.6" font-size="2.05" text-anchor="start" font-weight="normal" fill="#000" >FILES: output/mould/mould_elongated_bottom / _top AND mould_hybrid_bottom / _top (.stl IN PRINT ORIENTATION, .step).</text>
 <text x="33" y="206.55" font-size="2.05" text-anchor="start" font-weight="normal" fill="#000" >ONE MOULD FOR EACH PADDLE: BOTTOM PLATE (1) WITH THE CAVITY, TOP PLATE (2) WITH THE TOP-FLUTE TEETH.</text>
 <text x="28" y="209.9" font-size="2.05" text-anchor="start" font-weight="normal" fill="#000" >2.</text>
-<text x="33" y="209.9" font-size="2.05" text-anchor="start" font-weight="normal" fill="#000" >BOTTOM PLATE 15: THE CAVITY IS THE 10 RIB SUPPORT (SHEET 3 OF PB-EL-001 / PB-HY-001) ON A 5 FLOOR, WITH THE BOTTOM-FLUTE</text>
-<text x="33" y="212.85" font-size="2.05" text-anchor="start" font-weight="normal" fill="#000" >TEETH. TOP PLATE 15 ABOVE THE PARTING FACE, ITS TEETH 8.4 BELOW IT (23.4 AS PRINTED). THE TOP PLATE SEATS FLAT: CLOSED MOULD 30.</text>
+<text x="33" y="209.9" font-size="2.05" text-anchor="start" font-weight="normal" fill="#000" >EACH PLATE 15 OVERALL. (1): THE CAVITY IS THE 10 RIB SUPPORT (SHEET 3 OF PB-EL-001 / PB-HY-001) ON A 5 FLOOR, WITH</text>
+<text x="33" y="212.85" font-size="2.05" text-anchor="start" font-weight="normal" fill="#000" >THE BOTTOM-FLUTE TEETH. (2): A 6.6 PLATE ABOVE THE PARTING FACE, ITS TEETH 8.4 BELOW IT. (2) SEATS FLAT: CLOSED MOULD 21.6.</text>
 <text x="28" y="216.2" font-size="2.05" text-anchor="start" font-weight="normal" fill="#000" >3.</text>
 <text x="33" y="216.2" font-size="2.05" text-anchor="start" font-weight="normal" fill="#000" >ALL TEETH 0.5 × 45° AT TIP AND ROOT, CAVITY FLOOR-TO-WALL 0.5 × 45°. WEBS 1.6, LEAN 1.5°: THE TEETH PULL</text>
 <text x="33" y="219.15" font-size="2.05" text-anchor="start" font-weight="normal" fill="#000" >STRAIGHT OUT. LAND 2, OVERFLOW GROOVE 2 × 1.5, 6 VENTS 2 × 0.8, 2 PRY NOTCHES AT THE PARTING FACE OF EACH PLATE.</text>
 <text x="28" y="222.5" font-size="2.05" text-anchor="start" font-weight="normal" fill="#000" >4.</text>
-<text x="33" y="222.5" font-size="2.05" text-anchor="start" font-weight="normal" fill="#000" >FLUSH BOLTING: M6 × 20 CAP SCREW (3) ON A WASHER IN A Ø13 × 8 COUNTERBORE IN (2), NUT PRESSED INTO A 10.1 AF ×</text>
-<text x="33" y="225.45" font-size="2.05" text-anchor="start" font-weight="normal" fill="#000" >9 HEX POCKET IN (1). NOTHING STANDS PROUD OF THE BACK FACES: THE CLOSED MOULD LIES FLAT BETWEEN THE PLATENS.</text>
+<text x="33" y="222.5" font-size="2.05" text-anchor="start" font-weight="normal" fill="#000" >NO BOLTS: THE 6.6 PLATE OF (2) WOULD BOW BETWEEN BOLTS. 2 FLAT PLATENS (4) BETWEEN 3 PAIRS OF STEEL BARS (5) AND</text>
+<text x="33" y="225.45" font-size="2.05" text-anchor="start" font-weight="normal" fill="#000" >6 F-CLAMPS, OR A PRESS, PUSH ON THE WHOLE BACK FACES UNTIL (2) SEATS, AND HOLD THE MOULD FOR THE CURE.</text>
 <text x="28" y="228.8" font-size="2.05" text-anchor="start" font-weight="normal" fill="#000" >5.</text>
 <text x="33" y="228.8" font-size="2.05" text-anchor="start" font-weight="normal" fill="#000" >PRINT EACH PLATE BACK FACE DOWN, NO SUPPORTS: BOTTOM PLATE CAVITY UP, TOP PLATE TEETH UP. BED ≥ 250 × 310. THE NAME IS CUT</text>
-<text x="33" y="231.75" font-size="2.05" text-anchor="start" font-weight="normal" fill="#000" >0.6 DEEP INTO EACH BACK FACE. PLA AT 100 %: ELONGATED BOTTOM 0.81, TOP 1.34 kg; HYBRID BOTTOM 0.75, TOP 1.26 kg.</text>
+<text x="33" y="231.75" font-size="2.05" text-anchor="start" font-weight="normal" fill="#000" >0.6 DEEP INTO EACH BACK FACE. PLA AT 100 %: ELONGATED BOTTOM 0.83, TOP 0.69 kg; HYBRID BOTTOM 0.77, TOP 0.65 kg.</text>
 <text x="28" y="235.1" font-size="2.05" text-anchor="start" font-weight="normal" fill="#000" >6.</text>
 <text x="33" y="235.1" font-size="2.05" text-anchor="start" font-weight="normal" fill="#000" >PLA SOFTENS NEAR 55 °C: ROOM-TEMPERATURE-CURE EPOXY ONLY. WARM CURE: PRINT IN PETG / ASA / PA-CF, OR MACHINE THE STACK MOULD</text>
 <text x="33" y="238.05" font-size="2.05" text-anchor="start" font-weight="normal" fill="#000" >(PB-MO-003, PB-MO-004, PB-MO-005).</text>
 <text x="28" y="241.4" font-size="2.05" text-anchor="start" font-weight="normal" fill="#000" >7.</text>
-<text x="33" y="241.4" font-size="2.05" text-anchor="start" font-weight="normal" fill="#000" >REAM THE 2 DOWEL HOLES Ø6 H7, PRESS THE NUTS IN. DRY FIT ON THE PLA TRIAL RIB SUPPORT: THE TOP PLATE SEATS FULLY, MOULD 30.0 ± 0.2. SAND THE</text>
-<text x="33" y="244.35" font-size="2.05" text-anchor="start" font-weight="normal" fill="#000" >CAVITY FACES (P400 → P800), SEAL (EPOXY COAT), WAX ×3 + PVA.</text>
-<text x="28" y="247.7" font-size="2.05" text-anchor="start" font-weight="normal" fill="#000" >8.</text>
-<text x="33" y="247.7" font-size="2.05" text-anchor="start" font-weight="normal" fill="#000" >FILL (FORGED CARBON) ≈ 264 g (ELONGATED) OR 252 g (HYBRID), HALF CHOPPED CARBON TOW (10–25 mm), HALF EPOXY BY MASS: THE GAPS BETWEEN THE TEETH</text>
-<text x="33" y="250.65" font-size="2.05" text-anchor="start" font-weight="normal" fill="#000" >FIRST, THEN THE FRAME, THEN THE THROAT ZONE. KEEP THE PARTING FACE CLEAN.</text>
-<text x="28" y="254" font-size="2.05" text-anchor="start" font-weight="normal" fill="#000" >9.</text>
-<text x="33" y="254" font-size="2.05" text-anchor="start" font-weight="normal" fill="#000" >CLOSE: 2 DOWEL PINS (4) IN THE BOTTOM PLATE, TOP PLATE ON, ALL CAP SCREWS (3) IN. TIGHTEN THEM HALF A TURN AT A TIME, CROSS</text>
-<text x="33" y="256.95" font-size="2.05" text-anchor="start" font-weight="normal" fill="#000" >PATTERN, UNTIL THE TOP PLATE SEATS. EXCESS RESIN LEAVES BY THE GROOVE AND THE VENTS.</text>
-<text x="28" y="260.3" font-size="2.05" text-anchor="start" font-weight="normal" fill="#000" >10.</text>
-<text x="33" y="260.3" font-size="2.05" text-anchor="start" font-weight="normal" fill="#000" >CURE 24 h AT ROOM TEMPERATURE BETWEEN 2 FLAT, STIFF PLATENS, CLAMPED (THEY CARRY THE 5 FLOOR). SPLIT AT THE PRY</text>
-<text x="33" y="263.25" font-size="2.05" text-anchor="start" font-weight="normal" fill="#000" >NOTCHES, EASE THE PART OUT FROM THE THROAT END WITH A PLASTIC WEDGE. TRIM THE FLASH.</text>
+<text x="33" y="241.4" font-size="2.05" text-anchor="start" font-weight="normal" fill="#000" >REAM THE 2 DOWEL HOLES Ø6 H7. BOND THE 2 PINS (3) FLUSH INTO THE BACK FACE OF (2) (CYANOACRYLATE): THEY STAND 13.4 OUT</text>
+<text x="33" y="244.35" font-size="2.05" text-anchor="start" font-weight="normal" fill="#000" >AND SLIDE INTO (1) 6.6 BEFORE THE TEETH MEET. DRY FIT ON THE PLA TRIAL RIB SUPPORT: MOULD 21.6 ± 0.2. SAND THE CAVITY FACES</text>
+<text x="33" y="247.3" font-size="2.05" text-anchor="start" font-weight="normal" fill="#000" >(P400 → P800), SEAL (EPOXY COAT), WAX ×3 + PVA.</text>
+<text x="28" y="250.65" font-size="2.05" text-anchor="start" font-weight="normal" fill="#000" >8.</text>
+<text x="33" y="250.65" font-size="2.05" text-anchor="start" font-weight="normal" fill="#000" >FILL (FORGED CARBON) ≈ 264 g (ELONGATED) OR 252 g (HYBRID), HALF CHOPPED CARBON TOW (10–25 mm), HALF EPOXY BY MASS: THE GAPS BETWEEN THE TEETH</text>
+<text x="33" y="253.6" font-size="2.05" text-anchor="start" font-weight="normal" fill="#000" >FIRST, THEN THE FRAME, THEN THE THROAT ZONE. KEEP THE PARTING FACE CLEAN.</text>
+<text x="28" y="256.95" font-size="2.05" text-anchor="start" font-weight="normal" fill="#000" >9.</text>
+<text x="33" y="256.95" font-size="2.05" text-anchor="start" font-weight="normal" fill="#000" >CLOSE: (2) ON, ITS PINS INTO (1). STACK: 2 BATTENS, 3 BARS, PLATEN, MOULD, PLATEN, 3 BARS; A CLAMP AT EACH BAR END. TIGHTEN</text>
+<text x="33" y="259.9" font-size="2.05" text-anchor="start" font-weight="normal" fill="#000" >THE CLAMPS A LITTLE AT A TIME, CROSS PATTERN, UNTIL (2) SEATS. EXCESS RESIN LEAVES BY THE GROOVE AND THE VENTS.</text>
+<text x="28" y="263.25" font-size="2.05" text-anchor="start" font-weight="normal" fill="#000" >10.</text>
+<text x="33" y="263.25" font-size="2.05" text-anchor="start" font-weight="normal" fill="#000" >CURE 24 h AT ROOM TEMPERATURE UNDER THE CLAMPS (THE PLATENS ALSO CARRY THE 5 FLOOR). SPLIT AT THE PRY NOTCHES, EASE</text>
+<text x="33" y="266.2" font-size="2.05" text-anchor="start" font-weight="normal" fill="#000" >THE PART OUT FROM THE THROAT END WITH A PLASTIC WEDGE. THE PINS STAY IN (2). TRIM THE FLASH.</text>
 <rect x="225" y="236" width="180" height="46" class="frame" />
 <rect x="225" y="236" width="180" height="16" class="thin" />
 <text x="228" y="243.6" font-size="5.6" text-anchor="start" font-weight="bold" fill="#000" >RIB SUPPORT MOULDS – 3-D PRINTED</text>
-<text x="228" y="249.2" font-size="3" text-anchor="start" font-weight="normal" fill="#000" >ONE TWO-PART MOULD FOR EACH PADDLE · BOTTOM 15 + TOP 15 (+ 8.4 TEETH) · CLOSED 30 · 244 / 234 × 304 mm</text>
+<text x="228" y="249.2" font-size="3" text-anchor="start" font-weight="normal" fill="#000" >ONE TWO-PART MOULD FOR EACH PADDLE · EACH PLATE 15 OVERALL · CLOSED 21.6 · 244 / 234 × 304 mm</text>
 <rect x="225" y="252" width="45" height="10" class="thin" />
 <text x="226.2" y="254.6" font-size="1.9" text-anchor="start" font-weight="normal" fill="#555" >DRAWN</text>
 <text x="247.5" y="259.12" font-size="3.2" text-anchor="middle" font-weight="normal" fill="#000" >Claude Code</text>
@@ -486,7 +459,7 @@
 <text x="251" y="269.19" font-size="3.4" text-anchor="middle" font-weight="bold" fill="#000" >PB-MO-006</text>
 <rect x="277" y="262" width="16" height="10" class="thin" />
 <text x="278.2" y="264.6" font-size="1.9" text-anchor="start" font-weight="normal" fill="#555" >REV</text>
-<text x="285" y="269.12" font-size="3.2" text-anchor="middle" font-weight="normal" fill="#000" >R</text>
+<text x="285" y="269.12" font-size="3.2" text-anchor="middle" font-weight="normal" fill="#000" >S</text>
 <rect x="293" y="262" width="22" height="10" class="thin" />
 <text x="294.2" y="264.6" font-size="1.9" text-anchor="start" font-weight="normal" fill="#555" >SHEET</text>
 <text x="304" y="269.12" font-size="3.2" text-anchor="middle" font-weight="normal" fill="#000" >1 / 1</text>

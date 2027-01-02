@@ -103,6 +103,7 @@ class Shot:
     dims: list = field(default_factory=list)
     light_target: tuple = (0.0, 0.0, 0.05)
     studio: dict = field(default_factory=dict)
+    extra_lights: list = field(default_factory=list)     # added to the studio lights, e.g. into a shaded gap
 
     def group(self, name: str) -> dict:
         return next(g for g in self.groups if g["name"] == name)
@@ -190,25 +191,6 @@ def _hex(af: float, h: float, z: float = 0.0):
     from build123d import Plane, Pos, extrude
     from .cad import _hexagon
     return Pos(0, 0, z) * extrude(Plane.XY * _hexagon(af), amount=h)
-
-
-def m6_bolt(length: float = 60.0):
-    """DIN 912 M6 cap screw, the underside of its head at z = 0, the shank down."""
-    from build123d import fillet
-    head = _cyl(10.0, 6.0)
-    try:
-        head = fillet(head.edges().sort_by()[-1:], 0.5)
-    except Exception:
-        pass
-    return head - _hex(5.0, 3.2, z=3.0) + _cyl(6.0, length, z=-length)
-
-
-def m6_nut():
-    """DIN 934 M6 nut with a DIN 125 washer, the washer's top at z = 0 (they hang under a plate)."""
-    from build123d import Compound
-    washer = _cyl(12.0, 1.6, z=-1.6) - _cyl(6.4, 3.0, z=-2.5)
-    nut = _hex(10.0, 5.0, z=-6.6) - _cyl(6.0, 7.0, z=-7.0)
-    return Compound(children=[washer, nut])
 
 
 def dowel(length: float = 50.0, z0: float = 0.0):
@@ -311,6 +293,13 @@ def step_materials(carbon: tuple) -> dict:
 
 
 # ---------------------------------------------------------------- the parts of the steps
+def _pm_tag() -> str:
+    """Short hash of the printed-mould spec for mesh names: --reuse-meshes must not pick up plates of an older spec."""
+    import hashlib
+    from .mould import PRINT
+    return hashlib.sha1(repr(PRINT).encode()).hexdigest()[:8]
+
+
 class Build:
     """CAD of the step scenes; each shape is made only when its mesh is (re)written."""
 
@@ -397,8 +386,8 @@ class Build:
 
     # -- printed mould (PB-MO-006): one two-part mould for each paddle --
     # Poses: 'print' (back face on the bench, cavity or teeth up, as printed), 'closed' (the closed mould, bottom plate
-    # back face at z = 0, parting face at z = PRINT.bottom), 'flipped' (back face up: the hex pockets, the
-    # counterbores and the cut names; the bottom plate rests on its parting face, the top plate on its teeth).
+    # back face at z = 0, parting face at z = PRINT.bottom), 'flipped' (back face up with the cut names; the bottom
+    # plate rests on its parting face, the top plate on its teeth).
     def _pm(self, o: Outline | None = None):
         from .mould import two_part
         o = o or self.el
@@ -438,18 +427,7 @@ class Build:
         def build():
             top, bottom, _ = self._pm(o)
             return self._pose(top if which == "top" else bottom, which, pose)
-        return self.kit.solid(f"pm_{o.spec.key}_{which}_{pose}", build, tol=0.04)
-
-    def pm_nuts(self, pose: str, o: Outline | None = None) -> str:
-        """The 14 nuts in the hex pockets of a bottom plate."""
-        from build123d import Compound, Pos, Rot
-        from .mould import PRINT as P
-        o = o or self.el
-
-        def build():
-            nut = Rot(0, 0, 30) * (_hex(P.nut_af, P.nut_h, z=P.z_nut[0]) - _cyl(6.0, P.nut_h + 2.0, z=P.z_nut[0] - 1.0))
-            return self._pose(Compound(children=[Pos(x, y, 0) * nut for x, y in self._pm(o)[2].bolts]), "bottom", pose)
-        return self.kit.solid(f"pm_nuts_{o.spec.key}_{pose}", build)
+        return self.kit.solid(f"pm_{o.spec.key}_{which}_{pose}_{_pm_tag()}", build, tol=0.04)
 
     def pm_charge(self, o: Outline | None = None, from_y: float | None = None) -> str:
         """The rib support (forged charge) in the cavity of the closed pose (or of a bottom plate as printed)."""
@@ -466,28 +444,14 @@ class Build:
         tag = "" if from_y is None else f"_from{from_y:g}"
         return self.kit.solid(f"pm_charge_{o.spec.key}{tag}", build)
 
-    def pm_screws(self, z_head: float | None = None, pick=None) -> str:
-        """Cap screws with their washers: seated (z_head None, closed pose) or with the heads' undersides at z_head."""
+    def pm_pins(self, pose: str = "closed") -> str:
+        """The 2 dowel pins, bonded flush into the top plate's back face: with the top plate closed (give the part the
+        top plate's offset when it is lifted) or as printed (back face on the bench, the pins standing up)."""
         from build123d import Compound, Pos
         from .mould import PRINT as P
-        pts = self.lay.bolts if pick is None else [self.lay.bolts[i] for i in pick]
-        zh = P.bottom + P.z_head if z_head is None else z_head
-        tag = "all" if pick is None else "_".join(map(str, pick))
-
-        def build():
-            kids = []
-            for x, y in pts:
-                kids += [Pos(x, y, zh) * m6_bolt(P.screw_len),
-                         _cyl(P.washer_d, P.washer_t, x, y, zh - P.washer_t) - _cyl(6.4, 3.0, x, y, zh - 2.5)]
-            return Compound(children=kids)
-        return self.kit.solid(f"pm_screws_{tag}_{zh:g}", build)
-
-    def pm_dowels(self) -> str:
-        """The 2 dowel pins, Ø6 x 30, in the closed pose (through both plates)."""
-        from build123d import Compound, Pos
-        from .mould import PRINT as P
-        return self.kit.solid("pm_dowels", lambda: Compound(children=[Pos(x, y, 0) * dowel(P.height, 0.0)
-                                                                      for x, y in self.lay.dowels]))
+        z0 = P.height - P.pin_len if pose == "closed" else 0.0
+        return self.kit.solid(f"pm_pins_{pose}_{P.pin_len:g}",          # the dowels are mirror images: any pose in x
+                              lambda: Compound(children=[Pos(x, y, 0) * dowel(P.pin_len, z0) for x, y in self.lay.dowels]))
 
     def pm_drips(self, z: float) -> str:
         """Resin squeezed out of the vents of the printed mould's parting face at height z."""
@@ -568,29 +532,24 @@ def _plate_x(o: Outline, y: float) -> float:
 
 def shot_A1(b: Build, res) -> Shot:
     """The four printed plates: the Elongated mould as printed (cavity and teeth up), the Hybrid mould turned over
-    (back faces up: the nuts in their hex pockets, the counterbores and the cut names), and the hardware."""
-    from build123d import Pos, Rot
+    (back faces up, with the cut names), and the dowel pins."""
+    from build123d import Compound, Pos, Rot
     from .mould import PRINT as P
     from .mould import vent_span
     cx, ry = 140.0, (-172.0, 172.0)
     o_eb, o_et = (-cx, -Y0 + ry[0], 0), (-cx, -Y0 + ry[1], 0)
     o_hb, o_ht = (cx, -Y0 + ry[0], 0), (cx, -Y0 + ry[1], 0)
-    hw_screw = b.kit.solid("hw_screw20", lambda: Pos(0, 0, 5) * Rot(0, 90, 0) * m6_bolt(P.screw_len))
-    hw_pins = b.kit.solid("hw_pins30", lambda: Pos(0, 0, 3) * Rot(0, 90, 0) * dowel(P.height, -P.height / 2) +
-                          Pos(0, 14, 3) * Rot(0, 90, 0) * dowel(P.height, -P.height / 2))
-    hw_nut = b.kit.solid("hw_nut", lambda: Pos(0, 0, 6.6) * m6_nut())
+    hw_pins = b.kit.solid(f"hw_pins4_{P.pin_len:g}",        # 2 pins for each of the 2 moulds, lying side by side
+                          lambda: Compound(children=[Pos(0, y, 3) * Rot(0, 90, 0) * dowel(P.pin_len, -P.pin_len / 2)
+                                                     for y in (-21.0, -7.0, 7.0, 21.0)]))
     y_hw = ry[0] - 190.0
     parts = [part("el_bottom", b.mplate("bottom", "print"), "mould", o_eb),
              part("el_top", b.mplate("top", "print"), "mould", o_et),
              part("hy_bottom", b.mplate("bottom", "flipped", b.hy), "mould", o_hb),
-             part("hy_nuts", b.pm_nuts("flipped", b.hy), "steel", o_hb),
              part("hy_top", b.mplate("top", "flipped", b.hy), "mould", o_ht),
-             part("screw", hw_screw, "black_oxide", (-45, y_hw, 0)), part("pins", hw_pins, "steel", (25, y_hw - 9, 0)),
-             part("nut", hw_nut, "steel", (85, y_hw, 0))]
+             part("pins", hw_pins, "steel", (0, y_hw, 0))]
     grp = dict(name="M", location=(0, 0, 0), rotation=(0, 0, 0), parts=parts)
     cam = aim(corners(b.kit, grp), -90, 50, 1.6, res, margin=0.04)
-    hy_bolts = b._pm(b.hy)[2].bolts
-    px, py = min(hy_bolts, key=lambda q: q[1])                    # throat-end bolt, nearest the camera
     y_name = b.hy.spec.length - 0.35 * (b.hy.spec.length - C.solid_to) + 7.0
     dx, dy = b.lay.dowels[0]
     vx, vy = vent_span(b.el, min(b.lay.vents, key=lambda v: v[1]), P)[1]
@@ -598,23 +557,21 @@ def shot_A1(b: Build, res) -> Shot:
     return Shot("A1_plates", [grp], cam, light_target=(0, 0, 0.02), anchors={
         "top": ("M", add((_groove_mid(b.el), 330, P.top_part), o_et)),
         "bottom": ("M", add((-_rib_mid(b.el), 300, P.bottom - C.rib_t), o_eb)),
-        "pocket": ("M", add((-px, py, P.bottom - P.pocket_depth + P.nut_h), o_hb)),
-        "cbore": ("M", add((px, py, P.teeth + P.top - P.cbore_depth), o_ht)),
         "label": ("M", add((-18.0, y_name, P.teeth + P.top), o_ht)),
         "dowel": ("M", add((dx, dy, P.bottom), o_eb)),
         "vent": ("M", add((vx, vy, P.bottom - 0.4), o_eb)),
         "notch": ("M", add((nx_, ny_, P.bottom - 1.0), o_eb)),
-        "hardware": ("M", (-45 + 3, y_hw, 10))})
+        "hardware": ("M", (4.0, y_hw + 7.0, 6.0))})
 
 
 def shot_A2(b: Build, res) -> Shot:
-    """Dry fit: the PLA trial rib support in the Elongated bottom plate, the top plate coming down over the pins."""
+    """Dry fit: the PLA trial rib support in the Elongated bottom plate, the top plate and its pins coming down."""
     from .mould import PRINT as P
     o = (0, -Y0, 0)
     lift = 110.0
     parts = [part("bottom", b.mplate("bottom", "closed"), "mould", o),
              part("trial", b.pm_charge(), "trial", o),
-             part("pins", b.pm_dowels(), "steel", o),
+             part("pins", b.pm_pins(), "steel", add(o, (0, 0, lift))),      # in the top plate, hidden under it
              part("top", b.mplate("top", "closed"), "mould", add(o, (0, 0, lift)))]
     grp = dict(name="M", location=(0, 0, 0), rotation=(0, 0, -18), parts=parts)
     cam = aim(corners(b.kit, grp), -62, 44, 1.3, res, margin=0.05)
@@ -623,7 +580,7 @@ def shot_A2(b: Build, res) -> Shot:
     return Shot("A2_trial", [grp], cam, anchors={
         # the trial part and the parting face on the near side, where the lifted plate does not hide them
         "trial": ("M", add((_rib_mid(b.el), 210, P.bottom), o)), "top": ("M", add((60, 395, P.height + lift), o)),
-        "bottom": ("M", add((xr, 250, P.bottom / 2), o)), "pins": ("M", add((dx, dy, P.height), o)),
+        "bottom": ("M", add((xr, 250, P.bottom / 2), o)), "holes": ("M", add((dx, dy, P.bottom), o)),
         "parting": ("M", add((xr - 7, 285, P.bottom), o))},
         arrows=[("M", add((150, 260, P.height + lift + 10), o), add((150, 260, P.height + 18), o))])
 
@@ -706,44 +663,51 @@ def shot_B2(b: Build, res) -> Shot:
 
 
 def shot_B3(b: Build, res) -> Shot:
-    """Closing the Elongated mould: dowel pins in the bottom plate, the top plate and 4 cap screws coming down."""
+    """Closing the Elongated mould: the top plate, with its 2 dowel pins, coming down onto the charge."""
     from .mould import PRINT as P
     o = (0, -Y0, 0)
     lift = 85.0
-    pick = (0, 1, 2, len(b.lay.bolts) - 1)
-    zh = P.height + lift + 60.0                     # undersides of the screw heads, above the lifted plate
     parts = [part("bottom", b.mplate("bottom", "closed"), "mould", o),
              part("charge", b.pm_charge(), "forged", o),
-             part("pins", b.pm_dowels(), "steel", o),
-             part("top", b.mplate("top", "closed"), "mould", add(o, (0, 0, lift))),
-             part("screws", b.pm_screws(zh, pick), "black_oxide", o)]
+             part("pins", b.pm_pins(), "steel", add(o, (0, 0, lift))),      # in the top plate, hidden under it
+             part("top", b.mplate("top", "closed"), "mould", add(o, (0, 0, lift)))]
     grp = dict(name="M", location=(0, 0, 0), rotation=(0, 0, -15), parts=parts)
     cam = aim(corners(b.kit, grp), -64, 30, 1.4, res, margin=0.05)
     dx, dy = b.lay.dowels[0]
-    bx, by = b.lay.bolts[pick[1]]
     xr = _plate_x(b.el, 250.0)
     return Shot("B3_close", [grp], cam, anchors={
-        "pins": ("M", add((dx, dy, P.height), o)), "top": ("M", add((-80, 380, P.height + lift), o)),
-        "screws": ("M", add((bx, by, zh + 6), o)), "bottom": ("M", add((xr, 250, P.bottom / 2), o)),
+        "holes": ("M", add((dx, dy, P.bottom), o)), "top": ("M", add((-80, 380, P.height + lift), o)),
+        "bottom": ("M", add((xr, 250, P.bottom / 2), o)),
         "charge": ("M", add((_rib_mid(b.el), 200, P.bottom), o))},     # near side, not under the lifted plate
         arrows=[("M", add((150, 230, P.height + lift + 10), o), add((150, 230, P.height + 22), o))])
 
 
+BAR = 50.0                      # steel box-section bars for the printed mould press (B4): 50 x 50 x 4, 400 long
+BAR_X = (-75.0, 0.0, 75.0)      # 3 pairs of bars along the mould, an F-clamp at each bar end
+
+
 def shot_B4(b: Build, res) -> Shot:
-    """The closed mould between two platens with four F-clamps, on two battens; resin at the vents."""
+    """The closed mould between two platens, stiffened by 3 pairs of steel bars along it with an F-clamp at each
+    bar end, all on two battens; resin at the vents.  Seen from the right: the clamps stand at the two ends, so the
+    mould's long side shows between the platens."""
     from build123d import Compound, Pos, Rot
     from .mould import PRINT as P
     from .mould import vent_span
     zb = 40.0                                       # battens
-    p1 = (zb, zb + 12.0)                            # lower platen
+    b1 = (zb, zb + BAR)                             # lower bars
+    p1 = (b1[1], b1[1] + 12.0)                      # lower platen
     m0 = p1[1]                                      # back face of the bottom plate
     p2 = (m0 + P.height, m0 + P.height + 12.0)      # upper platen
-    zt = p2[1]
+    b2 = (p2[1], p2[1] + BAR)                       # upper bars
+    zt = b2[1]
     top_, _, _ = b._pm()
     bb = top_.bounding_box()                        # the mould plate; the platens are 6 mm larger all round
     px0, px1, py0, py1 = bb.min.X - 6, bb.max.X + 6, bb.min.Y - 6 - Y0, bb.max.Y + 6 - Y0
     platen = b.kit.solid("platen_mould", lambda: _box(px0, px1, py0, py1, 0, 12))
-    places = [(px0 - 8, 80, 0), (px1 + 8, 80, 180), (0, py0 - 8, 90), (0, py1 + 8, -90)]
+    bar = b.kit.solid("bar_y_50x4x400", lambda: _box(-BAR / 2, BAR / 2, -200, 200, 0, BAR) -
+                      _box(-BAR / 2 + 4, BAR / 2 - 4, -201, 201, 4, BAR - 4))          # hollow: the ends show it
+    batten = b.kit.solid("batten_x300", lambda: _box(-150, 150, -25, 25, 0, zb))
+    places = [(x, y, a) for x in BAR_X for y, a in ((-226.0, 90), (226.0, -90))]   # pads 20 mm in from the bar ends
 
     def clamps(i):
         def build():
@@ -754,25 +718,31 @@ def shot_B4(b: Build, res) -> Shot:
             return Compound(children=kids)
         return build
     o = (0, -Y0, m0)
-    parts = [part("batten_l", b.kit.solid("batten2", lambda: _box(-25, 25, -200, 200, 0, zb)), "wood", (-75, 0, 0)),
-             part("batten_r", b.kit.solid("batten2", lambda: _box(-25, 25, -200, 200, 0, zb)), "wood", (75, 0, 0)),
+    parts = [part("batten_f", batten, "wood", (0, -100, 0)), part("batten_b", batten, "wood", (0, 100, 0)),
+             *[part(f"bar_lo{k}", bar, "steel", (x, 0, b1[0])) for k, x in enumerate(BAR_X)],
              part("platen_lo", platen, "alu", (0, 0, p1[0])),
              part("bottom", b.mplate("bottom", "closed"), "mould", o),
              part("top", b.mplate("top", "closed"), "mould", o),
              part("drips", b.pm_drips(P.bottom), "epoxy", o),
              part("platen_hi", platen, "alu", (0, 0, p2[0])),
-             part("clamp_steel", b.kit.solid(f"clamps4_steel_{zt:g}_{px1:.0f}_{py1:.0f}", clamps(0)), "steel"),
-             part("clamp_paint", b.kit.solid(f"clamps4_paint_{zt:g}_{px1:.0f}_{py1:.0f}", clamps(1)), "clamp")]
-    grp = dict(name="M", location=(0, 0, 0), rotation=(0, 0, -20), parts=parts)
-    cam = aim(corners(b.kit, grp), -58, 20, 1.4, res, margin=0.05)
+             *[part(f"bar_hi{k}", bar, "steel", (x, 0, b2[0])) for k, x in enumerate(BAR_X)],
+             part("clamp_steel", b.kit.solid(f"clamps6y_steel_{zt:g}", clamps(0)), "steel"),
+             part("clamp_paint", b.kit.solid(f"clamps6y_paint_{zt:g}", clamps(1)), "clamp")]
+    grp = dict(name="M", location=(0, 0, 0), rotation=(0, 0, 0), parts=parts)
+    cam = aim(corners(b.kit, grp), -35, 10, 1.4, res, margin=0.05)
+    # the throat-end vent: its drip shows; the side vents sit under the overhang of the upper platen
     vx, vy = vent_span(b.el, min((v for v in b.lay.vents if v[0] >= 0), key=lambda v: v[1]), P)[1]
     nx_, ny_ = max(b.lay.notches, key=lambda n: (n[0], -n[1]))[:2]
-    xr = _plate_x(b.el, 250.0)
-    return Shot("B4_press", [grp], cam, light_target=(0, 0, 0.06), anchors={
-        "platen": ("M", (60, -100, zt)), "clamp": ("M", (px1 + 8, 80 - 9, zt + 50)),
-        "mould": ("M", add((xr, 250, P.bottom / 2), o)),
+    y_m = 220.0                                     # on the straight side of the blade, between the vent and the notch
+    xr = _plate_x(b.el, y_m)
+    zm = (m0 + P.height / 2) / 1000                 # mid height of the closed mould, m
+    # a low, soft light on the camera side: the mould sits in the shade of the upper platen
+    side = dict(type="AREA", location=(1.1, -0.45, zm + 0.06), target=(0.12, -0.02, zm), size=0.7, energy=40)
+    return Shot("B4_press", [grp], cam, light_target=(0, 0, 0.1), extra_lights=[side], anchors={
+        "platen": ("M", (px1, 20.0, (p2[0] + p2[1]) / 2)), "bars": ("M", (BAR_X[-1] + BAR / 2, -60.0, (b2[0] + b2[1]) / 2)),
+        "clamp": ("M", (BAR_X[-1], -226 + 30, zb - 14)), "mould": ("M", add((xr, y_m, P.bottom / 2), o)),
         "vent": ("M", add((vx, vy, P.bottom), o)), "notch": ("M", add((nx_, ny_, P.bottom + 0.5), o)),
-        "battens": ("M", (75, -200, 20))})
+        "battens": ("M", (150, -100, 20))})
 
 
 def shot_B5(b: Build, res) -> Shot:
@@ -785,6 +755,7 @@ def shot_B5(b: Build, res) -> Shot:
     wedge = b.kit.solid("wedge", lambda: extrude(Plane.YZ * BPolygon((0, 9), (0, 0), (70, 0), align=None),
                                                  amount=24).moved(Pos(-12, 0, 0)))
     parts = [part("top", b.mplate("top", "print"), "mould", o_top),
+             part("pins", b.pm_pins("print"), "steel", o_top),              # they stay in the top plate
              part("bottom", b.mplate("bottom", "closed"), "mould", o_bot),
              part("el", b.pm_charge(), "forged", add(o_bot, (0, 0, lift))),
              part("wedge", wedge, "nylon", add(o_bot, (0, 58, P.bottom)))]
@@ -1103,6 +1074,7 @@ def render_steps(el: Outline, hy: Outline, out: Path = OUT, resolution=(1600, 10
         lights = studio_lights(s.light_target)
         for i, k in ((2, 0.3), (3, 0.3), (4, 0.6)):          # weaker rim and top lights: flat carbon faces read dark
             lights[i]["energy"] *= k
+        lights += s.extra_lights
         scene = write_scene(work / f"{n}.json", resolution=list(resolution), samples=samples, denoise=True,
                             materials=mats, groups=s.groups, lights=lights,
                             camera=s.camera, output=str(png), **studio)

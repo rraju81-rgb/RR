@@ -1,4 +1,4 @@
-# Pickleball paddle designs – Elongated & Hybrid (REV R)
+# Pickleball paddle designs – Elongated & Hybrid (REV S)
 
 Two 39 cm paddles traced from your hand-made templates and sketches, now split at the throat as you
 marked: a **26 cm carbon blade** and a **13 cm 3-D printed handle**. The blade is a carbon-fibre /
@@ -9,12 +9,13 @@ The carbon ends at the split line, so there is none in the handle. The printed h
 grip surface, filled solid. Its top is a socket: two prongs grip the blade's throat on both faces
 for 45 mm above the split line, bonded on and held by two M4 bolts.
 
-Each paddle's rib support is moulded in its own 3-D printed two-part mould: a 15 mm bottom plate
-with the 10 mm cavity and a 15 mm top plate whose teeth reach 8.4 mm into the cavity. Closed, the
-mould is a flat 30 mm slab: the M6 cap screws sit in counterbores and their nuts in hex pockets, so
-nothing stands proud of the back faces. The plates carry the ribs as rows of square teeth that
-interlock, with chamfered edges so the plates slide together. For a warm cure, one aluminium stack
-mould makes both rib supports at once. The repo holds:
+Each paddle's rib support is moulded in its own 3-D printed two-part mould, each part 15 mm
+overall: a bottom plate with the 10 mm cavity on a 5 mm floor, and a top part that is a 6.6 mm plate
+whose teeth reach 8.4 mm into the cavity. Closed, the mould is a flat 21.6 mm slab with no bolts:
+2 dowel pins in the top plate align it, and stiffened platens and clamps (or a press) close it for the
+cure. The plates carry the ribs as rows of square teeth that interlock, with chamfered edges so the
+plates slide together. For a warm cure, one aluminium stack mould makes both rib supports at once.
+The repo holds:
 
 - the engineering drawings, full-size templates and DXF cut profiles;
 - the printed handle: print files with your grip surfaces, a slot fit-test coupon and the interface
@@ -120,41 +121,47 @@ towards the USA Pickleball limits, so keep it within the margins above.
 Each paddle has its own two-part mould, printed in PLA. `python tools/export_mould.py` writes the 4
 plates to [`output/mould/`](output/mould), and drawing
 [`PB-MO-006`](output/mould/PB-MO-006_printed_rib_support_moulds.pdf) covers them: the bottom plate's
-face, the top plate's face, a section through the closed mould, a detail of the teeth and the
-bolting, the hardware, the print settings and the moulding steps.
+face, the top plate's face, a section through the closed mould, a detail of the teeth and a dowel
+pin, the hardware, the print settings and the moulding steps.
 
 | Plate | File (`.stl` + `.step`) | Thickness | Size | PLA, solid |
 |---|---|---|---|---|
-| Elongated bottom | `mould_elongated_bottom` | 15 mm: 10 mm cavity on a 5 mm floor | 244 × 304 mm | 0.81 kg |
-| Elongated top | `mould_elongated_top` | 15 mm plate + 8.4 mm teeth = 23.4 mm | 244 × 304 mm | 1.34 kg |
-| Hybrid bottom | `mould_hybrid_bottom` | 15 mm: 10 mm cavity on a 5 mm floor | 234 × 304 mm | 0.75 kg |
-| Hybrid top | `mould_hybrid_top` | 15 mm plate + 8.4 mm teeth = 23.4 mm | 234 × 304 mm | 1.26 kg |
+| Elongated bottom | `mould_elongated_bottom` | 15 mm: 10 mm cavity on a 5 mm floor | 244 × 304 mm | 0.83 kg |
+| Elongated top | `mould_elongated_top` | 15 mm: 6.6 mm plate + 8.4 mm teeth | 244 × 304 mm | 0.69 kg |
+| Hybrid bottom | `mould_hybrid_bottom` | 15 mm: 10 mm cavity on a 5 mm floor | 234 × 304 mm | 0.77 kg |
+| Hybrid top | `mould_hybrid_top` | 15 mm: 6.6 mm plate + 8.4 mm teeth | 234 × 304 mm | 0.65 kg |
 
 - **How it works.** The bottom plate holds the cavity with the bottom-flute teeth standing in it.
   The top plate's teeth go into the gaps between them. The 1.6 mm gaps between neighbouring teeth
   form the webs, the 1.6 mm gap between each tooth's tip and the opposite floor forms a land, the
   5 mm band round the cavity forms the frame, and the toothless throat end forms the solid zone. The
   top plate seats flat on the parting face, so the cavity is exactly 10 mm deep, and the closed
-  mould is 30 mm (15 + 15): the teeth sit inside the cavity. The CAD check finds zero overlap
+  mould is 21.6 mm (15 + 6.6): the teeth sit inside the cavity. The CAD check finds zero overlap
   between the two plates and between each plate and the part, and each closed cavity matches its
   rib support exactly.
-- **Flush bolting.** 14 ISO 4762 M6 × 20 cap screws per mould. Each head sits on an ISO 7089 washer
-  in a Ø13 × 8 counterbore in the top plate, 0.4 mm below its back face. Each ISO 4032 nut is
-  pressed into a 10.1 AF × 9 hex pocket in the bottom plate's back face. The screw goes 0.4 mm
-  past the nut, so the nut's full thread is engaged, and its tip stays 3.6 mm inside the back face.
-  Nothing stands proud of either back face, so the closed mould lies flat between two platens for
-  the cure. 2 ground Ø6 × 30 dowel pins in Ø6 H7 holes align the plates.
+- **No bolts.** A 6.6 mm printed plate bends between screws at its edge, so screws alone cannot
+  close the mould evenly. Two flat platens (12 × 300 × 340 mm aluminium) push on the whole of both
+  back faces instead. The lower platen lies on 3 steel box bars, 50 × 50 × 4 × 400 mm, that run along
+  the mould, and 3 more bars lie on the upper platen above them. An F-clamp at each end of each pair
+  of bars pulls the pair together: 6 clamps. At 6 kN per pair of bars, each bar bends about 0.1 mm.
+  A 12 mm platen clamped only at its edges would bow about 4.5 mm. A press does the same job.
+- **Dowel pins.** 2 ISO 2338 Ø6 h8 × 20 steel pins are bonded flush into the top plate's back face
+  with a drop of cyanoacrylate. An h8 pin slides in a reamed Ø6 H7 hole (0–0.03 mm clearance), and a
+  press fit does not hold a pin in PLA, so the adhesive keeps the pins in the top plate. They stand
+  13.4 mm out of its parting face and go into the bottom plate's holes 6.6 mm before the teeth meet:
+  the teeth interleave only in the last 6.8 mm of the stroke. `PrintSpec.check()` fails the build if
+  the pins would not lead the teeth by at least 3 mm, or would reach through the bottom plate.
 - **Features:** a 2 mm land round the cavity, then a 2 × 1.5 mm resin overflow groove with 6 vents;
   0.5 × 45° chamfers on every tooth's tip and root edges and round the cavity floor; 2 pry notches
   at the parting face; the plate's name cut 0.6 mm into each back face.
 - **Printing.** Print each plate back face down (cavity or teeth up), with no supports. The bed
   must be 250 × 310 mm or larger (the Elongated plates; the Hybrid plates need 240 × 310). Use a
   0.4 mm nozzle, 0.12–0.16 mm layers for the teeth, at least 5 walls, 6 top and bottom layers and
-  40 % gyroid infill. Then ream the dowel holes to Ø6 H7 and press the 14 nuts into their pockets.
-  The 4 plates are 4.2 kg of PLA printed solid, less with infill.
+  40 % gyroid infill. Then ream the dowel holes to Ø6 H7 and bond the 2 dowel pins flush into
+  each top plate's back face. The 4 plates are 2.95 kg of PLA printed solid, less with infill.
 - **Moulding steps** (full list on PB-MO-006 and in the booklet):
   1. Dry fit. Print the trial rib supports (below) in PLA and close each mould on its own: the top
-     plate must seat at all points, and the closed mould must be 30.0 ± 0.2 mm.
+     plate must seat at all points, and the closed mould must be 21.6 ± 0.2 mm.
   2. Sand the faces that touch the resin (P400 → P800), seal them with an epoxy coat, then apply
      wax ×3 + PVA.
   3. Mix the forged carbon: about 264 g for the Elongated and 252 g for the Hybrid, each half
@@ -162,11 +169,10 @@ bolting, the hardware, the print settings and the moulding steps.
      That is the part plus 10 %. With the top plate off, the cavity holds about 1.8 times the
      part's volume, so pack the charge firmly.
   4. Pack the cavity: the gaps between the teeth first, then the frame, then the solid throat zone.
-  5. Push the 2 dowel pins in, lower the top plate over them and fit the 14 screws with washers.
-     Tighten them half a turn at a time in a cross pattern until the top plate seats. Excess resin
-     leaves through the groove and the vents.
-  6. Cure for 24 h at room temperature between two flat, stiff platens, clamped: they carry the
-     5 mm floor.
+  5. Lower the top plate with its pins into the dowel holes and push it down by hand.
+  6. Put the mould between the platens and the steel bars on 2 battens, fit the 6 F-clamps and
+     tighten them a little at a time in a cross pattern until the top plate seats. Excess resin
+     leaves through the groove and the vents. Cure for 24 h at room temperature under the clamps.
   7. Split the mould at the pry notches and ease the part out from the throat end with a plastic
      wedge. Trim the flash. The two bolt holes are drilled at assembly, through the handle
      (PB-GR-002).
@@ -581,7 +587,7 @@ has the same text and pictures.
 | Phase | Steps |
 |---|---|
 | A. Mould preparation | A1 Make the moulds · A2 Dry fit the moulds · A3 Prepare the cavities |
-| B. Rib support moulding | B1 Mix the charge · B2 Fill the cavity · B3 Close the mould · B4 Tighten and cure · B5 Demould the part · B6 Remove the flash |
+| B. Rib support moulding | B1 Mix the charge · B2 Fill the cavity · B3 Close the mould · B4 Press and cure · B5 Demould the part · B6 Remove the flash |
 | C. Blade lay-up | C1 Cut the skins · C2 Lay up the blade · C3 Press the blade · C4 Finish the edges |
 | D. Handle printing | D1 Test the slot fit · D2 Print the handle |
 | E. Final assembly | E1 Dry fit the handle · E2 Drill the bolt holes · E3 Bond the handle · E4 Install the screws · E5 Inspect the paddle |
@@ -687,10 +693,10 @@ The inputs live in `paddle/geometry.py` and `paddle/mould.py`:
   land, groove, vents, bolts, dowels and notches. Machining (blanks, fixture, clamps, tools, cutting
   data) is in `paddle/cam_mould.py`. The pocket depth and the teeth follow the core height and
   the rib layout; the web is what the main plate leaves between its two pockets.
-- **`PrintSpec`**: the printed moulds: bottom and top plate thickness (15 + 15 mm), the cap screws,
-  washers and nuts, the counterbores and hex pockets, the dowel pins and the name cut into each
-  back face. `check_bolting()` fails the build if a screw head or tip would stand proud of a back
-  face or the screw would not reach through its nut.
+- **`PrintSpec`**: the printed moulds: the height of each part (15 mm bottom plate, 15 mm top part
+  with its teeth, so a 6.6 mm top plate), the dowel pins (Ø6 × 20, flush in the top plate) and the
+  name cut into each back face. `check()` fails the build if the top plate is thinner than 5 mm, or if
+  the pins would not lead the teeth by at least 3 mm or would reach through the bottom plate.
 
 Every drawing, the 3-D model, the print files, the mould and the renders are recomputed from those
 inputs. `geometry.check()` asserts three things: each outline is closed, it is tangent-continuous
@@ -780,3 +786,11 @@ and exactly the specified size, and the specified thickness matches the lay-up.
   The 4 plates fit a 250 × 310 mm bed and are 4.2 kg of PLA printed solid. The stack mould stays as
   the machined aluminium mould (PB-MO-003, PB-MO-004, PB-MO-005), and its printed halves are gone.
   The booklet's phases A and B now use the printed moulds. The paddles are unchanged (821 / 781 g).
+- **S.** Each printed mould part is 15 mm overall: the top part is now a 6.6 mm plate plus its
+  8.4 mm teeth, and the closed mould is 21.6 mm. A 6.6 mm plate bends between edge screws, so the
+  screws, nuts, counterbores and hex pockets are gone. Two flat platens on 3 + 3 steel box bars
+  (50 × 50 × 4 × 400 mm), with 6 F-clamps at the bar ends, or a press, close the mould and hold it
+  for the cure. The 2 dowel pins (now Ø6 h8 × 20) are bonded flush into the top plate and lead the
+  teeth by 6.6 mm; `PrintSpec.check()` guards this. The 4 plates are 2.95 kg of PLA printed solid
+  (4.2 kg before). Drawing PB-MO-006, the mould render and the booklet's steps A1 to B5 are updated.
+  The paddles are unchanged (821 / 781 g).
